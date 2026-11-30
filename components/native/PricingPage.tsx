@@ -131,7 +131,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
   ];
 }
 
-function renderBelow(s: Section): ReactNode {
+function renderBelow(s: Section, faq: PageContent["faq"]): ReactNode {
   switch (s.id) {
     case "comparison": {
       const tbl = s.table as TableShape | undefined;
@@ -180,7 +180,22 @@ function renderBelow(s: Section): ReactNode {
     case "plans":
       return null; // the plan cards render in the field above, under this section's own anchor
     case "faq":
-      return null; // the questions render in their own details list below
+      return (
+        <section className="sec" id={s.id} key={s.id}>
+          <div className="wrap">
+            <h2 className="sec-title">{s.title}</h2>
+            {s.body ? <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p> : null}
+            <div className="faq faq-details">
+              {(faq ?? []).map((f, j) => (
+                <details key={j} {...(j === 0 ? { open: true } : {})}>
+                  <summary>{f.question}</summary>
+                  <p>{renderCopy(f.answer, `faq-${j}`)}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
     default:
       return (
         <section className="sec" id={s.id} key={s.id}>
@@ -209,7 +224,6 @@ export default function PricingPage({
   const bodyFor = (title: string) =>
     plansSection?.items?.find((i) => i.title === title)?.body ?? "";
   const quietCta = (content.ctas ?? []).find((c) => !c.primary);
-  const faq = content.faq ?? [];
   return (
     <>
       <div className="field-hero field-inner">
@@ -238,30 +252,13 @@ export default function PricingPage({
             <PricingPlans
               plans={planCards(bodyFor)}
               defaultBilling="monthly"
-              soonLabel={t.comingSoon}
-              soonNote={t.paidLaunchNote}
             />
             <BillingPortal manageLabel={t.managePlan} />
           </div>
         </main>
       </div>
       <div className="below">
-        {content.sections.map((s) => renderBelow(s))}
-        <section className="sec" id="faq">
-          <div className="wrap">
-            <h2 className="sec-title">
-              {content.sections.find((s) => s.id === "faq")?.title ?? "Billing questions"}
-            </h2>
-            <div className="faq faq-details">
-              {faq.map((f, j) => (
-                <details key={j} {...(j === 0 ? { open: true } : {})}>
-                  <summary>{f.question}</summary>
-                  <p>{renderCopy(f.answer, `faq-${j}`)}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        {content.sections.map((s) => renderBelow(s, content.faq))}
       </div>
       <SiteFooter config={config} t={t} />
     </>

@@ -2,11 +2,12 @@
 
 // The plan cards under the billing toggle. All five plans (monthly and
 // yearly alike) are rendered into the HTML; the toggle only switches which
-// set is visible. The site launches free-first, so paid tiers render a
-// not-ready "Coming soon" control instead of a checkout link until the
-// payment platform is connected. Figures come from the pricing contract
-// via the page (the big figure is always what the buyer pays today; the
-// struck regular price and "then $X/mo" stand beside it).
+// set is visible. Every paid card carries its own checkout link: the
+// Worker signs the buyer in first, then starts the provider session (the
+// Pro first-month $4 intro coupon attaches there, first purchase only).
+// Figures come from the pricing contract via the page (the big figure is
+// always what the buyer pays today; the struck regular price and
+// "then $X/mo" stand beside it).
 
 import { useState } from "react";
 
@@ -42,14 +43,9 @@ export type PlanCardData = {
 export default function PricingPlans({
   plans,
   defaultBilling,
-  soonLabel,
-  soonNote,
 }: {
   plans: PlanCardData[];
   defaultBilling: "monthly" | "yearly";
-  /** The words the site writes while card checkout is not connected. */
-  soonLabel: string;
-  soonNote: string;
 }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">(defaultBilling);
   const visible = (b: PlanCardData["billing"]) => b === "both" || b === billing;
@@ -73,7 +69,6 @@ export default function PricingPlans({
           Yearly
         </button>
       </div>
-      <p className="soonnote">{soonNote}</p>
       <div className="tiers">
         {plans.map((p) => (
           <article
@@ -105,14 +100,14 @@ export default function PricingPlans({
             </ul>
             {p.body ? <p className="planbody">{p.body}</p> : null}
             {p.product ? (
-              <button
-                type="button"
+              <a
                 className="btn-primary"
-                aria-disabled="true"
-                data-soon="true"
+                href={`/api/pay/checkout?plan=${p.product}`}
+                data-shipsite-checkout
+                data-product={p.product}
               >
-                {soonLabel}
-              </button>
+                {p.ctaLabel}
+              </a>
             ) : (
               <a className="btn-primary" href={p.ctaHref}>
                 {p.ctaLabel}

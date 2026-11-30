@@ -374,7 +374,7 @@ async function authStart(request, env, url) {
         503,
       );
     }
-    return json({ error: "google_not_connected" }, 503);
+    return json({ error: "google_auth_not_configured" }, 503);
   }
   const { key, setCookie } = await ensureVisitor(request, env);
   if (!(await burst(env, `auth:${key}`, "auth:start", 10, 60_000))) return json({ error: "rate_limited", message: "Too many sign-in attempts — wait a minute." }, 429);

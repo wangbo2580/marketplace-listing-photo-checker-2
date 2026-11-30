@@ -55,8 +55,17 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
+        <a
+          className="navsignin"
+          href={`/api/auth/google/start?next=${encodeURIComponent(current)}`}
+          data-shipsite-google-login
+        >
+          {t.signIn}
+        </a>
+
         <a className="btn-primary navcta" href="/#checker">
-          {t.checkNow}
+          <span className="cta-long">{t.checkNow}</span>
+          <span className="cta-short">{t.checkNowShort}</span>
         </a>
       </div>
     </header>

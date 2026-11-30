@@ -420,6 +420,8 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       className="card toolcard"
       role="region"
       data-tool="technical-check"
+      data-capability="technical-check"
+      data-operation="technical-check"
       data-state={phase}
       aria-label={t.ariaChecker}
     >

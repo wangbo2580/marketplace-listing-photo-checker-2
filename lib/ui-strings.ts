@@ -39,6 +39,8 @@ const primary = {
 
   // Primary action
   checkNow: "Check my listing photos",
+  checkNowShort: "Check photos",
+  signIn: "Sign in",
   comingSoon: "Coming soon",
   paidLaunchNote:
     "Paid plans open soon — card checkout is still being connected. The figures shown are the launch prices.",

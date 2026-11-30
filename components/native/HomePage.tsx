@@ -234,7 +234,6 @@ export default function HomePage({
           <div className="wrap">
             <section className="first" role="region" aria-label={t.ariaChecker}>
               <div className="introcol">
-                <p className="h1tag">Know before you list.</p>
                 <h1 className="display">{content.h1}</h1>
               </div>
               <div className="toolcol" id="checker">
