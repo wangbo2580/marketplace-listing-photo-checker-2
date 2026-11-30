@@ -224,6 +224,17 @@ export default function PricingPage({
   const bodyFor = (title: string) =>
     plansSection?.items?.find((i) => i.title === title)?.body ?? "";
   const quietCta = (content.ctas ?? []).find((c) => !c.primary);
+  const plansBlocks = (
+    <>
+      <PricingPlans
+        plans={planCards(bodyFor)}
+        defaultBilling="monthly"
+        soonLabel={t.comingSoon}
+        soonNote={t.paidLaunchNote}
+      />
+      <BillingPortal manageLabel={t.managePlan} />
+    </>
+  );
   return (
     <>
       <div className="field-hero field-inner">
@@ -240,23 +251,19 @@ export default function PricingPage({
               </p>
             ) : null}
           </div>
-          <div className="wrap" id={plansSection?.id ?? "plans"}>
-            {plansSection ? (
+          {plansSection ? (
+            <div className="wrap" id={plansSection.id}>
               <div className="planshead">
                 <h2 className="sec-title">{plansSection.title}</h2>
                 {plansSection.body ? (
                   <p className="sec-body">{renderCopy(plansSection.body, "plans-b")}</p>
                 ) : null}
               </div>
-            ) : null}
-            <PricingPlans
-              plans={planCards(bodyFor)}
-              defaultBilling="monthly"
-              soonLabel={t.comingSoon}
-              soonNote={t.paidLaunchNote}
-            />
-            <BillingPortal manageLabel={t.managePlan} />
-          </div>
+              {plansBlocks}
+            </div>
+          ) : (
+            <div className="wrap">{plansBlocks}</div>
+          )}
         </main>
       </div>
       <div className="below">
