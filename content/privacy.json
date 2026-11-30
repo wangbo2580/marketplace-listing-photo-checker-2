@@ -1,0 +1,49 @@
+{
+  "title": "Privacy Policy – Marketplace Listing Photo Checker",
+  "description": "How Marketplace Listing Photo Checker handles the listing photos you upload, your account data, and your check results.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "A check needs two things: the listing photos you upload and the marketplace preset you pick. Photos are sent to our server so a vision model can review background, watermark and text overlay findings. The file details we read in your browser — dimensions, format, file size, aspect ratio — never leave your device.",
+      "items": [
+        {
+          "title": "Your photos",
+          "body": "Uploaded for each vision check, and used only to run it and show you the result."
+        },
+        {
+          "title": "Your account",
+          "body": "If you sign in with Google, we store your name, email address and how many checks you have used."
+        }
+      ]
+    },
+    {
+      "id": "how-long-we-keep-it",
+      "title": "How long we keep it",
+      "body": "We keep data only as long as the service needs it. Uploaded photos are used to run your check and are then removed. Account records last as long as your account does. Write to us through the contact page if you want your account and its data deleted, and we will delete them."
+    },
+    {
+      "id": "sharing",
+      "title": "Sharing",
+      "body": "We do not sell your data. Photos are processed by the service that runs the vision check for us, and we share only what that check needs. Payments, if you buy a plan, run through Stripe, which handles your payment details; we never see your card number."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and sign-in",
+      "body": "We use a cookie to remember your sign-in and your remaining allowance. No advertising cookies. Your browser can block cookies, but the tool needs its own cookie to know how many checks you have left."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you train a model on my photos?",
+      "answer": "No. Your photos are used to run the check you asked for and are then removed. They are not used to train anything."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

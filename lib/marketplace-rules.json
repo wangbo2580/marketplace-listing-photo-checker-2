@@ -1,0 +1,483 @@
+{
+  "version": "2026-11-30.1",
+  "compiledOn": "2026-11-30",
+  "platforms": [
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "tech": [
+        {
+          "id": "min-pixels",
+          "label": "Minimum size",
+          "requirement": "Minimum 500 px on the longest side",
+          "severity": "must",
+          "params": { "minLongestSide": 500 },
+          "source": "eBay Help Center — using pictures in your listings",
+          "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "recommend-pixels",
+          "label": "Zoom size",
+          "requirement": "1600 px or more on the longest side, so buyers can zoom",
+          "severity": "should",
+          "params": { "recLongestSide": 1600 },
+          "source": "eBay Help Center — using pictures in your listings",
+          "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "formats",
+          "label": "File format",
+          "requirement": "JPEG, PNG, GIF, WebP, BMP, HEIC, TIFF or AVIF",
+          "severity": "must",
+          "params": { "allowed": ["jpeg", "jpg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff", "tif", "avif"] },
+          "source": "eBay Help Center — using pictures in your listings",
+          "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "max-file-size",
+          "label": "File size",
+          "requirement": "Up to 12 MB per photo",
+          "severity": "must",
+          "params": { "maxBytes": 12582912 },
+          "source": "eBay Help Center — using pictures in your listings",
+          "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "max-count",
+          "label": "Photo count",
+          "requirement": "Up to 24 photos per listing",
+          "severity": "must",
+          "params": { "maxPhotos": 24 },
+          "source": "eBay Help Center — using pictures in your listings",
+          "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "visual": {
+        "background": {
+          "id": "background",
+          "label": "Background",
+          "requirement": "Main photo on a plain, even background",
+          "severity": "should",
+          "params": {},
+          "source": "eBay Help Center — photo requirements",
+          "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
+          "checkedOn": "2026-11-30"
+        },
+        "watermark": {
+          "id": "watermark",
+          "label": "Watermark",
+          "requirement": "No watermarks, logos or drips on the main photo",
+          "severity": "must",
+          "params": {},
+          "source": "eBay Help Center — picture policies",
+          "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
+          "checkedOn": "2026-11-30"
+        },
+        "textOverlay": {
+          "id": "text-overlay",
+          "label": "Text overlay",
+          "requirement": "No promotional text or borders on the main photo",
+          "severity": "must",
+          "params": {},
+          "source": "eBay Help Center — picture policies",
+          "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
+          "checkedOn": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy",
+      "tech": [
+        {
+          "id": "formats",
+          "label": "File format",
+          "requirement": "JPEG, GIF or PNG",
+          "severity": "must",
+          "params": { "allowed": ["jpeg", "jpg", "png", "gif"] },
+          "source": "Etsy Help Center — requirements and best practices for images",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015663347",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "recommend-pixels",
+          "label": "Recommended size",
+          "requirement": "At least 2000 px wide and tall, so photos render sharp",
+          "severity": "should",
+          "params": { "recLongestSide": 2000 },
+          "source": "Etsy Help Center — requirements and best practices for images",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015663347",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "max-file-size",
+          "label": "File size",
+          "requirement": "Files over 1 MB may fail to upload",
+          "severity": "should",
+          "params": { "maxBytes": 1048576 },
+          "source": "Etsy Help Center — requirements and best practices for images",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015663347",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "max-count",
+          "label": "Photo count",
+          "requirement": "Up to 10 photos per listing",
+          "severity": "must",
+          "params": { "maxPhotos": 10 },
+          "source": "Etsy Help Center — listing photos",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/sections/360000066967-Listing-Photos",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "aspect-first",
+          "label": "First photo shape",
+          "requirement": "First photo displays landscape or square",
+          "severity": "should",
+          "params": { "orientations": ["landscape", "square"] },
+          "source": "Etsy Help Center — requirements and best practices for images",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015663347",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "visual": {
+        "background": {
+          "id": "background",
+          "label": "Background",
+          "requirement": "Clean, evenly lit background that keeps attention on the item",
+          "severity": "should",
+          "params": {},
+          "source": "Etsy Help Center — listing photo standards",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/44297885802647",
+          "checkedOn": "2026-11-30"
+        },
+        "watermark": {
+          "id": "watermark",
+          "label": "Watermark",
+          "requirement": "No watermarks or added logos",
+          "severity": "should",
+          "params": {},
+          "source": "Etsy Help Center — listing photo standards",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/44297885802647",
+          "checkedOn": "2026-11-30"
+        },
+        "textOverlay": {
+          "id": "text-overlay",
+          "label": "Text overlay",
+          "requirement": "No text overlays on the first photo",
+          "severity": "should",
+          "params": {},
+          "source": "Etsy Help Center — listing photo standards",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/44297885802647",
+          "checkedOn": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "mercari",
+      "name": "Mercari",
+      "tech": [
+        {
+          "id": "formats",
+          "label": "File format",
+          "requirement": "JPEG or PNG",
+          "severity": "must",
+          "params": { "allowed": ["jpeg", "jpg", "png"] },
+          "source": "Mercari Help Center — listing photos",
+          "sourceUrl": "https://help.mercari.com/",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "max-count",
+          "label": "Photo count",
+          "requirement": "Up to 12 photos per listing",
+          "severity": "must",
+          "params": { "maxPhotos": 12 },
+          "source": "Mercari Help Center — listing photos",
+          "sourceUrl": "https://help.mercari.com/",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "visual": {
+        "background": {
+          "id": "background",
+          "label": "Background",
+          "requirement": "Clear photo of the item — a plain background reads best",
+          "severity": "should",
+          "params": {},
+          "source": "Mercari Help Center — listing tips",
+          "sourceUrl": "https://help.mercari.com/",
+          "checkedOn": "2026-11-30"
+        },
+        "watermark": {
+          "id": "watermark",
+          "label": "Watermark",
+          "requirement": "No watermarks or logos that are not yours",
+          "severity": "should",
+          "params": {},
+          "source": "Mercari Help Center — listing photos",
+          "sourceUrl": "https://help.mercari.com/",
+          "checkedOn": "2026-11-30"
+        },
+        "textOverlay": {
+          "id": "text-overlay",
+          "label": "Text overlay",
+          "requirement": "No added text over the photo",
+          "severity": "should",
+          "params": {},
+          "source": "Mercari Help Center — listing photos",
+          "sourceUrl": "https://help.mercari.com/",
+          "checkedOn": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "poshmark",
+      "name": "Poshmark",
+      "tech": [
+        {
+          "id": "formats",
+          "label": "File format",
+          "requirement": "JPEG, PNG or HEIC",
+          "severity": "must",
+          "params": { "allowed": ["jpeg", "jpg", "png", "heic", "heif"] },
+          "source": "Poshmark Help Center — listing photos",
+          "sourceUrl": "https://help.poshmark.com/",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "max-count",
+          "label": "Photo count",
+          "requirement": "Up to 16 photos per listing",
+          "severity": "must",
+          "params": { "maxPhotos": 16 },
+          "source": "Poshmark Help Center — listing photos",
+          "sourceUrl": "https://help.poshmark.com/",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "aspect-cover",
+          "label": "Cover crop",
+          "requirement": "Cover photo displays as a square — keep the item centred",
+          "severity": "should",
+          "params": { "squareCrop": true },
+          "source": "Poshmark Help Center — listing photos",
+          "sourceUrl": "https://help.poshmark.com/",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "visual": {
+        "background": {
+          "id": "background",
+          "label": "Background",
+          "requirement": "Clear cover photo of the item on an uncluttered background",
+          "severity": "should",
+          "params": {},
+          "source": "Poshmark Help Center — listing photos",
+          "sourceUrl": "https://help.poshmark.com/",
+          "checkedOn": "2026-11-30"
+        },
+        "watermark": {
+          "id": "watermark",
+          "label": "Watermark",
+          "requirement": "No watermarks or added logos",
+          "severity": "should",
+          "params": {},
+          "source": "Poshmark Help Center — listing photos",
+          "sourceUrl": "https://help.poshmark.com/",
+          "checkedOn": "2026-11-30"
+        },
+        "textOverlay": {
+          "id": "text-overlay",
+          "label": "Text overlay",
+          "requirement": "No added text over the cover photo",
+          "severity": "should",
+          "params": {},
+          "source": "Poshmark Help Center — listing photos",
+          "sourceUrl": "https://help.poshmark.com/",
+          "checkedOn": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "vinted",
+      "name": "Vinted",
+      "tech": [
+        {
+          "id": "formats",
+          "label": "File format",
+          "requirement": "JPG, PNG or HEIC",
+          "severity": "must",
+          "params": { "allowed": ["jpeg", "jpg", "png", "heic", "heif"] },
+          "source": "Vinted Help Center — item listings",
+          "sourceUrl": "https://www.vinted.com/help-center",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "max-count",
+          "label": "Photo count",
+          "requirement": "Up to 20 photos per listing",
+          "severity": "must",
+          "params": { "maxPhotos": 20 },
+          "source": "Vinted Help Center — item listings",
+          "sourceUrl": "https://www.vinted.com/help-center",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "visual": {
+        "background": {
+          "id": "background",
+          "label": "Background",
+          "requirement": "Clear photo of the actual item, not a catalogue image",
+          "severity": "should",
+          "params": {},
+          "source": "Vinted Help Center — item listings",
+          "sourceUrl": "https://www.vinted.com/help-center",
+          "checkedOn": "2026-11-30"
+        },
+        "watermark": {
+          "id": "watermark",
+          "label": "Watermark",
+          "requirement": "No watermarks or added logos",
+          "severity": "should",
+          "params": {},
+          "source": "Vinted Help Center — item listings",
+          "sourceUrl": "https://www.vinted.com/help-center",
+          "checkedOn": "2026-11-30"
+        },
+        "textOverlay": {
+          "id": "text-overlay",
+          "label": "Text overlay",
+          "requirement": "No added text over the photo",
+          "severity": "should",
+          "params": {},
+          "source": "Vinted Help Center — item listings",
+          "sourceUrl": "https://www.vinted.com/help-center",
+          "checkedOn": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "depop",
+      "name": "Depop",
+      "tech": [
+        {
+          "id": "formats",
+          "label": "File format",
+          "requirement": "JPG or PNG",
+          "severity": "must",
+          "params": { "allowed": ["jpeg", "jpg", "png"] },
+          "source": "Depop Help Center — listing items",
+          "sourceUrl": "https://help.depop.com/",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "id": "max-count",
+          "label": "Photo count",
+          "requirement": "Up to 8 photos per listing",
+          "severity": "must",
+          "params": { "maxPhotos": 8 },
+          "source": "Depop Help Center — listing items",
+          "sourceUrl": "https://help.depop.com/",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "visual": {
+        "background": {
+          "id": "background",
+          "label": "Background",
+          "requirement": "Clear photo of the item — good light, plain backdrop reads best",
+          "severity": "should",
+          "params": {},
+          "source": "Depop Help Center — listing items",
+          "sourceUrl": "https://help.depop.com/",
+          "checkedOn": "2026-11-30"
+        },
+        "watermark": {
+          "id": "watermark",
+          "label": "Watermark",
+          "requirement": "No watermarks or added logos",
+          "severity": "should",
+          "params": {},
+          "source": "Depop Help Center — listing items",
+          "sourceUrl": "https://help.depop.com/",
+          "checkedOn": "2026-11-30"
+        },
+        "textOverlay": {
+          "id": "text-overlay",
+          "label": "Text overlay",
+          "requirement": "No added text over the photo",
+          "severity": "should",
+          "params": {},
+          "source": "Depop Help Center — listing items",
+          "sourceUrl": "https://help.depop.com/",
+          "checkedOn": "2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook Marketplace",
+      "tech": [
+        {
+          "id": "formats",
+          "label": "File format",
+          "requirement": "JPEG, PNG, GIF, BMP or WebP",
+          "severity": "must",
+          "params": { "allowed": ["jpeg", "jpg", "png", "gif", "bmp", "webp"] },
+          "source": "Facebook Help Center — Marketplace photos",
+          "sourceUrl": "https://www.facebook.com/help/",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "visual": {
+        "background": {
+          "id": "background",
+          "label": "Background",
+          "requirement": "Clear photo of the item on an uncluttered background",
+          "severity": "should",
+          "params": {},
+          "source": "Facebook Help Center — Marketplace",
+          "sourceUrl": "https://www.facebook.com/help/",
+          "checkedOn": "2026-11-30"
+        },
+        "watermark": {
+          "id": "watermark",
+          "label": "Watermark",
+          "requirement": "No watermarks or added logos",
+          "severity": "should",
+          "params": {},
+          "source": "Facebook Help Center — Marketplace",
+          "sourceUrl": "https://www.facebook.com/help/",
+          "checkedOn": "2026-11-30"
+        },
+        "textOverlay": {
+          "id": "text-overlay",
+          "label": "Text overlay",
+          "requirement": "No added text over the photo",
+          "severity": "should",
+          "params": {},
+          "source": "Facebook Help Center — Marketplace",
+          "sourceUrl": "https://www.facebook.com/help/",
+          "checkedOn": "2026-11-30"
+        }
+      }
+    }
+  ],
+  "guidance": [
+    {
+      "id": "advice-min-pixels",
+      "label": "Sharpness floor",
+      "requirement": "800 px or more on the longest side, so the photo stays sharp in search",
+      "severity": "advice",
+      "params": { "minLongestSide": 800 },
+      "source": "Listing Photo Checker guidance",
+      "own": true
+    }
+  ]
+}

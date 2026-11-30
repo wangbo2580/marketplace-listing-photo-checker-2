@@ -1,0 +1,819 @@
+"use client";
+
+// The visual check judges composition, not megapixels: a 12 MP phone photo
+// goes up as a ~1600px JPEG, which is faster to upload and well inside the
+// vision model's input budget.
+async function downscaleForCheck(file: File): Promise<File> {
+  if (!file.type.startsWith("image/") || file.size < 900_000) return file;
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    if (scale >= 1) {
+      bitmap.close();
+      return file;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.86));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
+// The site's own data lines; analytics must never break the tool.
+function fireToolEvent(name: string, props: Record<string, unknown> = {}) {
+  try {
+    void fetch("/api/_site/events", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name, ...props }),
+      keepalive: true,
+    });
+  } catch {
+    /* ignore */
+  }
+}
+
+// The site's one tool card, ported from the approved first-screen comp
+// (.shipsite/plan/approved-drafts/home.html). Three jobs share the card:
+//  - technical-check: pure, in this browser (lib/rules.ts), instant;
+//  - visual-check: one metered POST to /api/check/visual (the Worker);
+//  - resize-export: a canvas resize in this browser, free download.
+// Every word comes from lib/ui-strings.ts via the `t` prop; this file never
+// imports lib/site-config or page content.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  PLATFORMS,
+  presetFor,
+  checkListing,
+  resizeTargetFor,
+  resizePhoto,
+  readPhoto,
+  type ListingReport,
+  type PhotoMeta,
+  type PlatformPreset,
+  type ResizeResult,
+  type RuleRow,
+} from "@/lib/rules";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+type PhotoEntry = { file: File; meta: PhotoMeta };
+type WorkPhoto = { file: File; meta: PhotoMeta | null };
+
+type VisualFinding = {
+  rule?: string;
+  verdict?: string;
+  requirement?: string;
+  verified_on?: string;
+  note?: string;
+};
+type VisualResponse = {
+  findings?: VisualFinding[];
+  usage?: { remaining_today?: number; tier?: string };
+  code?: string;
+  error?: string;
+};
+type VisualState =
+  | { status: "idle" }
+  | { status: "busy"; late: boolean }
+  | { status: "done"; findings: VisualFinding[]; remaining: number; tier: string }
+  | { status: "error"; message: string };
+type ResizeState =
+  | { status: "idle" }
+  | { status: "busy" }
+  | { status: "done"; result: ResizeResult; fromW: number; fromH: number; target: number }
+  | { status: "error"; message: string };
+
+const VISUAL_FREE_DAILY = 1;
+const TIER_MONTHLY: Record<string, number> = { free: 30, pro: 150, studio: 500 };
+
+/** KB/MB as the report's meta line writes it. */
+function sizeOf(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "0 KB";
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** The formats line for the dropzone sub, from the formats rule's allowed list. */
+function fmtNames(preset: PlatformPreset): string {
+  const r = preset.tech.find((x) => x.id === "formats");
+  const allowed = (r?.params.allowed as string[] | undefined) ?? ["jpg", "png", "heic", "webp"];
+  const seen: string[] = [];
+  for (const ext of allowed) {
+    const name = ext === "jpeg" || ext === "jpg" ? "JPG" : ext.toUpperCase();
+    if (!seen.includes(name)) seen.push(name);
+    if (seen.length >= 4) break;
+  }
+  return seen.join(", ");
+}
+
+/** The per-listing photo cap, from the max-count rule's params. */
+function maxPhotosOf(preset: PlatformPreset): number {
+  const r = preset.tech.find((x) => x.id === "max-count");
+  const v = r?.params.maxPhotos;
+  return typeof v === "number" ? v : 5;
+}
+
+export default function ListingChecker({ t }: { t: UiStrings }) {
+  const [marketplace, setMarketplace] = useState(PLATFORMS[0]?.id ?? "eBay");
+  const preset: PlatformPreset = useMemo(() => presetFor(marketplace), [marketplace]);
+
+  const [photos, setPhotos] = useState<PhotoEntry[]>([]);
+  const [phase, setPhase] = useState<"arrival" | "ready" | "working" | "checked">("arrival");
+  const [stage, setStage] = useState("");
+  const [pct, setPct] = useState(0);
+  const [report, setReport] = useState<ListingReport | null>(null);
+  const [note, setNote] = useState("");
+
+  const [work, setWork] = useState<WorkPhoto | null>(null);
+  const [visual, setVisual] = useState<VisualState>({ status: "idle" });
+  const [resize, setResize] = useState<ResizeState>({ status: "idle" });
+
+  const [dragging, setDragging] = useState(false);
+  const [exampleBusy, setExampleBusy] = useState("");
+
+  const photosInput = useRef<HTMLInputElement>(null);
+  const visualInput = useRef<HTMLInputElement>(null);
+  const resizeInput = useRef<HTMLInputElement>(null);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => () => {
+    timers.current.forEach((id) => window.clearTimeout(id));
+  }, []);
+
+  const clearTimers = () => {
+    timers.current.forEach((id) => window.clearTimeout(id));
+    timers.current = [];
+  };
+
+  const addFiles = useCallback(async (files: File[]) => {
+    const list = files.filter((f) => f.size > 0);
+    if (!list.length) return;
+    const entries: PhotoEntry[] = [];
+    for (const file of list) {
+      entries.push({ file, meta: await readPhoto(file) });
+    }
+    clearTimers();
+    setPhotos(entries);
+    setReport(null);
+    setResize({ status: "idle" });
+    setWork((w) => w ?? { file: entries[0].file, meta: entries[0].meta });
+    setNote("");
+    setPhase("ready");
+  }, []);
+
+  /** The real check, on entries already in hand (the primary and the sample chips share it). */
+  const runCheck = useCallback(
+    (entries: PhotoEntry[]) => {
+      clearTimers();
+      setNote("");
+      setPhase("working");
+      setPct(8);
+      const stages = [
+        formatMessage(t.stageReading, { name: entries[0].meta.name }),
+        t.stageResolution,
+        t.stageFormat,
+        t.stageSet,
+        t.stageReport,
+      ];
+      const rows = checkListing(preset, entries.map((e) => e.meta));
+      stages.forEach((label, i) => {
+        timers.current.push(
+          window.setTimeout(() => {
+            setStage(label);
+            setPct(Math.round(((i + 1) / (stages.length + 1)) * 100));
+          }, 140 + i * 200),
+        );
+      });
+      timers.current.push(
+        window.setTimeout(() => {
+          setReport(rows);
+          setPct(100);
+          setPhase("checked");
+        }, 140 + stages.length * 200),
+      );
+    },
+    [preset, t],
+  );
+
+  const check = useCallback(() => {
+    if (phase === "working") return;
+    if (!photos.length) {
+      setNote(t.noPhotosYet);
+      photosInput.current?.focus();
+      return;
+    }
+    runCheck(photos);
+  }, [phase, photos, runCheck, t]);
+
+  const onMarketplace = (next: string) => {
+    setMarketplace(next);
+    if (photos.length) {
+      setReport(null);
+      setPhase("ready");
+    }
+    setResize({ status: "idle" });
+  };
+
+  const clearPhotos = () => {
+    clearTimers();
+    setPhotos([]);
+    setReport(null);
+    setWork(null);
+    setVisual({ status: "idle" });
+    setResize({ status: "idle" });
+    setStage("");
+    setPct(0);
+    setPhase("arrival");
+  };
+
+  const setWorkFromFile = async (file: File | undefined) => {
+    if (!file) return;
+    const meta = await readPhoto(file);
+    setWork({ file, meta });
+  };
+
+  // ---- visual check: one metered call to the Worker ----
+
+  const runVisual = useCallback(async () => {
+    if (!work) {
+      setVisual({ status: "error", message: t.errNoPhoto });
+      visualInput.current?.focus();
+      return;
+    }
+    if (visual.status === "busy") return;
+    clearTimers();
+    setVisual({ status: "busy", late: false });
+    timers.current.push(window.setTimeout(() => setVisual({ status: "busy", late: true }), 1300));
+    const started = Date.now();
+    let response: Response | null = null;
+    try {
+      const body = new FormData();
+      body.set("marketplace", marketplace);
+      const upload = await downscaleForCheck(work.file);
+      body.set("photo", upload, upload.name);
+      fireToolEvent("visual_check_started", { marketplace });
+      response = await fetch("/api/check/visual", { method: "POST", body });
+    } catch {
+      response = null;
+    }
+    clearTimers();
+    const waited = Date.now() - started;
+    const finishLate = (ms: number) =>
+      new Promise<void>((resolve) => timers.current.push(window.setTimeout(resolve, Math.max(0, ms))));
+    if (!response) {
+      await finishLate(waited > 1300 ? 0 : 1300 - waited);
+      setVisual({ status: "error", message: t.errNet });
+      return;
+    }
+    if (response.ok) {
+      const data = (await response.json().catch(() => ({}))) as VisualResponse;
+      if (Array.isArray(data.findings) && data.findings.length) {
+        await finishLate(waited > 1300 ? 0 : 1300 - waited);
+        setVisual({
+          status: "done",
+          findings: data.findings,
+          remaining: data.usage?.remaining_today ?? 0,
+          tier: data.usage?.tier ?? "anonymous",
+        });
+        fireToolEvent("visual_check_done", {
+          marketplace,
+          remaining: data.usage?.remaining_today ?? 0,
+          tier: data.usage?.tier ?? "anonymous",
+        });
+      } else {
+        setVisual({ status: "error", message: t.errBadPhoto });
+      }
+      return;
+    }
+    const data = (await response.json().catch(() => ({}))) as VisualResponse;
+    const code = data.code || data.error || "";
+    let message = t.errNet;
+    if (response.status === 503) message = t.errNotConnected;
+    else if (response.status === 429) message = code === "site_rate_limited" ? t.errSiteCap : t.errLimit;
+    else if (response.status === 402) message = t.errQuota;
+    else if (response.status === 401) message = t.errLimit;
+    else if (response.status === 400) message = t.errBadPhoto;
+    await finishLate(waited > 1300 ? 0 : 1300 - waited);
+    setVisual({ status: "error", message });
+  }, [work, visual.status, marketplace, t]);
+
+  // ---- resize-export: canvas resize in this browser, then download ----
+
+  const runResize = useCallback(async () => {
+    if (!work || !work.meta) {
+      setResize({ status: "error", message: t.errPickFirst });
+      resizeInput.current?.focus();
+      return;
+    }
+    if (resize.status === "busy") return;
+    setResize({ status: "busy" });
+    try {
+      const target = resizeTargetFor(preset);
+      const result = await resizePhoto(work.meta, target);
+      const w0 = work.meta.width ?? 0;
+      const h0 = work.meta.height ?? 0;
+      setResize({ status: "done", result, fromW: w0, fromH: h0, target });
+      const anchor = document.createElement("a");
+      anchor.href = result.url;
+      anchor.download = result.name;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+    } catch {
+      setResize({ status: "error", message: t.errResize });
+    }
+  }, [work, resize.status, preset, t]);
+
+  // ---- sample chips: real photos, one press runs the real check ----
+
+  const runExample = useCallback(
+    async (src: string, label: string) => {
+      if (exampleBusy) return;
+      setExampleBusy(label);
+      try {
+        const res = await fetch(src);
+        const blob = await res.blob();
+        const file = new File([blob], src.split("/").pop() ?? "sample.jpg", {
+          type: blob.type || "image/jpeg",
+        });
+        const meta = await readPhoto(file);
+        const entries = [{ file, meta }];
+        setPhotos(entries);
+        setWork({ file, meta });
+        setResize({ status: "idle" });
+        setNote("");
+        runCheck(entries);
+      } finally {
+        setExampleBusy("");
+      }
+    },
+    [exampleBusy, runCheck],
+  );
+
+  const offerResize = (entry: PhotoEntry) => {
+    setWork({ file: entry.file, meta: entry.meta });
+    document.getElementById("resize-tool")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  // ---- derived report bits ----
+
+  const rowsFor = (entry: PhotoEntry): RuleRow[] =>
+    (report?.rows ?? []).filter((r) => r.photoId === entry.meta.id || r.photoName === entry.meta.name);
+
+  const photoClean = (rows: RuleRow[]) => rows.every((r) => r.verdict === "pass" || r.verdict === "advice");
+
+  // The rules' check date, stated once for the whole report (in the head),
+  // not once per row. Same for the visual findings' date.
+  const techCheckedOn: string | undefined = (report?.rows ?? []).find(
+    (r) => typeof r.rule.checkedOn === "string",
+  )?.rule.checkedOn;
+  const visualCheckedOn: string | undefined =
+    visual.status === "done"
+      ? visual.findings.find((f) => typeof f.verified_on === "string")?.verified_on
+      : undefined;
+
+  const stampFor = (verdict: string): { cls: string; txt: string } => {
+    if (verdict === "pass") return { cls: "pass", txt: t.stampPass };
+    if (verdict === "fail") return { cls: "fail", txt: t.stampFail };
+    if (verdict === "advice") return { cls: "advice", txt: t.stampAdvice };
+    return { cls: "review", txt: t.stampReview };
+  };
+
+  const stampVisual = (verdict: string | undefined): { cls: string; txt: string } =>
+    stampFor(verdict === "pass" ? "pass" : verdict === "fail" ? "fail" : "review");
+
+  const photoCount =
+    photos.length === 1 ? t.onePhoto : formatMessage(t.nPhotos, { n: photos.length });
+
+  const names = photos.map((p) => p.meta.name).join(", ");
+
+  const usageText =
+    visual.status === "done"
+      ? visual.tier === "anonymous" || !visual.tier || visual.tier === "free"
+        ? visual.tier === "anonymous"
+          ? formatMessage(t.usageLine, { left: visual.remaining, limit: VISUAL_FREE_DAILY })
+          : formatMessage(t.usageSignedLine, {
+              left: visual.remaining,
+              limit: TIER_MONTHLY.free ?? 30,
+            })
+        : formatMessage(t.usageSignedLine, {
+            left: visual.remaining,
+            limit: TIER_MONTHLY[visual.tier] ?? 30,
+          })
+      : "";
+
+  const resizedFormat = (result: ResizeResult, meta: PhotoMeta | null): string =>
+    (result as ResizeResult & { format?: string }).format ?? meta?.format ?? "JPEG";
+
+  return (
+    <>
+    <section
+      className="card toolcard"
+      role="region"
+      data-tool="technical-check"
+      data-state={phase}
+      aria-label={t.ariaChecker}
+    >
+      <div className="row2">
+        <div className="cell">
+          <label className="lbl" htmlFor="marketplace">
+            {t.platformLabel}
+          </label>
+          <span className="selectwrap">
+            <select
+              id="marketplace"
+              className="field"
+              data-tool-input="marketplace"
+              value={marketplace}
+              onChange={(e) => onMarketplace(e.target.value)}
+            >
+              {PLATFORMS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </span>
+        </div>
+        <div className="cell">
+          <label className="lbl" htmlFor="photos-display">
+            {t.photosLabel}
+          </label>
+          <input
+            id="photos-display"
+            className="field"
+            type="text"
+            readOnly
+            tabIndex={-1}
+            aria-label={t.photosLabel}
+            placeholder={photoCount}
+            value={photos.length ? names : ""}
+          />
+        </div>
+      </div>
+
+      <label
+        className={`dropzone${dragging ? " dragover" : ""}${photos.length ? " filled" : ""}`}
+        data-dropzone
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          void addFiles(Array.from(e.dataTransfer.files));
+        }}
+      >
+        <svg className="dz-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 16V5m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span className="dz-line">{t.dropTitle}</span>
+        <span className="dz-sub">
+          {formatMessage(t.dropSub, { formats: fmtNames(preset), count: String(maxPhotosOf(preset)) })}
+        </span>
+        <button className="btn-secondary dz-btn" type="button" onClick={(e) => {
+          e.stopPropagation();
+          photosInput.current?.click();
+        }}>
+          {t.choosePhotos}
+        </button>
+        <input
+          ref={photosInput}
+          id="photos"
+          data-tool-input="photos"
+          className="vh"
+          type="file"
+          accept="image/*"
+          multiple
+          aria-label={t.photosLabel}
+          onChange={(e) => void addFiles(Array.from(e.target.files ?? []))}
+        />
+      </label>
+
+      <p className="filestate" data-show="ready">
+        <span>
+          {t.photosAdded} {names} <em>({photoCount})</em>
+        </span>
+        <button className="linklike" type="button" onClick={clearPhotos}>
+          {t.clearPhotos}
+        </button>
+      </p>
+
+      <button
+        className="btn-primary"
+        data-primary
+        type="button"
+        aria-disabled={photos.length === 0 || phase === "working"}
+        onClick={check}
+      >
+        {photos.length ? t.checkNow : t.addPhotosFirst}
+      </button>
+      <p className="hint">{t.techHint}</p>
+      {note ? (
+        <p className="hint" role="alert">
+          {note}
+        </p>
+      ) : null}
+
+      <div
+        className="progress"
+        data-show="working"
+        role="progressbar"
+        aria-label={t.progressLabel}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+      >
+        <span className="pl-line">{stage}</span>
+        <span className="bar">
+          <span style={{ width: `${pct}%` }} />
+        </span>
+      </div>
+
+      {report ? (
+        <div className="report" role="region" data-show="checked" data-tool-output="technical-check" aria-label={t.ariaReport}>
+          <div className="report-head">
+            <span>{t.reportTitle}</span>
+            {techCheckedOn ? (
+              <span className="r-date">{formatMessage(t.verifiedOn, { date: techCheckedOn })}</span>
+            ) : null}
+            <span className="r-count">
+              {photos.filter((p) => photoClean(rowsFor(p))).length} / {photos.length}
+            </span>
+          </div>
+          {photos.every((p) => photoClean(rowsFor(p))) ? (
+            <p className="allpass">{t.reportSummaryPass.replace("{n}", String(photos.length)).replace("{m}", String(photos.length))}</p>
+          ) : (
+            <p className="allpass">
+              {formatMessage(t.reportSummaryFail, {
+                n: photos.length - photos.filter((p) => photoClean(rowsFor(p))).length,
+                m: photos.length,
+              })}
+            </p>
+          )}
+          {photos.map((entry, i) => {
+            const rows = rowsFor(entry);
+            return (
+              <div className="photoline" key={entry.meta.id}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={entry.meta.url} alt="" width={56} height={56} />
+                <div className="pl-body">
+                  <span className="pl-name">{entry.meta.name}</span>
+                  <span className="pl-meta">
+                    {entry.meta.readable
+                      ? formatMessage(photos.length === 1 ? t.photoMetaSingle : t.photoMeta, {
+                          w: entry.meta.width ?? 0,
+                          h: entry.meta.height ?? 0,
+                          format: entry.meta.format,
+                          size: sizeOf(entry.meta.bytes),
+                          i: i + 1,
+                          n: photos.length,
+                        })
+                      : formatMessage(photos.length === 1 ? t.photoMetaUnreadableSingle : t.photoMetaUnreadable, {
+                          format: entry.meta.format,
+                          size: sizeOf(entry.meta.bytes),
+                          i: i + 1,
+                          n: photos.length,
+                        })}
+                  </span>
+                  <span className="tags">
+                    {rows.length ? (
+                      rows.map((row) => {
+                        const stamp = stampFor(row.verdict);
+                        return (
+                          <span className={`tag ${stamp.cls}`} key={row.key}>
+                            <span className={`stamp ${stamp.cls}`}>{stamp.txt}</span>
+                            <span className="tag-body">
+                              <span className="rule">{row.rule.label}</span>
+                              {stamp.cls !== "pass" ? (
+                                <span className="req">{row.rule.requirement}</span>
+                              ) : null}
+                              <span className="counting">{row.counting}</span>
+                            </span>
+                            {row.rule.sourceUrl ? (
+                              <a className="src" href={row.rule.sourceUrl} target="_blank" rel="noreferrer" title={row.rule.source || t.sourceLabel}>
+                                {row.rule.source || t.sourceLabel}
+                              </a>
+                            ) : row.rule.source ? (
+                              <span className="src">{row.rule.source}</span>
+                            ) : null}
+                          </span>
+                        );
+                      })
+                    ) : (
+                      <span className="tag pass">
+                        <span className="stamp pass">{t.stampPass}</span>
+                        <span className="tag-body">
+                          <span className="rule">{t.allPassSummary}</span>
+                        </span>
+                      </span>
+                    )}
+                  </span>
+                  {report.resizeTargetIds.includes(entry.meta.id) ? (
+                    <button className="linklike" type="button" onClick={() => offerResize(entry)}>
+                      {t.resizeOffer}
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+
+      <div className="visualfoot" data-tool="visual-check">
+        <span className="vf-note">{t.visualLead}</span>
+        <span className="visualrow">
+          <label className="lbl" htmlFor="photo">
+            {t.pickPhoto}
+          </label>
+          {photos.length > 1 ? (
+            <select
+              className="field vr-set"
+              aria-label={t.pickFromSet}
+              value={work && photos.some((p) => p.file === work.file) ? work.file.name : "custom"}
+              onChange={(e) => {
+                const found = photos.find((p) => p.file.name === e.target.value);
+                if (found) setWork({ file: found.file, meta: found.meta });
+                else void visualInput.current?.click();
+              }}
+            >
+              {photos.map((p) => (
+                <option key={p.meta.id} value={p.file.name}>
+                  {p.meta.name}
+                </option>
+              ))}
+              {work && !photos.some((p) => p.file === work.file) ? (
+                <option value="custom">{work.meta?.name ?? work.file.name}</option>
+              ) : null}
+            </select>
+          ) : (
+            <span className="vr-name">{work?.meta?.name ?? work?.file.name ?? "—"}</span>
+          )}
+          <button className="btn-secondary" type="button" onClick={() => visualInput.current?.click()}>
+            {t.pickPhotoBtn}
+          </button>
+          <button
+            className="btn-secondary"
+            data-primary
+            type="button"
+            aria-disabled={!work || visual.status === "busy"}
+            onClick={() => void runVisual()}
+          >
+            {t.visualRun}
+          </button>
+          <input
+            ref={visualInput}
+            id="photo"
+            data-tool-input="photo"
+            className="vh"
+            type="file"
+            accept="image/*"
+            onChange={(e) => void setWorkFromFile(e.target.files?.[0])}
+          />
+        </span>
+        {visual.status === "busy" ? (
+          <span className="visualrow" aria-live="polite">
+            {visual.late ? t.visualChecking : t.visualBusy}
+          </span>
+        ) : null}
+        {visual.status === "error" ? (
+          <p className="vf-err" role="alert">
+            {visual.message}
+          </p>
+        ) : null}
+        {visual.status === "done" ? (
+          <span className="visualout" role="region" data-tool-output="visual-check" aria-label={t.ariaVisual}>
+            <span className="vf-title">{t.visualFindingsTitle}</span>
+            {visualCheckedOn ? <span className="r-date">{formatMessage(t.verifiedOn, { date: visualCheckedOn })}</span> : null}
+            {visual.findings.map((f, idx) => {
+              const stamp = stampVisual(f.verdict);
+              return (
+                <span className="tag" key={f.rule ?? idx}>
+                  <span className={`stamp ${stamp.cls}`}>{stamp.txt}</span>
+                  <span className="tag-body">
+                    <span className="rule">{f.rule}</span>
+                    <span className="req">{f.requirement}</span>
+                    {f.note ? <span className="note">{f.note}</span> : null}
+                  </span>
+                </span>
+              );
+            })}
+            <span className="usage-note">{usageText}</span>
+            <span className="usage-note">{t.visualFindingsNote}</span>
+            <a className="linklike" href="/pricing/">
+              {t.proLink}
+            </a>
+          </span>
+        ) : null}
+      </div>
+
+      <div className="resize" role="region" data-tool="resize-export" id="resize-tool" aria-label={t.ariaResize}>
+        <span className="r-main">
+          <label className="lbl" htmlFor="resize-photo">
+            {t.pickResize}
+          </label>
+          <span className="r-name">{work?.meta?.name ?? work?.file.name ?? "—"}</span>
+        </span>
+        <button className="btn-secondary" type="button" onClick={() => resizeInput.current?.click()}>
+          {t.pickPhotoBtn}
+        </button>
+        <button
+          className="btn-secondary"
+          data-primary
+          type="button"
+          aria-disabled={!work || resize.status === "busy"}
+          onClick={() => void runResize()}
+        >
+          {resize.status === "busy" ? t.resizeBusy : t.downloadResized}
+        </button>
+        <input
+          ref={resizeInput}
+          id="resize-photo"
+          data-tool-input="photo"
+          className="vh"
+          type="file"
+          accept="image/*"
+          onChange={(e) => void setWorkFromFile(e.target.files?.[0])}
+        />
+        {resize.status === "done" && work ? (
+          <span className="resized-ok">
+            <span className="d">
+              {formatMessage(t.resizeDone, {
+                w0: resize.fromW,
+                h0: resize.fromH,
+                w1: resize.result.width,
+                h1: resize.result.height,
+                format: resizedFormat(resize.result, work.meta),
+                kb: Math.max(1, Math.round(resize.result.bytes / 1024)),
+              })}
+            </span>
+            <span>
+              {formatMessage(t.resizeTargetNote, { target: resize.target, platform: preset.name })}
+            </span>
+          </span>
+        ) : null}
+        {resize.status === "error" ? (
+          <span className="vf-err" role="alert">
+            {resize.message}
+          </span>
+        ) : null}
+      </div>
+
+    </section>
+
+      <div className="examples">
+        <span className="ex-lbl">{t.exampleLead}</span>
+        <button
+          className="chip"
+          type="button"
+          disabled={Boolean(exampleBusy)}
+          onClick={() => void runExample("/images/samples/sample-small.jpg", t.exampleSmall)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/samples/sample-small.jpg" alt="" />
+          {exampleBusy === t.exampleSmall ? t.exampleLoading : t.exampleSmall}
+        </button>
+        <button
+          className="chip"
+          type="button"
+          disabled={Boolean(exampleBusy)}
+          onClick={() => void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/samples/sample-watermark.jpg" alt="" />
+          {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
+        </button>
+        <button
+          className="chip"
+          type="button"
+          disabled={Boolean(exampleBusy)}
+          onClick={() => void runExample("/images/samples/sample-clean.jpg", t.exampleClean)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/samples/sample-clean.jpg" alt="" />
+          {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
+        </button>
+        <span className="credit">{t.exampleCredit}</span>
+      </div>
+    </>
+  );
+}

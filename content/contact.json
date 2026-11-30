@@ -1,0 +1,46 @@
+{
+  "title": "Contact – Marketplace Listing Photo Checker",
+  "description": "Write to Marketplace Listing Photo Checker about a check result, a marketplace rule that looks wrong, billing, or a privacy request.",
+  "h1": "Contact",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "Write to us",
+      "body": "Use the message form on this page. The site is run by its owner, who reads every message. Whatever you write about, include the marketplace and, for a result question, the photo or the rule it was about, so the answer is concrete.",
+      "items": [
+        {
+          "title": "A rule that changed",
+          "body": "Marketplaces update their photo rules. If you know that, say, eBay photo requirements or Poshmark photo requirements changed recently, tell us and we will check our source. The same goes for the rules on Facebook Marketplace photos."
+        },
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the marketplace, the photo's dimensions in pixels, the file size, and the requirement the result reported — for example a minimum resolution rule — plus what you expected. We will re-run the check and explain the verdict."
+        },
+        {
+          "title": "A rule you wish we checked",
+          "body": "If your marketplace has a photo size requirement we do not list, send the rule and a link to the seller help page that states it, and we will look at adding it."
+        },
+        {
+          "title": "Billing or privacy",
+          "body": "For a charge question, include your account email, the date and the amount charged. For a privacy or deletion request, include the account email so we can find your data."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot appeal a platform's decision on your listing, tell you why eBay or Facebook Marketplace removed a specific listing, or negotiate with a platform on your behalf. For those, use the platform's own seller support. We also cannot advise on photography styling; the checker reports what it measures and finds, not how to make a better photo."
+    },
+    {
+      "id": "response",
+      "title": "What happens next",
+      "body": "Messages reach the owner directly. There is no ticket system and no phone line; answers come by email to the address you give in the form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

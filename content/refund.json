@@ -1,0 +1,34 @@
+{
+  "title": "Refund Policy – Marketplace Listing Photo Checker",
+  "description": "How to cancel a plan on Marketplace Listing Photo Checker, what cancelling does, and how to raise a billing problem.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "You can cancel a paid plan at any time. Cancelling stops the next charge; your plan and its allowance stay active until the end of the period you already paid for. After that, your account returns to the free allowance."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "New customers can try every paid plan at a reduced first month, so you can see what the allowance does before a full-price period starts. If something went wrong with a charge, write to us through the contact page with your account email, the date and the amount charged, and we will work out a fair solution with you."
+    },
+    {
+      "id": "billing-questions",
+      "title": "Billing questions",
+      "body": "A charge you do not recognise, a plan you could not cancel, a discount that did not apply: write through the contact page and include your account email, the date and the amount charged."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to my allowance when I cancel?",
+      "answer": "Your plan keeps running until the end of the period you paid for, so you keep its allowance until then. After that you are back on the free allowance and nothing further is charged."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

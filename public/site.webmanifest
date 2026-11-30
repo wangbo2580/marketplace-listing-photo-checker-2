@@ -1,0 +1,16 @@
+{
+  "name": "Marketplace Listing Photo Checker",
+  "short_name": "Marketplace Listing Phot",
+  "description": "Pick a marketplace and check your listing photos free: size, ratio, format and count, tested against the platform's published photo rules. No sign-in to start.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef2f0",
+  "theme_color": "#eef2f0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-30T16:35:46.159Z",
+  "assets": {
+    "/images/closet-rack.jpg": {
+      "path": "/images/closet-rack.jpg",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#665857",
+        "#4a454b",
+        "#3a3a48",
+        "#5b5353",
+        "#8c7868"
+      ],
+      "contentDescription": "A woman with long red hair browses racks of second-hand clothing in a store with framed art, hats and garments displayed on shelves above.",
+      "subjectTags": [
+        "second-hand clothing",
+        "rack",
+        "shopping",
+        "thrift store",
+        "woman"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T16:35:46.159Z",
+      "sourceEtag": "ab21f0f77d614d5ab523e2ba2219916c"
+    },
+    "/images/contact-desk.jpg": {
+      "path": "/images/contact-desk.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#9599a8",
+        "#b6bbb9",
+        "#c1cbce",
+        "#bbc8c9",
+        "#acb6bc"
+      ],
+      "contentDescription": "A person in a lavender sweater writes in an open notebook with a pen beside a dark laptop on a white desk, with a blurred background.",
+      "subjectTags": [
+        "desk",
+        "notebook",
+        "writing",
+        "laptop",
+        "hands",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T16:35:46.159Z",
+      "sourceEtag": "8aa49df68d715f69f19f818b0be52a6b"
+    },
+    "/images/hero-seller-photo.png": {
+      "path": "/images/hero-seller-photo.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#755b46",
+        "#876b57",
+        "#6a5949",
+        "#090804",
+        "#8a715e"
+      ],
+      "contentDescription": "A photographer bends over a table between two Godox softbox studio lights, aiming a camera at an object on the table in a plain room.",
+      "subjectTags": [
+        "photography",
+        "studio lighting",
+        "seller",
+        "camera",
+        "softbox"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T16:35:46.159Z",
+      "sourceEtag": "3973adb0167ab4044c312d4854eb8eb7"
+    },
+    "/images/packing-bench.jpg": {
+      "path": "/images/packing-bench.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#e9e5e5",
+        "#e6dcd9",
+        "#d9d5d5",
+        "#ead7cd",
+        "#e6c9bb"
+      ],
+      "contentDescription": "Close-up of hands sealing a brown cardboard box with a roll of clear adhesive tape against a plain white wall.",
+      "subjectTags": [
+        "cardboard box",
+        "packing",
+        "tape",
+        "hands",
+        "shipping"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T16:35:46.159Z",
+      "sourceEtag": "77c52dc070771d8f345ca0c98bc77574"
+    },
+    "/images/phone-photo-studio.jpg": {
+      "path": "/images/phone-photo-studio.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d6d8d8",
+        "#c9c9ca",
+        "#e4e4e5",
+        "#ced1d3",
+        "#b7baba"
+      ],
+      "contentDescription": "Top-down view of a light green smartphone with dual cameras lying on distressed white painted wood beside a dried grass stem.",
+      "subjectTags": [
+        "smartphone",
+        "flat lay",
+        "white surface",
+        "camera",
+        "minimal"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T16:35:46.159Z",
+      "sourceEtag": "47ccf3938e1e608dcedfa4a7aa80f432"
+    },
+    "/images/pricing-workbench.jpg": {
+      "path": "/images/pricing-workbench.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#293337",
+        "#bea799",
+        "#79553b",
+        "#555957",
+        "#494844"
+      ],
+      "contentDescription": "A person in a striped shirt rests a hand on a stack of three cardboard shipping boxes with Express Mail customs declaration labels, standing on a patterned rug indoors.",
+      "subjectTags": [
+        "parcels",
+        "shipping",
+        "cardboard boxes",
+        "labels",
+        "logistics",
+        "hand"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T16:35:46.159Z",
+      "sourceEtag": "cba46aa96088e28f3211dd6f77d793a5"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-30T16:35:46.159Z"
+  }
+}

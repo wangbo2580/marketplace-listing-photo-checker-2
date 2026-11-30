@@ -1,0 +1,44 @@
+{
+  "title": "Terms of Service – Marketplace Listing Photo Checker",
+  "description": "The terms that apply when you use Marketplace Listing Photo Checker to check your listing photos.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Marketplace Listing Photo Checker checks your listing photos against marketplace photo rules. It reads dimensions, aspect ratio, format and file size in your browser, counts your photos, and reports pass or fail per rule. A vision check on our server reviews background, watermark and text overlay findings, and can produce a resized copy of a photo that failed on size or ratio.",
+      "items": [
+        {
+          "title": "Independent",
+          "body": "We are an independent site run by its owner. We are not affiliated with, endorsed by, or connected to eBay, Etsy, Facebook Marketplace, Mercari or Poshmark. Their rules can change at any time; each result shows the requirement and its source date."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-plans",
+      "title": "Accounts and plans",
+      "body": "You can use the tool without an account, within the anonymous daily allowance. Signing in with Google gives a monthly free allowance. Paid plans add a larger monthly allowance; what each plan costs and includes is on the pricing page. Plans renew until you cancel them."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Upload only photos you have the right to use. Do not use the service to infringe anyone's rights, and do not try to circumvent allowances, rates or access limits."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is provided as is. We work to keep the rules current and the checks accurate, but a pass result is not a guarantee that a platform will accept your listing. You remain responsible for your listings and for following each platform's own terms."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the extent the law allows, we are not liable for lost sales, removed listings, or other damages that follow from using the service or relying on a result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

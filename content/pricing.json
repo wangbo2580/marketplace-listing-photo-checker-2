@@ -1,0 +1,193 @@
+{
+  "title": "Listing photo checker pricing – Marketplace",
+  "description": "Free technical checks in your browser. Pro at $9 a month adds 150 visual checks; Studio at $19 a month adds 500, for sellers who list at volume. Cancel anytime.",
+  "h1": "Listing photo checker pricing",
+  "heroText": "Plans are for sellers who check whole listings, not single photos. Technical checks stay free for everyone; paid plans add visual checks in bigger monthly batches.",
+  "ctas": [
+    {
+      "label": "Check photos free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick by how many visual checks a month you need. Every plan includes all technical checks in the browser at no cost.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Technical checks in your browser at no cost: dimensions, aspect ratio, format, file size, photo count. 1 visual check a day without an account; sign in with Google for 30 a month."
+        },
+        {
+          "title": "Pro – most popular",
+          "body": "$4 for your first month, then $9 a month. 150 visual checks a month: background, watermark and text-overlay review on every photo. For a seller listing a few items a week."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$7.50 a month, billed $90 yearly. That is 17% under the monthly plan. The same 150 visual checks a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$19 a month. 500 visual checks a month, for resellers who batch whole closets or stores and check every photo before it goes live."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$15.83 a month, billed $190 yearly. About 17% under monthly. The same 500 visual checks a month."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The rows below are the only differences between plans.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "What you get",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Technical checks in the browser",
+              "All rules",
+              "All rules",
+              "All rules"
+            ],
+            "status": "working",
+            "recordKey": "cmp-technical",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "Visual checks without an account",
+              "1 a day",
+              "Not included",
+              "Not included"
+            ],
+            "status": "working",
+            "recordKey": "cmp-anon",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "Visual checks signed in, free",
+              "30 a month",
+              "Not included",
+              "Not included"
+            ],
+            "status": "working",
+            "recordKey": "cmp-free-signed",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "Visual checks on a paid plan",
+              "Not included",
+              "150 a month",
+              "500 a month"
+            ],
+            "status": "working",
+            "recordKey": "cmp-paid",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "Resized copy for a size or ratio failure",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-resize",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "Checks run on",
+              "Your browser for technical; our server for visual",
+              "Same",
+              "Same"
+            ],
+            "status": "working",
+            "recordKey": "cmp-where",
+            "observedAt": "2026-11-30"
+          }
+        ],
+        "lastCheckedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "how-this-compares",
+      "title": "How the market is priced",
+      "body": "Editing suites are the other way sellers spend on photos: Photoroom and Pixelcut sell credits-based subscriptions for making images ([Photoroom pricing](https://www.photoroom.com/pricing), [Pixelcut pricing](https://www.pixelcut.ai/pricing), as of 30 Nov 2026), and Vendoo prices by listing volume ([Vendoo pricing](https://www.vendoo.co/pricing), as of 30 Nov 2026). This site charges for the check itself, not the edit."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, in the terms the plans are sold under."
+    },
+    {
+      "id": "trust-note",
+      "title": "Good to know",
+      "body": "Secure checkout. Cancel anytime; refund terms are answered below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a free trial?",
+      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. Paid plans start at checkout, and monthly Pro carries a first-month price for new customers, shown on its card and applied once."
+    },
+    {
+      "question": "Can I switch between monthly and yearly?",
+      "answer": "Yes. A switch takes effect at your next renewal and your monthly allowance stays the same either way. Yearly works out cheaper per month; the exact figures are on each plan's card."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account settings at any time. Your plan stays active until the end of the period you already paid for, and you are not charged again after that."
+    },
+    {
+      "question": "What is your refund policy?",
+      "answer": "Refund terms are on the [refund policy page](/refund/). In short: if a paid plan does not work for you, contact us through the [contact page](/contact/) within the window the refund policy describes and we will make it right per those terms."
+    },
+    {
+      "question": "What happens when my visual checks run out?",
+      "answer": "The tool tells you plainly instead of failing silently: technical checks keep working free, and the page offers the next step, sign in for your free monthly checks or upgrade to a bigger batch. Nothing is silently skipped."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Listing photo checker pricing",
+        "description": "Plans for Marketplace Listing Photo Checker: free technical checks, Pro at $9 a month with 150 visual checks, Studio at $19 a month with 500."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does the first month cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "New Pro customers pay $4 for the first month, then $9 a month. Once per new customer, monthly Pro plan only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel any time from account settings; the plan stays active until the end of the paid period."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

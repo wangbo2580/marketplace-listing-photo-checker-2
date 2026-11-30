@@ -1,0 +1,339 @@
+// The marketplace rule book and the checking engine.
+//
+// lib/marketplace-rules.json is the single source of truth for every rule:
+// the requirement text a visitor reads, the numbers the checker applies,
+// the platform page it comes from and the date the text was verified. The
+// Worker imports the same file for the visual check's prompt, so the site
+// and the server can never drift apart on what a rule says.
+//
+// Nothing here touches the DOM except readPhoto/resizePhoto, which decode
+// images a visitor has already chosen. checkListing is pure: same photos in,
+// same rows out — the checks scripts recompute it offline.
+
+import rulesJson from "./marketplace-rules.json";
+
+export type Severity = "must" | "should" | "advice";
+export type Verdict = "pass" | "fail" | "review" | "advice";
+
+export type RuleSpec = {
+  id: string;
+  label: string;
+  requirement: string;
+  severity: Severity;
+  params: Record<string, number | string | string[] | boolean>;
+  source: string;
+  sourceUrl?: string;
+  checkedOn?: string;
+  own?: boolean;
+};
+
+export type VisualSection = { background: RuleSpec; watermark: RuleSpec; textOverlay: RuleSpec };
+
+export type PlatformPreset = {
+  id: string;
+  name: string;
+  tech: RuleSpec[];
+  visual: VisualSection;
+};
+
+type RuleBook = {
+  version: string;
+  compiledOn: string;
+  platforms: PlatformPreset[];
+  guidance: RuleSpec[];
+};
+
+const book = rulesJson as unknown as RuleBook;
+
+export const RULEBOOK_VERSION = book.version;
+export const RULEBOOK_COMPILED_ON = book.compiledOn;
+export const PLATFORMS: PlatformPreset[] = book.platforms;
+export const GUIDANCE: RuleSpec[] = book.guidance;
+
+export function presetFor(id: string): PlatformPreset {
+  return PLATFORMS.find((p) => p.id === id) ?? PLATFORMS[0];
+}
+
+/* ---------- photo metadata ---------- */
+
+export type PhotoMeta = {
+  id: string;
+  name: string;
+  bytes: number;
+  mime: string;
+  format: string;
+  width: number | null;
+  height: number | null;
+  readable: boolean;
+  url: string;
+};
+
+const FORMAT_BY_EXT: Record<string, string> = {
+  jpg: "JPEG",
+  jpeg: "JPEG",
+  jpe: "JPEG",
+  png: "PNG",
+  gif: "GIF",
+  webp: "WebP",
+  bmp: "BMP",
+  heic: "HEIC",
+  heif: "HEIF",
+  tif: "TIFF",
+  tiff: "TIFF",
+  avif: "AVIF",
+};
+
+export function formatOf(name: string, mime: string): string {
+  const ext = name.slice(name.lastIndexOf(".") + 1).toLowerCase();
+  if (FORMAT_BY_EXT[ext]) return FORMAT_BY_EXT[ext];
+  const m = (mime || "").toLowerCase();
+  if (m.startsWith("image/") && FORMAT_BY_EXT[m.slice(6)]) return FORMAT_BY_EXT[m.slice(6)];
+  if (ext) return ext.toUpperCase();
+  return "Unknown";
+}
+
+let seq = 0;
+
+/** Decode a chosen file into the metadata the checks read. Files the
+ * browser can't decode (HEIC on some browsers) stay in the set with
+ * readable: false — they still count toward the listing rules. */
+export async function readPhoto(file: File): Promise<PhotoMeta> {
+  seq += 1;
+  const url = URL.createObjectURL(file);
+  const meta: PhotoMeta = {
+    id: `p${seq}-${file.name}`,
+    name: file.name,
+    bytes: file.size,
+    mime: file.type || "",
+    format: formatOf(file.name, file.type),
+    width: null,
+    height: null,
+    readable: false,
+    url,
+  };
+  try {
+    const bmp = await createImageBitmap(file);
+    meta.width = bmp.width;
+    meta.height = bmp.height;
+    meta.readable = true;
+    bmp.close();
+  } catch {
+    try {
+      const img = document.createElement("img");
+      img.src = url;
+      await img.decode();
+      meta.width = img.naturalWidth;
+      meta.height = img.naturalHeight;
+      meta.readable = true;
+    } catch {
+      // stays unreadable; the report explains it
+    }
+  }
+  return meta;
+}
+
+/* ---------- the checks ---------- */
+
+export type RuleRow = {
+  key: string;
+  photoId?: string;
+  photoName?: string;
+  rule: RuleSpec;
+  verdict: Verdict;
+  counting: string;
+};
+
+const MB = 1024 * 1024;
+
+export function mbOf(bytes: number): string {
+  const v = bytes / MB;
+  return v >= 10 ? `${Math.round(v)} MB` : `${(Math.round(v * 10) / 10).toFixed(1)} MB`;
+}
+
+function dims(meta: PhotoMeta): string {
+  return `${meta.width ?? "?"} × ${meta.height ?? "?"} px`;
+}
+
+function longest(meta: PhotoMeta): number | null {
+  return meta.width != null && meta.height != null ? Math.max(meta.width, meta.height) : null;
+}
+
+function orientation(meta: PhotoMeta): "landscape" | "portrait" | "square" | "unknown" {
+  if (meta.width == null || meta.height == null) return "unknown";
+  if (meta.width > meta.height) return "landscape";
+  if (meta.width < meta.height) return "portrait";
+  return "square";
+}
+
+function rowFor(rule: RuleSpec, m: PhotoMeta, verdict: Verdict, counting: string): RuleRow {
+  return { key: `${rule.id}:${m.id}`, photoId: m.id, photoName: m.name, rule, verdict, counting };
+}
+
+function listingRow(rule: RuleSpec, verdict: Verdict, counting: string): RuleRow {
+  return { key: rule.id, rule, verdict, counting };
+}
+
+/** Every published rule of the preset plus the site's own guidance floor. */
+export function rulesFor(preset: PlatformPreset): RuleSpec[] {
+  return [...preset.tech, ...GUIDANCE];
+}
+
+/** The pixel size a resized copy should reach for this preset: the
+ * platform's own minimum when it publishes one (eBay 500), its
+ * recommendation when it prefers one (Etsy 2000), otherwise the site's
+ * guidance floor (800). */
+export function resizeTargetFor(preset: PlatformPreset): number {
+  for (const id of ["recommend-pixels", "min-pixels", "advice-min-pixels"]) {
+    const rule = preset.tech.find((r) => r.id === id) ?? GUIDANCE.find((r) => r.id === id);
+    const value = rule?.params;
+    const key = id === "recommend-pixels" ? "recLongestSide" : "minLongestSide";
+    const n = typeof value === "object" && value !== null && key in value ? Number((value as Record<string, number>)[key]) : NaN;
+    if (Number.isFinite(n) && n > 0) return n;
+  }
+  return 800;
+}
+
+export type ListingReport = { rows: RuleRow[]; resizeTargetIds: string[] };
+
+/** Run the preset's technical rules over the whole photo set: one row per
+ * photo per rule, plus the listing-level rows. A bad photo fails its own
+ * rows and never blocks the others. */
+export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): ListingReport {
+  const rows: RuleRow[] = [];
+  const resizeTargetIds: string[] = [];
+  const noteResize = (m: PhotoMeta) => {
+    if (!resizeTargetIds.includes(m.id)) resizeTargetIds.push(m.id);
+  };
+
+  for (const rule of rulesFor(preset)) {
+    const p = rule.params as Record<string, number | string | string[] | boolean>;
+    switch (rule.id) {
+      case "min-pixels": {
+        const min = Number(p.minLongestSide);
+        for (const m of photos) {
+          const l = longest(m);
+          if (l == null) rows.push(rowFor(rule, m, "review", dims(m)));
+          else if (l < min) {
+            rows.push(rowFor(rule, m, "fail", `${dims(m)}`));
+            noteResize(m);
+          } else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
+        }
+        break;
+      }
+      case "recommend-pixels": {
+        const rec = Number(p.recLongestSide);
+        for (const m of photos) {
+          const l = longest(m);
+          if (l == null) rows.push(rowFor(rule, m, "review", dims(m)));
+          else if (l < rec) rows.push(rowFor(rule, m, "advice", `${dims(m)}`));
+          else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
+        }
+        break;
+      }
+      case "advice-min-pixels": {
+        const min = Number(p.minLongestSide);
+        for (const m of photos) {
+          const l = longest(m);
+          if (l == null) continue;
+          if (l < min) {
+            rows.push(rowFor(rule, m, "advice", `${dims(m)}`));
+            noteResize(m);
+          } else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
+        }
+        break;
+      }
+      case "formats": {
+        const allowed = ((p.allowed as string[]) ?? []).map((s) => s.toLowerCase());
+        for (const m of photos) {
+          const ok = allowed.includes(m.format.toLowerCase());
+          rows.push(rowFor(rule, m, ok ? "pass" : "fail", `File format: ${m.format}`));
+        }
+        break;
+      }
+      case "max-file-size": {
+        const max = Number(p.maxBytes);
+        for (const m of photos) {
+          rows.push(rowFor(rule, m, m.bytes > max ? "fail" : "pass", `${mbOf(m.bytes)} of up to ${mbOf(max)}`));
+        }
+        break;
+      }
+      case "max-count": {
+        const max = Number(p.maxPhotos);
+        const n = photos.length;
+        rows.push(
+          listingRow(rule, n > max ? "fail" : "pass", `Counting ${n} photo${n === 1 ? "" : "s"} in the set — up to ${max} allowed`),
+        );
+        break;
+      }
+      case "aspect-first": {
+        const first = photos[0];
+        if (!first) break;
+        const o = orientation(first);
+        const wanted = (p.orientations as string[]) ?? ["landscape", "square"];
+        if (o === "unknown") rows.push(rowFor(rule, first, "review", `First photo is ${dims(first)}`));
+        else {
+          const verdict: Verdict = wanted.includes(o) ? "pass" : "advice";
+          rows.push(rowFor(rule, first, verdict, `First photo is ${first.width} × ${first.height} (${o})`));
+        }
+        break;
+      }
+      case "aspect-cover": {
+        const first = photos[0];
+        if (!first) break;
+        const o = orientation(first);
+        if (o === "unknown") rows.push(rowFor(rule, first, "review", `First photo is ${dims(first)}`));
+        else if (o === "square") rows.push(rowFor(rule, first, "pass", `First photo is ${first.width} × ${first.height} — already square`));
+        else rows.push(rowFor(rule, first, "advice", `First photo is ${first.width} × ${first.height} (${o}) — the cover crops to a square`));
+        break;
+      }
+      default:
+        break;
+    }
+  }
+  return { rows, resizeTargetIds };
+}
+
+export type RowTally = { pass: number; fail: number; review: number; advice: number };
+
+export function tallyRows(rows: RuleRow[]): RowTally {
+  const t: RowTally = { pass: 0, fail: 0, review: 0, advice: 0 };
+  for (const r of rows) t[r.verdict] += 1;
+  return t;
+}
+
+/* ---------- the resized export ---------- */
+
+export type ResizeResult = { url: string; name: string; width: number; height: number; bytes: number };
+
+/** Draw a compliant copy of the photo in the browser: the longest side
+ * scaled to the preset's target, aspect kept, PNG kept as PNG (else JPEG). */
+export async function resizePhoto(meta: PhotoMeta, target: number): Promise<ResizeResult> {
+  if (meta.width == null || meta.height == null) throw new Error("unreadable");
+  const l = Math.max(meta.width, meta.height);
+  const scale = l >= target ? 1 : target / l;
+  const w = Math.max(1, Math.round((meta.width as number) * scale));
+  const h = Math.max(1, Math.round((meta.height as number) * scale));
+  const img = document.createElement("img");
+  img.src = meta.url;
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no-canvas");
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, w, h);
+  const keepPng = meta.format === "PNG";
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("no-blob"))), keepPng ? "image/png" : "image/jpeg", 0.92);
+  });
+  const base = meta.name.replace(/\.[^.]+$/, "") || "photo";
+  return {
+    url: URL.createObjectURL(blob),
+    name: `${base}-${target}px.${keepPng ? "png" : "jpg"}`,
+    width: w,
+    height: h,
+    bytes: blob.size,
+  };
+}

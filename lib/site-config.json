@@ -1,0 +1,1466 @@
+{
+  "title": "Marketplace Listing Photo Checker – Free Listing Photo Check",
+  "description": "Pick a marketplace and check your listing photos free: size, ratio, format and count, tested against the platform's published photo rules. No sign-in to start.",
+  "brandName": "Marketplace Listing Photo Checker",
+  "domain": "marketplace-listing-photo-checker-2.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Marketplace Listing Photo Checker – Free Check",
+      "description": "Check your listing photos against marketplace photo requirements before you upload. Pick a platform, get pass or fail per rule, and fix size or ratio in one click. Free.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Checker",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "fb4894b78a54c4b1ec7f66d2e9aabd9f5121bb0cfa7827d4afe39677b75d43e7",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:44be7bd2ea6e4cd21755ff076a061aed240ccb2df8ffb9c5b4ac834ed86f49dc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Listing photo checker pricing – Marketplace",
+      "description": "Free technical checks in your browser. Pro at $9 a month adds 150 visual checks; Studio at $19 a month adds 500, for sellers who list at volume. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "2d15c08a38cbf092f3752512c67f6a2554a88a8c7f23aacd16d225c1d70df0db",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:e169f986c26e91edbe18e855df69311cbc887ef40d2f65458f21c52ae87e3706",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Marketplace Listing Photo Checker",
+      "description": "How Marketplace Listing Photo Checker handles the listing photos you upload, your account data, and your check results.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c76e3234ebc8111003dbb60aed003f0163ed809bd19330b67ba189d75d7733e0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:de58295e861ba52f558ee91ea1eeec310b70735e4fcf9e3dac073ea4437a65cf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Marketplace Listing Photo Checker",
+      "description": "The terms that apply when you use Marketplace Listing Photo Checker to check your listing photos.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b6281d8e7162c456175e6cc9b9ee6a8b5899e78e5e6ce18424aefc26fa8e0ccc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3cab9d1c14900cdb4ae14e12a1c55170f1190ee1350d57ae54ef7eabafb30695",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Marketplace Listing Photo Checker",
+      "description": "How to cancel a plan on Marketplace Listing Photo Checker, what cancelling does, and how to raise a billing problem.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b6a79b16c372d441e64f5d79c1df15e1e5054d3add13b7d109c3d1801ac67ec4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b21e929d45135776ebda59a59014cff650e6c7e14c9c523ed1ca0c31a3a054da",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – Marketplace Listing Photo Checker",
+      "description": "Write to Marketplace Listing Photo Checker about a check result, a marketplace rule that looks wrong, billing, or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "433459d5a9ac0a67034639f16ae6360d4f2c546f24a644cf5ed85c6eb5cc54be",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c47171ab9e4d1fa25806212444abb2a2a939cf1e227a20c19494e26693ac326f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Checker",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#eef2f0",
+    "surface": "#ffffff",
+    "text": "#182b28",
+    "accent": "#0e6b5b",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One committed colour field opens every page; the working sur",
+    "navigationModel": "Quiet header: tag mark plus wordmark left, three links group",
+    "heroComposition": "Brand display line top-left on the field; the checker card t",
+    "radiusFamily": "Gently rounded: 14px cards, 9px controls, no shadow at rest.",
+    "buttonGeometry": "Flat filled rectangles, 48px tall, one accent-filled primary",
+    "surfaceTreatment": "White fill one step from the pale ground; edges from fill on",
+    "backgroundTexture": "None — the petrol field and pale ground stay clean.",
+    "dataDisplay": "Every verdict is an inspection tag: rule name, PASS/FAIL sta",
+    "iconLanguage": "2px single-stroke line icons in text ink; the only filled gl",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "what-gets-checked",
+      "supported-platforms",
+      "why-check-first",
+      "faq-home"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "verdict tags stamp in one by one as each photo is read",
+      "one progress bar with named stages during the visual check"
+    ],
+    "typeScale": 1.36,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#eef2f0",
+      "surface": "#ffffff",
+      "text": "#182b28",
+      "accent": "#0e6b5b",
+      "secondary": "#103c3a",
+      "gradient": {
+        "angle": 165,
+        "from": "#d3e2de",
+        "to": "#abcac3"
+      },
+      "font": "'Figtree','Segoe UI',system-ui,sans-serif",
+      "headingFont": "'Space Grotesk','Segoe UI',system-ui,sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "Display line in white on the field, frozen lede under it, no",
+      "tool": "One bounded white inspector's card holding the whole loop; r",
+      "cards": "White fill, no border, heading inside"
+    },
+    "aestheticDirection": "inspection tag: petrol field, white checker card, stamped ve",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.3
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Know before you list.",
+      "lede": "Check your listing photos against your marketplace's rules and see pass or fail for each one, free."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "white display line on the petrol field: brand line 'Know bef",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "one white inspector's card: preset select on top, drop zone",
+                  "capability": "technical-check",
+                  "motion": "verdict tags stamp in one by one as each photo is read; the"
+                },
+                {
+                  "type": "tool",
+                  "variant": "quiet second action at the report bay's foot: 'Run visual ch",
+                  "capability": "visual-check"
+                },
+                {
+                  "type": "tool",
+                  "variant": "appears only at a size or ratio failure: one 'Download resiz",
+                  "capability": "resize-export"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "source": "what-gets-checked",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "source": "what-gets-checked",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "table",
+              "source": "supported-platforms",
+              "span": 8
+            },
+            {
+              "type": "media",
+              "source": "supported-platforms",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "source": "why-check-first",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "source": "why-check-first",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "source": "faq-home"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "capability": "technical-check"
+                  },
+                  {
+                    "type": "tool",
+                    "capability": "visual-check"
+                  },
+                  {
+                    "type": "tool",
+                    "capability": "resize-export"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "source": "what-gets-checked",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "what-gets-checked",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "source": "supported-platforms",
+                "span": 8
+              },
+              {
+                "type": "media",
+                "source": "supported-platforms",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "source": "why-check-first",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "why-check-first",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq-home"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "H1, one lede, and a monthly/yearly billing toggle under the",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "three cards: Free, Pro highlighted, Studio; big first-paymen",
+                "source": "plans",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "one comparison table; mobilePresentation cards",
+            "source": "comparison"
+          },
+          {
+            "type": "prose",
+            "source": "how-this-compares"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust-note",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-collect"
+          },
+          {
+            "type": "prose",
+            "source": "how-long-we-keep-it"
+          },
+          {
+            "type": "prose",
+            "source": "sharing"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "accounts-and-plans"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "no-warranty"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "billing-questions"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Email address",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "write-to-us"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help-with"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "response"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Contact form message",
+      "summary": "Delivers the contact page's message form.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message and email go to the site owner only.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Email address",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation"
+        }
+      ],
+      "states": {
+        "idle": "Empty form; send reads its not-ready state",
+        "working": "Sending your message…",
+        "success": "Message sent — the owner replies by email.",
+        "error": "Message did not send — try again.",
+        "empty": "No result yet"
+      },
+      "validation": [
+        {
+          "id": "email-shape",
+          "rule": "email contains @",
+          "message": "Enter a valid email address."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "One message per submission."
+      },
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "technical-check",
+      "title": "Listing photo technical check",
+      "jtbd": "Given uploaded photos and a chosen marketplace preset, read each photo's dimensions, aspect ratio, format and file size in the visitor's browser, count the photos, and report pass or fail per rule with the requirement and its source date.",
+      "inputs": [
+        {
+          "id": "marketplace",
+          "kind": "select",
+          "label": "Marketplace",
+          "required": true,
+          "options": [
+            {
+              "value": "eBay",
+              "label": "eBay"
+            },
+            {
+              "value": "Etsy",
+              "label": "Etsy"
+            },
+            {
+              "value": "Mercari",
+              "label": "Mercari"
+            },
+            {
+              "value": "Poshmark",
+              "label": "Poshmark"
+            },
+            {
+              "value": "Vinted",
+              "label": "Vinted"
+            },
+            {
+              "value": "Depop",
+              "label": "Depop"
+            },
+            {
+              "value": "Facebook Marketplace",
+              "label": "Facebook Marketplace"
+            }
+          ]
+        },
+        {
+          "id": "photos",
+          "kind": "file",
+          "label": "Listing photos",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "12 MP phone JPEGs, 1-6 MB each, 3-24 photos per listing"
+          }
+        }
+      ],
+      "output": {
+        "label": "Per-rule check report",
+        "description": "Per photo: dimensions, aspect ratio, format, file size; per preset rule a PASS or FAIL inspection tag naming the requirement and its verified-on date, plus a resize offer on size or ratio failures."
+      },
+      "acceptance": [
+        {
+          "id": "one-photo-fails-resolution",
+          "given": {
+            "marketplace": "eBay"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "1 × 1"
+            },
+            {
+              "kind": "contains",
+              "value": "FAIL"
+            },
+            {
+              "kind": "contains",
+              "value": "500"
+            },
+            {
+              "kind": "contains",
+              "value": "PNG"
+            }
+          ],
+          "files": {
+            "photos": {
+              "name": "tiny.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "File details are read with the browser's own image APIs; nothing leaves the device."
+    },
+    {
+      "id": "visual-check",
+      "title": "Visual rule check",
+      "jtbd": "Given one uploaded photo and a chosen marketplace preset, run a vision-model analysis on the site's backend and report background, watermark and text-overlay findings per rule with a pass, fail or review verdict.",
+      "inputs": [
+        {
+          "id": "marketplace",
+          "kind": "select",
+          "label": "Marketplace",
+          "required": true,
+          "options": [
+            {
+              "value": "eBay",
+              "label": "eBay"
+            },
+            {
+              "value": "Etsy",
+              "label": "Etsy"
+            },
+            {
+              "value": "Mercari",
+              "label": "Mercari"
+            },
+            {
+              "value": "Poshmark",
+              "label": "Poshmark"
+            },
+            {
+              "value": "Vinted",
+              "label": "Vinted"
+            },
+            {
+              "value": "Depop",
+              "label": "Depop"
+            },
+            {
+              "value": "Facebook Marketplace",
+              "label": "Facebook Marketplace"
+            }
+          ]
+        },
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Photo to review",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "one 12 MP phone JPEG, 1-6 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Visual findings per rule",
+        "description": "Background, watermark and text-overlay findings per rule, each pass, fail or review, with requirement text and verified-on date."
+      },
+      "acceptance": [
+        {
+          "id": "one-photo-structure",
+          "given": {
+            "marketplace": "eBay"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Background"
+            },
+            {
+              "kind": "contains",
+              "value": "Watermark"
+            },
+            {
+              "kind": "contains",
+              "value": "Text overlay"
+            }
+          ],
+          "files": {
+            "photo": {
+              "name": "tiny.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+            }
+          }
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The photo is sent to the site's server, which runs the vision check and removes the upload afterwards; 1 check a day without an account."
+    },
+    {
+      "id": "resize-export",
+      "title": "Compliant resize",
+      "jtbd": "Given a photo that failed only on size or ratio, produce a resized copy that meets the preset's pixel limits and offer it as a download.",
+      "inputs": [
+        {
+          "id": "marketplace",
+          "kind": "select",
+          "label": "Marketplace",
+          "required": true,
+          "options": [
+            {
+              "value": "eBay",
+              "label": "eBay"
+            },
+            {
+              "value": "Etsy",
+              "label": "Etsy"
+            },
+            {
+              "value": "Mercari",
+              "label": "Mercari"
+            },
+            {
+              "value": "Poshmark",
+              "label": "Poshmark"
+            },
+            {
+              "value": "Vinted",
+              "label": "Vinted"
+            },
+            {
+              "value": "Depop",
+              "label": "Depop"
+            },
+            {
+              "value": "Facebook Marketplace",
+              "label": "Facebook Marketplace"
+            }
+          ]
+        },
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Photo to resize",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "an under-sized phone JPEG, e.g. 640 × 480"
+          }
+        }
+      ],
+      "output": {
+        "label": "Resized compliant copy",
+        "description": "A PNG resized so its longest side meets the preset's minimum pixel rule, offered as an in-browser download; the original file is never modified."
+      },
+      "acceptance": [
+        {
+          "id": "small-photo-resized",
+          "given": {
+            "marketplace": "eBay"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "resized"
+            },
+            {
+              "kind": "contains",
+              "value": "Download resized copy"
+            }
+          ],
+          "files": {
+            "photo": {
+              "name": "tiny.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Resizing runs in the browser with canvas; the download never leaves the device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform",
+      "vision-analyze"
+    ],
+    "toolPromises": [
+      "Given uploaded photos and a chosen marketplace preset, read each photo's dimensions, aspect ratio, format and file size in the visitor's browser, count the photos, and report pass or fail per rule with the requirement and its source date.",
+      "Given one uploaded photo and a chosen marketplace preset, run a vision-model analysis on the site's backend and report background, watermark and text-overlay findings per rule with a pass, fail or review verdict.",
+      "Given a photo that failed only on size or ratio, produce a resized copy that meets the preset's pixel limits and offer it as a download."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "d4c00dccb95f1845f8e62d85c78693c70676e1b49e41ca1cf577d930846dfb40",
+  "assetPlan": [
+    {
+      "path": "/images/hero-seller-photo.png",
+      "subject": "A resale seller photographing a used sneaker on a bright table at home",
+      "purpose": "",
+      "alt": "A seller photographs a used sneaker on a white table at home",
+      "source": "https://images.pexels.com/photos/17094508/pexels-photo-17094508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photographer-working-with-camera-and-studio-light-17094508/",
+      "license": "pexels-license",
+      "attribution": "Amar Preciado via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide exhibit plate in the how-it-works band, slightly desaturated toward the petrol palette, 14px corners, captioned like a report exhibit",
+      "caption": "Shooting the set: most listing photos start on a kitchen table."
+    },
+    {
+      "path": "/images/phone-photo-studio.jpg",
+      "subject": "A smartphone photographing a product under window light",
+      "purpose": "",
+      "alt": "A phone photographs a product on a white surface",
+      "source": "https://images.pexels.com/photos/8148581/pexels-photo-8148581.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/smart-phone-and-a-dry-grass-stalk-on-an-old-wooden-table-8148581/",
+      "license": "pexels-license",
+      "attribution": "Vie Studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "what-gets-checked",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Plate beside the cards, white mat, captioned"
+    },
+    {
+      "path": "/images/closet-rack.jpg",
+      "subject": "A rack of second-hand clothing ready to list",
+      "purpose": "",
+      "alt": "A rack of second-hand clothing",
+      "source": "https://images.pexels.com/photos/374677/pexels-photo-374677.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-woman-near-clothes-374677/",
+      "license": "pexels-license",
+      "attribution": "Burst via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "supported-platforms",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Narrow vertical plate beside the preset table, muted toward palette"
+    },
+    {
+      "path": "/images/packing-bench.jpg",
+      "subject": "A shipping box, tape and labels on a packing bench",
+      "purpose": "",
+      "alt": "A shipping box with tape and labels on a bench",
+      "source": "https://images.pexels.com/photos/4498136/pexels-photo-4498136.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/crop-man-sealing-carton-box-with-tape-4498136/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "why-check-first",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide low plate under the cards, captioned as a report exhibit"
+    },
+    {
+      "path": "/images/pricing-workbench.jpg",
+      "subject": "A stack of parcels ready to ship",
+      "purpose": "",
+      "alt": "A stack of parcels ready to ship",
+      "source": "https://images.pexels.com/photos/4440800/pexels-photo-4440800.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/stacks-of-boxes-ready-for-delivery-4440800/",
+      "license": "pexels-license",
+      "attribution": "Polina Tankilevitch via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "how-this-compares",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "One quiet plate beside the market-pricing note, small caption"
+    },
+    {
+      "path": "/images/contact-desk.jpg",
+      "subject": "A desk with a notebook and laptop, someone writing",
+      "purpose": "",
+      "alt": "A desk with a notebook and laptop",
+      "source": "https://images.pexels.com/photos/6953966/pexels-photo-6953966.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-taking-notes-in-notebook-while-using-laptop-6953966/",
+      "license": "pexels-license",
+      "attribution": "George Milton via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "write-to-us",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small plate beside the form, captioned"
+    },
+    {
+      "path": "/images/entities/ebay-preset.svg",
+      "subject": "eBay",
+      "purpose": "",
+      "alt": "eBay",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ebay-preset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/etsy-preset.svg",
+      "subject": "Etsy",
+      "purpose": "",
+      "alt": "Etsy",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "etsy-preset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mercari-preset.svg",
+      "subject": "Mercari",
+      "purpose": "",
+      "alt": "Mercari",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mercari-preset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/poshmark-preset.svg",
+      "subject": "Poshmark",
+      "purpose": "",
+      "alt": "Poshmark",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "poshmark-preset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vinted-preset.svg",
+      "subject": "Vinted",
+      "purpose": "",
+      "alt": "Vinted",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vinted-preset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/depop-preset.svg",
+      "subject": "Depop",
+      "purpose": "",
+      "alt": "Depop",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "depop-preset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/facebook-preset.svg",
+      "subject": "Facebook Marketplace",
+      "purpose": "",
+      "alt": "Facebook Marketplace",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "facebook-preset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-technical.svg",
+      "subject": "Technical checks in the browser",
+      "purpose": "",
+      "alt": "Technical checks in the browser",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-technical",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-anon.svg",
+      "subject": "Visual checks without an account",
+      "purpose": "",
+      "alt": "Visual checks without an account",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-anon",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-free-signed.svg",
+      "subject": "Visual checks signed in, free",
+      "purpose": "",
+      "alt": "Visual checks signed in, free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-free-signed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-paid.svg",
+      "subject": "Visual checks on a paid plan",
+      "purpose": "",
+      "alt": "Visual checks on a paid plan",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-paid",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-resize.svg",
+      "subject": "Resized copy for a size or ratio failure",
+      "purpose": "",
+      "alt": "Resized copy for a size or ratio failure",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-resize",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-where.svg",
+      "subject": "Checks run on",
+      "purpose": "",
+      "alt": "Checks run on",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-where",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#eef2f0;--surface:#ffffff;--text:#182b28;--accent:#0e6b5b;--accent-deep:#0b5548;--accent-pressed:#093f35;--secondary:#103c3a;--tagfail:#e3e8e6;--edge:#64807a;--radius-card:14px;--radius-control:9px;--container:1200px}html{background:var(--background);color:var(--text);font-family:'Figtree','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.6}body{margin:0;overflow-x:clip}h1,h2,h3{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-0.01em;text-wrap:balance;margin:0}p{margin:0;text-wrap:pretty}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.wrap{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px);min-width:0}.btn-primary{min-height:48px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-control);font:inherit;font-weight:600;cursor:pointer}.btn-primary:hover{background:var(--accent-deep)}.btn-primary:active{background:var(--accent-pressed)}.btn-primary[aria-disabled=true]{background:var(--edge);color:#f4f7f6;cursor:not-allowed}.btn-secondary{min-height:44px;background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-control);font:inherit;font-weight:600;cursor:pointer}.btn-secondary:hover{background:#e3efe9}.btn-secondary:active{background:#cfe3da}.dropzone{border:2px dashed var(--edge);border-radius:var(--radius-card);background:var(--surface)}.dropzone.dragover{border-style:solid;border-color:var(--accent);background:#e3efe9}.field,.chip{background:var(--surface);border:1.5px solid var(--edge);border-radius:var(--radius-control);font:inherit;color:var(--text);min-height:48px}.chip{min-height:44px;font-weight:600;border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer}.chip:hover{border-color:var(--accent);background:#e3efe9}.chip:active{background:#cfe3da}.field:hover{border-color:var(--accent)}.field:focus-visible{outline:none;border:2px solid var(--accent)}select.field{appearance:none;padding-right:36px}.selectwrap{position:relative;display:inline-flex;min-width:0}.selectwrap::after{content:'';position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}.tag-pass{background:var(--accent);color:#fff}.tag-fail{background:var(--tagfail);color:var(--text)}.toolcard{background:var(--surface);border-radius:var(--radius-card);box-shadow:none}@media (max-width:900px){.first{grid-template-columns:1fr;padding-block:24px 48px}.row2{grid-template-columns:1fr}.navlinks{gap:18px}.mark span{display:none}.tag{grid-template-columns:64px 1fr;grid-template-areas:\"stamp req\" \"stamp date\"}.tag .stamp{grid-area:stamp}.tag .req{grid-area:req}.tag .date{grid-area:date}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "contact-message",
+      "technical-check",
+      "visual-check",
+      "resize-export"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/hero-seller-photo.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Photo checker",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Marketplace Listing Photo Checker is an independent tool and is not affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Check results are advisory; each platform makes the final call."
+}

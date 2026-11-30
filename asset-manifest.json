@@ -1,0 +1,25 @@
+{
+  "available": [
+    "/images/closet-rack.jpg",
+    "/images/contact-desk.jpg",
+    "/images/hero-seller-photo.png",
+    "/images/packing-bench.jpg",
+    "/images/phone-photo-studio.jpg",
+    "/images/pricing-workbench.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/ebay-preset.svg",
+    "/images/entities/etsy-preset.svg",
+    "/images/entities/mercari-preset.svg",
+    "/images/entities/poshmark-preset.svg",
+    "/images/entities/vinted-preset.svg",
+    "/images/entities/depop-preset.svg",
+    "/images/entities/facebook-preset.svg",
+    "/images/entities/cmp-technical.svg",
+    "/images/entities/cmp-anon.svg",
+    "/images/entities/cmp-free-signed.svg",
+    "/images/entities/cmp-paid.svg",
+    "/images/entities/cmp-resize.svg",
+    "/images/entities/cmp-where.svg"
+  ],
+  "missing": []
+}

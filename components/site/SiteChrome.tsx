@@ -1,0 +1,102 @@
+"use client";
+
+// The site's shared header and footer, in the site's own design: the petrol
+// inspection-tag world. Every page renders SiteHeader (inside its opening
+// colour field) and SiteFooter. The chrome contract: config.nav with
+// aria-current (from usePathname, with the optional currentPath prop as the
+// prerender fallback), config.brandLogo, config.footerGroups, named links
+// and buttons, the skip link on every page. The site launches free first:
+// no sign-in and no checkout control until the owner connects them, so the
+// header's action is a link to the checker itself.
+
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "@/lib/site-config";
+import type { UiStrings } from "@/lib/ui-strings";
+import { renderCopy } from "../native/copy";
+
+/** Compare route paths ignoring a trailing slash ("/pricing/" === "/pricing"). */
+function normPath(p: string): string {
+  const trimmed = p.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+}
+
+export function SiteHeader({
+  config,
+  t,
+  currentPath,
+}: {
+  config: SiteConfig;
+  t: UiStrings;
+  currentPath?: string;
+}) {
+  const pathname = usePathname();
+  const current = normPath(currentPath ?? pathname ?? "/");
+  const brand = config.brandName ?? config.title;
+  return (
+    <header className="nav">
+      <a className="skip-link" href="#main">
+        {t.skipToContent}
+      </a>
+      <div className="wrap navrow">
+        <a className="mark" href="/" aria-label={brand}>
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" width={26} height={26} />
+          ) : null}
+          <span>{brand}</span>
+        </a>
+        <nav className="navlinks" aria-label="Main">
+          {config.nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={current === normPath(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <a className="btn-primary navcta" href="/#checker">
+          {t.checkNow}
+        </a>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) {
+  const brand = config.brandName ?? config.title;
+  const groups = config.footerGroups ?? [];
+  return (
+    <footer className="site-footer">
+      <div className="wrap fgrid">
+        <div className="fbrand">
+          <span className="fmark">
+            {config.brandLogo ? (
+              <img src={config.brandLogo} alt="" width={22} height={22} />
+            ) : null}
+            {brand}
+          </span>
+          <p className="fnote">{renderCopy(config.footerNote, "fnote")}</p>
+        </div>
+        {groups.map((group) => (
+          <div className="fgroup" key={group.title}>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="wrap fsmall">
+        <p>
+          © 2026 {brand}. Photo rules compiled 30 Nov 2026; each platform makes
+          the final call on its own listing.
+        </p>
+      </div>
+    </footer>
+  );
+}
