@@ -41,9 +41,6 @@ const primary = {
   checkNow: "Check my listing photos",
   checkNowShort: "Check photos",
   signIn: "Sign in",
-  comingSoon: "Coming soon",
-  paidLaunchNote:
-    "Paid plans open soon — card checkout is still being connected. The figures shown are the launch prices.",
   addPhotosFirst: "Add your photos",
   techHint: "Technical checks run free in your browser, as often as you need.",
   noPhotosYet: "Choose at least one photo first.",
@@ -112,7 +109,7 @@ const primary = {
   exampleSmall: "Small photo",
   exampleWatermark: "Watermarked",
   exampleClean: "Clean photo",
-  exampleCredit: "Sample photo: “Paar sneakers, Onitsuka, Tiger”, Museum Rotterdam, CC BY-SA 3.0, via Wikimedia Commons.",
+  exampleCredit: "Sample photo: “Houston sneakers” (Unsplash), via Wikimedia Commons, CC0.",
   exampleLoading: "Loading sample…",
 
   // Tool extras

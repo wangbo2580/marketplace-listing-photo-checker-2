@@ -3,8 +3,9 @@
 // in one look at 1440px; below come the comparison table, the market
 // note, billing questions and the trust line. The billing toggle opens on
 // the contract's default (monthly) and only switches which set of cards
-// shows. The site launches free-first: paid tiers carry no checkout link
-// until the payment platform is connected (their cards say Coming soon).
+// shows. Paid tiers carry a "Coming soon" note instead of a buy control:
+// the payment platform is not connected yet, so there is nothing to buy
+// today; the cards keep their prices for the day payments connect.
 
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -62,6 +63,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
         "Background, watermark and text-overlay review on every photo",
         "All technical checks in the browser, unlimited",
         "Resized copies for size or ratio failures",
+        "Rule-change alerts for your selected platforms",
         "Cancel in your account settings, no ticket needed",
       ],
       body: bodyFor("Pro – most popular"),
@@ -82,6 +84,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
         "150 visual checks a month, the same as monthly",
         "Background, watermark and text-overlay review on every photo",
         "All technical checks in the browser, unlimited",
+        "Rule-change alerts for your selected platforms",
         "Cancel in your account settings, no ticket needed",
       ],
       body: bodyFor("Pro yearly"),
@@ -101,6 +104,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
         "For batching whole closets or stores before listing",
         "All technical checks in the browser, unlimited",
         "Resized copies for size or ratio failures",
+        "Priority rule-change alerts",
         "Cancel in your account settings, no ticket needed",
       ],
       body: bodyFor("Studio"),
@@ -121,6 +125,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
         "500 visual checks a month, the same as monthly",
         "For batching whole closets or stores before listing",
         "All technical checks in the browser, unlimited",
+        "Priority rule-change alerts",
         "Cancel in your account settings, no ticket needed",
       ],
       body: bodyFor("Studio yearly"),
@@ -226,12 +231,7 @@ export default function PricingPage({
   const quietCta = (content.ctas ?? []).find((c) => !c.primary);
   const plansBlocks = (
     <>
-      <PricingPlans
-        plans={planCards(bodyFor)}
-        defaultBilling="monthly"
-        soonLabel={t.comingSoon}
-        soonNote={t.paidLaunchNote}
-      />
+      <PricingPlans plans={planCards(bodyFor)} defaultBilling="monthly" />
       <BillingPortal manageLabel={t.managePlan} />
     </>
   );

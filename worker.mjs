@@ -332,6 +332,10 @@ async function waffoRequest(env, method, path, bodyObj) {
   return { ok: response.ok, status: response.status, data };
 }
 
+// The rule library the alerts mechanism re-verifies — the same file the
+// browser tool reads (wrangler bundles it into the worker).
+import RULE_LIBRARY from "./lib/marketplace-rules.json";
+
 // ---------------------------------------------------------------------------
 // router
 // ---------------------------------------------------------------------------
@@ -353,6 +357,10 @@ async function handleApi(request, env, url) {
     if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
     if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env, url);
     if (path === "/api/pay/cancel" && method === "POST") return await payCancel(request, env, url);
+    if (path === "/api/alerts" && method === "GET") return await alertsGet(request, env);
+    if (path === "/api/alerts/platforms" && method === "GET") return await alertPlatformsGet(request, env);
+    if (path === "/api/alerts/platforms" && (method === "POST" || method === "PUT")) return await alertPlatformsSet(request, env);
+    if (path === "/api/alerts/reverify" && method === "POST") return await alertsReverify(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     console.error(`api-error ${method} ${path}: ${err?.message ?? err}`);
@@ -660,13 +668,23 @@ async function payPlan(request, env) {
     .prepare("SELECT tier, name, monthly_usd, annual_usd, visual_checks_per_month FROM plans WHERE active=1 ORDER BY CASE WHEN monthly_usd IS NULL THEN 0 ELSE monthly_usd END")
     .all();
   const headers = setCookie ? { "Set-Cookie": setCookie } : {};
+  const ent = paidAlertsTier(tier);
+  const plans = (planRows.results ?? []).map((p) => ({
+    ...p,
+    rule_change_alerts: paidAlertsTier(p.tier).paid,
+    priority_rule_change_alerts: paidAlertsTier(p.tier).priority,
+    technical_checks: "unlimited",
+    resized_downloads: "unlimited",
+  }));
+  const selected = session ? await alertPlatformsFor(env, session.email) : [];
   return json(
     {
       tier,
       signed_in: Boolean(session),
       visual_checks: { per_month: perMonth, used_this_period: used, remaining: Math.max(0, perMonth - used) },
       anonymous_daily_allowance: 1,
-      plans: planRows.results ?? [],
+      alerts: { included: ent.paid, priority: ent.priority, selected_platforms: selected },
+      plans,
     },
     200,
     headers,
@@ -689,15 +707,27 @@ async function payPortal(request, env, url) {
   const subscription = active
     ? { status: active.status === "completed" ? "active" : active.status, tier: active.tier, since: active.created_at, subscription_id: active.provider_subscription_id ?? null, provider: "waffo" }
     : { status: "none", tier, provider: null };
+  const ent = paidAlertsTier(tier);
+  const selectedPlatforms = await alertPlatformsFor(env, session.email);
+  const portalAlerts =
+    ent.paid && selectedPlatforms.length
+      ? (
+          await env.DB.prepare(`SELECT id, market, rule_label, change_kind, new_checked_on, detected_at FROM alerts WHERE market IN (${selectedPlatforms.map(() => "?").join(", ")}) ORDER BY detected_at DESC LIMIT 10`)
+            .bind(...selectedPlatforms)
+            .all()
+        ).results ?? []
+      : [];
   const body = {
     subscription,
     cancel_requested: rows.some((o) => o.status === "cancel_requested"),
     orders: rows,
     allowance: { tier, per_month: perMonth, used_this_month: used, remaining: Math.max(0, perMonth - used) },
     renewal: tier === "free" ? null : tier.includes("annual") ? { price_usd: tier === "pro" ? 90 : 190, period: "yearly" } : { price_usd: tier === "pro" ? 9 : 19, period: "monthly" },
+    alerts: { included: ent.paid, priority: ent.priority, selected_platforms: selectedPlatforms, items: portalAlerts },
   };
   if (!wantsHtml(request)) return json(body);
   const cancelled = url.searchParams.get("cancelled") === "1";
+  const alertsSaved = url.searchParams.get("saved") === "1";
   const renewText = body.renewal ? `It renews at $${body.renewal.price_usd} per ${body.renewal.period === "yearly" ? "year" : "month"} until you cancel.` : "You are on the free tier.";
   const cancelForm =
     active && paymentConfigured(env) && !body.cancel_requested
@@ -705,12 +735,35 @@ async function payPortal(request, env, url) {
       : body.cancel_requested
         ? `<p>Cancellation requested — the plan stays active until the paid period ends, then it does not renew.</p>`
         : "";
+  const alertsBlock = `<h2 style="font-size:18px">Rule-change alerts${ent.priority ? " — priority" : ""}</h2>
+${alertsSaved ? `<p><strong>Platforms saved.</strong> Alerts for the platforms you follow appear here.</p>` : ""}
+${
+  ent.paid
+    ? selectedPlatforms.length
+      ? `<p>You follow ${selectedPlatforms.map((m) => alertPlatformName(m)).join(", ")}${portalAlerts.length ? " — latest rule changes:" : " — no rule changes yet; the rule library is re-verified daily."}</p>${
+          portalAlerts.length
+            ? `<ul>${portalAlerts
+                .map(
+                  (a) =>
+                    `<li>${String(a.detected_at ?? "").slice(0, 10)} — ${alertPlatformName(a.market)}: ${a.rule_label} — ${alertChangeText(a.change_kind)}${a.new_checked_on ? ` (verified ${a.new_checked_on})` : ""}</li>`,
+                )
+                .join("")}</ul>`
+            : ""
+        }`
+      : `<p>No platforms followed yet — pick the ones you sell on:</p>`
+    : `<p>Rule-change alerts come with Pro or Studio. Your platform picks are saved below and alerts start the moment your plan is active.</p>`
+}
+<form method="post" action="/api/alerts/platforms">
+${ALERT_MARKETS.map((m) => `<label style="display:block;margin:4px 0"><input type="checkbox" name="platforms" value="${m}"${selectedPlatforms.includes(m) ? " checked" : ""}> ${alertPlatformName(m)}</label>`).join("")}
+<button type="submit">Save my platforms</button>
+</form>`;
   return pageHtml(
     "Manage plan",
     `<h1>Your plan: ${tier === "free" ? "Free" : tier}</h1>
 ${cancelled ? `<p><strong>Cancellation received.</strong> Nothing further is charged.</p>` : ""}
 <p>${tier === "free" ? "You are on the free tier: technical checks are unlimited, and signed-in photo checks are 30 a month." : `Photo checks: ${perMonth} a month (used ${used}).`} ${renewText}</p>
 ${cancelForm}
+${alertsBlock}
 <h2 style="font-size:18px">Orders</h2>
 ${rows.length ? `<ul>${rows.map((o) => `<li>${o.created_at?.slice(0, 10)} — ${o.tier} — ${o.status}${o.amount_usd ? ` — $${o.amount_usd}` : ""}</li>`).join("")}</ul>` : "<p>No orders yet.</p>"}`,
     200,
@@ -739,6 +792,209 @@ async function payCancel(request, env, url) {
   await env.DB.prepare("UPDATE orders SET status='cancel_requested', updated_at=? WHERE id=?").bind(nowIso(), order.id).run();
   if (wantsHtml(request)) return new Response(null, { status: 302, headers: { Location: "/api/pay/portal?cancelled=1" } });
   return json({ ok: true, cancel_requested: true });
+}
+
+// ---------------------------------------------------------------------------
+// rule-change alerts — the pricing contract's Pro/Studio entitlement
+// (Pro D17: "Rule-change alerts for your selected platforms"; Studio D18 /
+// PRD sp4: "Priority rule-change alerts"). The rule library carries each
+// rule's verified date; re-verification diffs the shipped library against
+// stored fingerprints and records an alert for every rule whose verified
+// date or requirement changed. Delivery serves alerts for a subscriber's
+// selected platforms: Studio immediately (priority), Pro after the
+// priority window.
+// ---------------------------------------------------------------------------
+
+const ALERT_MARKETS = (RULE_LIBRARY.platforms ?? []).map((p) => p.id);
+const ALERT_PRO_DELAY_MS = 24 * DAY_MS;
+
+function normalizeAlertMarket(raw) {
+  const key = String(raw ?? "").toLowerCase().replace(/[^a-z]/g, "");
+  const market = key === "facebookmarketplace" ? "facebook" : key;
+  return ALERT_MARKETS.includes(market) ? market : null;
+}
+
+function paidAlertsTier(tier) {
+  if (tier === "studio" || tier === "studio-annual") return { paid: true, priority: true };
+  if (tier === "pro" || tier === "pro-annual") return { paid: true, priority: false };
+  return { paid: false, priority: false };
+}
+
+function alertPlatformName(market) {
+  const preset = (RULE_LIBRARY.platforms ?? []).find((p) => p.id === market);
+  return preset?.name ?? market;
+}
+
+function alertChangeText(kind) {
+  return kind === "requirement"
+    ? "requirement changed"
+    : kind === "verified_date"
+      ? "re-verified with a new date"
+      : kind === "removed"
+        ? "rule removed"
+        : kind;
+}
+
+async function alertPlatformsFor(env, email) {
+  if (!email) return [];
+  const rows = await env.DB.prepare("SELECT market FROM alert_platforms WHERE account_email=? ORDER BY market").bind(email).all();
+  return (rows.results ?? []).map((r) => r.market);
+}
+
+async function reverifyRules(env) {
+  if (!env.DB) return { ok: false, error: "storage_not_configured" };
+  const now = nowIso();
+  const created = [];
+  const seen = new Set();
+  const recordAlert = async (market, ruleId, ruleKey, ruleKind, ruleLabel, changeKind, oldReq, newReq, oldOn, newOn) => {
+    const id = crypto.randomUUID();
+    await env.DB
+      .prepare(
+        "INSERT INTO alerts (id, market, rule_id, rule_key, rule_kind, rule_label, change_kind, old_requirement, new_requirement, old_checked_on, new_checked_on, detected_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+      .bind(id, market, ruleId, ruleKey, ruleKind, ruleLabel, changeKind, oldReq, newReq, oldOn, newOn, now)
+      .run();
+    created.push({ id, market, rule_id: ruleId, change_kind: changeKind });
+  };
+  for (const preset of RULE_LIBRARY.platforms ?? []) {
+    const market = preset.id;
+    const rules = [
+      ...(preset.tech ?? []).map((rule) => ({ rule, kind: "technical" })),
+      ...Object.values(preset.visual ?? {}).map((rule) => ({ rule, kind: "visual" })),
+    ];
+    for (const { rule, kind } of rules) {
+      const key = `${market}:${kind === "visual" ? "visual:" : ""}${rule.id}`;
+      seen.add(key);
+      const prior = await first(env, "SELECT requirement, checked_on FROM rule_fingerprints WHERE rule_key=?", [key]);
+      if (prior && (prior.checked_on !== rule.checkedOn || prior.requirement !== rule.requirement)) {
+        const changeKind = prior.requirement !== rule.requirement ? "requirement" : "verified_date";
+        await recordAlert(market, rule.id, key, kind, rule.label, changeKind, prior.requirement, rule.requirement, prior.checked_on, rule.checkedOn);
+      }
+      await env.DB
+        .prepare(
+          "INSERT INTO rule_fingerprints (rule_key, market, rule_id, rule_kind, label, requirement, checked_on, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(rule_key) DO UPDATE SET label=excluded.label, requirement=excluded.requirement, checked_on=excluded.checked_on, updated_at=excluded.updated_at",
+        )
+        .bind(key, market, rule.id, kind, rule.label, rule.requirement, rule.checkedOn, now)
+        .run();
+    }
+  }
+  const stored = await env.DB
+    .prepare("SELECT rule_key, market, rule_id, rule_kind, label, requirement, checked_on FROM rule_fingerprints")
+    .all();
+  for (const row of stored.results ?? []) {
+    if (!seen.has(row.rule_key)) {
+      await recordAlert(row.market, row.rule_id, row.rule_key, row.rule_kind, row.label, "removed", row.requirement, null, row.checked_on, null);
+      await env.DB.prepare("DELETE FROM rule_fingerprints WHERE rule_key=?").bind(row.rule_key).run();
+    }
+  }
+  return { ok: true, created_count: created.length, created, scanned: seen.size };
+}
+
+async function alertPlatformsGet(request, env) {
+  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
+  const session = await sessionFor(request, env);
+  if (!session) return json({ error: "auth_required", message: "Sign in to choose the platforms you want alerts about." }, 401);
+  const selected = await alertPlatformsFor(env, session.email);
+  const ent = paidAlertsTier(session.tier);
+  return json({ selected_platforms: selected, alerts_included: ent.paid, priority: ent.priority });
+}
+
+async function alertPlatformsSet(request, env) {
+  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
+  const session = await sessionFor(request, env);
+  if (!session) return json({ error: "auth_required", message: "Sign in to choose the platforms you want alerts about." }, 401);
+  const contentType = request.headers.get("Content-Type") ?? "";
+  let raw = null;
+  if (contentType.includes("application/json")) {
+    const payload = await request.json().catch(() => null);
+    raw = Array.isArray(payload?.platforms) ? payload.platforms : Array.isArray(payload) ? payload : null;
+  } else {
+    const form = await request.formData().catch(() => null);
+    if (form) raw = form.getAll("platforms").map((v) => String(v));
+  }
+  if (!raw) {
+    return json({ error: "invalid_request", message: 'Send { "platforms": ["ebay", "etsy"] } or a form with platforms fields.' }, 400);
+  }
+  const selected = [];
+  const ignored = [];
+  for (const item of raw.slice(0, 24)) {
+    const market = normalizeAlertMarket(item);
+    if (market && !selected.includes(market)) selected.push(market);
+    else if (!market) ignored.push(String(item).slice(0, 40));
+  }
+  const now = nowIso();
+  await env.DB.prepare("DELETE FROM alert_platforms WHERE account_email=?").bind(session.email).run();
+  for (const market of selected) {
+    await env.DB
+      .prepare("INSERT OR IGNORE INTO alert_platforms (account_email, market, created_at) VALUES (?, ?, ?)")
+      .bind(session.email, market, now)
+      .run();
+  }
+  const ent = paidAlertsTier(session.tier);
+  if (wantsHtml(request)) return new Response(null, { status: 302, headers: { Location: "/api/pay/portal?saved=1" } });
+  return json({
+    ok: true,
+    selected_platforms: selected,
+    ignored,
+    alerts_included: ent.paid,
+    priority: ent.priority,
+    message: ent.paid ? "Alerts for your platforms are on." : "Platforms saved — rule-change alerts activate with Pro or Studio.",
+  });
+}
+
+async function alertsGet(request, env) {
+  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
+  const session = await sessionFor(request, env);
+  if (!session) {
+    if (wantsHtml(request)) return pageHtml("Rule-change alerts", `<h1>Sign in to read your alerts</h1><p>Your plan's rule-change alerts live behind your account.</p>`, 401);
+    return json({ error: "auth_required", message: "Sign in to read your rule-change alerts." }, 401);
+  }
+  const ent = paidAlertsTier(session.tier);
+  if (!ent.paid) {
+    if (wantsHtml(request)) return pageHtml("Rule-change alerts", `<h1>Rule-change alerts come with Pro or Studio</h1><p>Pick your platforms on the <a href="/pricing/#plans">pricing page</a>, start a plan, and their rule changes appear here.</p>`, 403);
+    return json({ error: "plan_required", message: "Rule-change alerts come with Pro or Studio — pick your platforms, start a plan, and they appear here." }, 403);
+  }
+  const selected = await alertPlatformsFor(env, session.email);
+  if (!selected.length) {
+    return json({
+      tier: session.tier,
+      priority: ent.priority,
+      selected_platforms: [],
+      alerts: [],
+      note: "Choose the platforms you sell on and their rule changes appear here.",
+    });
+  }
+  // Studio priority: alerts are readable the moment they are detected. Pro
+  // subscribers read them after the priority window has passed.
+  const cutoff = new Date(Date.now() - (ent.priority ? 0 : ALERT_PRO_DELAY_MS)).toISOString();
+  const placeholders = selected.map(() => "?").join(", ");
+  const rows = await env.DB
+    .prepare(
+      `SELECT id, market, rule_id, rule_kind, rule_label, change_kind, old_requirement, new_requirement, old_checked_on, new_checked_on, detected_at FROM alerts WHERE market IN (${placeholders}) AND detected_at <= ? ORDER BY detected_at DESC, market LIMIT 100`,
+    )
+    .bind(...selected, cutoff)
+    .all();
+  const alerts = rows.results ?? [];
+  for (const alert of alerts) {
+    await env.DB
+      .prepare("INSERT OR IGNORE INTO alert_deliveries (alert_id, account_email, delivered_at) VALUES (?, ?, ?)")
+      .bind(alert.id, session.email, nowIso())
+      .run();
+  }
+  return json({ tier: session.tier, priority: ent.priority, selected_platforms: selected, delivered_count: alerts.length, alerts });
+}
+
+async function alertsReverify(request, env) {
+  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
+  const session = await sessionFor(request, env);
+  if (!session) return json({ error: "auth_required", message: "Sign in to run a rule re-verification. The site also re-verifies daily." }, 401);
+  const visitor = await ensureVisitor(request, env);
+  if (!(await burst(env, `reverify:${visitor.key}`, "alerts:reverify", 2, 3_600_000))) {
+    return json({ error: "rate_limited", message: "Re-verification already ran recently — try again later." }, 429);
+  }
+  const result = await reverifyRules(env);
+  if (!result.ok) return json({ error: "server_error", message: "The re-verification could not run." }, 503);
+  return json(result);
 }
 
 // ---------------------------------------------------------------------------
@@ -964,5 +1220,11 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  // Daily re-verification of the rule library: a rule whose verified date or
+  // requirement changed creates an alert record for subscribers' delivery.
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(reverifyRules(env));
   },
 };

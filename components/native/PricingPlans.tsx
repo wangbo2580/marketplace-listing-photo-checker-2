@@ -2,11 +2,13 @@
 
 // The plan cards under the billing toggle. All five plans (monthly and
 // yearly alike) are rendered into the HTML; the toggle only switches which
-// set is visible. The site launches free-first, so paid tiers render a
-// not-ready "Coming soon" control instead of a checkout link until the
-// payment platform is connected. Figures come from the pricing contract
-// via the page (the big figure is always what the buyer pays today; the
-// struck regular price and "then $X/mo" stand beside it).
+// set is visible. Paid tiers carry a "Coming soon" note instead of a buy
+// control: the site launches free first and the payment platform is not
+// connected yet, so there is nothing to buy today. When payments connect,
+// these cards take the checkout anchor back.
+// Figures come from the pricing
+// contract via the page (the big figure is always what the buyer pays
+// today; the struck regular price and "then $X/mo" stand beside it).
 
 import { useState } from "react";
 
@@ -34,7 +36,7 @@ export type PlanCardData = {
   body: string;
   ctaLabel: string;
   ctaHref: string;
-  /** Tier id: present on every paid plan's checkout link. */
+  /** Tier id: marks a paid plan — it renders "Coming soon", not a buy control. */
   product?: string;
   highlighted?: boolean;
 };
@@ -42,14 +44,9 @@ export type PlanCardData = {
 export default function PricingPlans({
   plans,
   defaultBilling,
-  soonLabel,
-  soonNote,
 }: {
   plans: PlanCardData[];
   defaultBilling: "monthly" | "yearly";
-  /** The words the site writes while card checkout is not connected. */
-  soonLabel: string;
-  soonNote: string;
 }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">(defaultBilling);
   const visible = (b: PlanCardData["billing"]) => b === "both" || b === billing;
@@ -73,7 +70,6 @@ export default function PricingPlans({
           Yearly
         </button>
       </div>
-      <p className="soonnote">{soonNote}</p>
       <div className="tiers">
         {plans.map((p) => (
           <article
@@ -105,14 +101,7 @@ export default function PricingPlans({
             </ul>
             {p.body ? <p className="planbody">{p.body}</p> : null}
             {p.product ? (
-              <button
-                type="button"
-                className="btn-primary"
-                aria-disabled="true"
-                data-soon="true"
-              >
-                {soonLabel}
-              </button>
+              <p className="rennote">Coming soon — nothing to buy today</p>
             ) : (
               <a className="btn-primary" href={p.ctaHref}>
                 {p.ctaLabel}

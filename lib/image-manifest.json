@@ -157,7 +157,7 @@
   },
   "/images/samples/sample-clean.jpg": {
     "width": 1920,
-    "height": 1275,
+    "height": 1280,
     "variants": [
       {
         "src": "/images/derived/samples/sample-clean.w480.avif",
@@ -193,7 +193,7 @@
   },
   "/images/samples/sample-small.jpg": {
     "width": 320,
-    "height": 212,
+    "height": 213,
     "variants": [
       {
         "src": "/images/derived/samples/sample-small.w320.avif",
@@ -209,7 +209,7 @@
   },
   "/images/samples/sample-watermark.jpg": {
     "width": 1920,
-    "height": 1275,
+    "height": 1280,
     "variants": [
       {
         "src": "/images/derived/samples/sample-watermark.w480.avif",

@@ -572,6 +572,35 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
               })}
             </p>
           )}
+          {(report.rows.filter((r) => !r.photoId)).length ? (
+            <div className="setrules" data-tool-output="technical-check-set">
+              {report.rows
+                .filter((r) => !r.photoId)
+                .map((row) => {
+                  const stamp = stampFor(row.verdict);
+                  return (
+                    <span className={`tag setrule ${stamp.cls}`} key={row.key}>
+                      <span className={`stamp ${stamp.cls}`}>{stamp.txt}</span>
+                      <span className="tag-body">
+                        <span className="rule">{row.rule.label}</span>
+                        <span className="req">{row.rule.requirement}</span>
+                        <span className="counting">{row.counting}</span>
+                        {row.rule.checkedOn ? (
+                          <span className="r-date">{formatMessage(t.verifiedOn, { date: row.rule.checkedOn })}</span>
+                        ) : null}
+                      </span>
+                      {row.rule.sourceUrl ? (
+                        <a className="src" href={row.rule.sourceUrl} target="_blank" rel="noreferrer" title={row.rule.source || t.sourceLabel}>
+                          {row.rule.source || t.sourceLabel}
+                        </a>
+                      ) : row.rule.source ? (
+                        <span className="src">{row.rule.source}</span>
+                      ) : null}
+                    </span>
+                  );
+                })}
+            </div>
+          ) : null}
           {photos.map((entry, i) => {
             const rows = rowsFor(entry);
             return (
@@ -642,7 +671,51 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </div>
       ) : null}
 
-      <div className="visualfoot" data-tool="visual-check">
+      <div className="examples">
+        <span className="ex-lbl">{t.exampleLead}</span>
+        <button
+          className="chip"
+          type="button"
+          data-shipsite-example="sample-small"
+          disabled={Boolean(exampleBusy)}
+          onClick={() => void runExample("/images/samples/sample-small.jpg", t.exampleSmall)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/samples/sample-small.jpg" alt="" />
+          {exampleBusy === t.exampleSmall ? t.exampleLoading : t.exampleSmall}
+        </button>
+        <button
+          className="chip"
+          type="button"
+          data-shipsite-example="sample-watermark"
+          disabled={Boolean(exampleBusy)}
+          onClick={() => void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/samples/sample-watermark.jpg" alt="" />
+          {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
+        </button>
+        <button
+          className="chip"
+          type="button"
+          data-shipsite-example="sample-clean"
+          disabled={Boolean(exampleBusy)}
+          onClick={() => void runExample("/images/samples/sample-clean.jpg", t.exampleClean)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/samples/sample-clean.jpg" alt="" />
+          {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
+        </button>
+        <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
+      </div>
+      </section>
+
+      <div
+        className="visualfoot"
+        data-capability="visual-check"
+        data-tool="visual-check"
+        data-state={visual.status === "done" ? "success" : visual.status === "error" ? "error" : visual.status === "busy" ? "working" : "idle"}
+      >
         <span className="vf-note">{t.visualLead}</span>
         <span className="visualrow">
           <label className="lbl" htmlFor="photo">
@@ -669,7 +742,11 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
               ) : null}
             </select>
           ) : (
-            <span className="vr-name">{work?.meta?.name ?? work?.file.name ?? "—"}</span>
+            <>
+              {work ? (
+                <span className="vr-name">{work.meta?.name ?? work.file.name}</span>
+              ) : null}
+            </>
           )}
           <button className="btn-secondary" type="button" onClick={() => visualInput.current?.click()}>
             {t.pickPhotoBtn}
@@ -729,19 +806,45 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         ) : null}
       </div>
 
-      <div className="resize" role="region" data-tool="resize-export" id="resize-tool" aria-label={t.ariaResize}>
+      <div
+        className="resize"
+        data-capability="resize-export"
+        data-operation="resize-export"
+        data-tool="resize-export"
+        data-state={resize.status === "done" ? "success" : resize.status === "error" ? "error" : resize.status === "busy" ? "working" : "idle"}
+      >
         <span className="r-main">
-          <label className="lbl" htmlFor="resize-photo">
+          <label className="lbl" htmlFor="photo">
             {t.pickResize}
           </label>
-          <span className="r-name">{work?.meta?.name ?? work?.file.name ?? "—"}</span>
+          {work ? (
+            <span className="r-name">{work.meta?.name ?? work.file.name}</span>
+          ) : null}
         </span>
         <button className="btn-secondary" type="button" onClick={() => resizeInput.current?.click()}>
           {t.pickPhotoBtn}
         </button>
+        <select
+          className="field vr-set"
+          id="resize-marketplace"
+          aria-label={t.platformLabel}
+          data-tool-input="marketplace"
+          value={preset.name}
+          onChange={(e) => {
+            const found = PLATFORMS.find((p) => p.name === e.target.value);
+            if (found) onMarketplace(found.id);
+          }}
+        >
+          {PLATFORMS.map((p) => (
+            <option key={p.id} value={p.name}>
+              {p.name}
+            </option>
+          ))}
+        </select>
         <button
           className="btn-secondary"
           data-primary
+          data-jtbd-action
           type="button"
           aria-disabled={!work || resize.status === "busy"}
           onClick={() => void runResize()}
@@ -750,7 +853,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </button>
         <input
           ref={resizeInput}
-          id="resize-photo"
+          id="photo"
           data-tool-input="photo"
           className="vh"
           type="file"
@@ -758,7 +861,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           onChange={(e) => void setWorkFromFile(e.target.files?.[0])}
         />
         {resize.status === "done" && work ? (
-          <span className="resized-ok">
+          <span className="resized-ok" role="region" data-tool-output="resize-export" aria-label={t.ariaResize}>
             <span className="d">
               {formatMessage(t.resizeDone, {
                 w0: resize.fromW,
@@ -772,6 +875,9 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <span>
               {formatMessage(t.resizeTargetNote, { target: resize.target, platform: preset.name })}
             </span>
+            <a className="linklike" href={resize.result.url} download={resize.result.name}>
+              {t.downloadResized}
+            </a>
           </span>
         ) : null}
         {resize.status === "error" ? (
@@ -781,42 +887,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         ) : null}
       </div>
 
-    </section>
-
-      <div className="examples">
-        <span className="ex-lbl">{t.exampleLead}</span>
-        <button
-          className="chip"
-          type="button"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-small.jpg", t.exampleSmall)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-small.jpg" alt="" />
-          {exampleBusy === t.exampleSmall ? t.exampleLoading : t.exampleSmall}
-        </button>
-        <button
-          className="chip"
-          type="button"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-watermark.jpg" alt="" />
-          {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
-        </button>
-        <button
-          className="chip"
-          type="button"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-clean.jpg", t.exampleClean)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-clean.jpg" alt="" />
-          {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
-        </button>
-        <span className="credit">{t.exampleCredit}</span>
-      </div>
     </>
   );
 }

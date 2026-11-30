@@ -15,6 +15,9 @@ not_found_handling = "404-page"
 [observability]
 enabled = true
 
+[triggers]
+crons = ["17 6 * * *"]
+
 [ai]
 binding = "AI"
 

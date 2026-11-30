@@ -1039,13 +1039,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1462,5 +1455,12 @@
       ]
     }
   ],
-  "footerNote": "Marketplace Listing Photo Checker is an independent tool and is not affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Check results are advisory; each platform makes the final call."
+  "footerNote": "Marketplace Listing Photo Checker is an independent tool and is not affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Check results are advisory; each platform makes the final call.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

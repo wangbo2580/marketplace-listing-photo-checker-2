@@ -5,15 +5,15 @@
 //   sample-small.jpg      a 320 px copy, below the 500 px minimum (fails)
 //
 // The source photograph is pinned so every build gets the same pixels:
-//   "Paar sneakers, Onitsuka, Tiger, objectnr 91283-1-2" (Museum Rotterdam,
-//   2004), CC BY-SA 3.0, via Wikimedia Commons:
-//   https://commons.wikimedia.org/wiki/File:Paar_sneakers,_Onitsuka,_Tiger,_objectnr_91283-1-2.JPG
-// Its licence allows commercial use and adaptation; the credit shown next to
-// the samples on the page lives in lib/ui-strings.ts (exampleCredit).
+//   "Houston sneakers" (Unsplash), CC0, via Wikimedia Commons:
+//   https://commons.wikimedia.org/wiki/File:Houston_sneakers_(Unsplash).jpg
+// CC0 lets the samples be used and adapted commercially with no strings; the
+// credit shown next to the samples on the page lives in lib/ui-strings.ts
+// (exampleCredit).
 import { mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const FILE_TITLE = "Paar sneakers, Onitsuka, Tiger, objectnr 91283-1-2.JPG";
+const FILE_TITLE = "Houston sneakers (Unsplash).jpg";
 const SOURCE_URL =
   "https://commons.wikimedia.org/wiki/Special:FilePath/" +
   encodeURIComponent(FILE_TITLE) +
@@ -63,7 +63,7 @@ for (const f of ["sample-clean.jpg", "sample-watermark.jpg", "sample-small.jpg"]
 }
 await writeFile("public/images/samples/CREDITS.txt",
   `sample-*.jpg are derived (variants: watermark overlay, 320 px copy) from:\n` +
-  `"Paar sneakers, Onitsuka, Tiger, objectnr 91283-1-2", Museum Rotterdam, 2004.\n` +
-  `Licence: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0\n` +
+  `"Houston sneakers", Unsplash, via Wikimedia Commons.\n` +
+  `Licence: CC0 1.0 (public-domain dedication) — https://creativecommons.org/publicdomain/zero/1.0\n` +
   `Source: ${SOURCE_URL}\n`);
 console.log("done");

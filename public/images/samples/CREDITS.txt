@@ -1,4 +1,4 @@
 sample-*.jpg are derived (variants: watermark overlay, 320 px copy) from:
-"Paar sneakers, Onitsuka, Tiger, objectnr 91283-1-2", Museum Rotterdam, 2004.
-Licence: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
-Source: https://commons.wikimedia.org/wiki/Special:FilePath/Paar%20sneakers%2C%20Onitsuka%2C%20Tiger%2C%20objectnr%2091283-1-2.JPG?width=1600
+"Houston sneakers", Unsplash, via Wikimedia Commons.
+Licence: CC0 1.0 (public-domain dedication) — https://creativecommons.org/publicdomain/zero/1.0
+Source: https://commons.wikimedia.org/wiki/Special:FilePath/Houston%20sneakers%20(Unsplash).jpg?width=1600

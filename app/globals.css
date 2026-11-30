@@ -329,9 +329,11 @@ a:hover { color: var(--secondary); }
 
 /* ---------- examples ---------- */
 
-.examples { margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13.5px; color: var(--lightmuted); }
+.setrules { display: grid; gap: 8px; margin: 12px 0 16px; }
+.setrules .tag { align-items: flex-start; }
+.examples { margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
 .examples .ex-lbl { flex-basis: 100%; }
-.examples .credit { flex-basis: 100%; margin-top: 2px; color: var(--lightmuted); }
+.examples .credit { flex-basis: 100%; margin-top: 2px; color: var(--muted); }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -622,3 +624,5 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .planshead h2 { font-size: clamp(20px, 2vw, 24px); margin: 26px 0 8px; }
 .planshead .sec-body { color: var(--lightmuted); max-width: 68ch; margin: 0 0 18px; }
 .tier .btn-primary[data-soon="true"] { cursor: default; }
+
+.visualfoot, .resize { background: var(--surface); color: var(--text); border-radius: 14px; padding: 12px clamp(14px, 1.6vw, 20px); }
