@@ -187,7 +187,8 @@ a:hover { color: var(--secondary); }
 .selectwrap select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(14, 107, 91, 0.16); }
 
 .hint { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
-.toolcard[data-state="checked"] .hint { display: none; }
+.toolcard[data-state="checked"] .hint,
+.toolcard[data-state="success"] .hint { display: none; }
 
 .dropzone {
   margin-top: 10px;
@@ -506,7 +507,9 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .toolcard[data-state="working"] [data-show="ready"],
 .toolcard[data-state="working"] [data-show="checked"],
 .toolcard[data-state="checked"] [data-show="idle"],
-.toolcard[data-state="checked"] [data-show="working"] {
+.toolcard[data-state="checked"] [data-show="working"],
+.toolcard[data-state="success"] [data-show="idle"],
+.toolcard[data-state="success"] [data-show="working"] {
   display: none;
 }
 
@@ -619,14 +622,3 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .planshead h2 { font-size: clamp(20px, 2vw, 24px); margin: 26px 0 8px; }
 .planshead .sec-body { color: var(--lightmuted); max-width: 68ch; margin: 0 0 18px; }
 .tier .btn-primary[data-soon="true"] { cursor: default; }
-
-/* sign-in link in the header: a quiet underlined link, not a second button */
-.navsignin {
-  color: var(--lightmuted);
-  font-size: 14.5px;
-  padding: 10px 8px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  border-radius: 6px;
-}
-.navsignin:hover { color: var(--lighttext); }

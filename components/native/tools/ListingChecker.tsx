@@ -422,7 +422,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       data-tool="technical-check"
       data-capability="technical-check"
       data-operation="technical-check"
-      data-state={phase}
+      data-state={phase === "checked" ? "success" : phase}
       aria-label={t.ariaChecker}
     >
       <div className="row2">
@@ -522,6 +522,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       <button
         className="btn-primary"
         data-primary
+        data-jtbd-action
         type="button"
         aria-disabled={photos.length === 0 || phase === "working"}
         onClick={check}

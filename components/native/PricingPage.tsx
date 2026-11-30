@@ -252,6 +252,8 @@ export default function PricingPage({
             <PricingPlans
               plans={planCards(bodyFor)}
               defaultBilling="monthly"
+              soonLabel={t.comingSoon}
+              soonNote={t.paidLaunchNote}
             />
             <BillingPortal manageLabel={t.managePlan} />
           </div>
