@@ -112,6 +112,9 @@ a:hover { color: var(--secondary); }
 .navlinks a[aria-current="page"] { background: rgba(14, 107, 91, 0.14); }
 .field-hero .navlinks a:hover { background: rgba(244, 247, 246, 0.12); }
 .field-hero .navlinks a[aria-current="page"] { background: rgba(244, 247, 246, 0.16); }
+/* The phone menu: a real disclosure, hidden on desktop where the row of links shows. */
+.navmenu { display: none; }
+.navmenu summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 620px) {
   .mark span { display: none; }
   .nav { gap: 8px; }
@@ -401,8 +404,16 @@ table.ktable { width: 100%; border-collapse: collapse; background: var(--surface
 .faq details[open] summary::after { transform: rotate(225deg); }
 .faq details p { margin: 0; padding: 0 0 16px; color: var(--muted); font-size: 15.5px; }
 
-@media (max-width: 359px) {
+@media (max-width: 720px) {
   .navlinks { display: none; }
+  .navmenu { display: block; position: relative; margin-left: auto; }
+  .navmenu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(14, 107, 91, 0.35); border-radius: 999px; font-weight: 600; font-size: 15px; font-family: var(--font-display); }
+  .navmenu summary::-webkit-details-marker { display: none; }
+  .navmenu[open] summary { background: rgba(14, 107, 91, 0.1); }
+  .navmenu nav { position: absolute; right: 0; top: calc(100% + 10px); z-index: 40; display: grid; min-width: 220px; padding: 8px; gap: 2px; background: var(--surface); color: var(--text); border: 1px solid rgba(14, 107, 91, 0.18); border-radius: 14px; box-shadow: 0 14px 40px rgba(9, 45, 38, 0.28); }
+  .navmenu nav a { padding: 11px 14px; border-radius: 9px; text-decoration: none; font-weight: 600; color: var(--text); }
+  .navmenu nav a:hover { background: rgba(14, 107, 91, 0.08); }
+  .navmenu nav a[aria-current="page"] { background: rgba(14, 107, 91, 0.14); }
 }
 
 /* ---------- pricing ---------- */

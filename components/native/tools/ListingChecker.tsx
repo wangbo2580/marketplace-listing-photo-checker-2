@@ -407,6 +407,11 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         } catch {
           png = null;
         }
+      } else {
+        // An input that is already PNG resizes to PNG: the done line then
+        // names PNG, so the explicit (PNG) offer must stand too — point it
+        // at the main resized copy, which is that PNG.
+        png = result;
       }
       const w0 = picked.meta.width ?? 0;
       const h0 = picked.meta.height ?? 0;
@@ -796,7 +801,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           <img src="/images/samples/sample-clean.jpg" alt="Clean listing photo sample" />
           {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
         </button>
-        <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
+        <span className="credit" data-shipsite-example-credit={t.exampleCredit}>{t.exampleCredit}</span>
       </div>
       </section>
 
@@ -812,6 +817,23 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           <label className="lbl" htmlFor="photo">
             {t.pickPhoto}
           </label>
+          <select
+            className="field vr-set"
+            id="visual-marketplace"
+            aria-label={t.platformLabel}
+            data-tool-input="marketplace"
+            value={preset.name}
+            onChange={(e) => {
+              const found = PLATFORMS.find((p) => p.name === e.target.value);
+              if (found) onMarketplace(found.id);
+            }}
+          >
+            {PLATFORMS.map((p) => (
+              <option key={p.id} value={p.name}>
+                {p.name}
+              </option>
+            ))}
+          </select>
           {photos.length > 1 ? (
             <select
               className="field vr-set"
@@ -864,7 +886,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             }}
           />
         </span>
-        <div className="examples" data-shipsite-example-credit={t.exampleCredit}>
+        <div className="examples">
           <span className="ex-lbl">{t.exampleLead}</span>
           <button
             className="chip"
@@ -877,6 +899,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <img src="/images/samples/sample-watermark.jpg" alt="Watermarked listing photo sample" />
             {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
           </button>
+          <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
         </div>
         {visual.status === "busy" ? (
           <span className="visualrow" aria-live="polite">
@@ -1006,7 +1029,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             {resize.message}
           </span>
         ) : null}
-        <div className="examples" data-shipsite-example-credit={t.exampleCredit}>
+        <div className="examples">
           <span className="ex-lbl">{t.exampleLead}</span>
           <button
             className="chip"
@@ -1019,6 +1042,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <img src="/images/samples/sample-clean.jpg" alt="Clean listing photo sample" />
             {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
           </button>
+          <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
         </div>
       </div>
 
