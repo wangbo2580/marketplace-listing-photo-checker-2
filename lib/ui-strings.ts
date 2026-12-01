@@ -74,6 +74,8 @@ const primary = {
   resizeMeta: "{w} × {h} px · {kb}",
   resizeTargetNote: "Resized to {target} px on the longest side for {platform}.",
   downloadResized: "Download resized copy",
+  downloadResizedPng: "Download resized copy (PNG)",
+  resizeRun: "Resize my photo",
   errResize: "This file can't be resized here — the browser can't decode it. Open it in an editor and export a JPG.",
   resizeBusy: "Resizing…",
 
@@ -87,6 +89,7 @@ const primary = {
   proLink: "See what Pro adds",
   errNoPhoto: "Choose the photo to review first.",
   errNet: "The check service isn't answering. Your photo wasn't checked and your free check wasn't spent.",
+  errTimeout: "The visual check timed out before an answer came back — please try again in a moment.",
   errNotConnected: "The visual check isn't connected right now. Your free check wasn't spent — try again later.",
   errLimit: "Today's free visual check is used. Sign in with Google for 30 checks a month.",
   errSiteCap: "The free checks are busy right now. Try again in a little while.",

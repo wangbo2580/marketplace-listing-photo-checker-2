@@ -35,6 +35,9 @@ export default function ContactPage({
         <SiteHeader config={config} currentPath={route.path} t={t} />
       </div>
       <main id="main" className="below">
+        <div className="wrap">
+          <h1 className="sec-title">Contact</h1>
+        </div>
         <div className="wrap contactgrid">
           <div className="formside">
             <ContactForm t={t} />

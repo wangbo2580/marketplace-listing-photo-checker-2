@@ -61,7 +61,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       features: [
         "150 visual checks a month",
         "Background, watermark and text-overlay review on every photo",
-        "All technical checks in the browser, unlimited",
+        "All technical checks in the browser, no quota",
         "Resized copies for size or ratio failures",
         "Rule-change alerts for your selected platforms",
         "Cancel in your account settings, no ticket needed",
@@ -83,7 +83,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       features: [
         "150 visual checks a month, the same as monthly",
         "Background, watermark and text-overlay review on every photo",
-        "All technical checks in the browser, unlimited",
+        "All technical checks in the browser, no quota",
         "Rule-change alerts for your selected platforms",
         "Cancel in your account settings, no ticket needed",
       ],
@@ -102,7 +102,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       features: [
         "500 visual checks a month",
         "For batching whole closets or stores before listing",
-        "All technical checks in the browser, unlimited",
+        "All technical checks in the browser, no quota",
         "Resized copies for size or ratio failures",
         "Priority rule-change alerts",
         "Cancel in your account settings, no ticket needed",
@@ -124,7 +124,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       features: [
         "500 visual checks a month, the same as monthly",
         "For batching whole closets or stores before listing",
-        "All technical checks in the browser, unlimited",
+        "All technical checks in the browser, no quota",
         "Priority rule-change alerts",
         "Cancel in your account settings, no ticket needed",
       ],

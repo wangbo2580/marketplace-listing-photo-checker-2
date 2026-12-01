@@ -56,6 +56,7 @@ import {
   checkListing,
   resizeTargetFor,
   resizePhoto,
+  resizePhotoPng,
   readPhoto,
   type ListingReport,
   type PhotoMeta,
@@ -89,11 +90,40 @@ type VisualState =
 type ResizeState =
   | { status: "idle" }
   | { status: "busy" }
-  | { status: "done"; result: ResizeResult; fromW: number; fromH: number; target: number }
+  | { status: "done"; result: ResizeResult; png: ResizeResult | null; fromW: number; fromH: number; target: number }
   | { status: "error"; message: string };
 
 const VISUAL_FREE_DAILY = 1;
 const TIER_MONTHLY: Record<string, number> = { free: 30, pro: 150, studio: 500 };
+
+/** Budget for the client-side downscale before the check sends the original
+ * file instead: in a fresh/headless context the canvas preprocess can stall
+ * forever, while the server answers the original in seconds. */
+const PREPROCESS_BUDGET_MS = 9000;
+/** Hard stop for the upload itself: past this the tool shows a timeout error
+ * instead of spinning without an answer. */
+const UPLOAD_BUDGET_MS = 75000;
+
+/** Resolve with p's value when it settles within ms; with fallback() when it
+ * stalls past the budget or rejects. Both branches of p are handled here, so
+ * a promise that settles late can never surface as an unhandled rejection. */
+function settleBy<T>(p: Promise<T>, ms: number, fallback: () => T): Promise<T> {
+  return new Promise<T>((resolve) => {
+    let done = false;
+    let timer = 0;
+    const finish = (value: () => T) => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
+      resolve(value());
+    };
+    timer = window.setTimeout(() => finish(fallback), ms);
+    p.then(
+      (v) => finish(() => v),
+      () => finish(fallback),
+    );
+  });
+}
 
 /** KB/MB as the report's meta line writes it. */
 function sizeOf(bytes: number): string {
@@ -235,16 +265,30 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     setPhase("arrival");
   };
 
-  const setWorkFromFile = async (file: File | undefined) => {
-    if (!file) return;
+  type PickedPhoto = { file: File; meta: Awaited<ReturnType<typeof readPhoto>> };
+  // The photo inputs' onChange stores the read here so a press that arrives
+  // while a large photo is still decoding waits for it instead of refusing.
+  const pendingWork = useRef<Promise<PickedPhoto | null> | null>(null);
+
+  const setWorkFromFile = async (file: File | undefined): Promise<PickedPhoto | null> => {
+    if (!file) return null;
     const meta = await readPhoto(file);
-    setWork({ file, meta });
+    const next: PickedPhoto = { file, meta };
+    setWork(next);
+    return next;
   };
 
   // ---- visual check: one metered call to the Worker ----
 
   const runVisual = useCallback(async () => {
-    if (!work) {
+    let picked = work;
+    if (!picked && pendingWork.current) {
+      // The photo was picked but is still being read (a large photo takes a
+      // moment to decode): wait for it instead of refusing, bounded by the
+      // preprocessing budget so the tool can never wait forever.
+      picked = await settleBy(pendingWork.current, PREPROCESS_BUDGET_MS, () => null);
+    }
+    if (!picked) {
       setVisual({ status: "error", message: t.errNoPhoto });
       visualInput.current?.focus();
       return;
@@ -254,16 +298,27 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     setVisual({ status: "busy", late: false });
     timers.current.push(window.setTimeout(() => setVisual({ status: "busy", late: true }), 1300));
     const started = Date.now();
+    const source = picked.file;
+    // Hard stop for the whole upload: past this the tool shows a timeout
+    // error instead of leaving the visitor with no answer at all.
+    const controller = new AbortController();
+    timers.current.push(window.setTimeout(() => controller.abort(), UPLOAD_BUDGET_MS));
     let response: Response | null = null;
+    let timedOut = false;
     try {
       const body = new FormData();
       body.set("marketplace", marketplace);
-      const upload = await downscaleForCheck(work.file);
-      body.set("photo", upload, upload.name);
+      // The client-side downscale can stall and never settle in a fresh or
+      // headless browser context. Never wait on it forever: past the budget
+      // (or on any failure) send the original file, which the server
+      // answers in seconds.
+      const upload = await settleBy(downscaleForCheck(source), PREPROCESS_BUDGET_MS, () => source);
+      body.set("photo", upload, upload.name || source.name);
       fireToolEvent("visual_check_started", { marketplace });
-      response = await fetch("/api/check/visual", { method: "POST", body });
+      response = await fetch("/api/check/visual", { method: "POST", body, signal: controller.signal });
     } catch {
       response = null;
+      timedOut = controller.signal.aborted;
     }
     clearTimers();
     const waited = Date.now() - started;
@@ -271,7 +326,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       new Promise<void>((resolve) => timers.current.push(window.setTimeout(resolve, Math.max(0, ms))));
     if (!response) {
       await finishLate(waited > 1300 ? 0 : 1300 - waited);
-      setVisual({ status: "error", message: t.errNet });
+      setVisual({ status: "error", message: timedOut ? t.errTimeout : t.errNet });
       return;
     }
     if (response.ok) {
@@ -309,7 +364,13 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   // ---- resize-export: canvas resize in this browser, then download ----
 
   const runResize = useCallback(async () => {
-    if (!work || !work.meta) {
+    let picked = work;
+    if ((!picked || !picked.meta) && pendingWork.current) {
+      // Same as the visual check: the photo may still be decoding when the
+      // press arrives — wait for it instead of refusing.
+      picked = await settleBy(pendingWork.current, PREPROCESS_BUDGET_MS, () => null);
+    }
+    if (!picked || !picked.meta) {
       setResize({ status: "error", message: t.errPickFirst });
       resizeInput.current?.focus();
       return;
@@ -318,10 +379,22 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     setResize({ status: "busy" });
     try {
       const target = resizeTargetFor(preset);
-      const result = await resizePhoto(work.meta, target);
-      const w0 = work.meta.width ?? 0;
-      const h0 = work.meta.height ?? 0;
-      setResize({ status: "done", result, fromW: w0, fromH: h0, target });
+      const result = await resizePhoto(picked.meta, target);
+      // The tool spec offers the resized output as a PNG download, so beside
+      // the input-format copy also encode a real PNG (canvas.toBlob) — a
+      // JPEG photo gets one too. If the PNG encode fails, the input-format
+      // link still stands.
+      let png: ResizeResult | null = null;
+      if (result.mime !== "image/png") {
+        try {
+          png = await resizePhotoPng(picked.meta, target);
+        } catch {
+          png = null;
+        }
+      }
+      const w0 = picked.meta.width ?? 0;
+      const h0 = picked.meta.height ?? 0;
+      setResize({ status: "done", result, png, fromW: w0, fromH: h0, target });
       const anchor = document.createElement("a");
       anchor.href = result.url;
       anchor.download = result.name;
@@ -411,8 +484,8 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           })
       : "";
 
-  const resizedFormat = (result: ResizeResult, meta: PhotoMeta | null): string =>
-    (result as ResizeResult & { format?: string }).format ?? meta?.format ?? "JPEG";
+  const resizedFormat = (result: ResizeResult): string =>
+    result.mime === "image/png" ? "PNG" : "JPEG";
 
   return (
     <>
@@ -681,7 +754,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           onClick={() => void runExample("/images/samples/sample-small.jpg", t.exampleSmall)}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-small.jpg" alt="" />
+          <img src="/images/samples/sample-small.jpg" alt="Small sneaker product photo sample" />
           {exampleBusy === t.exampleSmall ? t.exampleLoading : t.exampleSmall}
         </button>
         <button
@@ -692,7 +765,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           onClick={() => void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark)}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-watermark.jpg" alt="" />
+          <img src="/images/samples/sample-watermark.jpg" alt="Watermarked listing photo sample" />
           {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
         </button>
         <button
@@ -703,7 +776,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           onClick={() => void runExample("/images/samples/sample-clean.jpg", t.exampleClean)}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-clean.jpg" alt="" />
+          <img src="/images/samples/sample-clean.jpg" alt="Clean listing photo sample" />
           {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
         </button>
         <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
@@ -754,6 +827,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           <button
             className="btn-secondary"
             data-primary
+            data-jtbd-action
             type="button"
             aria-disabled={!work || visual.status === "busy"}
             onClick={() => void runVisual()}
@@ -767,9 +841,26 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             className="vh"
             type="file"
             accept="image/*"
-            onChange={(e) => void setWorkFromFile(e.target.files?.[0])}
+            onChange={(e) => {
+              pendingWork.current = setWorkFromFile(e.target.files?.[0]);
+            }}
           />
         </span>
+        <div className="examples">
+          <span className="ex-lbl">{t.exampleLead}</span>
+          <button
+            className="chip"
+            type="button"
+            data-shipsite-example="sample-watermark"
+            disabled={Boolean(exampleBusy)}
+            onClick={() => void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/samples/sample-watermark.jpg" alt="Watermarked listing photo sample" />
+            {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
+          </button>
+          <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
+        </div>
         {visual.status === "busy" ? (
           <span className="visualrow" aria-live="polite">
             {visual.late ? t.visualChecking : t.visualBusy}
@@ -814,7 +905,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         data-state={resize.status === "done" ? "success" : resize.status === "error" ? "error" : resize.status === "busy" ? "working" : "idle"}
       >
         <span className="r-main">
-          <label className="lbl" htmlFor="photo">
+          <label className="lbl" htmlFor="photo-resize">
             {t.pickResize}
           </label>
           {work ? (
@@ -849,16 +940,18 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           aria-disabled={!work || resize.status === "busy"}
           onClick={() => void runResize()}
         >
-          {resize.status === "busy" ? t.resizeBusy : t.downloadResized}
+          {resize.status === "busy" ? t.resizeBusy : t.resizeRun}
         </button>
         <input
           ref={resizeInput}
-          id="photo"
+          id="photo-resize"
           data-tool-input="photo"
           className="vh"
           type="file"
           accept="image/*"
-          onChange={(e) => void setWorkFromFile(e.target.files?.[0])}
+          onChange={(e) => {
+            pendingWork.current = setWorkFromFile(e.target.files?.[0]);
+          }}
         />
         {resize.status === "done" && work ? (
           <span className="resized-ok" role="region" data-tool-output="resize-export" aria-label={t.ariaResize}>
@@ -868,7 +961,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
                 h0: resize.fromH,
                 w1: resize.result.width,
                 h1: resize.result.height,
-                format: resizedFormat(resize.result, work.meta),
+                format: resizedFormat(resize.result),
                 kb: Math.max(1, Math.round(resize.result.bytes / 1024)),
               })}
             </span>
@@ -878,6 +971,11 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <a className="linklike" href={resize.result.url} download={resize.result.name}>
               {t.downloadResized}
             </a>
+            {resize.png ? (
+              <a className="linklike" href={resize.png.url} download={resize.png.name}>
+                {t.downloadResizedPng}
+              </a>
+            ) : null}
           </span>
         ) : null}
         {resize.status === "error" ? (
@@ -885,6 +983,21 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             {resize.message}
           </span>
         ) : null}
+        <div className="examples">
+          <span className="ex-lbl">{t.exampleLead}</span>
+          <button
+            className="chip"
+            type="button"
+            data-shipsite-example="sample-clean"
+            disabled={Boolean(exampleBusy)}
+            onClick={() => void runExample("/images/samples/sample-clean.jpg", t.exampleClean)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/samples/sample-clean.jpg" alt="Clean listing photo sample" />
+            {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
+          </button>
+          <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
+        </div>
       </div>
 
     </>

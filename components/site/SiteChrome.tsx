@@ -40,7 +40,7 @@ export function SiteHeader({
       <div className="wrap navrow">
         <a className="mark" href="/" aria-label={brand}>
           {config.brandLogo ? (
-            <img src={config.brandLogo} alt="" width={26} height={26} />
+            <img src={config.brandLogo} alt={`${brand} logo`} width={26} height={26} />
           ) : null}
           <span>{brand}</span>
         </a>
@@ -55,6 +55,20 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
+        <details className="navmenu">
+          <summary>Menu</summary>
+          <nav aria-label="Menu">
+            {config.nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={current === normPath(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </details>
         <a className="btn-primary navcta" href="/#checker">
           <span className="cta-long">{t.checkNow}</span>
           <span className="cta-short">{t.checkNowShort}</span>
@@ -73,7 +87,7 @@ export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) 
         <div className="fbrand">
           <span className="fmark">
             {config.brandLogo ? (
-              <img src={config.brandLogo} alt="" width={22} height={22} />
+              <img src={config.brandLogo} alt={`${brand} logo`} width={22} height={22} />
             ) : null}
             {brand}
           </span>
@@ -93,6 +107,9 @@ export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) 
         ))}
       </div>
       <div className="wrap fsmall">
+        <p className="attrib">
+          Made with <a href="https://shipsite.ai">ShipSite.ai</a>
+        </p>
         <p>
           © 2026 {brand}. Photo rules compiled 30 Nov 2026; each platform makes
           the final call on its own listing.

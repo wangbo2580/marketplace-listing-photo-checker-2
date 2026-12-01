@@ -232,9 +232,11 @@ function toBase64(buffer) {
 async function ensureVisitor(request, env) {
   const existing = getCookie(request, "shipsite_vid");
   if (existing) return { key: existing, setCookie: null };
-  const ip = request.headers.get("CF-Connecting-IP") ?? "0.0.0.0";
-  const ua = request.headers.get("User-Agent") ?? "";
-  return { key: await sha256Hex(`${ip}|${ua}`), setCookie: cookieHeader("shipsite_vid", crypto.randomUUID(), 365 * DAY_MS) };
+  // A visitor with no cookie yet is metered on the fresh id this response
+  // sets — their own daily allowance, exactly as the page promises — not a
+  // bucket shared with every other cookieless client from the same address.
+  const key = crypto.randomUUID();
+  return { key, setCookie: cookieHeader("shipsite_vid", key, 365 * DAY_MS });
 }
 
 async function first(env, sql, params) {

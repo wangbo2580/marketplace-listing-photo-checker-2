@@ -303,11 +303,14 @@ export function tallyRows(rows: RuleRow[]): RowTally {
 
 /* ---------- the resized export ---------- */
 
-export type ResizeResult = { url: string; name: string; width: number; height: number; bytes: number };
+export type ResizeResult = { url: string; name: string; width: number; height: number; bytes: number; mime: string };
 
 /** Draw a compliant copy of the photo in the browser: the longest side
- * scaled to the preset's target, aspect kept, PNG kept as PNG (else JPEG). */
-export async function resizePhoto(meta: PhotoMeta, target: number): Promise<ResizeResult> {
+ * scaled to the preset's target, aspect kept. Returns the drawn canvas. */
+async function renderResized(
+  meta: PhotoMeta,
+  target: number,
+): Promise<{ canvas: HTMLCanvasElement; w: number; h: number }> {
   if (meta.width == null || meta.height == null) throw new Error("unreadable");
   const l = Math.max(meta.width, meta.height);
   const scale = l >= target ? 1 : target / l;
@@ -324,16 +327,48 @@ export async function resizePhoto(meta: PhotoMeta, target: number): Promise<Resi
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(img, 0, 0, w, h);
-  const keepPng = meta.format === "PNG";
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("no-blob"))), keepPng ? "image/png" : "image/jpeg", 0.92);
+  return { canvas, w, h };
+}
+
+function encodeResized(
+  canvas: HTMLCanvasElement,
+  w: number,
+  h: number,
+  mime: "image/png" | "image/jpeg",
+  base: string,
+  target: number,
+): Promise<ResizeResult> {
+  return new Promise<ResizeResult>((resolve, reject) => {
+    canvas.toBlob(
+      (b) => {
+        if (!b) return reject(new Error("no-blob"));
+        resolve({
+          url: URL.createObjectURL(b),
+          name: `${base}-${target}px.${mime === "image/png" ? "png" : "jpg"}`,
+          width: w,
+          height: h,
+          bytes: b.size,
+          mime,
+        });
+      },
+      mime,
+      mime === "image/jpeg" ? 0.92 : undefined,
+    );
   });
+}
+
+/** The resized copy in the input's own format: PNG kept as PNG, others JPEG. */
+export async function resizePhoto(meta: PhotoMeta, target: number): Promise<ResizeResult> {
+  const { canvas, w, h } = await renderResized(meta, target);
   const base = meta.name.replace(/\.[^.]+$/, "") || "photo";
-  return {
-    url: URL.createObjectURL(blob),
-    name: `${base}-${target}px.${keepPng ? "png" : "jpg"}`,
-    width: w,
-    height: h,
-    bytes: blob.size,
-  };
+  return encodeResized(canvas, w, h, meta.format === "PNG" ? "image/png" : "image/jpeg", base, target);
+}
+
+/** The same resize, always encoded as a real PNG (canvas.toBlob("image/png")),
+ * offered beside the input-format link so a JPEG photo can also be
+ * downloaded as PNG. */
+export async function resizePhotoPng(meta: PhotoMeta, target: number): Promise<ResizeResult> {
+  const { canvas, w, h } = await renderResized(meta, target);
+  const base = meta.name.replace(/\.[^.]+$/, "") || "photo";
+  return encodeResized(canvas, w, h, "image/png", base, target);
 }
