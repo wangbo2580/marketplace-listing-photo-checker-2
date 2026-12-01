@@ -165,6 +165,11 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
 
   const [work, setWork] = useState<WorkPhoto | null>(null);
   const [visual, setVisual] = useState<VisualState>({ status: "idle" });
+  // The last usage numbers a server response actually reported. A failed
+  // check never consumes quota and the server reports what it kept in its
+  // own response, so this is only ever set from a server answer — never
+  // decremented locally.
+  const [meter, setMeter] = useState<{ remaining: number; tier: string } | null>(null);
   const [resize, setResize] = useState<ResizeState>({ status: "idle" });
 
   const [dragging, setDragging] = useState(false);
@@ -333,6 +338,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       const data = (await response.json().catch(() => ({}))) as VisualResponse;
       if (Array.isArray(data.findings) && data.findings.length) {
         await finishLate(waited > 1300 ? 0 : 1300 - waited);
+        setMeter({ remaining: data.usage?.remaining_today ?? 0, tier: data.usage?.tier ?? "anonymous" });
         setVisual({
           status: "done",
           findings: data.findings,
@@ -351,8 +357,18 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     }
     const data = (await response.json().catch(() => ({}))) as VisualResponse;
     const code = data.code || data.error || "";
+    // A 503 always carries the server's own visitor-facing reason (an
+    // unjudged photo, or the check not being connected): show it, with a
+    // retry. A failed check never consumed quota, and the server reports
+    // the usage it kept, so the remaining-checks line keeps its last
+    // server-known value — it is never decremented here.
+    const withMessage = data as VisualResponse & { message?: string };
+    const serverMessage = typeof withMessage.message === "string" ? withMessage.message : "";
+    if (typeof data.usage?.remaining_today === "number") {
+      setMeter({ remaining: data.usage.remaining_today, tier: data.usage.tier ?? "anonymous" });
+    }
     let message = t.errNet;
-    if (response.status === 503) message = t.errNotConnected;
+    if (response.status === 503) message = serverMessage || t.errNotConnected;
     else if (response.status === 429) message = code === "site_rate_limited" ? t.errSiteCap : t.errLimit;
     else if (response.status === 402) message = t.errQuota;
     else if (response.status === 401) message = t.errLimit;
@@ -469,20 +485,21 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
 
   const names = photos.map((p) => p.meta.name).join(", ");
 
-  const usageText =
+  // The remaining-checks line is driven only by server responses: `visual`
+  // carries it after a completed check, `meter` after a failed one (the
+  // server reports the usage it kept). Nothing decrements locally.
+  const usageKnown =
     visual.status === "done"
-      ? visual.tier === "anonymous" || !visual.tier || visual.tier === "free"
-        ? visual.tier === "anonymous"
-          ? formatMessage(t.usageLine, { left: visual.remaining, limit: VISUAL_FREE_DAILY })
-          : formatMessage(t.usageSignedLine, {
-              left: visual.remaining,
-              limit: TIER_MONTHLY.free ?? 30,
-            })
-        : formatMessage(t.usageSignedLine, {
-            left: visual.remaining,
-            limit: TIER_MONTHLY[visual.tier] ?? 30,
-          })
-      : "";
+      ? { remaining: visual.remaining, tier: visual.tier }
+      : meter;
+  const usageText = usageKnown
+    ? usageKnown.tier === "anonymous"
+      ? formatMessage(t.usageLine, { left: usageKnown.remaining, limit: VISUAL_FREE_DAILY })
+      : formatMessage(t.usageSignedLine, {
+          left: usageKnown.remaining,
+          limit: TIER_MONTHLY[usageKnown.tier] ?? TIER_MONTHLY.free ?? 30,
+        })
+    : "";
 
   const resizedFormat = (result: ResizeResult): string =>
     result.mime === "image/png" ? "PNG" : "JPEG";
@@ -787,6 +804,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         className="visualfoot"
         data-capability="visual-check"
         data-tool="visual-check"
+        data-operation="visual-check"
         data-state={visual.status === "done" ? "success" : visual.status === "error" ? "error" : visual.status === "busy" ? "working" : "idle"}
       >
         <span className="vf-note">{t.visualLead}</span>
@@ -867,9 +885,15 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           </span>
         ) : null}
         {visual.status === "error" ? (
-          <p className="vf-err" role="alert">
-            {visual.message}
-          </p>
+          <>
+            <p className="vf-err" role="alert">
+              {visual.message}
+            </p>
+            <button className="btn-secondary" type="button" data-retry="visual-check" onClick={() => void runVisual()}>
+              {t.visualRetry}
+            </button>
+            {usageText ? <span className="usage-note">{usageText}</span> : null}
+          </>
         ) : null}
         {visual.status === "done" ? (
           <span className="visualout" role="region" data-tool-output="visual-check" aria-label={t.ariaVisual}>

@@ -336,7 +336,7 @@ async function waffoRequest(env, method, path, bodyObj) {
 
 // The rule library the alerts mechanism re-verifies — the same file the
 // browser tool reads (wrangler bundles it into the worker).
-import RULE_LIBRARY from "./lib/marketplace-rules.json";
+import RULE_LIBRARY from "./lib/marketplace-rules.json" with { type: "json" };
 
 // ---------------------------------------------------------------------------
 // router
@@ -1007,17 +1007,75 @@ function marketName(raw) {
   return MARKET_NAMES[String(raw ?? "").toLowerCase().replace(/[^a-z]/g, "")] ?? null;
 }
 
-function extractFindings(text) {
-  if (!text) return null;
-  const match = text.match(/\{[\s\S]*\}/);
-  if (!match) return null;
+function parseJsonObject(text) {
   try {
-    const parsed = JSON.parse(match[0]);
-    return Array.isArray(parsed.findings) ? parsed.findings : null;
+    const parsed = JSON.parse(text);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
   } catch {
     return null;
   }
 }
+
+// The model answers with bare JSON most of the time, but a photo it cannot
+// judge comes back as prose, a refusal, or JSON wrapped in a markdown fence.
+// Strip the fence and pick the JSON object out of surrounding prose before
+// giving up: a judgment that is in the answer must be read, and only a real
+// non-judgment may reach the 503 below (a check that produced no judgment
+// must never consume quota).
+function extractFindings(text) {
+  if (typeof text !== "string" || !text.trim()) return null;
+  let body = text.trim();
+  // A markdown fence: ```json ... ``` — the tag is optional and the fence may
+  // sit inside prose.
+  const fenced = body.match(/```(?:[a-zA-Z0-9_-]+)?\s*([\s\S]*?)```/);
+  if (fenced) body = fenced[1].trim();
+  const direct = parseJsonObject(body);
+  if (direct) return Array.isArray(direct.findings) ? direct.findings : null;
+  // Scan balanced {...} slices, ignoring braces inside string literals, and
+  // take the first that parses to an object carrying a findings array.
+  // Scan balanced {...} objects, ignoring braces inside string literals. A
+  // truncated answer never closes its outer object, so record objects that
+  // close at the outer level or just inside it (the complete per-rule
+  // findings of a cut-off answer).
+  const slices = [];
+  const salvaged = [];
+  const stack = [];
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') {
+      if (stack.length > 0) inString = true;
+      continue;
+    }
+    if (ch === "{") {
+      stack.push(i);
+    } else if (ch === "}" && stack.length > 0) {
+      const s = stack.pop();
+      if (stack.length <= 1) slices.push(body.slice(s, i + 1));
+    }
+  }
+  for (const slice of slices) {
+    const parsed = parseJsonObject(slice);
+    if (parsed && Array.isArray(parsed.findings)) return parsed.findings;
+    // Truncated answers (the model hit its token ceiling mid-JSON) still carry
+    // complete per-rule objects: each is a real judgment, so hand the
+    // recovered ones to toFindings instead of throwing the answer away.
+    if (parsed && typeof parsed.rule === "string" && typeof parsed.verdict === "string") {
+      salvaged.push(parsed);
+    }
+  }
+  if (salvaged.length) return salvaged;
+  return null;
+}
+
+export { extractFindings, toFindings };
 
 function toFindings(rawFindings) {
   return VISUAL_RULES.map((r) => {
@@ -1063,11 +1121,11 @@ async function visualCheck(request, env) {
   const bytes = await photo.arrayBuffer();
   if (bytes.byteLength === 0) return json({ error: "bad_file", message: "That file is empty." }, 400);
   const ruleText = VISUAL_RULES.map((r) => `- "${r.rule}": ${r.requirement}`).join("\n");
-  const prompt = `You are checking one marketplace listing photo against ${market} photo rules. For each rule give the verdict "pass", "fail" or "review" — use "review" only when the photo is too unclear to judge — plus a short note describing what you actually see in the photo.
+  const prompt = `You are checking one marketplace listing photo against ${market} photo rules. For each rule give the verdict "pass", "fail" or "review" — use "review" only when the photo is too unclear to judge — plus a note of at most 8 words about what you see; never repeat the rule's wording.
 Rules:
 ${ruleText}
 Respond with ONLY minified JSON, no prose before or after, exactly in this shape:
-{"findings":[{"rule":"<rule name>","verdict":"pass|fail|review","note":"<what you see, one sentence>"}]}`;
+{"findings":[{"rule":"<rule name>","verdict":"pass|fail|review","note":"<what you see, under 10 words>"}]}`;
   let text = null;
   for (let attempt = 0; attempt < 2 && !text; attempt++) {
     try {
@@ -1095,9 +1153,22 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
     }
   }
   const findings = text ? toFindings(extractFindings(text)) : null;
-  if (!findings) {
-    console.warn(`visual-ai-parse: ${text ? `len=${text.length} head=${text.slice(0, 240).replace(/\s+/g, " ")}` : "no text"}`);
-    return json({ error: "visual_check_not_connected", message: "The vision model returned an unreadable answer. Nothing was counted — please try again." }, 503);
+  // A photo the model could not judge is a failed check, never a result: no
+  // parseable findings, or every rule falling back to "review", means no
+  // judgment was made. The check fails with 503 and consumes nothing — the
+  // visitor's allowance and the site counter stay untouched, so the visitor
+  // keeps their free check for a photo the model can judge.
+  const unjudged = !findings || findings.every((f) => f.verdict === "review");
+  if (unjudged) {
+    console.warn(`visual-ai-unjudged: ${text ? `len=${text.length} head=${text.slice(0, 240).replace(/\s+/g, " ")}` : "no text"}`);
+    return json(
+      {
+        error: "visual_check_unjudged",
+        message: "The automatic check could not judge this photo. Nothing was counted — please try again or use another photo.",
+        usage: { remaining_today: Math.max(0, tierLimit - used), tier: session ? session.tier : "anonymous", per_month: tierLimit },
+      },
+      503,
+    );
   }
   await bump(env, meterKey, "visual:allowance", period);
   await bump(env, "site", "visual:site:day", dayPeriod);

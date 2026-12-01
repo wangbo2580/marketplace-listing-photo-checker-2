@@ -91,6 +91,7 @@ const primary = {
   errNet: "The check service isn't answering. Your photo wasn't checked and your free check wasn't spent.",
   errTimeout: "The visual check timed out before an answer came back — please try again in a moment.",
   errNotConnected: "The visual check isn't connected right now. Your free check wasn't spent — try again later.",
+  visualRetry: "Try again",
   errLimit: "Today's free visual check is used. Sign in with Google for 30 checks a month.",
   errSiteCap: "The free checks are busy right now. Try again in a little while.",
   errQuota: "This month's checks are used up. Pro adds 150 visual checks a month.",
