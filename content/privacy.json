@@ -28,7 +28,7 @@
     {
       "id": "sharing",
       "title": "Sharing",
-      "body": "We do not sell your data. Photos are processed by the service that runs the vision check for us, and we share only what that check needs. Payments, if you buy a plan, run through Stripe, which handles your payment details; we never see your card number."
+      "body": "We do not sell your data. Photos are processed by the service that runs the vision check for us, and we share only what that check needs. Payments, if you buy a plan, run through Waffo, which handles your payment details; we never see your card number."
     },
     {
       "id": "cookies",

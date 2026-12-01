@@ -114,8 +114,8 @@ const primary = {
   exampleWatermark: "Watermarked",
   exampleClean: "Clean photo",
   exampleCredit: "Sample photo: “Houston sneakers” (Unsplash), via Wikimedia Commons, CC0.",
-  exampleCreditVisual: "Watermark sample: the same “Houston sneakers” photo (Unsplash), via Wikimedia Commons, CC0.",
-  exampleCreditResize: "Resize sample: “Houston sneakers” (Unsplash), photo via Wikimedia Commons, CC0.",
+  exampleCreditVisual: "Watermark sample: the same photo with a demo “VINTAGE FINDS” watermark and @vintage.finds handle overlaid.",
+  exampleCreditResize: "Resize sample: the same photo saved small, so the resize has a genuine upsize to demonstrate.",
   exampleLoading: "Loading sample…",
 
   // Tool extras
