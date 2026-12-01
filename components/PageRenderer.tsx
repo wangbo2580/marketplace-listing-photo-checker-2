@@ -211,6 +211,7 @@ function completeJsonLd(
         : types.map((type) => (type === "Article" || type === "NewsArticle" || type === "BlogPosting" ? "WebPage" : type));
     }
   }
+  if (types.includes("WebApplication") && !node.dateModified && ctx.date) node.dateModified = ctx.date;
   if (types.includes("WebPage") && !node.author && brandAuthor) {
     node.author = brandAuthor;
   }

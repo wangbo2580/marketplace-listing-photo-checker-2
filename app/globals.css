@@ -626,3 +626,17 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .tier .btn-primary[data-soon="true"] { cursor: default; }
 
 .visualfoot, .resize { background: var(--surface); color: var(--text); border-radius: 14px; padding: 12px clamp(14px, 1.6vw, 20px); }
+
+/* Supported-platforms table caption and last-checked marker (home) */
+.tbl-cap {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 8px;
+  font-size: 13px;
+  color: var(--muted, #5b6b7a);
+}
+.tbl-checked {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted, #5b6b7a);
+}

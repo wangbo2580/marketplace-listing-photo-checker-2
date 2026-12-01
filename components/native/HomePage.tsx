@@ -103,6 +103,7 @@ function renderSection(
               <div className="tablewrap">
                 {s.table ? (
                   <table className="ktable">
+                    <caption className="tbl-cap">{s.table.caption}</caption>
                     <thead>
                       <tr>
                         {s.table.columns.map((h, j) => (
@@ -128,6 +129,12 @@ function renderSection(
                       ))}
                     </tbody>
                   </table>
+                ) : null}
+                {s.table?.lastCheckedAt ? (
+                  <p className="tbl-checked">
+                    {"Rules last checked "}
+                    <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
+                  </p>
                 ) : null}
               </div>
               <Plate
