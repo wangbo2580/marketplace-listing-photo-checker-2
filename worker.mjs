@@ -236,7 +236,7 @@ async function ensureVisitor(request, env) {
   // sets — their own daily allowance, exactly as the page promises — not a
   // bucket shared with every other cookieless client from the same address.
   const key = crypto.randomUUID();
-  return { key, setCookie: cookieHeader("shipsite_vid", key, 365 * DAY_MS });
+  return { key, setCookie: cookieHeader("shipsite_vid", key, 365 * DAY_MS) };
 }
 
 async function first(env, sql, params) {
