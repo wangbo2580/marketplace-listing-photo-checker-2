@@ -114,6 +114,8 @@ const primary = {
   exampleWatermark: "Watermarked",
   exampleClean: "Clean photo",
   exampleCredit: "Sample photo: “Houston sneakers” (Unsplash), via Wikimedia Commons, CC0.",
+  exampleCreditVisual: "Watermark sample: the same “Houston sneakers” photo (Unsplash), via Wikimedia Commons, CC0.",
+  exampleCreditResize: "Resize sample: “Houston sneakers” (Unsplash), photo via Wikimedia Commons, CC0.",
   exampleLoading: "Loading sample…",
 
   // Tool extras

@@ -70,6 +70,15 @@ export default function PricingPlans({
           Yearly
         </button>
       </div>
+      <div className="yearsummary" hidden={billing === "yearly"}>
+        {plans
+          .filter((p) => p.billing === "yearly")
+          .map((p) => (
+            <p key={p.key}>
+              <strong>{p.name} yearly:</strong> {p.body}
+            </p>
+          ))}
+      </div>
       <div className="tiers">
         {plans.map((p) => (
           <article
@@ -101,7 +110,14 @@ export default function PricingPlans({
             </ul>
             {p.body ? <p className="planbody">{p.body}</p> : null}
             {p.product ? (
-              <p className="rennote">Coming soon — nothing to buy today</p>
+              <>
+                <p className="ctacopy">{p.ctaLabel}</p>
+                <p className="rennote">
+                  {p.name === "Studio"
+                    ? "Coming soon — Studio opens once Pro is live."
+                    : "Coming soon — Pro checkout opens with accounts."}
+                </p>
+              </>
             ) : (
               <a className="btn-primary" href={p.ctaHref}>
                 {p.ctaLabel}

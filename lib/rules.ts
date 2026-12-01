@@ -94,6 +94,26 @@ export function formatOf(name: string, mime: string): string {
 
 let seq = 0;
 
+const DECODE_BUDGET_MS = 4000;
+const DECODE_LATE_BUDGET_MS = 8000;
+
+/** Settle a promise within ms, or resolve null. A promise that misses its
+ * budget keeps running in the background — it is simply not waited on. */
+function settleWithin<T>(p: Promise<T>, ms: number): Promise<T | null> {
+  return new Promise<T | null>((resolve) => {
+    let done = false;
+    const finish = (v: T | null) => {
+      if (!done) {
+        done = true;
+        clearTimeout(timer);
+        resolve(v);
+      }
+    };
+    const timer = setTimeout(() => finish(null), ms);
+    p.then((v) => finish(v)).catch(() => finish(null));
+  });
+}
+
 /** Decode a chosen file into the metadata the checks read. Files the
  * browser can't decode (HEIC on some browsers) stay in the set with
  * readable: false — they still count toward the listing rules. */
@@ -111,23 +131,51 @@ export async function readPhoto(file: File): Promise<PhotoMeta> {
     readable: false,
     url,
   };
+  // A decode can stall and never settle in a fresh or headless browser
+  // context. Race every step against a budget and fall through to the next
+  // step on a stall, so ingestion always lands metadata (or an honest
+  // readable:false) within seconds and the tool's buttons are never left
+  // greyed out waiting on a promise.
   try {
-    const bmp = await createImageBitmap(file);
-    meta.width = bmp.width;
-    meta.height = bmp.height;
-    meta.readable = true;
-    bmp.close();
+    const bmp = await settleWithin(
+      createImageBitmap(file, { imageOrientation: "from-image" }),
+      DECODE_BUDGET_MS,
+    );
+    if (bmp) {
+      meta.width = bmp.width;
+      meta.height = bmp.height;
+      meta.readable = true;
+      bmp.close();
+      return meta;
+    }
   } catch {
-    try {
-      const img = document.createElement("img");
-      img.src = url;
-      await img.decode();
+    // fall through to the <img> decode
+  }
+  try {
+    const img = document.createElement("img");
+    img.src = url;
+    await settleWithin(img.decode(), DECODE_BUDGET_MS + 3000);
+    if (img.naturalWidth > 0) {
       meta.width = img.naturalWidth;
       meta.height = img.naturalHeight;
       meta.readable = true;
-    } catch {
-      // stays unreadable; the report explains it
+      return meta;
     }
+  } catch {
+    // fall through to the last, patient try below
+  }
+  // One last, patient try: a stalled decode often lands late. Past this the
+  // photo stays in the set unreadable and the report explains it.
+  try {
+    const bmp = await settleWithin(createImageBitmap(file), DECODE_LATE_BUDGET_MS);
+    if (bmp) {
+      meta.width = bmp.width;
+      meta.height = bmp.height;
+      meta.readable = true;
+      bmp.close();
+    }
+  } catch {
+    // stays unreadable; the report explains it
   }
   return meta;
 }

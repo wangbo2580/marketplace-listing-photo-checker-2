@@ -899,7 +899,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <img src="/images/samples/sample-watermark.jpg" alt="Watermarked listing photo sample" />
             {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
           </button>
-          <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
+          <span className="credit" data-shipsite-example-credit>{t.exampleCreditVisual}</span>
         </div>
         {visual.status === "busy" ? (
           <span className="visualrow" aria-live="polite">
@@ -1042,7 +1042,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <img src="/images/samples/sample-clean.jpg" alt="Clean listing photo sample" />
             {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
           </button>
-          <span className="credit" data-shipsite-example-credit>{t.exampleCredit}</span>
+          <span className="credit" data-shipsite-example-credit>{t.exampleCreditResize}</span>
         </div>
       </div>
 

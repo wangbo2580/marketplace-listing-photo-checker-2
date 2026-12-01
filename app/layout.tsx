@@ -5,6 +5,8 @@
 // the site's recipe sheet.
 import "./globals.css";
 
+import PageView from "@/components/site/PageView";
+
 export const metadata = {
   title: "Marketplace Listing Photo Checker",
   description:
@@ -12,5 +14,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <PageView />
+      {children}
+    </>
+  );
 }

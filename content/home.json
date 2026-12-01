@@ -31,7 +31,7 @@
         },
         {
           "title": "Read your results",
-          "body": "Every rule shows pass or fail with the requirement and its source date. A photo that fails only on size or ratio gets a resized copy that meets the platform's pixel limits, ready to download."
+          "body": "Every rule shows pass or fail with the requirement and its source date; a rule the tool cannot measure comes back as review instead of a guess. A photo that fails only on size or ratio gets a resized copy that meets the platform's pixel limits, ready to download."
         }
       ]
     },
@@ -172,7 +172,7 @@
     },
     {
       "question": "What are Mercari's photo requirements?",
-      "answer": "Mercari photo requirements: up to 12 photos per listing, JPEG or PNG, and no watermarks or logos that are not yours. The Mercari preset applies every one of these to your uploads and reports each rule as pass, fail or review, naming the exact requirement a failing photo breaks."
+      "answer": "Mercari photo requirements: up to 12 photos per listing, JPEG or PNG, and no watermarks or logos that are not yours. The Mercari preset applies every one of these to your uploads. Count and format are reported as pass or fail, and a rule the tool cannot measure comes back as review rather than a guess — every failing photo names the exact requirement it breaks."
     },
     {
       "question": "Does a pass guarantee my listing gets approved?",

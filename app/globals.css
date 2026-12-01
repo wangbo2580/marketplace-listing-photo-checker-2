@@ -651,3 +651,16 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
   font-size: 13px;
   color: var(--muted, #5b6b7a);
 }
+
+/* ---------- plans: coming-soon paid tiers + yearly summary ---------- */
+.plans .yearsummary {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(14, 107, 91, 0.25);
+  border-radius: 10px;
+  background: rgba(14, 107, 91, 0.05);
+  font-size: 15px;
+}
+.plans .yearsummary p { margin: 6px 0; }
+.plans .ctacopy { font-weight: 600; margin: 12px 0 4px; }
+.plans .rennote { color: var(--lightmuted, #5c6b66); font-size: 14px; }
