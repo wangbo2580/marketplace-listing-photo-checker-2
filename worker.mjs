@@ -1118,6 +1118,38 @@ function extractFindings(text) {
   return null;
 }
 
+// The transcription the prompt asked for: the direct JSON object's
+// "text_seen" (a truncated or fenced answer still parses at this level; only
+// the per-rule salvage scan is too deep for it).
+function extractTextSeen(text) {
+  if (typeof text !== "string" || !text.trim()) return null;
+  let body = text.trim();
+  const fenced = body.match(/```(?:[a-zA-Z0-9_-]+)?\s*([\s\S]*?)```/);
+  if (fenced) body = fenced[1].trim();
+  const direct = parseJsonObject(body);
+  return direct && typeof direct.text_seen === "string" ? direct.text_seen : null;
+}
+
+// The deterministic guard behind the model: a vision model can transcribe a
+// stamped watermark and still call the Watermark rule "pass". When the
+// transcription shows watermark-style marks — an @handle, a ©, a web address,
+// a watermark/logo word, or the same phrase burned in more than once (the
+// diagonal repeated stamps demo photos carry) — the Watermark rule can never
+// read "pass": an obviously rejected photo must never be told it passed.
+function watermarkish(textSeen) {
+  if (typeof textSeen !== "string" || !textSeen.trim()) return false;
+  const s = textSeen.toLowerCase();
+  if (/(^|[^\w])@[a-z0-9._-]{2,}/.test(s)) return true;
+  if (s.includes("©")) return true;
+  if (/www\.|https?:\/\/|\b[a-z0-9-]+\.(com|net|org|io|shop|store|co)\b/.test(s)) return true;
+  if (/(watermark|watermarked|\blogo\b|stamp|username|handle)/.test(s)) return true;
+  const parts = s.split(/[,;\n•·|]+/).map((p) => p.trim()).filter((p) => p.length >= 4);
+  const counts = new Map();
+  for (const p of parts) counts.set(p, (counts.get(p) ?? 0) + 1);
+  for (const n of counts.values()) if (n >= 2) return true;
+  return false;
+}
+
 export { extractFindings, toFindings };
 
 function toFindings(rawFindings) {
@@ -1164,11 +1196,14 @@ async function visualCheck(request, env) {
   const bytes = await photo.arrayBuffer();
   if (bytes.byteLength === 0) return json({ error: "bad_file", message: "That file is empty." }, 400);
   const ruleText = VISUAL_RULES.map((r) => `- "${r.rule}": ${r.requirement}`).join("\n");
-  const prompt = `You are checking one marketplace listing photo against ${market} photo rules. For each rule give the verdict "pass", "fail" or "review" — use "review" only when the photo is too unclear to judge — plus a note of at most 8 words about what you see; never repeat the rule's wording.
+  const prompt = `You are checking one marketplace listing photo against ${market} photo rules.
+Step 1 — transcribe: read every piece of text, lettering, logo or @handle visible anywhere on the photo — including diagonal, tilted, repeated and semi-transparent stamps burned into the image — and list each one in "text_seen", comma separated; write "none" only when there is no text or logo of any kind.
+Step 2 — judge each rule. A store name, @handle, username, web address, signature or stamp burned into the photo IS a watermark: when "text_seen" shows one, the Watermark verdict must be "fail", never "pass". Burned-in promotional text, prices, badges or emojis make Text overlay "fail".
+For each rule give the verdict "pass", "fail" or "review" — use "review" only when the photo is too unclear to judge — plus a note of at most 8 words about what you see; never repeat the rule's wording.
 Rules:
 ${ruleText}
 Respond with ONLY minified JSON, no prose before or after, exactly in this shape:
-{"findings":[{"rule":"<rule name>","verdict":"pass|fail|review","note":"<what you see, under 10 words>"}]}`;
+{"text_seen":"<every word/mark you see, or none>","findings":[{"rule":"<rule name>","verdict":"pass|fail|review","note":"<what you see, under 10 words>"}]}`;
   let text = null;
   for (let attempt = 0; attempt < 2 && !text; attempt++) {
     try {
@@ -1196,6 +1231,17 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
     }
   }
   const findings = text ? toFindings(extractFindings(text)) : null;
+  // No silent all-PASS: when the model's own transcription shows watermark
+  // marks, a "pass" on the Watermark rule is overwritten with "fail" and a
+  // note quoting what is stamped on the photo.
+  const textSeen = text ? extractTextSeen(text) : null;
+  if (findings && watermarkish(textSeen)) {
+    const wm = findings.find((f) => f.rule === "Watermark");
+    if (wm && wm.verdict === "pass") {
+      wm.verdict = "fail";
+      wm.note = `Stamped on the photo: ${String(textSeen).trim().replace(/\s+/g, " ").slice(0, 120)}`;
+    }
+  }
   // A photo the model could not judge is a failed check, never a result: no
   // parseable findings, or every rule falling back to "review", means no
   // judgment was made. The check fails with 503 and consumes nothing — the

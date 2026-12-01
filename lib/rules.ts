@@ -241,6 +241,16 @@ export function resizeTargetFor(preset: PlatformPreset): number {
   return 800;
 }
 
+/** The largest file this marketplace accepts, from its max-file-size rule
+ * (eBay 12 MB, Etsy 1 MB). Null when the book publishes no cap, so the
+ * encoder then picks quality on image grounds alone. */
+export function resizeCapFor(preset: PlatformPreset): number | null {
+  const rule = preset.tech.find((r) => r.id === "max-file-size");
+  const params = rule?.params;
+  const n = params && "maxBytes" in params ? Number(params.maxBytes) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
 export type ListingReport = { rows: RuleRow[]; resizeTargetIds: string[] };
 
 /** Run the preset's technical rules over the whole photo set: one row per
@@ -361,7 +371,7 @@ async function renderResized(
 ): Promise<{ canvas: HTMLCanvasElement; w: number; h: number }> {
   if (meta.width == null || meta.height == null) throw new Error("unreadable");
   const l = Math.max(meta.width, meta.height);
-  const scale = l >= target ? 1 : target / l;
+  const scale = target / l;
   const w = Math.max(1, Math.round((meta.width as number) * scale));
   const h = Math.max(1, Math.round((meta.height as number) * scale));
   const img = document.createElement("img");
@@ -389,6 +399,7 @@ function encodeResizedSync(
   mime: "image/png" | "image/jpeg",
   base: string,
   target: number,
+  quality?: number,
 ): ResizeResult {
   // Encode synchronously. canvas.toBlob delivers through a callback that can
   // silently never fire in fresh/headless browser contexts, which used to
@@ -397,7 +408,7 @@ function encodeResizedSync(
   // (a sync data URL, MIME included), so the download anchors exist, are
   // recognisable as PNG/JPEG, and work the moment the result renders.
   const marker = `data:${mime};base64,`;
-  const dataUrl = canvas.toDataURL(mime, mime === "image/jpeg" ? 0.92 : undefined);
+  const dataUrl = canvas.toDataURL(mime, mime === "image/jpeg" ? (quality ?? 0.92) : undefined);
   if (!dataUrl.startsWith(marker)) throw new Error("no-data-url");
   const base64 = dataUrl.slice(marker.length);
   const pad = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
@@ -411,17 +422,71 @@ function encodeResizedSync(
   };
 }
 
+/** JPEG qualities tried in order until the file meets the marketplace's size
+ * cap; 0.3 is the floor before pixels are given up. */
+const JPEG_QUALITIES = [0.92, 0.85, 0.78, 0.7, 0.62, 0.55, 0.48, 0.42, 0.36, 0.3];
+
+function drawShrunk(src: HTMLCanvasElement, w: number, h: number): HTMLCanvasElement | null {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, 0, 0, w, h);
+  return canvas;
+}
+
+/** The JPEG copy at the best quality that fits the preset's size cap: quality
+ * steps down first (a re-encode of the same pixels), then — only when even the
+ * floor quality is still over the cap — the pixels step down in 15% moves.
+ * Reports what it actually made, so the result row never claims a resize or a
+ * size that did not happen. */
+function encodeJpegWithinCap(
+  canvas: HTMLCanvasElement,
+  w: number,
+  h: number,
+  base: string,
+  target: number,
+  capBytes: number | null,
+): ResizeResult {
+  let current = canvas;
+  let cw = w;
+  let ch = h;
+  let best: ResizeResult | null = null;
+  for (let round = 0; round < 8; round++) {
+    for (const quality of JPEG_QUALITIES) {
+      const out = encodeResizedSync(current, cw, ch, "image/jpeg", base, target, quality);
+      if (capBytes == null || out.bytes <= capBytes) return out;
+      if (!best || out.bytes < best.bytes) best = out;
+    }
+    const nextW = Math.round(cw * 0.85);
+    const nextH = Math.round(ch * 0.85);
+    if (nextW === cw || nextH === ch || Math.max(nextW, nextH) < 400) break;
+    const shrunk = drawShrunk(current, nextW, nextH);
+    if (!shrunk) break;
+    current = shrunk;
+    cw = nextW;
+    ch = nextH;
+  }
+  return best as ResizeResult;
+}
+
 /** The resize in one pass: the copy in the input's own format (PNG kept as
- * PNG, others JPEG) and the always-PNG copy, both encoded synchronously from
+ * PNG, others JPEG at a quality that meets the marketplace's size cap) and the
+ * always-PNG copy at the target dimensions, both encoded synchronously from
  * the same canvas so both download anchors exist the moment the result
  * renders. Throws when the pipeline genuinely cannot deliver either file. */
 export async function resizePhotoWithPng(
   meta: PhotoMeta,
   target: number,
+  capBytes?: number | null,
 ): Promise<{ result: ResizeResult; png: ResizeResult }> {
   const { canvas, w, h } = await renderResized(meta, target);
   const base = meta.name.replace(/\.[^.]+$/, "") || "photo";
   const png = encodeResizedSync(canvas, w, h, "image/png", base, target);
-  const result = meta.format === "PNG" ? png : encodeResizedSync(canvas, w, h, "image/jpeg", base, target);
+  const result =
+    meta.format === "PNG" ? png : encodeJpegWithinCap(canvas, w, h, base, target, capBytes ?? null);
   return { result, png };
 }

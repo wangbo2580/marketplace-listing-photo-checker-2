@@ -46,7 +46,7 @@
         },
         {
           "title": "Visual checks: 1 free a day",
-          "body": "A vision model reviews background, watermark and text overlays against the preset's rules. You get 1 visual check a day without signing in; sign in with Google for 30 a month."
+          "body": "A vision model reviews background, watermark and text overlays against the preset's rules. You get 1 visual check a day, free, no account needed."
         },
         {
           "title": "What it does not do",
@@ -136,8 +136,7 @@
             "recordKey": "facebook-preset",
             "observedAt": "2026-11-30"
           }
-        ],
-        "lastCheckedAt": "2026-11-30"
+        ]
       }
     },
     {

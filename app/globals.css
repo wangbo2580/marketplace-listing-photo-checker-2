@@ -341,20 +341,21 @@ a:hover { color: var(--secondary); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 0 14px 0 6px;
-  height: 40px;
-  border: 1px solid var(--edge);
-  border-radius: 999px;
-  background: var(--surface);
+  padding: 4px 10px 4px 4px;
+  border: none;
+  background: none;
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 .chip img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; background: var(--chip); }
-.chip:hover { border-color: var(--accent); background: #f2f7f5; }
+.chip:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .chip:disabled { opacity: 0.6; cursor: wait; }
 
 /* ---------- sections ---------- */
@@ -367,6 +368,7 @@ a:hover { color: var(--secondary); }
 .section.field .sec-lead { color: var(--lightmuted); }
 
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; }
+.steps li strong { display: block; margin-bottom: 4px; }
 .step .n { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--accent); }
 .step h3 { font-size: 18px; margin: 4px 0 8px; }
 .step p { margin: 0; color: var(--muted); font-size: 15.5px; }

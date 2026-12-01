@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Technical checks in your browser at no cost: dimensions, aspect ratio, format, file size, photo count. 1 visual check a day without an account; sign in with Google for 30 a month."
+          "body": "$0. Technical checks in your browser at no cost: dimensions, aspect ratio, format, file size, photo count. 1 visual check a day without an account."
         },
         {
           "title": "Pro – most popular",
@@ -117,8 +117,7 @@
             "recordKey": "cmp-where",
             "observedAt": "2026-11-30"
           }
-        ],
-        "lastCheckedAt": "2026-11-30"
+        ]
       }
     },
     {

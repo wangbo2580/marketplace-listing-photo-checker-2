@@ -28,14 +28,13 @@ async function downscaleForCheck(file: File): Promise<File> {
 }
 
 // The site's own data lines; analytics must never break the tool.
+// trackEvent is the one helper and the one table: it appends to the visit
+// record and posts { name, path, props } to /api/_site/events, whose
+// handler stores props under their own key — the old flat spread
+// ({ name, ...props }) had every prop dropped on the floor.
 function fireToolEvent(name: string, props: Record<string, unknown> = {}) {
   try {
-    void fetch("/api/_site/events", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name, ...props }),
-      keepalive: true,
-    });
+    trackEvent(name, props);
   } catch {
     /* ignore */
   }
@@ -55,6 +54,7 @@ import {
   presetFor,
   checkListing,
   resizeTargetFor,
+  resizeCapFor,
   resizePhotoWithPng,
   readPhoto,
   type ListingReport,
@@ -64,6 +64,8 @@ import {
   type RuleRow,
 } from "@/lib/rules";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { startAttempt, completeTask, failTask, endToolJob } from "@/lib/tool-jobs";
+import { trackEvent } from "@/lib/track";
 
 type PhotoEntry = { file: File; meta: PhotoMeta };
 type WorkPhoto = { file: File; meta: PhotoMeta | null };
@@ -207,6 +209,8 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   /** The real check, on entries already in hand (the primary and the sample chips share it). */
   const runCheck = useCallback(
     (entries: PhotoEntry[]) => {
+      const attemptId = startAttempt("technical-check", phase === "checked");
+      const startedAt = Date.now();
       clearTimers();
       setNote("");
       setPhase("working");
@@ -232,15 +236,31 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           setReport(rows);
           setPct(100);
           setPhase("checked");
+          completeTask("technical-check", attemptId);
+          endToolJob({
+            tool: "technical-check",
+            outcome: "success",
+            lane: "device",
+            fmt: "json",
+            ms: Date.now() - startedAt,
+            traits: {
+              count: entries.length,
+              megapixels:
+                Math.round(
+                  (entries.reduce((sum, e) => sum + (e.meta.width ?? 0) * (e.meta.height ?? 0), 0) / 1e6) * 10,
+                ) / 10,
+            },
+          });
         }, 140 + stages.length * 200),
       );
     },
-    [preset, t],
+    [preset, t, phase],
   );
 
   const check = useCallback(() => {
     if (phase === "working") return;
     if (!photos.length) {
+      failTask("technical-check", startAttempt("technical-check", false), "no_photo");
       setNote(t.noPhotosYet);
       photosInput.current?.focus();
       return;
@@ -293,11 +313,13 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       picked = await settleBy(pendingWork.current, PREPROCESS_BUDGET_MS, () => null);
     }
     if (!picked) {
+      failTask("visual-check", startAttempt("visual-check", visual.status === "error"), "no_photo");
       setVisual({ status: "error", message: t.errNoPhoto });
       visualInput.current?.focus();
       return;
     }
     if (visual.status === "busy") return;
+    const attemptId = startAttempt("visual-check", visual.status === "error");
     clearTimers();
     setVisual({ status: "busy", late: false });
     timers.current.push(window.setTimeout(() => setVisual({ status: "busy", late: true }), 1300));
@@ -309,6 +331,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     timers.current.push(window.setTimeout(() => controller.abort(), UPLOAD_BUDGET_MS));
     let response: Response | null = null;
     let timedOut = false;
+    let uploadBytes = 0;
     try {
       const body = new FormData();
       body.set("marketplace", marketplace);
@@ -317,6 +340,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       // (or on any failure) send the original file, which the server
       // answers in seconds.
       const upload = await settleBy(downscaleForCheck(source), PREPROCESS_BUDGET_MS, () => source);
+      uploadBytes = upload.size;
       body.set("photo", upload, upload.name || source.name);
       fireToolEvent("visual_check_started", { marketplace });
       response = await fetch("/api/check/visual", { method: "POST", body, signal: controller.signal });
@@ -329,6 +353,9 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     const finishLate = (ms: number) =>
       new Promise<void>((resolve) => timers.current.push(window.setTimeout(resolve, Math.max(0, ms))));
     if (!response) {
+      const reason = timedOut ? "timeout" : "network";
+      failTask("visual-check", attemptId, reason);
+      endToolJob({ tool: "visual-check", outcome: "fail", reason, lane: "cloud", ms: Date.now() - started });
       await finishLate(waited > 1300 ? 0 : 1300 - waited);
       setVisual({ status: "error", message: timedOut ? t.errTimeout : t.errNet });
       return;
@@ -349,7 +376,18 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           remaining: data.usage?.remaining_today ?? 0,
           tier: data.usage?.tier ?? "anonymous",
         });
+        completeTask("visual-check", attemptId);
+        endToolJob({
+          tool: "visual-check",
+          outcome: "success",
+          lane: "cloud",
+          fmt: "json",
+          ms: Date.now() - started,
+          kbps: uploadBytes ? Math.round((uploadBytes * 8) / Math.max(1, waited)) : undefined,
+        });
       } else {
+        failTask("visual-check", attemptId, "unjudged");
+        endToolJob({ tool: "visual-check", outcome: "fail", reason: "unjudged", lane: "cloud", ms: Date.now() - started });
         setVisual({ status: "error", message: t.errBadPhoto });
       }
       return;
@@ -372,6 +410,28 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     else if (response.status === 402) message = t.errQuota;
     else if (response.status === 401) message = t.errLimit;
     else if (response.status === 400) message = t.errBadPhoto;
+    const reason =
+      response.status === 429
+        ? "rate_limited"
+        : response.status === 402
+          ? "quota"
+          : response.status === 503
+            ? code === "visual_check_unjudged"
+              ? "unjudged"
+              : "not_connected"
+            : response.status === 400
+              ? "bad_photo"
+              : "provider_error";
+    failTask("visual-check", attemptId, reason);
+    endToolJob({
+      tool: "visual-check",
+      outcome: "fail",
+      reason,
+      lane: "cloud",
+      fmt: "json",
+      ms: Date.now() - started,
+      kbps: uploadBytes ? Math.round((uploadBytes * 8) / Math.max(1, waited)) : undefined,
+    });
     await finishLate(waited > 1300 ? 0 : 1300 - waited);
     setVisual({ status: "error", message });
   }, [work, visual.status, marketplace, t]);
@@ -381,30 +441,59 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   const runResizeFor = useCallback(
     async (picked: WorkPhoto | null) => {
       if (!picked || !picked.meta) {
+        failTask("resize-export", startAttempt("resize-export", resize.status === "error"), "no_photo");
         setResize({ status: "error", message: t.errPickFirst });
         resizeInput.current?.focus();
         return;
       }
       if (resize.status === "busy") return;
+      const attemptId = startAttempt("resize-export", resize.status === "error");
+      const startedAt = Date.now();
       setResize({ status: "busy" });
       try {
         const target = resizeTargetFor(preset);
+        // The preset's own file-size cap (Etsy 1 MB, eBay 12 MB): the JPEG
+        // copy steps its quality down until it fits, so the resize fixes the
+        // whole size failure the check flagged, not just the pixel count.
+        const cap = resizeCapFor(preset);
         // One synchronous pass: the input-format copy and the always-PNG copy
         // are both encoded from the same canvas, so both download anchors hold
         // their encoded file the moment the result renders — in every browser
         // context, fresh and headless included. A genuine failure lands in the
         // catch below as an explicit error, never as dead-text labels.
-        const { result, png } = await resizePhotoWithPng(picked.meta, target);
+        const { result, png } = await resizePhotoWithPng(picked.meta, target, cap);
         const w0 = picked.meta.width ?? 0;
         const h0 = picked.meta.height ?? 0;
         setWork(picked);
-        setResize({ status: "done", result, png, fromW: w0, fromH: h0, target });
+        // The note reports the copy that was actually made: its longest side
+        // (the preset's target unless the cap forced a smaller fit), never a
+        // resize that did not happen.
+        setResize({ status: "done", result, png, fromW: w0, fromH: h0, target: Math.max(result.width, result.height) });
+        completeTask("resize-export", attemptId);
+        const tookMs = Date.now() - startedAt;
+        endToolJob({
+          tool: "resize-export",
+          outcome: "success",
+          lane: "device",
+          fmt: resizedFormat(result) === "PNG" ? "png" : "jpeg",
+          ms: tookMs,
+          kbps: Math.round((result.bytes * 8) / Math.max(1, tookMs)),
+          traits: { megapixels: Math.round(((result.width * result.height) / 1e6) * 10) / 10 },
+        });
         // No automatic download: the visible offers in the result are the
         // download path. A programmatic click would deliver an unrequested
         // file and a download event that is not the visitor's own choice
         // (Chromium delivers it, WebKit refuses it) — the anchors are what
         // every engine and every driver can click and verify.
       } catch {
+        failTask("resize-export", attemptId, "resize_failed");
+        endToolJob({
+          tool: "resize-export",
+          outcome: "fail",
+          reason: "resize_failed",
+          lane: "device",
+          ms: Date.now() - startedAt,
+        });
         setResize({ status: "error", message: t.errResize });
       }
     },

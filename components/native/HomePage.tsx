@@ -130,12 +130,6 @@ function renderSection(
                     </tbody>
                   </table>
                 ) : null}
-                {s.table?.lastCheckedAt ? (
-                  <p className="tbl-checked">
-                    {"Rules last checked "}
-                    <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
-                  </p>
-                ) : null}
               </div>
               <Plate
                 src="/images/closet-rack.jpg"
