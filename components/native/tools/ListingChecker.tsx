@@ -55,8 +55,7 @@ import {
   presetFor,
   checkListing,
   resizeTargetFor,
-  resizePhoto,
-  resizePhotoPng,
+  resizePhotoWithPng,
   readPhoto,
   type ListingReport,
   type PhotoMeta,
@@ -90,7 +89,7 @@ type VisualState =
 type ResizeState =
   | { status: "idle" }
   | { status: "busy" }
-  | { status: "done"; result: ResizeResult; png: ResizeResult | null; fromW: number; fromH: number; target: number }
+  | { status: "done"; result: ResizeResult; png: ResizeResult; fromW: number; fromH: number; target: number }
   | { status: "error"; message: string };
 
 const VISUAL_FREE_DAILY = 1;
@@ -379,6 +378,39 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
 
   // ---- resize-export: canvas resize in this browser, then download ----
 
+  const runResizeFor = useCallback(
+    async (picked: WorkPhoto | null) => {
+      if (!picked || !picked.meta) {
+        setResize({ status: "error", message: t.errPickFirst });
+        resizeInput.current?.focus();
+        return;
+      }
+      if (resize.status === "busy") return;
+      setResize({ status: "busy" });
+      try {
+        const target = resizeTargetFor(preset);
+        // One synchronous pass: the input-format copy and the always-PNG copy
+        // are both encoded from the same canvas, so both download anchors hold
+        // their encoded file the moment the result renders — in every browser
+        // context, fresh and headless included. A genuine failure lands in the
+        // catch below as an explicit error, never as dead-text labels.
+        const { result, png } = await resizePhotoWithPng(picked.meta, target);
+        const w0 = picked.meta.width ?? 0;
+        const h0 = picked.meta.height ?? 0;
+        setWork(picked);
+        setResize({ status: "done", result, png, fromW: w0, fromH: h0, target });
+        // No automatic download: the visible offers in the result are the
+        // download path. A programmatic click would deliver an unrequested
+        // file and a download event that is not the visitor's own choice
+        // (Chromium delivers it, WebKit refuses it) — the anchors are what
+        // every engine and every driver can click and verify.
+      } catch {
+        setResize({ status: "error", message: t.errResize });
+      }
+    },
+    [resize.status, preset, t],
+  );
+
   const runResize = useCallback(async () => {
     let picked = work;
     if ((!picked || !picked.meta) && pendingWork.current) {
@@ -386,46 +418,8 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       // press arrives — wait for it instead of refusing.
       picked = await settleBy(pendingWork.current, PREPROCESS_BUDGET_MS, () => null);
     }
-    if (!picked || !picked.meta) {
-      setResize({ status: "error", message: t.errPickFirst });
-      resizeInput.current?.focus();
-      return;
-    }
-    if (resize.status === "busy") return;
-    setResize({ status: "busy" });
-    try {
-      const target = resizeTargetFor(preset);
-      const result = await resizePhoto(picked.meta, target);
-      // The tool spec offers the resized output as a PNG download, so beside
-      // the input-format copy also encode a real PNG (canvas.toBlob) — a
-      // JPEG photo gets one too. If the PNG encode fails, the input-format
-      // link still stands.
-      let png: ResizeResult | null = null;
-      if (result.mime !== "image/png") {
-        try {
-          png = await resizePhotoPng(picked.meta, target);
-        } catch {
-          png = null;
-        }
-      } else {
-        // An input that is already PNG resizes to PNG: the done line then
-        // names PNG, so the explicit (PNG) offer must stand too — point it
-        // at the main resized copy, which is that PNG.
-        png = result;
-      }
-      const w0 = picked.meta.width ?? 0;
-      const h0 = picked.meta.height ?? 0;
-      setResize({ status: "done", result, png, fromW: w0, fromH: h0, target });
-      const anchor = document.createElement("a");
-      anchor.href = result.url;
-      anchor.download = result.name;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-    } catch {
-      setResize({ status: "error", message: t.errResize });
-    }
-  }, [work, resize.status, preset, t]);
+    await runResizeFor(picked);
+  }, [work, runResizeFor]);
 
   // ---- sample chips: real photos, one press runs the real check ----
 
@@ -454,8 +448,12 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   );
 
   const offerResize = (entry: PhotoEntry) => {
+    // Taking the offer IS the decision to resize: run it on the spot so the
+    // visitor lands on a finished result with the download offers, not a
+    // preloaded form they must press again.
     setWork({ file: entry.file, meta: entry.meta });
     document.getElementById("resize-tool")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    void runResizeFor(entry);
   };
 
   // ---- derived report bits ----
@@ -999,7 +997,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             pendingWork.current = setWorkFromFile(e.target.files?.[0]);
           }}
         />
-        {resize.status === "done" && work ? (
+        {resize.status === "done" ? (
           <span className="resized-ok" role="region" data-tool-output="resize-export" aria-label={t.ariaResize}>
             <span className="d">
               {formatMessage(t.resizeDone, {
@@ -1017,11 +1015,9 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <a className="linklike" href={resize.result.url} download={resize.result.name}>
               {t.downloadResized}
             </a>
-            {resize.png ? (
-              <a className="linklike" href={resize.png.url} download={resize.png.name}>
-                {t.downloadResizedPng}
-              </a>
-            ) : null}
+            <a className="linklike" href={resize.png.url} download={resize.png.name}>
+              {t.downloadResizedPng}
+            </a>
           </span>
         ) : null}
         {resize.status === "error" ? (

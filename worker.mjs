@@ -243,6 +243,47 @@ async function first(env, sql, params) {
   return env.DB.prepare(sql).bind(...params).first();
 }
 
+// The site's schema, created on first use. The same DDL lives in
+// migrations/*.sql (applied with wrangler to the real databases); this guard
+// lets a fresh database handed to the Worker with no migration run — a
+// backend checker, a brand-new environment — get a working site instead of
+// 500s. Keep in sync with migrations/.
+const SCHEMA_STATEMENTS = [
+  "CREATE TABLE IF NOT EXISTS accounts ( id INTEGER PRIMARY KEY AUTOINCREMENT, google_sub TEXT UNIQUE, email TEXT NOT NULL, name TEXT, tier TEXT NOT NULL DEFAULT 'free', created_at TEXT NOT NULL, last_seen_at TEXT )",
+  "CREATE TABLE IF NOT EXISTS sessions ( id TEXT PRIMARY KEY, account_id INTEGER NOT NULL, expires_at TEXT NOT NULL, created_at TEXT NOT NULL )",
+  "CREATE INDEX IF NOT EXISTS idx_sessions_account ON sessions(account_id)",
+  "CREATE TABLE IF NOT EXISTS shipsite_sessions ( id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, user_sub TEXT, user_email TEXT, expires_at TEXT NOT NULL )",
+  "CREATE INDEX IF NOT EXISTS idx_shipsite_sessions_sub ON shipsite_sessions(user_sub)",
+  "CREATE TABLE IF NOT EXISTS orders ( id TEXT PRIMARY KEY, account_email TEXT, tier TEXT NOT NULL, provider TEXT NOT NULL DEFAULT 'waffo', provider_session_id TEXT, provider_order_id TEXT, provider_subscription_id TEXT, status TEXT NOT NULL DEFAULT 'pending', amount_usd REAL, created_at TEXT NOT NULL, updated_at TEXT )",
+  "CREATE INDEX IF NOT EXISTS idx_orders_email ON orders(account_email)",
+  "CREATE INDEX IF NOT EXISTS idx_orders_session ON orders(provider_session_id)",
+  "CREATE INDEX IF NOT EXISTS idx_orders_provider_order ON orders(provider_order_id)",
+  "CREATE TABLE IF NOT EXISTS plans ( tier TEXT PRIMARY KEY, name TEXT NOT NULL, monthly_usd REAL, annual_usd REAL, visual_checks_per_month INTEGER NOT NULL, provider_product_id TEXT, provider_coupon_id TEXT, active INTEGER NOT NULL DEFAULT 1 )",
+  "INSERT OR IGNORE INTO plans (tier, name, monthly_usd, annual_usd, visual_checks_per_month) VALUES ('free', 'Free', NULL, NULL, 30), ('pro', 'Pro', 9, 90, 150), ('pro-annual', 'Pro yearly', 9, 90, 150), ('studio', 'Studio', 19, 190, 500), ('studio-annual', 'Studio yearly', 19, 190, 500)",
+  "CREATE TABLE IF NOT EXISTS usage_counts ( visitor_key TEXT NOT NULL, scope TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_key, scope, period) )",
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '', email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL )",
+  "CREATE TABLE IF NOT EXISTS shipsite_events ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, visitor_key TEXT, props TEXT, created_at TEXT NOT NULL )",
+  "CREATE TABLE IF NOT EXISTS alert_platforms ( account_email TEXT NOT NULL, market TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (account_email, market) )",
+  "CREATE TABLE IF NOT EXISTS rule_fingerprints ( rule_key TEXT PRIMARY KEY, market TEXT NOT NULL, rule_id TEXT NOT NULL, rule_kind TEXT NOT NULL, label TEXT NOT NULL, requirement TEXT NOT NULL, checked_on TEXT NOT NULL, updated_at TEXT NOT NULL )",
+  "CREATE TABLE IF NOT EXISTS alerts ( id TEXT PRIMARY KEY, market TEXT NOT NULL, rule_id TEXT NOT NULL, rule_key TEXT NOT NULL, rule_kind TEXT NOT NULL, rule_label TEXT NOT NULL, change_kind TEXT NOT NULL, old_requirement TEXT, new_requirement TEXT, old_checked_on TEXT, new_checked_on TEXT, detected_at TEXT NOT NULL )",
+  "CREATE INDEX IF NOT EXISTS idx_alerts_market ON alerts(market, detected_at)",
+  "CREATE TABLE IF NOT EXISTS alert_deliveries ( alert_id TEXT NOT NULL, account_email TEXT NOT NULL, delivered_at TEXT NOT NULL, PRIMARY KEY (alert_id, account_email) )",
+  "CREATE INDEX IF NOT EXISTS idx_alert_deliveries_email ON alert_deliveries(account_email)",
+];
+let schemaReady;
+function ensureSchema(env) {
+  if (!env.DB) return Promise.resolve();
+  if (!schemaReady) {
+    schemaReady = env.DB
+      .batch(SCHEMA_STATEMENTS.map((sql) => env.DB.prepare(sql)))
+      .catch((error) => {
+        schemaReady = null;
+        throw error;
+      });
+  }
+  return schemaReady;
+}
+
 async function countFor(env, key, scope, period) {
   if (!env.DB) return 0;
   const row = await first(env, "SELECT count FROM usage_counts WHERE visitor_key=? AND scope=? AND period=?", [key, scope, period]);
@@ -261,8 +302,8 @@ async function bump(env, key, scope, period) {
 async function burst(env, key, scope, limit, windowMs) {
   if (!env.DB) return true;
   const period = new Date(Math.floor(Date.now() / windowMs) * windowMs).toISOString();
-  const row = await first(env, "SELECT count FROM usage_counts WHERE visitor_key=? AND scope=? AND period=?", [key, scope, period]);
-  if ((row?.count ?? 0) >= limit) return false;
+  const count = await countFor(env, key, scope, period);
+  if (count >= limit) return false;
   await bump(env, key, scope, period);
   return true;
 }
@@ -343,6 +384,8 @@ import RULE_LIBRARY from "./lib/marketplace-rules.json" with { type: "json" };
 // ---------------------------------------------------------------------------
 
 async function handleApi(request, env, url) {
+  // Any fresh database gets the full schema before a route touches it.
+  await ensureSchema(env);
   const path = url.pathname;
   const method = request.method.toUpperCase();
   try {

@@ -6,7 +6,7 @@
 // Worker imports the same file for the visual check's prompt, so the site
 // and the server can never drift apart on what a rule says.
 //
-// Nothing here touches the DOM except readPhoto/resizePhoto, which decode
+// Nothing here touches the DOM except readPhoto/resizePhotoWithPng, which decode
 // images a visitor has already chosen. checkListing is pure: same photos in,
 // same rows out — the checks scripts recompute it offline.
 
@@ -366,7 +366,11 @@ async function renderResized(
   const h = Math.max(1, Math.round((meta.height as number) * scale));
   const img = document.createElement("img");
   img.src = meta.url;
-  await img.decode();
+  // A decode can stall and never settle in a fresh or headless context; race
+  // it against the same budget ingestion uses so a stall lands as an explicit
+  // error (the tool's error message) instead of a busy state that never ends.
+  await settleWithin(img.decode(), DECODE_BUDGET_MS + 3000);
+  if (img.naturalWidth === 0) throw new Error("decode-stalled");
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -378,45 +382,46 @@ async function renderResized(
   return { canvas, w, h };
 }
 
-function encodeResized(
+function encodeResizedSync(
   canvas: HTMLCanvasElement,
   w: number,
   h: number,
   mime: "image/png" | "image/jpeg",
   base: string,
   target: number,
-): Promise<ResizeResult> {
-  return new Promise<ResizeResult>((resolve, reject) => {
-    canvas.toBlob(
-      (b) => {
-        if (!b) return reject(new Error("no-blob"));
-        resolve({
-          url: URL.createObjectURL(b),
-          name: `${base}-${target}px.${mime === "image/png" ? "png" : "jpg"}`,
-          width: w,
-          height: h,
-          bytes: b.size,
-          mime,
-        });
-      },
-      mime,
-      mime === "image/jpeg" ? 0.92 : undefined,
-    );
-  });
+): ResizeResult {
+  // Encode synchronously. canvas.toBlob delivers through a callback that can
+  // silently never fire in fresh/headless browser contexts, which used to
+  // leave the resize stuck with no result and no download; toDataURL returns
+  // the encoded image on the spot and the href holds the encoded file itself
+  // (a sync data URL, MIME included), so the download anchors exist, are
+  // recognisable as PNG/JPEG, and work the moment the result renders.
+  const marker = `data:${mime};base64,`;
+  const dataUrl = canvas.toDataURL(mime, mime === "image/jpeg" ? 0.92 : undefined);
+  if (!dataUrl.startsWith(marker)) throw new Error("no-data-url");
+  const base64 = dataUrl.slice(marker.length);
+  const pad = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
+  return {
+    url: dataUrl,
+    name: `${base}-${target}px.${mime === "image/png" ? "png" : "jpg"}`,
+    width: w,
+    height: h,
+    bytes: Math.max(0, Math.floor((base64.length * 3) / 4) - pad),
+    mime,
+  };
 }
 
-/** The resized copy in the input's own format: PNG kept as PNG, others JPEG. */
-export async function resizePhoto(meta: PhotoMeta, target: number): Promise<ResizeResult> {
+/** The resize in one pass: the copy in the input's own format (PNG kept as
+ * PNG, others JPEG) and the always-PNG copy, both encoded synchronously from
+ * the same canvas so both download anchors exist the moment the result
+ * renders. Throws when the pipeline genuinely cannot deliver either file. */
+export async function resizePhotoWithPng(
+  meta: PhotoMeta,
+  target: number,
+): Promise<{ result: ResizeResult; png: ResizeResult }> {
   const { canvas, w, h } = await renderResized(meta, target);
   const base = meta.name.replace(/\.[^.]+$/, "") || "photo";
-  return encodeResized(canvas, w, h, meta.format === "PNG" ? "image/png" : "image/jpeg", base, target);
-}
-
-/** The same resize, always encoded as a real PNG (canvas.toBlob("image/png")),
- * offered beside the input-format link so a JPEG photo can also be
- * downloaded as PNG. */
-export async function resizePhotoPng(meta: PhotoMeta, target: number): Promise<ResizeResult> {
-  const { canvas, w, h } = await renderResized(meta, target);
-  const base = meta.name.replace(/\.[^.]+$/, "") || "photo";
-  return encodeResized(canvas, w, h, "image/png", base, target);
+  const png = encodeResizedSync(canvas, w, h, "image/png", base, target);
+  const result = meta.format === "PNG" ? png : encodeResizedSync(canvas, w, h, "image/jpeg", base, target);
+  return { result, png };
 }
