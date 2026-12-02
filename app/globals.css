@@ -119,8 +119,12 @@ a:hover { color: var(--secondary); }
   .mark span { display: none; }
   .nav { gap: 8px; }
   .navlinks a { padding: 10px 12px; font-size: 14.5px; }
-  .navcta .cta-long { display: none; }
-  .navcta .cta-short { display: inline; }
+  /* Scoped one level deeper than the base .navcta .cta-short rule, which sits
+     later in this file and would otherwise win the cascade (same specificity)
+     and keep the long label on phones — the row then ends exactly at the 375px
+     edge and overflows on rounding. */
+  .navrow .navcta .cta-long { display: none; }
+  .navrow .navcta .cta-short { display: inline; }
   .navcta { padding-inline: 14px; }
 }
 
@@ -667,3 +671,18 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .plans .yearsummary p { margin: 6px 0; }
 .plans .ctacopy { font-weight: 600; margin: 12px 0 4px; }
 .plans .rennote { color: #52655f; font-size: 14px; }
+
+/* Sample chips sat beside the input and the primary as bordered pills — three
+   button-shaped actions on the first screen. The first screen keeps one main
+   path, so the samples stay as quiet underlined links (thumbnails shrink to a
+   small round preview). Appended last so it wins the cascade. */
+.chip {
+  border: none;
+  background: none;
+  box-shadow: none;
+  padding: 2px 0;
+}
+.chip img {
+  width: 20px;
+  height: 20px;
+}

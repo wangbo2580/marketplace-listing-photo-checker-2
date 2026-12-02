@@ -50,7 +50,7 @@
         },
         {
           "title": "What it does not do",
-          "body": "It checks, it does not edit. For retouching, background replacement or AI models, sellers use photo tools like [Photoroom](https://www.photoroom.com/pricing) (their plans, as of 30 Nov 2026). This tool tells you what your platform will reject before you pay for anything."
+          "body": "It checks rather than edits photos: the only file it produces is a resized copy when a photo fails on size or ratio. For retouching, background replacement or AI models, sellers use photo tools like [Photoroom](https://www.photoroom.com/pricing) (their plans, as of 30 Nov 2026). This tool tells you what your platform will reject before you pay for anything."
         }
       ]
     },
@@ -70,7 +70,7 @@
             "cells": [
               "eBay",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "ebay-preset",
@@ -80,7 +80,7 @@
             "cells": [
               "Etsy",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "etsy-preset",
@@ -90,7 +90,7 @@
             "cells": [
               "Mercari",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "mercari-preset",
@@ -100,7 +100,7 @@
             "cells": [
               "Poshmark",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "poshmark-preset",
@@ -110,7 +110,7 @@
             "cells": [
               "Vinted",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "vinted-preset",
@@ -120,7 +120,7 @@
             "cells": [
               "Depop",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "depop-preset",
@@ -130,7 +130,7 @@
             "cells": [
               "Facebook Marketplace",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "facebook-preset",
@@ -150,7 +150,7 @@
         },
         {
           "title": "Compare presets before you list",
-          "body": "Run the same photo set under two presets and see which rules differ between the platforms you sell on, before you decide where the listing goes."
+          "body": "Run the same photo set under the preset for one marketplace, then switch the preset and run it again to see how the rules differ — before you decide where the listing goes."
         },
         {
           "title": "An unofficial checker",

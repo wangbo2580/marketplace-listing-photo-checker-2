@@ -6,6 +6,7 @@
 import "./globals.css";
 
 import PageView from "@/components/site/PageView";
+import AnalyticsTags from "@/components/site/AnalyticsTags";
 
 export const metadata = {
   title: "Marketplace Listing Photo Checker",
@@ -16,6 +17,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <AnalyticsTags />
       <PageView />
       {children}
     </>

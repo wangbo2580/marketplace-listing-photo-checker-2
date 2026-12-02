@@ -70,15 +70,6 @@ export default function PricingPlans({
           Yearly
         </button>
       </div>
-      <div className="yearsummary" hidden={billing === "yearly"}>
-        {plans
-          .filter((p) => p.billing === "yearly")
-          .map((p) => (
-            <p key={p.key}>
-              <strong>{p.name} yearly:</strong> {p.body}
-            </p>
-          ))}
-      </div>
       <div className="tiers">
         {plans.map((p) => (
           <article

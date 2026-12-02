@@ -206,6 +206,19 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     setPhase("ready");
   }, []);
 
+  // A file chosen while the page was still hydrating (a slow network, or a
+  // test harness setting the input before React attached its listeners)
+  // never fires change — pick up whatever the inputs already hold, once, on
+  // mount, instead of leaving the main button greyed with nothing working.
+  useEffect(() => {
+    const batch = photosInput.current?.files;
+    if (batch && batch.length > 0) void addFiles(Array.from(batch));
+    const single = visualInput.current?.files?.[0];
+    if (single) pendingWork.current = setWorkFromFile(single);
+    // Later files all go through onChange; this heals only the lost first one.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   /** The real check, on entries already in hand (the primary and the sample chips share it). */
   const runCheck = useCallback(
     (entries: PhotoEntry[]) => {
@@ -275,6 +288,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       setPhase("ready");
     }
     setResize({ status: "idle" });
+    if (visual.status !== "busy") setVisual({ status: "idle" });
   };
 
   const clearPhotos = () => {

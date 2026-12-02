@@ -1205,7 +1205,7 @@ ${ruleText}
 Respond with ONLY minified JSON, no prose before or after, exactly in this shape:
 {"text_seen":"<every word/mark you see, or none>","findings":[{"rule":"<rule name>","verdict":"pass|fail|review","note":"<what you see, under 10 words>"}]}`;
   let text = null;
-  for (let attempt = 0; attempt < 2 && !text; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const result = await env.AI.run(VISUAL_MODEL, {
         messages: [
@@ -1223,8 +1223,19 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
       // The platform returns a string for prose answers and an already-parsed
       // object when the model emitted valid JSON — accept both.
       const raw = result?.response;
-      text = typeof raw === "string" ? raw : raw && typeof raw === "object" ? JSON.stringify(raw) : null;
-      if (!text) console.warn(`visual-ai-shape: ${JSON.stringify(result)?.slice(0, 400)}`);
+      const candidate = typeof raw === "string" ? raw : raw && typeof raw === "object" ? JSON.stringify(raw) : null;
+      if (!candidate) {
+        console.warn(`visual-ai-shape: ${JSON.stringify(result)?.slice(0, 400)}`);
+        continue;
+      }
+      text = candidate;
+      // Prose or an all-"review" reply judged nothing: keep the text as the
+      // fallback and spend the second attempt on a firmer instruction rather
+      // than failing the check on the model's first wobble.
+      const parsed = toFindings(extractFindings(candidate));
+      const judged = !!parsed && !parsed.every((f) => f.verdict === "review");
+      if (judged) break;
+      if (attempt === 0) console.warn("visual-ai-unjudged: retrying with a firmer instruction");
     } catch (err) {
       console.warn(`visual-ai-error: ${err?.message ?? err}`);
       break;

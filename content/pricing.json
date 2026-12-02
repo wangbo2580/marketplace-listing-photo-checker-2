@@ -1,6 +1,6 @@
 {
   "title": "Listing photo checker pricing – Marketplace",
-  "description": "Free technical checks in your browser. Pro at $9 a month adds 150 visual checks; Studio at $19 a month adds 500, for sellers who list at volume. Cancel anytime.",
+  "description": "Free technical checks in your browser, no account needed. Paid plans coming soon, not on sale yet: Pro $9 a month (150 visual checks), Studio $19 (500).",
   "h1": "Listing photo checker pricing",
   "heroText": "Plans are for sellers who check whole listings, not single photos. Technical checks stay free for everyone; paid plans add visual checks in bigger monthly batches.",
   "ctas": [
@@ -139,7 +139,7 @@
   "faq": [
     {
       "question": "Is there a free trial?",
-      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. Paid plans start at checkout, and monthly Pro carries a first-month price for new customers, shown on its card and applied once."
+      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. Paid plans are coming soon and not on sale yet; when they open, monthly Pro carries a first-month price for new customers, shown on its card and applied once."
     },
     {
       "question": "Can I switch between monthly and yearly?",
@@ -164,7 +164,7 @@
       {
         "@type": "WebPage",
         "name": "Listing photo checker pricing",
-        "description": "Plans for Marketplace Listing Photo Checker: free technical checks, Pro at $9 a month with 150 visual checks, Studio at $19 a month with 500."
+        "description": "Plans for Marketplace Listing Photo Checker: free technical checks now, no account needed; Pro at $9 a month with 150 visual checks and Studio at $19 a month with 500 are coming soon, not on sale yet."
       },
       {
         "@type": "FAQPage",
