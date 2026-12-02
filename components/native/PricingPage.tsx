@@ -214,9 +214,9 @@ export default function PricingPage({
   );
   return (
     <>
+      <main id="main">
       <div className="field-hero field-inner">
-        <SiteHeader config={config} currentPath={route.path} t={t} />
-        <main id="main">
+        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#plans" />
           <div className="wrap pagehead">
             <h1 className="display-sm">{content.h1}</h1>
             {content.heroText ? (
@@ -241,7 +241,6 @@ export default function PricingPage({
           ) : (
             <div className="wrap">{plansBlocks}</div>
           )}
-        </main>
       </div>
       <div className="below">
         {content.sections.map((s) => renderBelow(s, content.faq))}
@@ -256,6 +255,7 @@ export default function PricingPage({
           </div>
         </section>
       </div>
+      </main>
       <SiteFooter config={config} t={t} />
     </>
   );

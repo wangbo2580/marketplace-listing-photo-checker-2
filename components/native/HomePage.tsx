@@ -229,9 +229,9 @@ export default function HomePage({
   const proCta = (content.ctas ?? []).find((c) => !c.primary);
   return (
     <>
+      <main id="main">
       <div className="field-hero">
-        <SiteHeader config={config} currentPath={route.path} t={t} />
-        <main id="main">
+        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" />
           <div className="wrap">
             <section className="first" role="region" aria-label={t.ariaChecker}>
               <div className="introcol">
@@ -250,11 +250,11 @@ export default function HomePage({
               </div>
             </section>
           </div>
-        </main>
       </div>
       <div className="below">
         {content.sections.map((s) => renderSection(s, content, t))}
       </div>
+      </main>
       <SiteFooter config={config} t={t} />
     </>
   );

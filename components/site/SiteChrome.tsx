@@ -24,17 +24,20 @@ export function SiteHeader({
   config,
   t,
   currentPath,
+  skipTo = "#main",
 }: {
   config: SiteConfig;
   t: UiStrings;
   currentPath?: string;
+  /** Where this page's skip link should land; defaults to the main landmark. */
+  skipTo?: string;
 }) {
   const pathname = usePathname();
   const current = normPath(currentPath ?? pathname ?? "/");
   const brand = config.brandName ?? config.title;
   return (
     <header className="nav">
-      <a className="skip-link" href="#main">
+      <a className="skip-link" href={skipTo}>
         {t.skipToContent}
       </a>
       <div className="wrap navrow">
