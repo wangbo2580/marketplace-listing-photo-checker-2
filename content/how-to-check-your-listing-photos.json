@@ -19,7 +19,7 @@
       "items": [
         {
           "title": "1. Choose your marketplace",
-          "body": "Pick from eBay, Etsy, Facebook Marketplace, Mercari or Poshmark. Your choice loads that platform's photo preset, so the rules you are checked against are the ones your listing will actually face — not generic best practice."
+          "body": "Pick from eBay, Etsy, Mercari, Poshmark, Vinted, Depop or Facebook Marketplace. Your choice loads that platform's photo preset, so the rules you are checked against are the ones your listing will actually face — not generic best practice."
         },
         {
           "title": "2. Upload your photo",
@@ -42,7 +42,7 @@
         },
         {
           "title": "The fix",
-          "body": "The fix happened on the seller's phone, not here: the checker only checks, it never edits. The seller moved closer to the shoes so the photo carried more detail, and cropped the shot to a square before saving."
+          "body": "The fix happened on the seller's phone, not here: apart from the resized copy a size failure can offer, the checker judges photos and never retouches them. The seller moved closer to the shoes so the photo carried more detail, and cropped the shot to a square before saving."
         },
         {
           "title": "The passing result",
@@ -112,12 +112,12 @@
       "answer": "For the technical checks, the dimensions, aspect ratio, format, file size and photo count are read client-side in your browser, with no server call. The visual check sends the photo to the site's server, which runs the vision check and removes the upload afterwards."
     },
     {
-      "question": "Is this tool affiliated with eBay, Etsy, Facebook Marketplace, Mercari or Poshmark?",
+      "question": "Is this tool affiliated with eBay, Etsy, Mercari, Poshmark, Vinted, Depop or Facebook Marketplace?",
       "answer": "No. This is a non-official, independent tool with no affiliation, partnership or endorsement from any marketplace. Every rule in a result cites the platform's own published requirement with the date we verified it, so you can always trace the verdict to its source."
     },
     {
       "question": "Can the tool fix or edit my photo too?",
-      "answer": "No. The tool only checks — it does not resize, crop, clean backgrounds or remove watermarks. A failing line tells you exactly what to change, and you make the change in your camera app or editing app of choice, then re-check."
+      "answer": "The tool checks, and it makes exactly one fix: a photo that fails only on size or ratio gets a resized copy that meets the platform's pixel limits, ready to download. It never crops to a new framing, cleans backgrounds or removes watermarks — a failing line tells you exactly what to change, and you make the change in your camera app or editing app of choice, then re-check."
     },
     {
       "question": "What if a platform changes its rules?",

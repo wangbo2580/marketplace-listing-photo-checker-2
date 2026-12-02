@@ -1197,7 +1197,7 @@ async function visualCheck(request, env) {
   if (bytes.byteLength === 0) return json({ error: "bad_file", message: "That file is empty." }, 400);
   const ruleText = VISUAL_RULES.map((r) => `- "${r.rule}": ${r.requirement}`).join("\n");
   const prompt = `You are checking one marketplace listing photo against ${market} photo rules.
-Step 1 — transcribe: read every piece of text, lettering, logo or @handle visible anywhere on the photo — including diagonal, tilted, repeated and semi-transparent stamps burned into the image — and list each one in "text_seen", comma separated; write "none" only when there is no text or logo of any kind.
+Step 1 — transcribe: read every piece of text, lettering, logo or @handle visible anywhere on the photo — including diagonal, tilted, repeated and semi-transparent stamps burned into the image — and list each distinct mark once in "text_seen", comma separated, up to 10 marks in total; write "none" only when there is no text or logo of any kind.
 Step 2 — judge each rule. A store name, @handle, username, web address, signature or stamp burned into the photo IS a watermark: when "text_seen" shows one, the Watermark verdict must be "fail", never "pass". Burned-in promotional text, prices, badges or emojis make Text overlay "fail".
 For each rule give the verdict "pass", "fail" or "review" — use "review" only when the photo is too unclear to judge — plus a note of at most 8 words about what you see; never repeat the rule's wording.
 Rules:
@@ -1205,6 +1205,13 @@ ${ruleText}
 Respond with ONLY minified JSON, no prose before or after, exactly in this shape:
 {"text_seen":"<every word/mark you see, or none>","findings":[{"rule":"<rule name>","verdict":"pass|fail|review","note":"<what you see, under 10 words>"}]}`;
   let text = null;
+  // The vision model sometimes answers with a degenerate loop — one phrase
+  // ("NMD R1, NMD R1, …") repeated until the token cap — that parses as no
+  // JSON at all. A junk answer is a retryable failure, not a result: only a
+  // response the parser can actually read becomes text, so the second
+  // attempt really runs instead of the tool showing its error state on a
+  // photo the model can judge. max_tokens stays near the JSON's size so a
+  // loop burns seconds, not forty.
   for (let attempt = 0; attempt < 2 && !text; attempt++) {
     try {
       const result = await env.AI.run(VISUAL_MODEL, {
@@ -1212,22 +1219,28 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
           {
             role: "user",
             content: [
-              { type: "text", text: attempt === 0 ? prompt : `${prompt}\nRemember: reply with ONLY the JSON object.` },
+              { type: "text", text: attempt === 0 ? prompt : `${prompt}\nRemember: reply with ONLY the JSON object, nothing else.` },
               // The model's API takes the object form { url }; the bare string form fails with 3043.
               { type: "image_url", image_url: { url: `data:${type};base64,${toBase64(bytes)}` } },
             ],
           },
         ],
-        max_tokens: 900,
+        max_tokens: 420,
+        temperature: 0.1,
       });
       // The platform returns a string for prose answers and an already-parsed
       // object when the model emitted valid JSON — accept both.
       const raw = result?.response;
-      text = typeof raw === "string" ? raw : raw && typeof raw === "object" ? JSON.stringify(raw) : null;
-      if (!text) console.warn(`visual-ai-shape: ${JSON.stringify(result)?.slice(0, 400)}`);
+      const candidate = typeof raw === "string" ? raw : raw && typeof raw === "object" ? JSON.stringify(raw) : null;
+      if (candidate) {
+        const parsed = extractFindings(candidate);
+        if (Array.isArray(parsed) && parsed.length > 0) text = candidate;
+        else console.warn(`visual-ai-unjudged: len=${candidate.length} head=${candidate.slice(0, 160)}`);
+      } else {
+        console.warn(`visual-ai-shape: ${JSON.stringify(result)?.slice(0, 400)}`);
+      }
     } catch (err) {
       console.warn(`visual-ai-error: ${err?.message ?? err}`);
-      break;
     }
   }
   const findings = text ? toFindings(extractFindings(text)) : null;

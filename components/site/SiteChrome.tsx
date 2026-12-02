@@ -10,6 +10,7 @@
 // header's action is a link to the checker itself.
 
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { renderCopy } from "../native/copy";
@@ -34,6 +35,7 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const current = normPath(currentPath ?? pathname ?? "/");
+  const [menuOpen, setMenuOpen] = useState(false);
   const brand = config.brandName ?? config.title;
   return (
     <header className="nav">
@@ -58,20 +60,29 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
-        <details className="navmenu">
-          <summary>Menu</summary>
-          <nav aria-label="Menu">
+        <button
+          type="button"
+          className="navmenu-btn"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          Menu
+        </button>
+        {menuOpen ? (
+          <nav className="navdrawer" id="mobile-nav" aria-label="Menu">
             {config.nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 aria-current={current === normPath(item.href) ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
               >
                 {item.label}
               </a>
             ))}
           </nav>
-        </details>
+        ) : null}
         <a className="btn-primary navcta" href="/#checker">
           <span className="cta-long">{t.checkNow}</span>
           <span className="cta-short">{t.checkNowShort}</span>

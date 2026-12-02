@@ -8,23 +8,23 @@
     {
       "id": "cancelling",
       "title": "Cancelling",
-      "body": "You can cancel a paid plan at any time. Cancelling stops the next charge; your plan and its allowance stay active until the end of the period you already paid for. After that, your account returns to the free allowance."
+      "body": "Paid plans are coming soon — nothing is charged on the site today. When they are live: you can cancel a paid plan at any time; cancelling stops the next charge, and your plan and its allowance stay active until the end of the period you already paid for. After that, your account returns to the free allowance."
     },
     {
       "id": "refunds",
       "title": "Refunds",
-      "body": "New customers can try the monthly Pro plan at a reduced first month, so you can see what the allowance does before a full-price period starts. If something went wrong with a charge, write to us through the contact page with your account email, the date and the amount charged, and we will work out a fair solution with you."
+      "body": "There is nothing to refund today: the site is free to use and paid plans are coming soon. At launch, monthly Pro will carry a reduced first month for new customers, so you can see what the allowance does before a full-price period starts. If something is ever wrong with a charge, write to us through the contact page with your account email, the date and the amount charged, and we will work out a fair solution with you."
     },
     {
       "id": "billing-questions",
       "title": "Billing questions",
-      "body": "A charge you do not recognise, a plan you could not cancel, a discount that did not apply: write through the contact page and include your account email, the date and the amount charged."
+      "body": "Nothing is charged while paid plans are coming soon. If a charge you do not recognise, a plan you could not cancel or a discount that did not apply ever shows up once billing is live, write through the contact page and include your account email, the date and the amount charged."
     }
   ],
   "faq": [
     {
       "question": "What happens to my allowance when I cancel?",
-      "answer": "Your plan keeps running until the end of the period you paid for, so you keep its allowance until then. After that you are back on the free allowance and nothing further is charged."
+      "answer": "Cancelling stops the next charge, and your plan keeps running until the end of the period you paid for, so you keep its allowance until then. After that you are back on the free allowance and nothing further is charged."
     }
   ],
   "schema": {
