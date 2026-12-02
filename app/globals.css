@@ -117,6 +117,8 @@ a:hover { color: var(--secondary); }
 /* The phone menu: a real button with a drawer, hidden on desktop where the row of links shows. */
 .navmenu-btn { display: none; }
 .navdrawer { display: none; }
+/* The hidden attribute must beat the phone media query's display:grid. */
+.navdrawer[hidden] { display: none; }
 .navmenu-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 620px) {
   .mark span { display: none; }
@@ -361,7 +363,8 @@ a:hover { color: var(--secondary); }
 }
 .chip img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; background: var(--chip); }
 .chip:hover { color: var(--accent); text-decoration-color: var(--accent); }
-.chip:disabled { opacity: 0.6; cursor: wait; }
+.chip:disabled,
+.chip[aria-disabled="true"] { opacity: 0.6; cursor: wait; }
 
 /* ---------- sections ---------- */
 

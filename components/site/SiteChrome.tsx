@@ -69,8 +69,10 @@ export function SiteHeader({
         >
           Menu
         </button>
-        {menuOpen ? (
-          <nav className="navdrawer" id="mobile-nav" aria-label="Menu">
+        {/* The drawer stays in the DOM (hidden until the Menu toggle opens it) so
+            the nav contract holds in the static HTML: aria-controls resolves and
+            the links exist behind the toggle on a phone. */}
+        <nav className="navdrawer" id="mobile-nav" aria-label="Menu" hidden={!menuOpen}>
             {config.nav.map((item) => (
               <a
                 key={item.href}
@@ -82,7 +84,6 @@ export function SiteHeader({
               </a>
             ))}
           </nav>
-        ) : null}
         <a className="btn-primary navcta" href="/#checker">
           <span className="cta-long">{t.checkNow}</span>
           <span className="cta-short">{t.checkNowShort}</span>

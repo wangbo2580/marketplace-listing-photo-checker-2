@@ -856,39 +856,48 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       <div className="examples">
         <span className="ex-lbl">{t.exampleLead}</span>
         <div className="ex-body">
-        <button
+        <a
           className="chip"
-          type="button"
+          href="/images/samples/sample-small.jpg"
           data-shipsite-example="sample-small"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-small.jpg", t.exampleSmall)}
+          aria-disabled={exampleBusy ? true : undefined}
+          onClick={(event) => {
+            event.preventDefault();
+            if (!exampleBusy) void runExample("/images/samples/sample-small.jpg", t.exampleSmall);
+          }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/samples/sample-small.jpg" alt="Small sneaker product photo sample" />
           {exampleBusy === t.exampleSmall ? t.exampleLoading : t.exampleSmall}
-        </button>
-        <button
+        </a>
+        <a
           className="chip"
-          type="button"
+          href="/images/samples/sample-watermark.jpg"
           data-shipsite-example="sample-watermark"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark)}
+          aria-disabled={exampleBusy ? true : undefined}
+          onClick={(event) => {
+            event.preventDefault();
+            if (!exampleBusy) void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark);
+          }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/samples/sample-watermark.jpg" alt="Watermarked listing photo sample" />
           {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
-        </button>
-        <button
+        </a>
+        <a
           className="chip"
-          type="button"
+          href="/images/samples/sample-clean.jpg"
           data-shipsite-example="sample-clean"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-clean.jpg", t.exampleClean)}
+          aria-disabled={exampleBusy ? true : undefined}
+          onClick={(event) => {
+            event.preventDefault();
+            if (!exampleBusy) void runExample("/images/samples/sample-clean.jpg", t.exampleClean);
+          }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/samples/sample-clean.jpg" alt="Clean listing photo sample" />
           {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
-        </button>
+        </a>
         <span className="credit" data-shipsite-example-credit={t.exampleCredit}>{t.exampleCredit}</span>
       </div>
       </div>
@@ -977,17 +986,20 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </span>
         <div className="examples">
           <span className="ex-lbl">{t.exampleLead}</span>
-          <button
+          <a
             className="chip"
-            type="button"
+            href="/images/samples/sample-watermark.jpg"
             data-shipsite-example="sample-watermark"
-            disabled={Boolean(exampleBusy)}
-            onClick={() => void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark)}
+            aria-disabled={exampleBusy ? true : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              if (!exampleBusy) void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark);
+            }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/samples/sample-watermark.jpg" alt="Watermarked listing photo sample" />
             {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
-          </button>
+          </a>
           <span className="credit" data-shipsite-example-credit>{t.exampleCreditVisual}</span>
         </div>
         {visual.status === "busy" ? (
@@ -1118,17 +1130,20 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         ) : null}
         <div className="examples">
           <span className="ex-lbl">{t.exampleLead}</span>
-          <button
+          <a
             className="chip"
-            type="button"
+            href="/images/samples/sample-clean.jpg"
             data-shipsite-example="sample-clean"
-            disabled={Boolean(exampleBusy)}
-            onClick={() => void runExample("/images/samples/sample-clean.jpg", t.exampleClean)}
+            aria-disabled={exampleBusy ? true : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              if (!exampleBusy) void runExample("/images/samples/sample-clean.jpg", t.exampleClean);
+            }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/samples/sample-clean.jpg" alt="Clean listing photo sample" />
             {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
-          </button>
+          </a>
           <span className="credit" data-shipsite-example-credit>{t.exampleCreditResize}</span>
         </div>
       </div>
