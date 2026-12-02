@@ -245,6 +245,16 @@ export default function PricingPage({
       </div>
       <div className="below">
         {content.sections.map((s) => renderBelow(s, content.faq))}
+        <section className="sec" id="related-guide">
+          <div className="wrap">
+            <h2 className="sec-title">Related guide</h2>
+            <p className="sec-body">
+              New to listing-photo rules, or relisting a photo a marketplace rejected?{" "}
+              <a href="/how-to-check-your-listing-photos/">How to check your marketplace listing photos</a>{" "}
+              walks through the free check step by step.
+            </p>
+          </div>
+        </section>
       </div>
       <SiteFooter config={config} t={t} />
     </>

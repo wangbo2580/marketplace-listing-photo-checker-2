@@ -184,6 +184,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/how-to-check-your-listing-photos/",
+      "contentKey": "how-to-check-your-listing-photos",
+      "role": "guide",
+      "title": "How to Check Your Marketplace Listing Photos (Free)",
+      "description": "Check your marketplace listing photos before you publish: pick your platform, upload a photo, and get a pass/fail on every rule in seconds, free.",
+      "index": true,
+      "navLabel": "Check your listing photos",
+      "lastModified": "2026-12-02",
+      "canonical": "/how-to-check-your-listing-photos/"
     }
   ],
   "nav": [
@@ -194,6 +205,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Photo guide",
+      "href": "/how-to-check-your-listing-photos/"
     }
   ],
   "navGroups": [],
@@ -1425,6 +1440,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Listing photo guide",
+          "href": "/how-to-check-your-listing-photos/"
         }
       ]
     },
@@ -1462,5 +1481,9 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-LX61W8KM6J",
+    "clarity": "zmkbvx2l2t"
   }
 }

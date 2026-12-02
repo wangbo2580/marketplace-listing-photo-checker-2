@@ -107,11 +107,13 @@ a:hover { color: var(--secondary); }
 .mark { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 16.5px; letter-spacing: -0.01em; }
 .mark svg { width: 30px; height: 30px; flex: none; }
 .navlinks { display: flex; gap: 2px; margin-left: auto; align-items: center; }
-.navlinks a { color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 8px; transition: background 0.15s ease; }
+.navlinks a { color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 8px; transition: background 0.15s ease; white-space: nowrap; }
 .navlinks a:hover { background: rgba(14, 107, 91, 0.1); }
 .navlinks a[aria-current="page"] { background: rgba(14, 107, 91, 0.14); }
 .field-hero .navlinks a:hover { background: rgba(244, 247, 246, 0.12); }
 .field-hero .navlinks a[aria-current="page"] { background: rgba(244, 247, 246, 0.16); }
+.navcta { width: auto; height: 44px; margin-top: 0; white-space: nowrap; padding-inline: 18px; }
+.navcta .cta-short { display: none; }
 /* The phone menu: a real disclosure, hidden on desktop where the row of links shows. */
 .navmenu { display: none; }
 .navmenu summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
@@ -219,8 +221,6 @@ a:hover { color: var(--secondary); }
 .dropzone.filled .dz-line { flex: 1 1 auto; min-width: 0; }
 .dropzone.filled .dz-btn { flex: none; }
 
-.navcta { width: auto; height: 44px; margin-top: 0; white-space: nowrap; padding-inline: 18px; }
-.navcta .cta-short { display: none; }
 .btn-primary {
   width: 100%;
   height: 48px;
@@ -408,11 +408,12 @@ table.ktable { width: 100%; border-collapse: collapse; background: var(--surface
 
 @media (max-width: 720px) {
   .navlinks { display: none; }
-  .navmenu { display: block; position: relative; margin-left: auto; }
+  .navrow { position: relative; }
+  .navmenu { display: block; margin-left: auto; }
   .navmenu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(14, 107, 91, 0.35); border-radius: 999px; font-weight: 600; font-size: 15px; font-family: var(--font-display); }
   .navmenu summary::-webkit-details-marker { display: none; }
   .navmenu[open] summary { background: rgba(14, 107, 91, 0.1); }
-  .navmenu nav { position: absolute; right: 0; top: calc(100% + 10px); z-index: 40; display: grid; min-width: 220px; padding: 8px; gap: 2px; background: var(--surface); color: var(--text); border: 1px solid rgba(14, 107, 91, 0.18); border-radius: 14px; box-shadow: 0 14px 40px rgba(9, 45, 38, 0.28); }
+  .navmenu nav { position: absolute; left: 10px; right: 10px; top: calc(100% + 10px); z-index: 40; display: grid; padding: 8px; gap: 2px; background: var(--surface); color: var(--text); border: 1px solid rgba(14, 107, 91, 0.18); border-radius: 14px; box-shadow: 0 14px 40px rgba(9, 45, 38, 0.28); }
   .navmenu nav a { padding: 11px 14px; border-radius: 9px; text-decoration: none; font-weight: 600; color: var(--text); }
   .navmenu nav a:hover { background: rgba(14, 107, 91, 0.08); }
   .navmenu nav a[aria-current="page"] { background: rgba(14, 107, 91, 0.14); }
@@ -619,6 +620,13 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .docitem p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
 .toolcta { margin-top: 44px; }
 .toolcta a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; display: inline-block; }
+
+/* The guide page: the lede under the document title and its primary CTA
+   to the checker (the button keeps its 48px height but only the width
+   its label needs, instead of the tool cards' full-width row). */
+.legal .doc-lede { font-size: 17px; color: var(--muted); }
+.doccta { margin-top: 18px; }
+.doccta .btn-primary { width: auto; display: inline-flex; align-items: center; justify-content: center; padding-inline: 26px; }
 .contactgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 34px; }
 .writeside h2 { margin: 0 0 8px; }
 .writeside > p { margin: 0; color: var(--muted); line-height: 1.6; }
