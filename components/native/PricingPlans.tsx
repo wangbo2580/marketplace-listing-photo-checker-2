@@ -75,7 +75,7 @@ export default function PricingPlans({
           .filter((p) => p.billing === "yearly")
           .map((p) => (
             <p key={p.key}>
-              <strong>{p.name} yearly:</strong> {p.body}
+              <strong>{p.name}:</strong> {p.body}
             </p>
           ))}
       </div>

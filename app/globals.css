@@ -629,6 +629,9 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
    to the checker (the button keeps its 48px height but only the width
    its label needs, instead of the tool cards' full-width row). */
 .legal .doc-lede { font-size: 17px; color: var(--muted); }
+.doc-updated { font-size: 14px; color: var(--muted); margin: -14px 0 18px; }
+.yearsummary p + p { margin-top: 12px; }
+.doc-updated time { font-variant-numeric: tabular-nums; }
 .doccta-btn { margin-top: 18px; }
 .doccta-btn.btn-primary { width: auto; display: inline-flex; align-items: center; justify-content: center; padding-inline: 26px; }
 .contactgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 34px; }

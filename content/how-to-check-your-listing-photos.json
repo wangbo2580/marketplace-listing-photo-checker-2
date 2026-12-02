@@ -2,7 +2,8 @@
   "title": "How to Check Your Marketplace Listing Photos (Free)",
   "description": "Check your marketplace listing photos before you publish: pick your platform, upload a photo, and get a pass/fail on every rule in seconds, free.",
   "h1": "How to Check Your Marketplace Listing Photos",
-  "heroText": "You don't need to read a word before running a real check: the checker lives at the top of this site. Pick your marketplace, upload a photo, and read a pass or fail on every rule. This page then walks through the three steps, a real photo that failed and passed, and the rejections sellers hit most. Last updated 30 November 2026.",
+  "lastUpdated": "2026-11-30",
+  "heroText": "You don't need to read a word before running a real check: the checker lives at the top of this site. Pick your marketplace, upload a photo, and read a pass or fail on every rule. This page then walks through the three steps, a real photo that failed and passed, and the rejections sellers hit most.",
   "ctas": [
     {
       "label": "Check your photos free",
@@ -108,7 +109,7 @@
     },
     {
       "question": "Are my uploads stored?",
-      "answer": "For the technical checks, your photo is never uploaded anywhere — the dimensions, aspect ratio, format, file size and photo count are read on your own device. The visual check needs our server to run the review, so that photo is processed there to produce the result."
+      "answer": "For the technical checks, the dimensions, aspect ratio, format, file size and photo count are read client-side in your browser, with no server call. The visual check sends the photo to the site's server, which runs the vision check and removes the upload afterwards."
     },
     {
       "question": "Is this tool affiliated with eBay, Etsy, Facebook Marketplace, Mercari or Poshmark?",

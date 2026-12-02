@@ -13,6 +13,14 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 
 type Section = PageContent["sections"][number];
 
+// "2026-11-30" -> "30 November 2026" for the visible last-updated marker;
+// the <time dateTime> keeps the ISO value for machines and JSON-LD.
+function longDate(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+}
+
 export default function GuidePage({
   route,
   content,
@@ -34,6 +42,11 @@ export default function GuidePage({
         <div className="wrap">
           <article className="legal legaldoc">
             <h1 className="doc-title">{content.h1}</h1>
+            {content.lastUpdated ? (
+              <p className="doc-updated">
+                Last updated <time dateTime={content.lastUpdated}>{longDate(content.lastUpdated)}</time>.
+              </p>
+            ) : null}
             {content.heroText ? (
               <p className="doc-lede">{renderCopy(content.heroText, "guide-lede")}</p>
             ) : null}
