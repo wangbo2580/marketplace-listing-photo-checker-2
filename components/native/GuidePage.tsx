@@ -24,7 +24,9 @@ export default function GuidePage({
 }) {
   const t = uiStringsFor(config.language ?? "en");
   const faq = content.faq ?? [];
-  const primaryCta = (content.ctas ?? []).find((c) => c.primary) ?? (content.ctas ?? [])[0];
+  const ctas = content.ctas ?? [];
+  const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
+  const secondaryCtas = ctas.filter((c) => c !== primaryCta);
   return (
     <>
       <div className="field-hero field-slim">
@@ -42,6 +44,11 @@ export default function GuidePage({
                 {primaryCta.label}
               </a>
             ) : null}
+            {secondaryCtas.map((c, i) => (
+              <a className="doccta-alt" href={c.href} key={`${c.href}-${i}`}>
+                {c.label}
+              </a>
+            ))}
             {content.sections.map((s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
                 <h2>{s.title}</h2>

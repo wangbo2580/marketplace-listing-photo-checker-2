@@ -98,7 +98,7 @@
     {
       "id": "run-it-again",
       "title": "Re-run the check before you publish",
-      "body": "One check per photo is rarely the end of it. After you fix a failing photo, run it again to confirm the fix took. And if you sell the same item on more than one marketplace, switch the preset and re-check the same photos against the other platform's rules before you relist there — a photo that passes on one marketplace can fail on another. The checker is ready at the top of the [home page](/): choose a marketplace, upload, read the result."
+      "body": "One check per photo is rarely the end of it. After you fix a failing photo, run it again to confirm the fix took. And if you sell the same item on more than one marketplace, switch the preset and re-check the same photos against the other platform's rules before you relist there — a photo that passes on one marketplace can fail on another. If you sell on Etsy, the [Etsy listing photo size guide](/photo-requirements/etsy/) has the 2025 requirements with their sources, and the checker's Etsy preset runs your photos against them. The checker is ready at the top of the [home page](/): choose a marketplace, upload, read the result."
     }
   ],
   "faq": [

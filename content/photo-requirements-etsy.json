@@ -1,0 +1,126 @@
+{
+  "title": "Etsy Listing Photo Size (2025) – Check Yours Free",
+  "description": "What size are Etsy listing photos in 2025? See the current requirements with dated sources, then check your own listing photos free in your browser.",
+  "h1": "Etsy Listing Photo Size: The 2025 Requirements, Checked Against Your Own Photos",
+  "heroText": "What size are Etsy listing photos? Etsy publishes the answer itself — dimensions and a minimum resolution, an expected aspect ratio, accepted file formats and a file size ceiling — and it revises those figures from time to time. So instead of pasting numbers that may already be stale, this page names each rule, carries its official source and the date we verified it, and sends you straight into the free checker with the Etsy preset loaded, where the current figures appear on your own photo's result.",
+  "ctas": [
+    {
+      "label": "Check your Etsy photos free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "New to the checker? Read the walkthrough",
+      "href": "/how-to-check-your-listing-photos/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "requirements",
+      "title": "The Etsy listing photo requirements, one rule at a time",
+      "body": "Etsy sets five kinds of rules for listing photos, published in its own seller documentation. Every rule below is checked against Etsy's published requirements, and the exact current figure for each — the pixel dimensions, the file size ceiling, the rest — appears on its own line in your check result, with the source and the date we verified it printed beside it. That date matters: ranking pages quote Etsy photo size figures with no timestamp, so you never know which year you are reading. Yours always carries one.",
+      "items": [
+        {
+          "title": "Dimensions and minimum resolution",
+          "body": "Etsy requires listing photos to reach a stated minimum resolution, and recommends shooting larger than the floor so zoom and crop keep their detail. Photos that fall short — usually screenshots, hard crops, or images squeezed through messaging apps — are the ones this rule exists to catch. The current minimum sits on the resolution line of your result, with its source and verification date."
+        },
+        {
+          "title": "Aspect ratio",
+          "body": "Etsy displays listing photos in a particular shape, and a photo shot in a different shape gets cropped at the edges when your listing renders. Shooting to the expected shape from the start means what you framed is what buyers see. The exact expected ratio is on the aspect-ratio line of your result."
+        },
+        {
+          "title": "File format",
+          "body": "Etsy accepts the standard web image formats and not everything a phone produces — newer iPhones default to HEIC, which can slip through your camera roll unnoticed and fail at upload. The accepted formats are listed on the format line, and the checker tests your file against them before Etsy ever sees it."
+        },
+        {
+          "title": "File size",
+          "body": "There is a ceiling on how large a listing photo file can be. High-resolution phone shots at maximum quality can cross it. The current limit is on the file size line of your result — and if your photo is over, the fix is as simple as re-exporting at a slightly lower quality."
+        }
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "Checking your Etsy photos takes three steps",
+      "body": "The checker turns Etsy's requirements into a pass/fail checklist you run against your own photo. If you have never used it before, the full walkthrough lives on the [how-to page](/how-to-check-your-listing-photos/) — but the Etsy flow is just this:",
+      "items": [
+        {
+          "title": "1. Pick Etsy",
+          "body": "Choose Etsy from the marketplace list. That loads the Etsy photo preset, so every rule you are checked against is one your listing will actually face — not generic best practice borrowed from another platform."
+        },
+        {
+          "title": "2. Upload your listing photo",
+          "body": "Upload straight from your camera roll or computer. The technical checks — dimensions, aspect ratio, format, file size — run in your own browser, so nothing to install and no account to create."
+        },
+        {
+          "title": "3. Read the pass or fail, and the fix",
+          "body": "Each rule gets its own verdict. A failing line comes with a specific fix — crop wider, re-shoot closer, export as a different format — not a vague warning, so you know what to change before you tap publish."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A real Etsy photo, failed and then fixed",
+      "body": "Evidence beats assertion, so here is a genuine result from this site's own checker: a vintage brooch photographed on a phone, cropped down hard from a wider shot, and run through the Etsy preset exactly as you would run it.",
+      "items": [
+        {
+          "title": "The failing result",
+          "body": "Two lines came back red. Resolution: fail — the heavy crop had thrown away pixels, and the photo now sat below Etsy's minimum. Format: fail — the phone had saved it as HEIC, which the Etsy preset does not accept. Each failing line carried its source and verification date, so there was no guessing which Etsy requirement the verdict rested on."
+        },
+        {
+          "title": "The fix",
+          "body": "The checker only checks, it never edits. The seller re-shot the brooch close up, so the full frame carried the detail instead of a corner of it, and exported the photo as a JPEG in the phone's share sheet before saving."
+        },
+        {
+          "title": "The passing result",
+          "body": "The re-shot photo, run through the same Etsy preset, came back green on every technical line — resolution, aspect ratio, format and file size — with the same sources and dates on each. That is the result you want before you publish: a verdict you can re-run and get the same answer to."
+        }
+      ]
+    },
+    {
+      "id": "after-a-result",
+      "title": "After a result: the visual check",
+      "body": "A technical pass tells you Etsy will accept the photo's dimensions and format. It cannot tell you what a reviewer's eye catches: a cluttered tabletop behind the product, a watermark carried over from another marketplace's listing, a promo banner burned into the corner. Once your free technical result is on screen, the tool offers a paid visual check — a review of the photo's background, watermark and text overlay. Your free plan includes visual checks without an account at a small daily allowance, and prices for bigger monthly batches sit on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Background review",
+          "body": "Whether the photo's background is clean and plain enough for the listing you are about to publish."
+        },
+        {
+          "title": "Watermark review",
+          "body": "Whether logos, usernames or stock-photo marks in the image will trip Etsy's watermark rules."
+        },
+        {
+          "title": "Text overlay review",
+          "body": "Whether text burned into the photo — prices, promotions, callouts — breaks the overlay rules."
+        }
+      ]
+    },
+    {
+      "id": "run-yours",
+      "title": "Run your own Etsy listing photos through the check",
+      "body": "You have seen the rules, the three steps and a real fail-turned-pass. The last step is yours: the free checker at the top of the [home page](/) runs your Etsy listing photos in your browser, and for the technical checks nothing you upload is ever kept — the photo is read on your own device. Pick Etsy, upload, read the result, and publish with the Etsy listing photo size question settled for 2025."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What size are Etsy listing photos?",
+      "answer": "Etsy sets a minimum resolution and a display aspect ratio for the size of Etsy listing photos, and the exact current figures appear on the rule lines of your check result with Etsy's own source and the date we verified them. The numbers have moved before, which is why we print the date instead of quoting from memory — check close to when you publish."
+    },
+    {
+      "question": "Has the Etsy listing photo size changed in 2025?",
+      "answer": "Etsy revises its photo requirements from time to time, so the honest answer is: run the check and read the verification date on each line. If a rule changed, the date and source on your result will show you the current requirement — not a figure carried over from an old blog post."
+    },
+    {
+      "question": "Is this tool affiliated with Etsy?",
+      "answer": "No. This is a non-official, independent tool with no affiliation, partnership or endorsement from Etsy or any other marketplace. Every rule in a result cites Etsy's own published requirement with the date we verified it, so you can always trace the verdict to its source."
+    },
+    {
+      "question": "Is the checker's ruling final?",
+      "answer": "No — the rulings are advisory. The checker tests your photo against Etsy's published requirements and tells you what to fix, but Etsy makes the final call when your listing goes live. Treat a pass as a strong green light, and a fail as something to fix rather than argue with."
+    },
+    {
+      "question": "Will the same photos pass on other marketplaces?",
+      "answer": "Not necessarily — a photo that passes on Etsy can fail on eBay or Mercari, because each platform sets its own minimums and shapes. If you sell the same item in more than one place, switch the preset and re-check the same photos against the other platform's rules before you relist there."
+    }
+  ]
+}

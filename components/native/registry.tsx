@@ -28,5 +28,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": LegalPage,
   "/terms/": LegalPage,
   "/how-to-check-your-listing-photos/": GuidePage,
+  "/photo-requirements/etsy/": GuidePage,
 };
 

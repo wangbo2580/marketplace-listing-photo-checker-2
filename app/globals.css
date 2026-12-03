@@ -631,6 +631,9 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .legal .doc-lede { font-size: 17px; color: var(--muted); }
 .doccta-btn { margin-top: 18px; }
 .doccta-btn.btn-primary { width: auto; display: inline-flex; align-items: center; justify-content: center; padding-inline: 26px; }
+/* A guide's further CTAs (e.g. the walkthrough link on the Etsy guide)
+   render as quiet underlined links, one per line under the primary button. */
+.doccta-alt { display: block; width: fit-content; margin-top: 12px; color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; }
 .contactgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 34px; }
 .writeside h2 { margin: 0 0 8px; }
 .writeside > p { margin: 0; color: var(--muted); line-height: 1.6; }

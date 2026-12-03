@@ -195,6 +195,17 @@
       "navLabel": "Check your listing photos",
       "lastModified": "2026-12-02",
       "canonical": "/how-to-check-your-listing-photos/"
+    },
+    {
+      "path": "/photo-requirements/etsy/",
+      "contentKey": "photo-requirements-etsy",
+      "role": "guide",
+      "title": "Etsy Listing Photo Size (2025) – Check Yours Free",
+      "description": "What size are Etsy listing photos in 2025? See the current requirements with dated sources, then check your own listing photos free in your browser.",
+      "index": true,
+      "navLabel": "Etsy photo size",
+      "lastModified": "2026-12-03",
+      "canonical": "/photo-requirements/etsy/"
     }
   ],
   "nav": [
@@ -1444,6 +1455,10 @@
         {
           "label": "Listing photo guide",
           "href": "/how-to-check-your-listing-photos/"
+        },
+        {
+          "label": "Etsy photo size",
+          "href": "/photo-requirements/etsy/"
         }
       ]
     },
@@ -1485,6 +1500,10 @@
   },
   "analyticsTags": {
     "ga4": "G-LX61W8KM6J",
-    "clarity": "zmkbvx2l2t"
+    "clarity": "zmkbvx2l2t",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "marketplacelistingphotochecker.com"
+    }
   }
 }
