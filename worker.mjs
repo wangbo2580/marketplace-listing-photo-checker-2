@@ -109,6 +109,33 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
+// - In production the workers.dev address is not the site's address: a
+//   visitor, crawler or API client landing there is moved once, permanently,
+//   to the site's own domain (NEXT_PUBLIC_SITE_URL), same path and query, so
+//   every URL the production Worker answers with belongs to the domain and
+//   the workers.dev copies never rank or get linked. The preview keeps its
+//   own host (its SHIPSITE_ENVIRONMENT is "preview"), and a production
+//   Worker whose site URL is unset or itself a workers.dev host does not
+//   redirect — there is nothing to move to, and that can never loop.
+export function workersDevRedirectFor(requestUrl, env) {
+  if (!env || env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (!host.endsWith(".workers.dev")) return null;
+  let target;
+  try { target = new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "")); } catch { return null; }
+  const targetHost = target.hostname.toLowerCase();
+  if (!targetHost || targetHost === host || targetHost.endsWith(".workers.dev")) return null;
+  target.protocol = "https:";
+  target.username = "";
+  target.password = "";
+  target.pathname = url.pathname;
+  target.search = url.search;
+  target.hash = "";
+  return target.toString();
+}
+
 // - Next's hashed build output (/_next/static/), and the platform files
 //   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
 //   change under their name, yet they were served max-age=0, so every page
@@ -1343,6 +1370,14 @@ export default {
     if (secureUrl) {
       const redirectHeaders = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
       if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    // Production's workers.dev host hands every URL to the domain (after the
+    // http→https hop above, so a plain-http request still reaches https at
+    // the same host first and the transport rule holds on every host).
+    const domainUrl = workersDevRedirectFor(request.url, env);
+    if (domainUrl) {
+      const redirectHeaders = new Headers({ Location: domainUrl, "Cache-Control": "public, max-age=3600" });
       return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
     }
     const url = new URL(request.url);
