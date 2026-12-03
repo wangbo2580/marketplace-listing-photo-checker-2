@@ -1,6 +1,6 @@
 {
   "title": "Listing photo checker pricing – Marketplace",
-  "description": "Free technical checks in your browser. Pro at $9 a month adds 150 visual checks; Studio at $19 a month adds 500, for sellers who list at volume. Cancel anytime.",
+  "description": "Listing photo checker pricing: technical checks stay free in your browser, no account needed. Pro and Studio — 150 or 500 visual checks a month — coming soon.",
   "h1": "Listing photo checker pricing",
   "heroText": "Plans are for sellers who check whole listings, not single photos. Technical checks stay free for everyone; paid plans add visual checks in bigger monthly batches.",
   "ctas": [
@@ -139,7 +139,7 @@
   "faq": [
     {
       "question": "Is there a free trial?",
-      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. To see what they look at before paying, [How to check your marketplace listing photos](/how-to-check-your-listing-photos/) walks through the free check step by step. Paid plans start at checkout, and monthly Pro carries a first-month price for new customers, shown on its card and applied once."
+      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. To see what they look like before paying, [How to check your marketplace listing photos](/how-to-check-your-listing-photos/) walks through the free check step by step. Paid plans start at checkout, and monthly Pro carries a first-month price for new customers, shown on its card and applied once."
     },
     {
       "question": "Can I switch between monthly and yearly?",
@@ -156,6 +156,10 @@
     {
       "question": "What happens when my visual checks run out?",
       "answer": "The tool tells you plainly instead of failing silently: technical checks keep working free, and the page offers the next step, sign in for your free monthly checks or upgrade to a bigger batch. Nothing is silently skipped."
+    },
+    {
+      "question": "How is the listing photo checker priced?",
+      "answer": "Technical checks are free in your browser with no account. Pricing only begins with bigger monthly batches of visual checks: Pro and Studio are coming soon, and each plan's price is on its card in the plans above."
     }
   ],
   "schema": {

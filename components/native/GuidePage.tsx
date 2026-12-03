@@ -38,11 +38,9 @@ export default function GuidePage({
               <p className="doc-lede">{renderCopy(content.heroText, "guide-lede")}</p>
             ) : null}
             {primaryCta ? (
-              <p className="doccta">
-                <a className="btn-primary doccta-btn" href={primaryCta.href}>
-                  {primaryCta.label}
-                </a>
-              </p>
+              <a className="btn-primary doccta-btn" href={primaryCta.href}>
+                {primaryCta.label}
+              </a>
             ) : null}
             {content.sections.map((s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
