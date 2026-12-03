@@ -13,6 +13,27 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 
 type Section = PageContent["sections"][number];
 
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+// "2026-12-02" -> "December 2, 2026", split by hand so no timezone can move the day.
+function formatGuideDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : iso;
+}
+
 export default function GuidePage({
   route,
   content,
@@ -38,6 +59,14 @@ export default function GuidePage({
             <h1 className="doc-title">{content.h1}</h1>
             {content.heroText ? (
               <p className="doc-lede">{renderCopy(content.heroText, "guide-lede")}</p>
+            ) : null}
+            {route.lastModified ? (
+              <p className="doc-updated">
+                Last updated{" "}
+                <time dateTime={route.lastModified}>
+                  {formatGuideDate(route.lastModified)}
+                </time>
+              </p>
             ) : null}
             {primaryCta ? (
               <a className="btn-primary doccta-btn" href={primaryCta.href}>
