@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Listing photo checker pricing – Marketplace",
-      "description": "Free technical checks in your browser. Pro at $9 a month adds 150 visual checks; Studio at $19 a month adds 500, for sellers who list at volume. Cancel anytime.",
+      "description": "Listing photo checker pricing: technical checks stay free in your browser, no account needed. Pro and Studio — 150 or 500 visual checks a month — coming soon.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -71,7 +71,7 @@
       "copyContractRef": "copy:e169f986c26e91edbe18e855df69311cbc887ef40d2f65458f21c52ae87e3706",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-03"
     },
     {
       "path": "/privacy/",
@@ -1475,6 +1475,7 @@
     }
   ],
   "footerNote": "Marketplace Listing Photo Checker is an independent tool and is not affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Check results are advisory; each platform makes the final call.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

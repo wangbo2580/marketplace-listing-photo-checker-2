@@ -337,6 +337,10 @@ a:hover { color: var(--secondary); }
 .examples { margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
 .examples .ex-lbl { flex-basis: 100%; }
 .examples .credit { flex-basis: 100%; margin-top: 2px; color: var(--muted); }
+.examples summary.ex-lbl { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; list-style: none; cursor: pointer; color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.examples summary.ex-lbl::-webkit-details-marker { display: none; }
+.examples[open] summary.ex-lbl { margin-bottom: 10px; }
+.ex-body { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -625,8 +629,8 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
    to the checker (the button keeps its 48px height but only the width
    its label needs, instead of the tool cards' full-width row). */
 .legal .doc-lede { font-size: 17px; color: var(--muted); }
-.doccta { margin-top: 18px; }
-.doccta .btn-primary { width: auto; display: inline-flex; align-items: center; justify-content: center; padding-inline: 26px; }
+.doccta-btn { margin-top: 18px; }
+.doccta-btn.btn-primary { width: auto; display: inline-flex; align-items: center; justify-content: center; padding-inline: 26px; }
 .contactgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 34px; }
 .writeside h2 { margin: 0 0 8px; }
 .writeside > p { margin: 0; color: var(--muted); line-height: 1.6; }

@@ -853,8 +853,9 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </div>
       ) : null}
 
-      <div className="examples">
-        <span className="ex-lbl">{t.exampleLead}</span>
+      <details className="examples">
+        <summary className="ex-lbl">{t.exampleLead}</summary>
+        <div className="ex-body">
         <button
           className="chip"
           type="button"
@@ -890,6 +891,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </button>
         <span className="credit" data-shipsite-example-credit={t.exampleCredit}>{t.exampleCredit}</span>
       </div>
+      </details>
       </section>
 
       <div
