@@ -337,7 +337,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // is the Organization above; a real named author comes from the copy's own
   // schema, and without one the content audit says so (an advisory warning).
   const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
-  const lastChecked = latestCheckedAt(content);
+  // A page can commit its own last-revised date (content.lastUpdated) when no table
+  // on it carries a verified date; the freshness contract needs the marker to render.
+  const lastChecked =
+    latestCheckedAt(content) ??
+    (typeof content.lastUpdated === "string" && /^\d{4}-\d{2}-\d{2}$/.test(content.lastUpdated)
+      ? content.lastUpdated
+      : null);
   const jsonLdCtx = {
     title: pageTitle,
     h1: content.h1,

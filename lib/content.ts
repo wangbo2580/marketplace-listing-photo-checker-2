@@ -75,6 +75,9 @@ export type PageContent = {
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
+  /** ISO date (YYYY-MM-DD) the page's own content was last revised; renders as a visible
+   * "Last updated" marker and fills dateModified when no table carries a verified date. */
+  lastUpdated?: string;
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];

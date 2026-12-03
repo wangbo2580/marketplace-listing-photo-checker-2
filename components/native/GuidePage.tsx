@@ -13,6 +13,29 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 
 type Section = PageContent["sections"][number];
 
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** The guide's own revision date as an ISO string, when the content commits one. */
+function lastUpdatedOf(content: PageContent): { iso: string; label: string } | null {
+  const iso = content.lastUpdated;
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const label = `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+  return { iso, label };
+}
+
 export default function GuidePage({
   route,
   content,
@@ -34,6 +57,15 @@ export default function GuidePage({
         <div className="wrap">
           <article className="legal legaldoc">
             <h1 className="doc-title">{content.h1}</h1>
+            {(() => {
+              const updated = lastUpdatedOf(content);
+              return updated ? (
+                <p className="doc-updated">
+                  Last updated{" "}
+                  <time dateTime={updated.iso}>{updated.label}</time>
+                </p>
+              ) : null;
+            })()}
             {content.heroText ? (
               <p className="doc-lede">{renderCopy(content.heroText, "guide-lede")}</p>
             ) : null}
