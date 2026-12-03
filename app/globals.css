@@ -116,7 +116,7 @@ a:hover { color: var(--secondary); }
 .navcta .cta-short { display: none; }
 /* The phone menu: a real disclosure, hidden on desktop where the row of links shows. */
 .navmenu { display: none; }
-.navmenu summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.navmenu:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 620px) {
   .mark span { display: none; }
   .nav { gap: 8px; }
@@ -413,14 +413,13 @@ table.ktable { width: 100%; border-collapse: collapse; background: var(--surface
 @media (max-width: 720px) {
   .navlinks { display: none; }
   .navrow { position: relative; }
-  .navmenu { display: block; margin-left: auto; }
-  .navmenu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(14, 107, 91, 0.35); border-radius: 999px; font-weight: 600; font-size: 15px; font-family: var(--font-display); }
-  .navmenu summary::-webkit-details-marker { display: none; }
-  .navmenu[open] summary { background: rgba(14, 107, 91, 0.1); }
-  .navmenu nav { position: absolute; left: 10px; right: 10px; top: calc(100% + 10px); z-index: 40; display: grid; padding: 8px; gap: 2px; background: var(--surface); color: var(--text); border: 1px solid rgba(14, 107, 91, 0.18); border-radius: 14px; box-shadow: 0 14px 40px rgba(9, 45, 38, 0.28); }
-  .navmenu nav a { padding: 11px 14px; border-radius: 9px; text-decoration: none; font-weight: 600; color: var(--text); }
-  .navmenu nav a:hover { background: rgba(14, 107, 91, 0.08); }
-  .navmenu nav a[aria-current="page"] { background: rgba(14, 107, 91, 0.14); }
+  .navmenu { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(14, 107, 91, 0.35); border-radius: 999px; font-weight: 600; font-size: 15px; font-family: var(--font-display); background: transparent; color: inherit; cursor: pointer; }
+  .navmenu[aria-expanded="true"] { background: rgba(14, 107, 91, 0.1); }
+  .navdrawer { position: absolute; left: 10px; right: 10px; top: calc(100% + 10px); z-index: 40; display: grid; padding: 8px; gap: 2px; background: var(--surface); color: var(--text); border: 1px solid rgba(14, 107, 91, 0.18); border-radius: 14px; box-shadow: 0 14px 40px rgba(9, 45, 38, 0.28); }
+  .navdrawer[hidden] { display: none; }
+  .navdrawer a { padding: 11px 14px; border-radius: 9px; text-decoration: none; font-weight: 600; color: var(--text); }
+  .navdrawer a:hover { background: rgba(14, 107, 91, 0.08); }
+  .navdrawer a[aria-current="page"] { background: rgba(14, 107, 91, 0.14); }
 }
 
 /* ---------- pricing ---------- */

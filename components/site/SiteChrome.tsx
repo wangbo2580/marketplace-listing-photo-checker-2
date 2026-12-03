@@ -9,6 +9,7 @@
 // no sign-in and no checkout control until the owner connects them, so the
 // header's action is a link to the checker itself.
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -35,6 +36,7 @@ export function SiteHeader({
   const pathname = usePathname();
   const current = normPath(currentPath ?? pathname ?? "/");
   const brand = config.brandName ?? config.title;
+  const [navOpen, setNavOpen] = useState(false);
   return (
     <header className="nav">
       <a className="skip-link" href={skipTo}>
@@ -58,20 +60,26 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
-        <details className="navmenu">
-          <summary>Menu</summary>
-          <nav aria-label="Menu">
-            {config.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                aria-current={current === normPath(item.href) ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </details>
+        <button
+          type="button"
+          className="navmenu"
+          aria-expanded={navOpen}
+          aria-controls="navdrawer"
+          onClick={() => setNavOpen((v) => !v)}
+        >
+          Menu
+        </button>
+        <nav id="navdrawer" className="navdrawer" aria-label="Menu" hidden={!navOpen}>
+          {config.nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={current === normPath(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
         <a className="btn-primary navcta" href="/#checker">
           <span className="cta-long">{t.checkNow}</span>
           <span className="cta-short">{t.checkNowShort}</span>

@@ -133,13 +133,13 @@
     {
       "id": "trust-note",
       "title": "Good to know",
-      "body": "Secure checkout. Cancel anytime; refund terms are answered below."
+      "body": "Secure checkout when the plans launch. Cancel anytime; refund terms are answered below."
     }
   ],
   "faq": [
     {
       "question": "Is there a free trial?",
-      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. To see what they look like before paying, [How to check your marketplace listing photos](/how-to-check-your-listing-photos/) walks through the free check step by step. Paid plans start at checkout, and monthly Pro carries a first-month price for new customers, shown on its card and applied once."
+      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. To see what they look like, [How to check your marketplace listing photos](/how-to-check-your-listing-photos/) walks through the free check step by step. Paid plans are coming soon — until they launch, the free daily allowance is what you run on."
     },
     {
       "question": "Can I switch between monthly and yearly?",
@@ -178,7 +178,7 @@
             "name": "What does the first month cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "New Pro customers pay $4 for the first month, then $9 a month. Once per new customer, monthly Pro plan only."
+              "text": "When Pro launches, new customers pay $4 for the first month, then $9 a month — once per new customer, monthly Pro plan only. Pro and Studio are coming soon; until they launch, the free daily allowance is what you run on."
             }
           },
           {

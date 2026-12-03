@@ -41,7 +41,7 @@
         },
         {
           "title": "The fix",
-          "body": "The fix happened on the seller's phone, not here: the checker only checks, it never edits. The seller moved closer to the shoes so the photo carried more detail, and cropped the shot to a square before saving."
+          "body": "The fix happened on the seller's phone, not here. The tool's Compliant resize produces a resized copy when a photo fails only on size or ratio, but a distant shot has no detail to recover, so the seller moved closer to the shoes and cropped the shot to a square before saving."
         },
         {
           "title": "The passing result",
@@ -116,7 +116,7 @@
     },
     {
       "question": "Can the tool fix or edit my photo too?",
-      "answer": "No. The tool only checks — it does not resize, crop, clean backgrounds or remove watermarks. A failing line tells you exactly what to change, and you make the change in your camera app or editing app of choice, then re-check."
+      "answer": "Mostly no: it does not crop, clean backgrounds or remove watermarks — a failing line tells you exactly what to change, and you make the change in your camera app or editing app of choice, then re-check. The one fix it does make: a photo that fails only on size or ratio gets a Compliant resize, a resized PNG copy that meets the platform's pixel limits, ready to download."
     },
     {
       "question": "What if a platform changes its rules?",
