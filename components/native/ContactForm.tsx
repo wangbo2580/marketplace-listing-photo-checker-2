@@ -17,6 +17,8 @@ export default function ContactForm({ t }: { t: UiStrings }) {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
+    // The Worker records the page each message was sent from.
+    fd.set("path", window.location.pathname);
     setStatus({ kind: "busy", msg: t.contactSending });
     try {
       const res = await fetch("/api/_site/contact", { method: "POST", body: fd });

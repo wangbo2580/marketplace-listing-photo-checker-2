@@ -261,7 +261,7 @@ const SCHEMA_STATEMENTS = [
   "CREATE TABLE IF NOT EXISTS plans ( tier TEXT PRIMARY KEY, name TEXT NOT NULL, monthly_usd REAL, annual_usd REAL, visual_checks_per_month INTEGER NOT NULL, provider_product_id TEXT, provider_coupon_id TEXT, active INTEGER NOT NULL DEFAULT 1 )",
   "INSERT OR IGNORE INTO plans (tier, name, monthly_usd, annual_usd, visual_checks_per_month) VALUES ('free', 'Free', NULL, NULL, 30), ('pro', 'Pro', 9, 90, 150), ('pro-annual', 'Pro yearly', 9, 90, 150), ('studio', 'Studio', 19, 190, 500), ('studio-annual', 'Studio yearly', 19, 190, 500)",
   "CREATE TABLE IF NOT EXISTS usage_counts ( visitor_key TEXT NOT NULL, scope TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_key, scope, period) )",
-  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '', email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL )",
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages ( id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT NOT NULL )",
   "CREATE TABLE IF NOT EXISTS shipsite_events ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, visitor_key TEXT, props TEXT, created_at TEXT NOT NULL )",
   "CREATE TABLE IF NOT EXISTS alert_platforms ( account_email TEXT NOT NULL, market TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (account_email, market) )",
   "CREATE TABLE IF NOT EXISTS rule_fingerprints ( rule_key TEXT PRIMARY KEY, market TEXT NOT NULL, rule_id TEXT NOT NULL, rule_kind TEXT NOT NULL, label TEXT NOT NULL, requirement TEXT NOT NULL, checked_on TEXT NOT NULL, updated_at TEXT NOT NULL )",
@@ -270,16 +270,44 @@ const SCHEMA_STATEMENTS = [
   "CREATE TABLE IF NOT EXISTS alert_deliveries ( alert_id TEXT NOT NULL, account_email TEXT NOT NULL, delivered_at TEXT NOT NULL, PRIMARY KEY (alert_id, account_email) )",
   "CREATE INDEX IF NOT EXISTS idx_alert_deliveries_email ON alert_deliveries(account_email)",
 ];
+// The owner's Studio inbox reads shipsite_contact_messages in exactly one
+// shape (owner-accounts.md): id TEXT PRIMARY KEY, path TEXT, payload TEXT,
+// created_at TEXT. Databases created before the shape was fixed hold the
+// older columns (id INTEGER, name, email, message); rows in that shape
+// never reach the inbox, so ensureSchema rebuilds the table in the contract
+// shape and carries every stored message over. Keep in sync with
+// migrations/0003_contact_message_shape.sql.
+const CONTACT_REBUILD_STATEMENTS = [
+  "CREATE TABLE shipsite_contact_messages_contract ( id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT NOT NULL )",
+  "INSERT INTO shipsite_contact_messages_contract (id, path, payload, created_at) SELECT 'msg_' || lower(hex(randomblob(8))), '/contact/', json_object('name', COALESCE(name, ''), 'email', COALESCE(email, ''), 'message', COALESCE(message, '')), COALESCE(created_at, '1970-01-01T00:00:00.000Z') FROM shipsite_contact_messages",
+  "DROP TABLE shipsite_contact_messages",
+  "ALTER TABLE shipsite_contact_messages_contract RENAME TO shipsite_contact_messages",
+];
+
+async function contactTableMatchesContract(db) {
+  let info = null;
+  try {
+    info = await db.prepare("PRAGMA table_info(shipsite_contact_messages)").all();
+  } catch {
+    return true; // a missing table is the create-if-missing batch's job
+  }
+  const names = ((info && info.results) || []).map((row) => String(row.name));
+  return names.length === 0 || names.includes("payload");
+}
+
 let schemaReady;
 function ensureSchema(env) {
   if (!env.DB) return Promise.resolve();
   if (!schemaReady) {
-    schemaReady = env.DB
-      .batch(SCHEMA_STATEMENTS.map((sql) => env.DB.prepare(sql)))
-      .catch((error) => {
-        schemaReady = null;
-        throw error;
-      });
+    schemaReady = (async () => {
+      await env.DB.batch(SCHEMA_STATEMENTS.map((sql) => env.DB.prepare(sql)));
+      if (!(await contactTableMatchesContract(env.DB))) {
+        await env.DB.batch(CONTACT_REBUILD_STATEMENTS.map((sql) => env.DB.prepare(sql)));
+      }
+    })().catch((error) => {
+      schemaReady = null;
+      throw error;
+    });
   }
   return schemaReady;
 }
@@ -384,11 +412,14 @@ import RULE_LIBRARY from "./lib/marketplace-rules.json" with { type: "json" };
 // ---------------------------------------------------------------------------
 
 async function handleApi(request, env, url) {
-  // Any fresh database gets the full schema before a route touches it.
-  await ensureSchema(env);
   const path = url.pathname;
   const method = request.method.toUpperCase();
   try {
+    // Any fresh database gets the full schema before a route touches it.
+    // Inside the try: a database that cannot be prepared answers a JSON
+    // error from the catch below, never a false success and never an
+    // escaped exception.
+    await ensureSchema(env);
     if (path === "/api/_site/events" && method === "POST") return await siteEvents(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await siteContact(request, env);
     if (path === "/api/check/visual" && method === "POST") return await visualCheck(request, env);
@@ -1285,7 +1316,12 @@ async function siteContact(request, env) {
     payload = await request.json().catch(() => null);
   } else {
     const form = await request.formData().catch(() => null);
-    if (form) payload = { name: form.get("name"), email: form.get("email"), message: form.get("message") };
+    if (form) {
+      payload = {};
+      for (const [key, value] of form.entries()) {
+        if (typeof value === "string") payload[key] = value;
+      }
+    }
   }
   if (!payload || typeof payload !== "object") return json({ error: "invalid_request", message: "Send the form as JSON or form data." }, 400);
   const name = typeof payload.name === "string" ? payload.name.trim().slice(0, 200) : "";
@@ -1293,7 +1329,44 @@ async function siteContact(request, env) {
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) return json({ error: "invalid_email", message: "Add a valid email address so we can reply." }, 400);
   if (!message || message.length > 20_000) return json({ error: "invalid_message", message: "Write your message (up to 20,000 characters)." }, 400);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)").bind(name, email, message, nowIso()).run();
+  // The owner's Studio inbox reads this table in one shape only
+  // (owner-accounts.md): id "msg_" + 16 lowercase hex characters, path the
+  // page it was sent from, payload a JSON object with name, email, message
+  // and any other field the form has, created_at an ISO time. Rows in
+  // another shape never reach it, so the row is written in exactly that
+  // shape, and the reply leaves only after the insert is confirmed.
+  let sentFrom = "/";
+  if (typeof payload.path === "string" && payload.path.startsWith("/") && payload.path.length <= 300) {
+    sentFrom = payload.path;
+  } else {
+    const referer = request.headers.get("Referer");
+    if (referer) {
+      try {
+        const refererUrl = new URL(referer);
+        sentFrom = (refererUrl.pathname + refererUrl.search).slice(0, 300) || "/";
+      } catch {}
+    }
+  }
+  const extras = {};
+  for (const [key, value] of Object.entries(payload)) {
+    if (key !== "name" && key !== "email" && key !== "message" && key !== "path" && typeof value === "string" && value.trim()) {
+      extras[key] = value.trim().slice(0, 500);
+    }
+  }
+  const storedPayload = JSON.stringify({ name, email, message, path: sentFrom, ...extras });
+  const idBytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "msg_" + Array.from(idBytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, sentFrom, storedPayload, nowIso())
+      .run();
+  } catch (error) {
+    console.error(`contact message not stored: ${error && error.message ? error.message : error}`);
+    // Non-2xx on purpose: the form must show its error line, never a false
+    // success for a message the inbox will never see.
+    return json({ error: "storage_failed", message: "We could not store your message just now — please try again in a minute." }, 503);
+  }
   const headers = visitor.setCookie ? { "Set-Cookie": visitor.setCookie } : {};
   return json({ ok: true, stored: true, message: "Thanks — your message is with us. We reply by email." }, 200, headers);
 }
