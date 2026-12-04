@@ -1062,9 +1062,9 @@
       "Given a photo that failed only on size or ratio, produce a resized copy that meets the preset's pixel limits and offer it as a download."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1491,13 +1491,6 @@
   ],
   "footerNote": "Marketplace Listing Photo Checker is an independent tool and is not affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Check results are advisory; each platform makes the final call.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-LX61W8KM6J",
     "clarity": "zmkbvx2l2t",

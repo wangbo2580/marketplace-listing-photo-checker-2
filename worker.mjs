@@ -420,6 +420,7 @@ async function handleApi(request, env, url) {
     if (path === "/api/_site/events" && method === "POST") return await siteEvents(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await siteContact(request, env);
     if (path === "/api/check/visual" && method === "POST") return await visualCheck(request, env);
+    if (path === "/api/auth/config" && method === "GET") return json({ sign_in_ready: googleConfigured(env) });
     if (path === "/api/auth/me" && method === "GET") return await authMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
     if (path === "/api/auth/google/start") return await authStart(request, env, url);
@@ -448,14 +449,10 @@ async function handleApi(request, env, url) {
 async function authStart(request, env, url) {
   if (!googleConfigured(env)) {
     if (wantsHtml(request)) {
-      return pageHtml(
-        "Sign-in",
-        `<h1>Sign-in is not connected yet</h1>
-<p>Google sign-in is being set up for this site. You do not need an account to use the checker: the technical checks run free in your browser, and your first photo check each day is free.</p>`,
-        503,
-      );
+      // A browser click: send it to a page of the site that explains the state.
+      return new Response(null, { status: 302, headers: { Location: "/contact/" } });
     }
-    return json({ error: "google_auth_not_configured" }, 503);
+    return json({ error: "google_auth_not_configured" }, 409);
   }
   const { key, setCookie } = await ensureVisitor(request, env);
   if (!(await burst(env, `auth:${key}`, "auth:start", 10, 60_000))) return json({ error: "rate_limited", message: "Too many sign-in attempts — wait a minute." }, 429);
@@ -590,6 +587,13 @@ async function payCheckout(request, env, url) {
     const prior = await first(env, "SELECT COUNT(*) AS n FROM orders WHERE account_email=? AND status IN ('completed','paid','active')", [session.email]);
     if ((prior?.n ?? 0) === 0) couponId = planRow.provider_coupon_id ?? null;
   }
+  // The selling funnel's attribution, carried into the provider's checkout
+  // metadata and written with checkout_started: kept only when short and plain.
+  const clean = (v, re) => (typeof v === "string" && re.test(v) ? v : null);
+  const sfr = clean(url.searchParams.get("sfr"), /^[0-9a-f]{16}$/);
+  const offer = clean(url.searchParams.get("offer"), /^[a-z0-9][a-z0-9_.-]{0,39}$/i);
+  const variant = clean(url.searchParams.get("variant"), /^[a-z0-9][a-z0-9_.-]{0,39}$/i);
+  const moment = clean(url.searchParams.get("moment"), /^(wait|limit|result|export|return|page)$/);
   const orderId = crypto.randomUUID();
   const amountUsd = plan.endsWith("-annual") ? planRow.annual_usd : planRow.monthly_usd;
   await env.DB.prepare("INSERT INTO orders (id, account_email, tier, provider, provider_session_id, status, amount_usd, created_at) VALUES (?, ?, ?, 'waffo', NULL, 'pending', ?, ?)")
@@ -600,7 +604,16 @@ async function payCheckout(request, env, url) {
     productId: planRow.provider_product_id,
     productType: "subscription",
     currency: "USD",
-    metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: plan, account_email: session.email },
+    metadata: {
+      shipsite_project_id: env.SHIPSITE_PROJECT_ID,
+      shipsite_tier_id: plan,
+      shipsite_plan: plan,
+      account_email: session.email,
+      ...(sfr ? { shipsite_ref: sfr } : {}),
+      ...(offer ? { shipsite_offer: offer } : {}),
+      ...(variant ? { shipsite_variant: variant } : {}),
+      ...(moment ? { shipsite_moment: moment } : {}),
+    },
     successUrl: `${url.origin}/api/pay/return?order=${orderId}`,
     buyerEmail: session.email,
     ...(couponId ? { couponId } : {}),
@@ -614,6 +627,7 @@ async function payCheckout(request, env, url) {
     return json({ error: "payment_provider_error" }, 502);
   }
   await env.DB.prepare("UPDATE orders SET provider_session_id=?, updated_at=? WHERE id=?").bind(payload.sessionId ?? payload.id ?? null, nowIso(), orderId).run();
+  await writeWorkerEvent(env, "checkout_started", { plan, offer_id: offer, variant, moment, ref: sfr });
   return new Response(null, { status: 302, headers: { Location: checkoutUrl } });
 }
 
@@ -688,7 +702,17 @@ async function payWebhook(request, env) {
     case "order.completed":
     case "subscription.activated":
     case "subscription.payment_succeeded": {
-      await recordOrder("completed");
+      // Once per checkout: after the provider's signature is verified, report
+      // the payment the owner's data view counts.
+      const wasNew = await recordOrder("completed");
+      if (wasNew) {
+        const row = providerOrderId
+          ? await first(env, "SELECT amount_usd FROM orders WHERE provider_order_id=?", [providerOrderId])
+          : null;
+        const props = { plan: tier, amount_usd: row?.amount_usd ?? null, test: Boolean(env.PAYMENT_TEST_MERCHANT_ID) };
+        await writeWorkerEvent(env, "checkout_completed", props);
+        await writeWorkerEvent(env, "purchase", props);
+      }
       if (email && tier && TIER_BY_PLAN[tier]) {
         const account = await first(env, "SELECT id FROM accounts WHERE email=?", [email]);
         if (account) await env.DB.prepare("UPDATE accounts SET tier=? WHERE id=?").bind(TIER_BY_PLAN[tier], account.id).run();
@@ -754,6 +778,19 @@ async function payPlan(request, env) {
     {
       tier,
       signed_in: Boolean(session),
+      // Every caller gets their own plan's limits from the same numbers the
+      // Worker enforces — the free tier included, signed out included.
+      limits: {
+        tier,
+        visual_checks_per_month: perMonth,
+        used_this_period: used,
+        remaining_this_period: Math.max(0, perMonth - used),
+        anonymous_daily_allowance: 1,
+        technical_checks: "unlimited",
+        resized_downloads: "unlimited",
+        rule_change_alerts: ent.paid,
+        priority_rule_change_alerts: ent.priority,
+      },
       visual_checks: { per_month: perMonth, used_this_period: used, remaining: Math.max(0, perMonth - used) },
       anonymous_daily_allowance: 1,
       alerts: { included: ent.paid, priority: ent.priority, selected_platforms: selected },
@@ -768,7 +805,7 @@ async function payPortal(request, env, url) {
   if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
   const session = await sessionFor(request, env);
   if (!session) {
-    if (wantsHtml(request)) return pageHtml("Manage plan", `<h1>Sign in to manage your plan</h1><p>Your plan, its renewal and its cancellation live behind your account.</p>`, 401);
+    if (wantsHtml(request)) return pageHtml("Manage plan", `<h1>Sign in to manage your plan</h1><p>Your plan, its renewal and its cancellation live behind your account.</p><p><a class="btn-primary" href="/api/auth/google/start">Sign in with Google</a></p><p><a href="/">Back to the checker</a></p>`, 200);
     return json({ error: "auth_required" }, 401);
   }
   const orders = await env.DB.prepare("SELECT id, tier, status, amount_usd, provider_subscription_id, created_at, updated_at FROM orders WHERE account_email=? ORDER BY created_at DESC LIMIT 20").bind(session.email).all();
@@ -834,7 +871,7 @@ ${ALERT_MARKETS.map((m) => `<label style="display:block;margin:4px 0"><input typ
     "Manage plan",
     `<h1>Your plan: ${tier === "free" ? "Free" : tier}</h1>
 ${cancelled ? `<p><strong>Cancellation received.</strong> Nothing further is charged.</p>` : ""}
-<p>${tier === "free" ? "You are on the free tier: technical checks are unlimited, and signed-in photo checks are 30 a month." : `Photo checks: ${perMonth} a month (used ${used}).`} ${renewText}</p>
+<p>${tier === "free" ? "You are on the free tier: technical checks carry no daily cap, and signed-in photo checks are 30 a month." : `Photo checks: ${perMonth} a month (used ${used}).`} ${renewText}</p>
 ${cancelForm}
 ${alertsBlock}
 <h2 style="font-size:18px">Orders</h2>
@@ -1339,6 +1376,23 @@ async function siteContact(request, env) {
   return json({ ok: true, stored: true, message: "Thanks — your message is with us. We reply by email." }, 200, headers);
 }
 
+// Server-only funnel events (checkout_started, checkout_completed, purchase,
+// refund): written straight into shipsite_events with an "evs_" id, so the
+// owner's data view counts only payments the provider confirmed. The page's
+// event route refuses these names.
+async function writeWorkerEvent(env, name, props) {
+  if (!env.DB) return;
+  const id = `evs_${Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("")}`;
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (event_id, name, visitor_key, props, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, name, "worker", JSON.stringify(props ?? {}).slice(0, 2000), nowIso())
+      .run();
+  } catch (err) {
+    console.warn(`worker-event-failed: ${err?.message ?? err}`);
+  }
+}
+
 async function siteEvents(request, env) {
   if (!env.DB) return json({ ok: false }, 503);
   const visitor = await ensureVisitor(request, env);
@@ -1346,6 +1400,11 @@ async function siteEvents(request, env) {
   const payload = await request.json().catch(() => null);
   if (!payload || typeof payload !== "object" || typeof payload.name !== "string" || !payload.name || payload.name.length > 100) {
     return json({ error: "invalid_event" }, 400);
+  }
+  // Payment facts are never a browser claim: only the Worker's own checkout
+  // route and payment webhook write these, with "evs_" ids.
+  if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(payload.name)) {
+    return json({ error: "reserved_event" }, 400);
   }
   let props = null;
   if (payload.props && typeof payload.props === "object") {

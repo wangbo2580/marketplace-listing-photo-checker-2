@@ -179,6 +179,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   const photosInput = useRef<HTMLInputElement>(null);
   const visualInput = useRef<HTMLInputElement>(null);
   const resizeInput = useRef<HTMLInputElement>(null);
+  const firstPaidUse = useRef(false);
 
   const timers = useRef<number[]>([]);
 
@@ -382,6 +383,12 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           remaining: data.usage?.remaining_today ?? 0,
           tier: data.usage?.tier ?? "anonymous",
         });
+        // First run of a paid capability after paying (analytics funnel).
+        const usedTier = data.usage?.tier ?? "anonymous";
+        if (usedTier !== "anonymous" && usedTier !== "free" && !firstPaidUse.current) {
+          firstPaidUse.current = true;
+          trackEvent("first_paid_use", { plan_id: usedTier });
+        }
         completeTask("visual-check", attemptId);
         endToolJob({
           tool: "visual-check",
@@ -971,6 +978,15 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
               {t.visualRetry}
             </button>
             {usageText ? <span className="usage-note">{usageText}</span> : null}
+            {visual.message === t.errLimit || visual.message === t.errQuota ? (
+              <div className="paywall" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro">
+                <span className="pw-title">{t.paywallTitle}</span>
+                <span className="pw-body">{t.paywallBody}</span>
+                <a className="btn-primary pw-cta" data-shipsite-cta href="/api/pay/checkout?plan=pro">
+                  {t.paywallCta}
+                </a>
+              </div>
+            ) : null}
           </>
         ) : null}
         {visual.status === "done" ? (

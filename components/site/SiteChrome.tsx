@@ -5,12 +5,13 @@
 // colour field) and SiteFooter. The chrome contract: config.nav with
 // aria-current (from usePathname, with the optional currentPath prop as the
 // prerender fallback), config.brandLogo, config.footerGroups, named links
-// and buttons, the skip link on every page. The site launches free first:
-// no sign-in and no checkout control until the owner connects them, so the
-// header's action is a link to the checker itself.
+// and buttons, the skip link on every page. Google sign-in is connected:
+// the header carries the data-shipsite-google-login control next to the
+// checker button, and in the mobile drawer below the nav links.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { trackEvent, installShipsiteFunnel } from "@/lib/track";
 import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { renderCopy } from "../native/copy";
@@ -51,6 +52,11 @@ export function SiteHeader({
   const current = normPath(currentPath ?? pathname ?? "/");
   const brand = config.brandName ?? config.title;
   const [navOpen, setNavOpen] = useState(false);
+  // The selling funnel's browser side: once per page load, it watches for
+  // data-shipsite-paywall cards and decorates data-shipsite-cta links.
+  useEffect(() => {
+    installShipsiteFunnel(trackEvent);
+  }, []);
   return (
     <header className="nav">
       <a className="skip-link" href={skipTo}>
@@ -105,7 +111,17 @@ export function SiteHeader({
               {item.label}
             </a>
           ))}
+          <a className="navsignin" data-shipsite-google-login href="/api/auth/google/start">
+            Sign in with Google
+          </a>
         </nav>
+        <a
+          className="navsignin"
+          data-shipsite-google-login
+          href="/api/auth/google/start"
+        >
+          Sign in
+        </a>
         {withCta ? (
           <a className="btn-primary navcta" href="/#checker">
             <span className="cta-long">{t.checkNow}</span>

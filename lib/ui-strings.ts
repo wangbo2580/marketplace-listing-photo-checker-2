@@ -97,6 +97,9 @@ const primary = {
   errSiteCap: "The free checks are busy right now. Try again in a little while.",
   errQuota: "This month's checks are used up. Pro adds 150 visual checks a month.",
   visualFindingsNote: "Findings are advisory. The platform makes the final call.",
+  paywallTitle: "Get more visual checks",
+  paywallBody: "Pro keeps every technical check going without a daily cap, and adds 150 visual checks a month.",
+  paywallCta: "Get Pro — $9/month",
 
   // Contact form + billing portal + legal pages' way back
   contactEmailLabel: "Email",

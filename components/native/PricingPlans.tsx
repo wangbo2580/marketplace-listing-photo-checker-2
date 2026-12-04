@@ -3,14 +3,15 @@
 // The plan cards under the billing toggle. All five plans (monthly and
 // yearly alike) are rendered into the HTML; the toggle only switches which
 // set is visible. Paid tiers carry a "Coming soon" note instead of a buy
-// control: the site launches free first and the payment platform is not
-// connected yet, so there is nothing to buy today. When payments connect,
-// these cards take the checkout anchor back.
-// Figures come from the pricing
+// control: paid tiers take their checkout anchor straight to
+// /api/pay/checkout?plan=<tier id>, which signs the buyer in first when they
+// have no session and then hands them to the payment provider. Figures come
+// from the pricing
 // contract via the page (the big figure is always what the buyer pays
 // today; the struck regular price and "then $X/mo" stand beside it).
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/track";
 
 export type PlanCardData = {
   key: string;
@@ -49,6 +50,9 @@ export default function PricingPlans({
   defaultBilling: "monthly" | "yearly";
 }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">(defaultBilling);
+  useEffect(() => {
+    trackEvent("price_view", { where: "pricing-page" });
+  }, []);
   const visible = (b: PlanCardData["billing"]) => b === "both" || b === billing;
   return (
     <section className="plans" id="plans-area" role="region" aria-label="Plans">
@@ -110,14 +114,13 @@ export default function PricingPlans({
             </ul>
             {p.body ? <p className="planbody">{p.body}</p> : null}
             {p.product ? (
-              <>
-                <p className="ctacopy">{p.ctaLabel}</p>
-                <p className="rennote">
-                  {p.name === "Studio"
-                    ? "Coming soon — Studio opens once Pro is live."
-                    : "Coming soon — Pro checkout opens with accounts."}
-                </p>
-              </>
+              <a
+                className="btn-primary"
+                data-shipsite-checkout
+                href={`/api/pay/checkout?plan=${p.product}`}
+              >
+                {p.ctaLabel}
+              </a>
             ) : (
               <a className="btn-primary" href={p.ctaHref}>
                 {p.ctaLabel}

@@ -114,9 +114,15 @@ a:hover { color: var(--secondary); }
 .field-hero .navlinks a[aria-current="page"] { background: rgba(244, 247, 246, 0.16); }
 .navcta { width: auto; height: 44px; margin-top: 0; white-space: nowrap; padding-inline: 18px; }
 .navcta .cta-short { display: none; }
+.navsignin { margin-left: 6px; min-height: 44px; display: inline-flex; align-items: center; padding-inline: 12px; white-space: nowrap; font-weight: 600; font-size: 15px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.navsignin:hover { color: var(--accent); }
 /* The phone menu: a real disclosure, hidden on desktop where the row of links shows. */
 .navmenu { display: none; }
 .navmenu:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 400px) {
+  .navsignin { padding-inline: 6px; margin-left: 0; }
+  .navcta { padding-inline: 10px; }
+}
 @media (max-width: 620px) {
   .mark span { display: none; }
   .nav { gap: 8px; }
@@ -615,6 +621,10 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .visually-hidden-caption { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .portalline { margin-top: 22px; text-align: center; }
 .portalline a { color: var(--lighttext); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; }
+.paywall { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 12px; padding: 14px 16px; background: var(--surface); border-radius: var(--radius-control); }
+.paywall .pw-title { font-family: var(--font-display); font-weight: 700; color: var(--text); font-size: 16px; }
+.paywall .pw-body { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.paywall .pw-cta { margin-top: 6px; width: auto; padding-inline: 20px; }
 .prose { max-width: 72ch; }
 .sec-body { max-width: 72ch; font-size: 16px; line-height: 1.6; color: var(--text); margin: 0; }
 
