@@ -39,9 +39,9 @@
         {
           "id": "max-file-size",
           "label": "File size",
-          "requirement": "Up to 12 MB per photo",
+          "requirement": "Up to 7 MB per photo",
           "severity": "must",
-          "params": { "maxBytes": 12582912 },
+          "params": { "maxBytes": 7340032 },
           "source": "eBay Help Center — using pictures in your listings",
           "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
           "checkedOn": "2026-11-30"

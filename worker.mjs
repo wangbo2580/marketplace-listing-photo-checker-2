@@ -405,6 +405,7 @@ async function waffoRequest(env, method, path, bodyObj) {
 // The rule library the alerts mechanism re-verifies — the same file the
 // browser tool reads (wrangler bundles it into the worker).
 import RULE_LIBRARY from "./lib/marketplace-rules.json" with { type: "json" };
+import { shrinkDecision, shrinkForModel } from "./backend/shrink.mjs";
 
 // ---------------------------------------------------------------------------
 // router
@@ -1216,12 +1217,25 @@ async function visualCheck(request, env) {
   if (!(await burst(env, `visual:${meterKey}`, "visual:burst", 10, 60_000))) return json({ error: "rate_limited", message: "Too many checks in a minute — wait a moment." }, 429);
   const used = await countFor(env, meterKey, "visual:allowance", period);
   if (used >= tierLimit) {
-    return json({ error: "limit_reached", detail: session ? "Monthly visual-check limit reached — it resets on the 1st." : "Daily visual-check limit reached. Sign in for 30 a month." }, 429);
+    return json({ error: "limit_reached", detail: session ? "Monthly visual-check limit reached — it resets on the 1st." : "Daily visual-check limit reached — it resets tomorrow." }, 429);
   }
   const siteUsed = await countFor(env, "site", "visual:site:day", dayPeriod);
   if (siteUsed >= 600) return json({ error: "site_rate_limited", message: "The checker is very busy right now — please try again in a little while." }, 429);
   const bytes = await photo.arrayBuffer();
   if (bytes.byteLength === 0) return json({ error: "bad_file", message: "That file is empty." }, 400);
+  // Real phone photos arrive at 6 MB and 4000 × 3000 px — more than the model
+  // call accepts, which used to fail the whole check with a 503 (QA measured
+  // it: a 6.2 MB photo died in the tool's error card while a 640 KB sample
+  // went through in ~7 s). Shrink here, before the model sees it: a photo too
+  // big to decode inside a Worker is refused honestly, and anything else that
+  // cannot be decoded still falls through to the model, where the unjudged
+  // error state below applies. A refused check consumes nothing.
+  if (shrinkDecision(bytes, type) === "refuse") {
+    return json({ error: "photo_too_large", message: "This photo is too large for the checker to read here. Export a smaller JPG (up to about 5000 px on the long side) and run the check again." }, 400);
+  }
+  const shrunk = await shrinkForModel(bytes, type);
+  const modelBytes = shrunk ? shrunk.bytes : bytes;
+  const modelType = shrunk ? shrunk.type : type;
   const ruleText = VISUAL_RULES.map((r) => `- "${r.rule}": ${r.requirement}`).join("\n");
   const prompt = `You are checking one marketplace listing photo against ${market} photo rules.
 Step 1 — transcribe: read every piece of text, lettering, logo or @handle visible anywhere on the photo — including diagonal, tilted, repeated and semi-transparent stamps burned into the image — and list each one in "text_seen", comma separated; write "none" only when there is no text or logo of any kind.
@@ -1241,7 +1255,7 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
             content: [
               { type: "text", text: attempt === 0 ? prompt : `${prompt}\nRemember: reply with ONLY the JSON object.` },
               // The model's API takes the object form { url }; the bare string form fails with 3043.
-              { type: "image_url", image_url: { url: `data:${type};base64,${toBase64(bytes)}` } },
+              { type: "image_url", image_url: { url: `data:${modelType};base64,${toBase64(modelBytes)}` } },
             ],
           },
         ],

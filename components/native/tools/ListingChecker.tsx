@@ -275,6 +275,11 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       setReport(null);
       setPhase("ready");
     }
+    // The visual findings were judged against the preset that was chosen when
+    // the check ran, so they must not survive a preset switch as if they were
+    // about the new one — and a stale error card is not the new preset's
+    // answer either. Reset to the waiting state; the next run re-judges.
+    setVisual({ status: "idle" });
     setResize({ status: "idle" });
   };
 
@@ -453,7 +458,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       setResize({ status: "busy" });
       try {
         const target = resizeTargetFor(preset);
-        // The preset's own file-size cap (Etsy 1 MB, eBay 12 MB): the JPEG
+        // The preset's own file-size cap (Etsy 1 MB, eBay 7 MB): the JPEG
         // copy steps its quality down until it fits, so the resize fixes the
         // whole size failure the check flagged, not just the pixel count.
         const cap = resizeCapFor(preset);

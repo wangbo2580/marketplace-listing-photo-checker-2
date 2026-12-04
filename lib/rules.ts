@@ -242,7 +242,7 @@ export function resizeTargetFor(preset: PlatformPreset): number {
 }
 
 /** The largest file this marketplace accepts, from its max-file-size rule
- * (eBay 12 MB, Etsy 1 MB). Null when the book publishes no cap, so the
+ * (eBay 7 MB, Etsy 1 MB). Null when the book publishes no cap, so the
  * encoder then picks quality on image grounds alone. */
 export function resizeCapFor(preset: PlatformPreset): number | null {
   const rule = preset.tech.find((r) => r.id === "max-file-size");

@@ -2,7 +2,7 @@
   "title": "How to Check Your Marketplace Listing Photos (Free)",
   "description": "Check your marketplace listing photos before you publish: pick your platform, upload a photo, and get a pass/fail on every rule in seconds, free.",
   "h1": "How to Check Your Marketplace Listing Photos",
-  "heroText": "You don't need to read a word before running a real check: the checker lives at the top of this site. Pick your marketplace, upload a photo, and read a pass or fail on every rule. This page then walks through the three steps, a real photo that failed and passed, and the rejections sellers hit most. Last updated 3 December 2026.",
+  "heroText": "You don't need to read a word before running a real check: the checker lives at the top of this site. Pick your marketplace, upload a photo, and read a pass or fail on every rule. This page then walks through the three steps, a real photo that failed and passed, and the rejections sellers hit most.",
   "ctas": [
     {
       "label": "Check your photos free",
@@ -33,19 +33,19 @@
     {
       "id": "worked-example",
       "title": "A real photo, failed and then fixed",
-      "body": "This is a genuine seller photo — a pair of sneakers shot on a phone at 1,200 × 900 pixels — run through this site's own checker for eBay, exactly as you would run it. Here is what came back.",
+      "body": "This is a genuine seller listing — 26 photos of a pair of sneakers shot on a phone, one of them a 1,200 × 900 room shot — run through this site's own checker for eBay, exactly as you would run it. Here is what came back.",
       "items": [
         {
           "title": "The failing result",
-          "body": "Two lines came back red. Resolution: fail — the photo is smaller than the platform's minimum, and upscaling it later would not recover the detail the rules are protecting. Aspect ratio: fail — the photo is a 4:3 rectangle, and the preset calls for a square. Each failing line carried its source and the date the rule was verified, so there was no question about where the requirement came from."
+          "body": "One line came back red, and it was about the set, not any single photo: Photo count: fail — Counting 26 photos in the set — up to 24 allowed. One more line asked for attention: on the 1,200 × 900 room shot, Zoom size came back with advice — 1,200 × 900 px against the 1,600 pixels eBay wants for zoom, where buyers pinch to enlarge. The 500-pixel minimum passed easily; so did File format (JPEG) and File size (1.4 MB of up to 7 MB). Every line carried its source and the date the rule was verified, so there was no question about where the requirement came from."
         },
         {
           "title": "The fix",
-          "body": "The fix happened on the seller's phone, not here. The tool's Compliant resize produces a resized copy when a photo fails only on size or ratio, but a distant shot has no detail to recover, so the seller moved closer to the shoes and cropped the shot to a square before saving."
+          "body": "The fix took two moves on the phone, and neither needed an editing app: the listing went up with the best 24 photos — eBay's cap — and the 1,200 × 900 room shot was swapped for the full-size original from the same burst, 4,000 × 3,000 pixels. The tool's resize offer produces a copy at the platform's pixel target when a photo falls short, but here the original already existed — it just was not the one in the listing."
         },
         {
           "title": "The passing result",
-          "body": "The re-shot photo, run through the same eBay preset, passed every technical rule: resolution, aspect ratio, format, file size and photo count all green, with the same sources and verification dates on each line. That is the result you want before you tap publish — a verdict you can re-run and get the same answer to."
+          "body": "The trimmed set re-ran through the same eBay preset: Photo count passed — counting 24 photos in the set, right at the cap — and the full-size shot turned the Zoom size line green at 4,000 × 3,000 px. Minimum size, File format and File size never moved. That is the result you want before you tap publish — a verdict you can re-run and get the same answer to."
         }
       ]
     },
@@ -75,11 +75,11 @@
       "items": [
         {
           "title": "Minimum resolution",
-          "body": "The photo is smaller in pixels than the platform allows, usually because it was screenshotted, cropped hard, or messaged through an app that compressed it. Catch it by running the photo through the checker before publishing — the resolution line tells you straight away if it is too small."
+          "body": "The photo is smaller in pixels than the platform allows, usually because it was screenshotted, cropped hard, or messaged through an app that compressed it. Catch it by running the photo through the checker before publishing — the Minimum size line tells you straight away if it is too small."
         },
         {
           "title": "Aspect ratio",
-          "body": "The platform expects photos in a particular shape — commonly a square — and your shot is wider or taller. Crop to the expected shape on your phone before you upload; the checker's aspect-ratio line confirms the crop worked."
+          "body": "Some platforms want a particular shape: Etsy wants the first photo to display landscape or square, and Poshmark crops the cover photo to a square, so keep the item centred. The checker reads those shape rules with the platform's own wording, so you can crop to the expected shape on your phone before you upload."
         },
         {
           "title": "Background",
