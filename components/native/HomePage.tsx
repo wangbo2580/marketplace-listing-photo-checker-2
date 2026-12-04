@@ -213,7 +213,7 @@ export default function HomePage({
     <>
       <main id="main">
       <div className="field-hero">
-        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" withCta={false} />
+        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" withCta={false} hideCheckerLinks={route.path === "/"} />
           <div className="wrap">
             <section className="first" role="region" aria-label={t.ariaChecker}>
               <div className="introcol">

@@ -27,6 +27,7 @@ export function SiteHeader({
   currentPath,
   skipTo = "#main",
   withCta = true,
+  hideCheckerLinks = false,
 }: {
   config: SiteConfig;
   t: UiStrings;
@@ -37,7 +38,15 @@ export function SiteHeader({
    *  false: there the header button would repeat the tool's own start action
    *  one screen above it. */
   withCta?: boolean;
+  /** The page that hosts the checker also folds the header's checker link
+   *  away, for the same reason: it links to the page the visitor is already
+   *  on, one screen above the tool, and the tool's first screen stays at six
+   *  decisions. */
+  hideCheckerLinks?: boolean;
 }) {
+  const navItems = hideCheckerLinks
+    ? config.nav.filter((item) => normPath(item.href) !== "/")
+    : config.nav;
   const pathname = usePathname();
   const current = normPath(currentPath ?? pathname ?? "/");
   const brand = config.brandName ?? config.title;
@@ -48,14 +57,26 @@ export function SiteHeader({
         {t.skipToContent}
       </a>
       <div className="wrap navrow">
-        <a className="mark" href="/" aria-label={brand}>
-          {config.brandLogo ? (
-            <img src={config.brandLogo} alt={`${brand} logo`} width={26} height={26} />
-          ) : null}
-          <span>{brand}</span>
-        </a>
+        {/* On the page the visitor is already on, the brand is plain text:
+            a link back to this page would be a control that goes nowhere,
+            and the checker's first screen stays at six decisions. */}
+        {current === "/" ? (
+          <span className="mark">
+            {config.brandLogo ? (
+              <img src={config.brandLogo} alt={`${brand} logo`} width={26} height={26} />
+            ) : null}
+            <span>{brand}</span>
+          </span>
+        ) : (
+          <a className="mark" href="/" aria-label={brand}>
+            {config.brandLogo ? (
+              <img src={config.brandLogo} alt={`${brand} logo`} width={26} height={26} />
+            ) : null}
+            <span>{brand}</span>
+          </a>
+        )}
         <nav className="navlinks" aria-label="Main">
-          {config.nav.map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -75,7 +96,7 @@ export function SiteHeader({
           Menu
         </button>
         <nav id="navdrawer" className="navdrawer" aria-label="Menu" hidden={!navOpen}>
-          {config.nav.map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
