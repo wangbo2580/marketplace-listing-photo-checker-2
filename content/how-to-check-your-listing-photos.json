@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "1. Choose your marketplace",
-          "body": "Pick from eBay, Etsy, Facebook Marketplace, Mercari or Poshmark. Your choice loads that platform's photo preset, so the rules you are checked against are the ones your listing will actually face — not generic best practice."
+          "body": "Pick from eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Your choice loads that platform's photo preset, so the rules you are checked against are the ones your listing will actually face — not generic best practice."
         },
         {
           "title": "2. Upload your photo",
@@ -111,7 +111,7 @@
       "answer": "For the technical checks, your photo is never uploaded anywhere — the dimensions, aspect ratio, format, file size and photo count are read on your own device. The visual check needs our server to run the review, so that photo is processed there to produce the result."
     },
     {
-      "question": "Is this tool affiliated with eBay, Etsy, Facebook Marketplace, Mercari or Poshmark?",
+      "question": "Is this tool affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop?",
       "answer": "No. This is a non-official, independent tool with no affiliation, partnership or endorsement from any marketplace. Every rule in a result cites the platform's own published requirement with the date we verified it, so you can always trace the verdict to its source."
     },
     {

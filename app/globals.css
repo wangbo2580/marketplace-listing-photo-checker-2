@@ -192,6 +192,18 @@ a:hover { color: var(--secondary); }
 .selectwrap select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(14, 107, 91, 0.16); }
 
 .hint { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+/* The refusal on an empty run must read as a state change, not as more
+   helper text: a distinct alert chip directly under the button. */
+.toolcard .note-err {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid #cf9d94;
+  border-radius: var(--radius-control);
+  background: #f9efec;
+  color: #8a2f2b;
+  font-size: 13.5px;
+  font-weight: 600;
+}
 .toolcard[data-state="checked"] .hint,
 .toolcard[data-state="success"] .hint { display: none; }
 
@@ -238,7 +250,7 @@ a:hover { color: var(--secondary); }
 .btn-primary:hover { background: var(--accent-deep); }
 .btn-primary:active { background: var(--accent-press); }
 .btn-primary[aria-disabled="true"] { background: var(--btn-quiet); cursor: not-allowed; }
-.btn-primary[aria-disabled="true"]:hover { background: var(--btn-quiet); }
+.btn-primary[aria-disabled="true"]:hover { background: #4d6660; }
 
 .btn-secondary {
   height: 44px;
@@ -682,3 +694,53 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .plans .yearsummary p { margin: 6px 0; }
 .plans .ctacopy { font-weight: 600; margin: 12px 0 4px; }
 .plans .rennote { color: #52655f; font-size: 14px; }
+
+/* ---- run 4: first-screen economy — the More options fold, the examples
+   strip below the card, and the home card grids ---- */
+
+/* The visual check and the resize live behind one clearly labelled
+   disclosure on the tool card, so the first screen asks for the inputs and
+   the start only. Their own white-card styling is kept inside it. */
+.moreopts { margin-top: 14px; }
+/* A closed disclosure must truly vanish: several browsers keep layout boxes
+   for closed-details content, which puts hidden controls and notes back over
+   the tool's bottom edge. */
+.moreopts:not([open]) > *:not(summary) { display: none; }
+.moreopts > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.moreopts > summary::-webkit-details-marker { display: none; }
+.moreopts > summary::after { content: "+"; font-size: 17px; line-height: 1; color: var(--accent-deep); }
+.moreopts[open] > summary::after { content: "–"; }
+.moreopts[open] > summary { margin-bottom: 12px; }
+.moreopts .visualfoot,
+.moreopts .resize {
+  border: 1px solid var(--edge-soft);
+  border-radius: var(--radius-control);
+  padding: 12px clamp(14px, 1.6vw, 20px);
+}
+.moreopts .visualfoot + .resize { margin-top: 10px; }
+
+/* Demos, licences and the sample chips sit below the tool card, visible
+   without scrolling (the example leads for the three checks live here). */
+.exstrip { margin-top: 12px; }
+.exstrip .examples { margin-top: 0; }
+
+/* The home sections' card rows are real grids. */
+.checkcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: clamp(18px, 2vw, 28px); margin-top: 20px; }
+.checkcard h3 { font-size: 17px; margin: 0 0 6px; }
+.checkcard p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--muted); max-width: 60ch; }
+
+/* The marketplace select is the row's only field now that the added-photos
+   echo input is gone: it takes the full row. */
+.toolcard .row2 { grid-template-columns: 1fr; }

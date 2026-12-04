@@ -179,6 +179,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   const photosInput = useRef<HTMLInputElement>(null);
   const visualInput = useRef<HTMLInputElement>(null);
   const resizeInput = useRef<HTMLInputElement>(null);
+
   const timers = useRef<number[]>([]);
 
   useEffect(() => () => {
@@ -628,21 +629,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             </select>
           </span>
         </div>
-        <div className="cell">
-          <label className="lbl" htmlFor="photos-display">
-            {t.photosLabel}
-          </label>
-          <input
-            id="photos-display"
-            className="field"
-            type="text"
-            readOnly
-            tabIndex={-1}
-            aria-label={t.photosLabel}
-            placeholder={photoCount}
-            value={photos.length ? names : ""}
-          />
-        </div>
       </div>
 
       <label
@@ -711,12 +697,27 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       >
         {photos.length ? t.checkNow : t.addPhotosFirst}
       </button>
-      <p className="hint">{t.techHint}</p>
       {note ? (
-        <p className="hint" role="alert">
+        <p className="note-err" role="alert">
           {note}
         </p>
       ) : null}
+      <p className="hint">{t.techHint}</p>
+
+      <div className="exrow">
+        <button
+          className="chip"
+          type="button"
+          data-shipsite-example="sample-small"
+          disabled={Boolean(exampleBusy)}
+          onClick={() => void runExample("/images/samples/sample-small.jpg", t.exampleSmall)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/samples/sample-small.jpg" alt="Small sneaker product photo sample" />
+          {exampleBusy === t.exampleSmall ? t.exampleLoading : t.exampleSmall}
+        </button>
+        <span className="credit" data-shipsite-example-credit={t.exampleCredit}>{t.exampleCredit}</span>
+      </div>
 
       <div
         className="progress"
@@ -853,45 +854,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </div>
       ) : null}
 
-      <details className="examples">
-        <summary className="ex-lbl">{t.exampleLead}</summary>
-        <div className="ex-body">
-        <button
-          className="chip"
-          type="button"
-          data-shipsite-example="sample-small"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-small.jpg", t.exampleSmall)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-small.jpg" alt="Small sneaker product photo sample" />
-          {exampleBusy === t.exampleSmall ? t.exampleLoading : t.exampleSmall}
-        </button>
-        <button
-          className="chip"
-          type="button"
-          data-shipsite-example="sample-watermark"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-watermark.jpg", t.exampleWatermark)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-watermark.jpg" alt="Watermarked listing photo sample" />
-          {exampleBusy === t.exampleWatermark ? t.exampleLoading : t.exampleWatermark}
-        </button>
-        <button
-          className="chip"
-          type="button"
-          data-shipsite-example="sample-clean"
-          disabled={Boolean(exampleBusy)}
-          onClick={() => void runExample("/images/samples/sample-clean.jpg", t.exampleClean)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/samples/sample-clean.jpg" alt="Clean listing photo sample" />
-          {exampleBusy === t.exampleClean ? t.exampleLoading : t.exampleClean}
-        </button>
-        <span className="credit" data-shipsite-example-credit={t.exampleCredit}>{t.exampleCredit}</span>
-      </div>
-      </details>
       </section>
 
       <div
@@ -1034,6 +996,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
 
       <div
         className="resize"
+        id="resize-tool"
         data-capability="resize-export"
         data-operation="resize-export"
         data-tool="resize-export"

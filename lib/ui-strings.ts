@@ -43,7 +43,8 @@ const primary = {
   signIn: "Sign in",
   addPhotosFirst: "Add your photos",
   techHint: "Technical checks run free in your browser, as often as you need.",
-  noPhotosYet: "Choose at least one photo first.",
+  moreOptions: "More options",
+  noPhotosYet: "Choose at least one photo first — drop photos above, or try the sample photo below.",
 
   // Progress
   stageReading: "Reading {name}…",

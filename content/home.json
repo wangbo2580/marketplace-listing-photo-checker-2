@@ -19,19 +19,19 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, one answer per photo. Pick the preset first so every rule is read against the marketplace you sell on.",
+      "body": "Three steps, one answer per photo. Pick the preset first so every rule is read against the marketplace you sell on. The full walkthrough, with a worked example, is on the [photo guide](/how-to-check-your-listing-photos/).",
       "steps": [
         {
           "title": "Choose your marketplace",
-          "body": "Select eBay, Etsy, Mercari, Poshmark, Vinted, Depop or Facebook Marketplace. Each preset carries that platform's photo requirements with the date they were last verified."
+          "body": "Seven presets: eBay, Etsy, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace, each with the date its rules were last verified."
         },
         {
           "title": "Upload your photos",
-          "body": "Add one photo or the whole set. The checker reads each file's dimensions, aspect ratio, format and file size, and counts the set: all inside your browser, at no cost."
+          "body": "Add one photo or the whole set, straight from your phone's camera roll or your computer."
         },
         {
           "title": "Read your results",
-          "body": "Every rule shows pass or fail with the requirement and its source date; a rule the tool cannot measure comes back as review instead of a guess. A photo that fails only on size or ratio gets a resized copy that meets the platform's pixel limits, ready to download."
+          "body": "Pass or fail on every rule, with the requirement and its source date. A photo that only misses a size limit comes back with a resized copy that meets it, ready to download."
         }
       ]
     },
@@ -70,7 +70,7 @@
             "cells": [
               "eBay",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "ebay-preset",
@@ -80,7 +80,7 @@
             "cells": [
               "Etsy",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "etsy-preset",
@@ -90,7 +90,7 @@
             "cells": [
               "Mercari",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "mercari-preset",
@@ -100,7 +100,7 @@
             "cells": [
               "Poshmark",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "poshmark-preset",
@@ -110,7 +110,7 @@
             "cells": [
               "Vinted",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "vinted-preset",
@@ -120,7 +120,7 @@
             "cells": [
               "Depop",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "depop-preset",
@@ -130,7 +130,7 @@
             "cells": [
               "Facebook Marketplace",
               "Technical, background, watermark, text overlay",
-              "Being re-verified"
+              "Verified 30 Nov 2026"
             ],
             "status": "unconfirmed",
             "recordKey": "facebook-preset",

@@ -10,25 +10,33 @@ import type { PageContent } from "@/lib/content";
 import type { UiStrings } from "@/lib/ui-strings";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
+import { PLATFORMS, RULEBOOK_COMPILED_ON } from "@/lib/rules";
 
 type Section = PageContent["sections"][number];
 
 
-function Plate({
-  src,
-  alt,
-  caption,
-}: {
-  src: string;
-  alt: string;
-  caption: string;
-}) {
-  return (
-    <figure className="plate">
-      <img src={src} alt={alt} loading="lazy" />
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** The status stamp for a supported-platforms row: derived from the rule
+ *  book's own checkedOn dates, so the table states the same verified dates
+ *  the checker's report stamps carry (never a static "re-verified" text). */
+function verifiedStamp(recordKey?: string): string {
+  const id = (recordKey ?? "").replace(/-preset$/, "");
+  const preset = PLATFORMS.find((p) => p.id === id);
+  const dates = preset
+    ? [
+        ...preset.tech,
+        preset.visual.background,
+        preset.visual.watermark,
+        preset.visual.textOverlay,
+      ]
+        .map((r) => r.checkedOn)
+        .filter((d): d is string => typeof d === "string")
+        .sort()
+    : [];
+  const iso = dates.length ? dates[dates.length - 1] : RULEBOOK_COMPILED_ON;
+  const [y, m, d] = iso.split("-").map(Number);
+  return `Verified ${d} ${MONTHS[m - 1] ?? m} ${y}`;
 }
 
 function renderSection(
@@ -45,21 +53,14 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <div className="howgrid">
-              <ol className="steps">
-                {(s.steps ?? []).map((st, j) => (
-                  <li key={j}>
-                    <strong>{st.title}</strong>
-                    <span>{renderCopy(st.body, `${s.id}-s${j}`)}</span>
-                  </li>
-                ))}
-              </ol>
-              <Plate
-                src="/images/packing-bench.jpg"
-                alt="Person packing a parcel on a bench"
-                caption="Shooting the set: most listing photos start on a kitchen table."
-              />
-            </div>
+            <ol className="steps">
+              {(s.steps ?? []).map((st, j) => (
+                <li key={j}>
+                  <strong>{st.title}</strong>
+                  <span>{renderCopy(st.body, `${s.id}-s${j}`)}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       );
@@ -71,22 +72,15 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <div className="checkgrid">
-              <div className="checkcards">
-                {(s.items ?? []).map((item, j) => (
-                  <article className="checkcard" key={j}>
-                    <h3>{item.title}</h3>
-                    {item.body ? (
-                      <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
-                    ) : null}
-                  </article>
-                ))}
-              </div>
-              <Plate
-                src="/images/phone-photo-studio.jpg"
-                alt="Phone photographing a product on a table"
-                caption="Phone photos are what the checker reads: dimensions, ratio and format."
-              />
+            <div className="checkcards">
+              {(s.items ?? []).map((item, j) => (
+                <article className="checkcard" key={j}>
+                  <h3>{item.title}</h3>
+                  {item.body ? (
+                    <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
+                  ) : null}
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -99,43 +93,38 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <div className="presetgrid">
-              <div className="tablewrap">
-                {s.table ? (
-                  <table className="ktable">
-                    <caption className="tbl-cap">{s.table.caption}</caption>
-                    <thead>
-                      <tr>
-                        {s.table.columns.map((h, j) => (
-                          <th key={j} scope="col">
-                            {h}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {s.table.rows.map((row, j) => (
-                        <tr key={j}>
-                          {row.cells.map((cell, k) =>
-                            k === 0 ? (
-                              <th key={k} scope="row">
-                                {cell}
-                              </th>
-                            ) : (
-                              <td key={k}>{cell}</td>
-                            ),
-                          )}
-                        </tr>
+            <div className="tablewrap">
+              {s.table ? (
+                <table className="ktable">
+                  <caption className="tbl-cap">{s.table.caption}</caption>
+                  <thead>
+                    <tr>
+                      {s.table.columns.map((h, j) => (
+                        <th key={j} scope="col">
+                          {h}
+                        </th>
                       ))}
-                    </tbody>
-                  </table>
-                ) : null}
-              </div>
-              <Plate
-                src="/images/closet-rack.jpg"
-                alt="Woman browsing a closet rack of clothes"
-                caption="The same photo set can serve several marketplaces — only the rules change."
-              />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((row, j) => (
+                      <tr key={j}>
+                        {row.cells.map((cell, k) =>
+                          k === 0 ? (
+                            <th key={k} scope="row">
+                              {cell}
+                            </th>
+                          ) : k === 2 && row.recordKey ? (
+                            <td key={k}>{verifiedStamp(row.recordKey)}</td>
+                          ) : (
+                            <td key={k}>{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
             </div>
           </div>
         </section>
@@ -148,22 +137,15 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <div className="checkgrid">
-              <div className="checkcards">
-                {(s.items ?? []).map((item, j) => (
-                  <article className="checkcard" key={j}>
-                    <h3>{item.title}</h3>
-                    {item.body ? (
-                      <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
-                    ) : null}
-                  </article>
-                ))}
-              </div>
-              <Plate
-                src="/images/hero-seller-photo.png"
-                alt="Seller packing an order"
-                caption="A listing that passes the photo screen first ships sooner."
-              />
+            <div className="checkcards">
+              {(s.items ?? []).map((item, j) => (
+                <article className="checkcard" key={j}>
+                  <h3>{item.title}</h3>
+                  {item.body ? (
+                    <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
+                  ) : null}
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -231,7 +213,7 @@ export default function HomePage({
     <>
       <main id="main">
       <div className="field-hero">
-        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" />
+        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" withCta={false} />
           <div className="wrap">
             <section className="first" role="region" aria-label={t.ariaChecker}>
               <div className="introcol">

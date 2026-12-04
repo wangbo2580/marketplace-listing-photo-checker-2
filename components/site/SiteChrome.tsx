@@ -26,12 +26,17 @@ export function SiteHeader({
   t,
   currentPath,
   skipTo = "#main",
+  withCta = true,
 }: {
   config: SiteConfig;
   t: UiStrings;
   currentPath?: string;
   /** Where this page's skip link should land; defaults to the main landmark. */
   skipTo?: string;
+  /** The header's checker button. The page that hosts the checker passes
+   *  false: there the header button would repeat the tool's own start action
+   *  one screen above it. */
+  withCta?: boolean;
 }) {
   const pathname = usePathname();
   const current = normPath(currentPath ?? pathname ?? "/");
@@ -80,10 +85,12 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
-        <a className="btn-primary navcta" href="/#checker">
-          <span className="cta-long">{t.checkNow}</span>
-          <span className="cta-short">{t.checkNowShort}</span>
-        </a>
+        {withCta ? (
+          <a className="btn-primary navcta" href="/#checker">
+            <span className="cta-long">{t.checkNow}</span>
+            <span className="cta-short">{t.checkNowShort}</span>
+          </a>
+        ) : null}
       </div>
     </header>
   );
