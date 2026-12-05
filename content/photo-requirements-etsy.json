@@ -103,24 +103,28 @@
   ],
   "faq": [
     {
-      "question": "What size are Etsy listing photos?",
-      "answer": "Etsy sets a minimum resolution and a display aspect ratio for the size of Etsy listing photos, and the exact current figures appear on the rule lines of your check result with Etsy's own source and the date we verified them. The numbers have moved before, which is why we print the date instead of quoting from memory — check close to when you publish."
+      "answer": "Etsy sets a minimum resolution and a display aspect ratio for the size of Etsy listing photos, and the exact current figures appear on the rule lines of your check result with Etsy's own source and the date we verified them. The numbers have moved before, which is why we print the date instead of quoting from memory — check close to when you publish.",
+      "question": "What size are Etsy listing photos?"
     },
     {
-      "question": "Has the Etsy listing photo size changed in 2025?",
-      "answer": "Etsy revises its photo requirements from time to time, so the honest answer is: run the check and read the verification date on each line. If a rule changed, the date and source on your result will show you the current requirement — not a figure carried over from an old blog post."
+      "answer": "Etsy revises its photo requirements from time to time, so the honest answer is: run the check and read the verification date on each line. If a rule changed, the date and source on your result will show you the current requirement — not a figure carried over from an old blog post.",
+      "question": "Has the Etsy listing photo size changed in 2025?"
     },
     {
-      "question": "Is this tool affiliated with Etsy?",
-      "answer": "No. This is a non-official, independent tool with no affiliation, partnership or endorsement from Etsy or any other marketplace. Every rule in a result cites Etsy's own published requirement with the date we verified it, so you can always trace the verdict to its source."
+      "answer": "Clear the minimum with room to spare. Etsy's published figure is a floor, not a target: a photo that only just clears it loses detail the moment a buyer zooms in or the listing crops it to Etsy's display shape. Shoot at your phone's full quality and the margin takes care of itself. Your result shows both sides — the requirement line carries Etsy's own figure with its verification date, and a fix line appears when your photo sits too close to that floor. That pair, the floor and a comfortable margin, is the honest answer to the 'best size for Etsy listing photos' question, and it is the one that will not go stale.",
+      "question": "What size should Etsy listing photos be for the best results?"
     },
     {
-      "question": "Is the checker's ruling final?",
-      "answer": "No — the rulings are advisory. The checker tests your photo against Etsy's published requirements and tells you what to fix, but Etsy makes the final call when your listing goes live. Treat a pass as a strong green light, and a fail as something to fix rather than argue with."
+      "answer": "No. This is a non-official, independent tool with no affiliation, partnership or endorsement from Etsy or any other marketplace. Every rule in a result cites Etsy's own published requirement with the date we verified it, so you can always trace the verdict to its source.",
+      "question": "Is this tool affiliated with Etsy?"
     },
     {
-      "question": "Will the same photos pass on other marketplaces?",
-      "answer": "Not necessarily — a photo that passes on Etsy can fail on eBay or Mercari, because each platform sets its own minimums and shapes. If you sell the same item in more than one place, switch the preset and re-check the same photos against the other platform's rules before you relist there."
+      "answer": "No — the rulings are advisory. The checker tests your photo against Etsy's published requirements and tells you what to fix, but Etsy makes the final call when your listing goes live. Treat a pass as a strong green light, and a fail as something to fix rather than argue with.",
+      "question": "Is the checker's ruling final?"
+    },
+    {
+      "answer": "Not necessarily — a photo that passes on Etsy can fail on eBay or Mercari, because each platform sets its own minimums and shapes. If you sell the same item in more than one place, switch the preset and re-check the same photos against the other platform's rules before you relist there.",
+      "question": "Will the same photos pass on other marketplaces?"
     }
   ]
 }
