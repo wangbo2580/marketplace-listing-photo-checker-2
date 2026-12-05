@@ -422,7 +422,7 @@ table.ktable { width: 100%; border-collapse: collapse; background: var(--surface
 .faq details[open] summary::after { transform: rotate(225deg); }
 .faq details p { margin: 0; padding: 0 0 16px; color: var(--muted); font-size: 15.5px; }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .navlinks { display: none; }
   .navrow { position: relative; }
   .navmenu { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(14, 107, 91, 0.35); border-radius: 999px; font-weight: 600; font-size: 15px; font-family: var(--font-display); background: transparent; color: inherit; cursor: pointer; }

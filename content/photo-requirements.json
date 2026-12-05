@@ -1,6 +1,6 @@
 {
   "title": "Marketplace Photo Requirements by Platform (2026) – Checked Free",
-  "description": "The listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop in one place: size, format and photo-count rules with dated sources, plus a free checker for your own photos.",
+  "description": "Listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop: size, format and count rules with dated sources.",
   "h1": "Marketplace Photo Requirements by Platform",
   "heroText": "Every marketplace sets its own rules for listing photos: minimum size, accepted file formats, how many photos a listing can carry, and what may not appear in the picture. Below, each platform's rules in one place, each figure taken from the same verified data the checker uses, with the date we verified it against the platform's own documentation.",
   "ctas": [
@@ -145,7 +145,7 @@
         },
         {
           "title": "Text overlays (should)",
-          "body": "No added text over the photo. Verified 2026-11-30."
+          "body": "Text overlays are not allowed on listing photos. Verified 2026-11-30."
         }
       ]
     },
@@ -203,7 +203,7 @@
         },
         {
           "title": "Text overlays (should)",
-          "body": "No added text over the photo. Verified 2026-11-30."
+          "body": "The photo must carry no captions, logos or graphics. Verified 2026-11-30."
         }
       ]
     },
@@ -230,7 +230,7 @@
         },
         {
           "title": "Text overlays (should)",
-          "body": "No added text over the photo. Verified 2026-11-30."
+          "body": "Keep promotional text and watermarks off the photo. Verified 2026-11-30."
         }
       ]
     },
