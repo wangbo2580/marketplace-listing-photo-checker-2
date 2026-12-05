@@ -1,0 +1,126 @@
+{
+  "title": "Marketplace Photo Checker vs Photoroom: Which One a Listing Needs",
+  "description": "Marketplace Photo Checker checks your listing photos against each marketplace's own published rules, free; Photoroom removes backgrounds and edits photos. Different jobs — here is when a seller needs which.",
+  "h1": "Marketplace Photo Checker vs Photoroom",
+  "heroText": "They sound like rivals and they are not: Photoroom is a photo editing studio — background removal, retouching, resizing — while Marketplace Photo Checker is a compliance check that reads your finished photo against each marketplace's own published rules and tells you, rule by rule, whether it passes. Many sellers use both, in that order.",
+  "ctas": [
+    {
+      "label": "Check your photos free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See each platform's rules",
+      "href": "/photo-requirements/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "body": "If your photo is already how you want it and you want to know whether eBay, Etsy, Mercari or any of the other marketplaces will accept it — and whether it reads well on the listing — this site does that, free, in your browser. If your photo still needs work — a messy background removed, an item cut out, a picture retouched — that is Photoroom's job, and no compliance checker should pretend to do it.",
+      "items": []
+    },
+    {
+      "id": "what-this-site-does",
+      "title": "What Marketplace Photo Checker does",
+      "body": "It is a pass/fail check, not an editor. You pick your marketplace, upload the photos you are about to publish, and each of that platform's published rules is checked on your actual files: dimensions measured, format read, file size and photo count counted, and the background, watermark and text-overlay rules read by a vision model. You get a pass or fail on every line with the source and the date we verified it, and a plain instruction for anything that failed. It is free, one visual check a day, and everything runs in your browser — your photos are used to run the check and are then removed.",
+      "items": [
+        {
+          "title": "Its job",
+          "body": "Answer \"will this listing photo pass?\" before you publish."
+        },
+        {
+          "title": "Its input",
+          "body": "The finished photos you are about to upload to the marketplace."
+        },
+        {
+          "title": "Its output",
+          "body": "A pass/fail on every published rule, with dated sources."
+        },
+        {
+          "title": "How it is offered",
+          "body": "Free to use, no account needed for the technical checks."
+        }
+      ]
+    },
+    {
+      "id": "what-photoroom-does",
+      "title": "What Photoroom does",
+      "body": "Photoroom is a photo editing studio, built around background removal: it cuts your item out of a cluttered shot, puts it on a clean backdrop, retouches, resizes and exports in batch. It is a strong tool for exactly the work that happens before a listing photo is finished — and it offers that work as a subscription product. It does not read any marketplace's published photo rules, and it does not tell you whether your finished photo meets them.",
+      "items": [
+        {
+          "title": "Its job",
+          "body": "Make a raw product photo look finished: cut-out, background, retouch."
+        },
+        {
+          "title": "Its input",
+          "body": "The raw shots, before the listing photo exists."
+        },
+        {
+          "title": "Its output",
+          "body": "Edited images, exports and batch resizes."
+        },
+        {
+          "title": "Its plans",
+          "body": "See [Photoroom's own plans page](https://www.photoroom.com/pricing) for what it currently offers."
+        }
+      ]
+    },
+    {
+      "id": "when-you-need-which",
+      "title": "When a seller needs which",
+      "body": "The two answer different questions, so the decision is about where your photo is in its life, not which tool is better.",
+      "items": [
+        {
+          "title": "Use Photoroom when",
+          "body": "Your photo is not finished yet: the background is a kitchen table, the item needs cutting out, or you are batching fifty shots into uniform covers."
+        },
+        {
+          "title": "Use Marketplace Photo Checker when",
+          "body": "Your photo is finished and you are about to publish: you want to know it meets eBay's 500 px minimum, Etsy's format list, Mercari's photo cap — whatever your marketplace actually states."
+        },
+        {
+          "title": "Use both, in this order",
+          "body": "Edit first with Photoroom, then run the result through the checker. An edit that looks perfect can still fail a marketplace rule — a heavy export can strain Etsy's upload, and a text-heavy cover can trip Poshmark's no-text rule."
+        },
+        {
+          "title": "Checker alone is enough when",
+          "body": "You photograph on a plain background already — most experienced sellers do — and only need the pass/fail before publishing."
+        }
+      ]
+    },
+    {
+      "id": "how-they-complement",
+      "title": "How they fit together",
+      "body": "A listing photo has two failure modes: it looks bad, and it breaks a rule. Photoroom addresses the first and cannot see the second; this site addresses the second and does not edit. That is why a check is the last step, not a competitor to the first one: after any editing tool has produced your final export, one run here confirms the export itself — dimensions, format, file size, count, background, watermark, text — against the marketplace you are publishing to. Nothing in that check changes your photo, so there is nothing to undo.",
+      "items": []
+    },
+    {
+      "id": "what-this-site-does-not-do",
+      "title": "What this site does not do",
+      "body": "No background removal, no retouching, no batch editing, no AI-generated backdrops — if a photo needs those, Photoroom or a similar editor is the right tool, and this page is not a review of it. And the reverse is equally true: an editing studio, however good, does not check your export against the marketplace's own published rules. We keep our comparison to what each tool verifiably does; where a Photoroom figure could change we link to its own documentation rather than restating it.",
+      "items": []
+    },
+    {
+      "id": "run-yours",
+      "title": "Run your finished photos through the check",
+      "body": "The checker on the [home page](/) covers eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop, with every rule's source and verification date shown beside the result. The [platform requirements page](/photo-requirements/) lists the rules per marketplace, and the [walkthrough](/how-to-check-your-listing-photos/) shows a full run from upload to fixed photo.",
+      "items": []
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Marketplace Photo Checker a free alternative to Photoroom?",
+      "answer": "No, and it does not try to be. Photoroom edits photos; this site checks them against marketplace rules. They replace each other only if you misunderstand what one of them does — which is the point of this page."
+    },
+    {
+      "question": "Does Photoroom check marketplace photo rules?",
+      "answer": "Not as its job. It is an editing studio. Checking a finished photo against eBay's, Etsy's or Mercari's own published requirements is what this site's checker does, free."
+    },
+    {
+      "question": "Should I edit first or check first?",
+      "answer": "Edit first, check last. The check reads the file you will actually publish, so run it on the final export — an earlier check would judge a photo you are about to change."
+    }
+  ]
+}

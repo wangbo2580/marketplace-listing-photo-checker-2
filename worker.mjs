@@ -288,7 +288,7 @@ const SCHEMA_STATEMENTS = [
   "CREATE TABLE IF NOT EXISTS plans ( tier TEXT PRIMARY KEY, name TEXT NOT NULL, monthly_usd REAL, annual_usd REAL, visual_checks_per_month INTEGER NOT NULL, provider_product_id TEXT, provider_coupon_id TEXT, active INTEGER NOT NULL DEFAULT 1 )",
   "INSERT OR IGNORE INTO plans (tier, name, monthly_usd, annual_usd, visual_checks_per_month) VALUES ('free', 'Free', NULL, NULL, 30), ('pro', 'Pro', 9, 90, 150), ('pro-annual', 'Pro yearly', 9, 90, 150), ('studio', 'Studio', 19, 190, 500), ('studio-annual', 'Studio yearly', 19, 190, 500)",
   "CREATE TABLE IF NOT EXISTS usage_counts ( visitor_key TEXT NOT NULL, scope TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_key, scope, period) )",
-  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '', email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL )",
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages ( id TEXT PRIMARY KEY, path TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL )",
   "CREATE TABLE IF NOT EXISTS shipsite_events ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, visitor_key TEXT, props TEXT, created_at TEXT NOT NULL )",
   "CREATE TABLE IF NOT EXISTS alert_platforms ( account_email TEXT NOT NULL, market TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (account_email, market) )",
   "CREATE TABLE IF NOT EXISTS rule_fingerprints ( rule_key TEXT PRIMARY KEY, market TEXT NOT NULL, rule_id TEXT NOT NULL, rule_kind TEXT NOT NULL, label TEXT NOT NULL, requirement TEXT NOT NULL, checked_on TEXT NOT NULL, updated_at TEXT NOT NULL )",
@@ -1311,6 +1311,44 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
 // contact + events (D1)
 // ---------------------------------------------------------------------------
 
+function contactPathFromReferer(referer) {
+  if (!referer) return "";
+  try {
+    const url = new URL(referer);
+    return (url.pathname || "") + (url.search || "");
+  } catch {
+    return "";
+  }
+}
+
+// The owner-inbox contract needs shipsite_contact_messages in its exact shape
+// (id TEXT "msg_"+16 hex, path, payload JSON, created_at). Databases created
+// before that contract hold the older flat shape (name/email/message columns),
+// where the contract INSERT fails. Migrate whatever shape is live: create the
+// contract table, convert the old rows, drop the old table, rename. Runs once
+// per isolate; safe to call on every insert.
+let contactContractReady;
+function ensureContactContract(env) {
+  if (!contactContractReady) {
+    contactContractReady = (async () => {
+      const info = await env.DB.prepare("PRAGMA table_info(shipsite_contact_messages)").all().catch(() => ({ results: [] }));
+      const cols = (info.results ?? []).map((c) => c.name);
+      if (!cols.length) return; // table does not exist; ensureSchema creates it
+      if (cols.includes("payload")) return; // already the contract shape
+      await env.DB.batch([
+        env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_contact_messages_new ( id TEXT PRIMARY KEY, path TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL )"),
+        env.DB.prepare("INSERT INTO shipsite_contact_messages_new (id, path, payload, created_at) SELECT 'msg_' || lower(hex(randomblob(8))), '', json_object('name', COALESCE(name,''), 'email', COALESCE(email,''), 'message', COALESCE(message,''), 'migrated', 1), created_at FROM shipsite_contact_messages"),
+        env.DB.prepare("DROP TABLE shipsite_contact_messages"),
+        env.DB.prepare("ALTER TABLE shipsite_contact_messages_new RENAME TO shipsite_contact_messages"),
+      ]);
+    })().catch((error) => {
+      contactContractReady = null;
+      throw error;
+    });
+  }
+  return contactContractReady;
+}
+
 async function siteContact(request, env) {
   if (!env.DB) return json({ error: "server_error", message: "The message store is not configured." }, 503);
   const visitor = await ensureVisitor(request, env);
@@ -1334,7 +1372,19 @@ async function siteContact(request, env) {
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) return json({ error: "invalid_email", message: "Add a valid email address so we can reply." }, 400);
   if (!message || message.length > 20_000) return json({ error: "invalid_message", message: "Write your message (up to 20,000 characters)." }, 400);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)").bind(name, email, message, nowIso()).run();
+  await ensureContactContract(env);
+  const path = typeof payload.path === "string" && payload.path ? payload.path.slice(0, 300) : contactPathFromReferer(request.headers.get("referer"));
+  const row = {
+    id: "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, "0")).join(""),
+    path,
+    payload: JSON.stringify({ name, email, message }),
+    created_at: nowIso(),
+  };
+  const result = await env.DB
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(row.id, row.path, row.payload, row.created_at)
+    .run();
+  if (!result.success) return json({ error: "server_error", message: "The message could not be stored — please try again." }, 503);
   const headers = visitor.setCookie ? { "Set-Cookie": visitor.setCookie } : {};
   return json({ ok: true, stored: true, message: "Thanks — your message is with us. We reply by email." }, 200, headers);
 }

@@ -1,0 +1,264 @@
+{
+  "title": "Marketplace Photo Requirements by Platform (2026) – Checked Free",
+  "description": "The listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop in one place: size, format and photo-count rules with dated sources, plus a free checker for your own photos.",
+  "h1": "Marketplace Photo Requirements by Platform",
+  "heroText": "Every marketplace sets its own rules for listing photos: minimum size, accepted file formats, how many photos a listing can carry, and what may not appear in the picture. Below, each platform's rules in one place, each figure taken from the same verified data the checker uses, with the date we verified it against the platform's own documentation.",
+  "ctas": [
+    {
+      "label": "Check your photos free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "New to the checker? Read the walkthrough",
+      "href": "/how-to-check-your-listing-photos/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How to use this page",
+      "body": "Find your platform below, read its rules, then photograph your item and run the [free checker](/) — it applies the same preset you just read, rule by rule, and shows a pass or fail with the source and verification date beside each one. Every figure on this page comes from the same verified data the tool checks against, with each rule's verification date shown beside it in the checker's result. Marketplaces do change their rules, so treat the dates as part of the fact: if a platform has updated its documentation since, its own seller help pages are the final word.",
+      "items": []
+    },
+    {
+      "id": "ebay",
+      "title": "eBay listing photo requirements",
+      "body": "eBay's photo rules are the most detailed of the seven: a hard minimum size, a recommended size that unlocks zoom, a wide list of accepted formats, a file-size ceiling and a photo-count cap, plus rules on backgrounds, watermarks and text on the main photo.",
+      "items": [
+        {
+          "title": "Minimum size (must)",
+          "body": "At least 500 px on the longest side. Verified 2026-11-30."
+        },
+        {
+          "title": "Recommended size (should)",
+          "body": "1600 px or more on the longest side, so buyers can zoom. Verified 2026-11-30."
+        },
+        {
+          "title": "Formats (must)",
+          "body": "JPEG, PNG, GIF, WebP, BMP, HEIC, TIFF or AVIF. Verified 2026-11-30."
+        },
+        {
+          "title": "File size (must)",
+          "body": "Up to 7 MB per photo. Verified 2026-11-30."
+        },
+        {
+          "title": "Photo count (must)",
+          "body": "Up to 24 photos per listing. Verified 2026-11-30."
+        },
+        {
+          "title": "Background (should)",
+          "body": "Main photo on a plain, even background. Verified 2026-11-30."
+        },
+        {
+          "title": "Watermarks (must)",
+          "body": "No watermarks, logos or drips on the main photo. Verified 2026-11-30."
+        },
+        {
+          "title": "Text overlays (must)",
+          "body": "No promotional text or borders on the main photo. Verified 2026-11-30."
+        }
+      ]
+    },
+    {
+      "id": "etsy",
+      "title": "Etsy listing photo requirements",
+      "body": "Etsy cares most about how the first photo displays and how sharp it renders. We have a dedicated page for Etsy with a worked example: [Etsy listing photo size](/photo-requirements/etsy/).",
+      "items": [
+        {
+          "title": "Formats (must)",
+          "body": "JPEG, GIF or PNG. Verified 2026-11-30."
+        },
+        {
+          "title": "Recommended size (should)",
+          "body": "At least 2000 px wide and tall, so photos render sharp. Verified 2026-11-30."
+        },
+        {
+          "title": "File size (should)",
+          "body": "Files over 1 MB may fail to upload. Verified 2026-11-30."
+        },
+        {
+          "title": "Photo count (must)",
+          "body": "Up to 10 photos per listing. Verified 2026-11-30."
+        },
+        {
+          "title": "First photo aspect (should)",
+          "body": "The first photo displays landscape or square. Verified 2026-11-30."
+        },
+        {
+          "title": "Background (should)",
+          "body": "Clean, evenly lit background that keeps attention on the item. Verified 2026-11-30."
+        },
+        {
+          "title": "Watermarks (should)",
+          "body": "No watermarks or added logos. Verified 2026-11-30."
+        },
+        {
+          "title": "Text overlays (should)",
+          "body": "No text overlays on the first photo. Verified 2026-11-30."
+        }
+      ]
+    },
+    {
+      "id": "facebook-marketplace",
+      "title": "Facebook Marketplace photo requirements",
+      "body": "Facebook Marketplace publishes fewer hard rules than the selling-focused platforms: it names its accepted formats and expects a clear, uncluttered photo, but sets no published minimum size, file-size ceiling or photo-count cap in its seller documentation.",
+      "items": [
+        {
+          "title": "Formats (must)",
+          "body": "JPEG, PNG, GIF, BMP or WebP. Verified 2026-11-30."
+        },
+        {
+          "title": "Background (should)",
+          "body": "Clear photo of the item on an uncluttered background. Verified 2026-11-30."
+        },
+        {
+          "title": "Watermarks (should)",
+          "body": "No watermarks or added logos. Verified 2026-11-30."
+        },
+        {
+          "title": "Text overlays (should)",
+          "body": "No added text over the photo. Verified 2026-11-30."
+        }
+      ]
+    },
+    {
+      "id": "mercari",
+      "title": "Mercari listing photo requirements",
+      "body": "Mercari keeps its published rules short: two accepted formats, a cap of 12 photos, and expectations about what the picture shows.",
+      "items": [
+        {
+          "title": "Formats (must)",
+          "body": "JPEG or PNG. Verified 2026-11-30."
+        },
+        {
+          "title": "Photo count (must)",
+          "body": "Up to 12 photos per listing. Verified 2026-11-30."
+        },
+        {
+          "title": "Background (should)",
+          "body": "Clear photo of the item — a plain background reads best. Verified 2026-11-30."
+        },
+        {
+          "title": "Watermarks (should)",
+          "body": "No watermarks or logos that are not yours. Verified 2026-11-30."
+        },
+        {
+          "title": "Text overlays (should)",
+          "body": "No added text over the photo. Verified 2026-11-30."
+        }
+      ]
+    },
+    {
+      "id": "poshmark",
+      "title": "Poshmark listing photo requirements",
+      "body": "Poshmark's cover photo is the one that matters: it displays as a square, so keep the item centred, and the usual no-watermark, no-text rules apply to it.",
+      "items": [
+        {
+          "title": "Formats (must)",
+          "body": "JPEG, PNG or HEIC. Verified 2026-11-30."
+        },
+        {
+          "title": "Photo count (must)",
+          "body": "Up to 16 photos per listing. Verified 2026-11-30."
+        },
+        {
+          "title": "Cover aspect (should)",
+          "body": "Cover photo displays as a square — keep the item centred. Verified 2026-11-30."
+        },
+        {
+          "title": "Background (should)",
+          "body": "Clear cover photo of the item on an uncluttered background. Verified 2026-11-30."
+        },
+        {
+          "title": "Watermarks (should)",
+          "body": "No watermarks or added logos. Verified 2026-11-30."
+        },
+        {
+          "title": "Text overlays (should)",
+          "body": "No added text over the cover photo. Verified 2026-11-30."
+        }
+      ]
+    },
+    {
+      "id": "vinted",
+      "title": "Vinted listing photo requirements",
+      "body": "Vinted accepts the phone-native HEIC format alongside JPG and PNG, allows up to 20 photos, and wants photos of the actual item rather than catalogue images.",
+      "items": [
+        {
+          "title": "Formats (must)",
+          "body": "JPG, PNG or HEIC. Verified 2026-11-30."
+        },
+        {
+          "title": "Photo count (must)",
+          "body": "Up to 20 photos per listing. Verified 2026-11-30."
+        },
+        {
+          "title": "Background (should)",
+          "body": "Clear photo of the actual item, not a catalogue image. Verified 2026-11-30."
+        },
+        {
+          "title": "Watermarks (should)",
+          "body": "No watermarks or added logos. Verified 2026-11-30."
+        },
+        {
+          "title": "Text overlays (should)",
+          "body": "No added text over the photo. Verified 2026-11-30."
+        }
+      ]
+    },
+    {
+      "id": "depop",
+      "title": "Depop listing photo requirements",
+      "body": "Depop is the tightest on count — 8 photos — and the most forgiving on size, with no published minimum resolution or file-size ceiling in its seller documentation.",
+      "items": [
+        {
+          "title": "Formats (must)",
+          "body": "JPG or PNG. Verified 2026-11-30."
+        },
+        {
+          "title": "Photo count (must)",
+          "body": "Up to 8 photos per listing. Verified 2026-11-30."
+        },
+        {
+          "title": "Background (should)",
+          "body": "Clear photo of the item — good light, plain backdrop reads best. Verified 2026-11-30."
+        },
+        {
+          "title": "Watermarks (should)",
+          "body": "No watermarks or added logos. Verified 2026-11-30."
+        },
+        {
+          "title": "Text overlays (should)",
+          "body": "No added text over the photo. Verified 2026-11-30."
+        }
+      ]
+    },
+    {
+      "id": "what-we-check",
+      "title": "What the checker adds to this list",
+      "body": "Reading a rules list tells you what the platform wants; the checker tells you whether your photo meets it. Pick your platform, drop in your photos, and each rule above is checked on your actual file — dimensions measured, format read, file size and count counted, and a vision model reading the background, watermark and text-overlay rules — with a pass or fail and the verification date on every line. It is free, one visual check a day, and the [walkthrough](/how-to-check-your-listing-photos/) shows a full run first.",
+      "items": []
+    },
+    {
+      "id": "run-yours",
+      "title": "Check your photos against your platform",
+      "body": "The checker on the [home page](/) carries all seven presets above. If you sell on more than one marketplace, run the same photos against each preset before you publish — the rules differ enough that a set that passes on eBay can fail on Mercari's format list.",
+      "items": []
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where do these numbers come from?",
+      "answer": "Each figure is taken from the platform's own seller documentation and recorded with the date we verified it — 2026-11-30 for all rules on this page. The checker shows the same source and date beside each rule in your result."
+    },
+    {
+      "question": "Why do some platforms have fewer rules than others?",
+      "answer": "Because that is what each platform publishes. Facebook Marketplace, Mercari, Vinted and Depop document fewer hard technical requirements than eBay or Etsy; the checker checks what each platform actually states, and does not invent rules a platform has not published."
+    },
+    {
+      "question": "Do the rules differ between selling the same item on two platforms?",
+      "answer": "Yes. Formats are the clearest example: eBay accepts HEIC, TIFF and AVIF, while Mercari and Depop take JPEG/JPG and PNG only. Run your photos against every marketplace you list on."
+    }
+  ]
+}
