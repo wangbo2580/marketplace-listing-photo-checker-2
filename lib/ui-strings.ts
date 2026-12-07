@@ -99,6 +99,7 @@ const primary = {
   visualFindingsNote: "Findings are advisory. The platform makes the final call.",
 
   // Contact form + billing portal + legal pages' way back
+  contactNameLabel: "Your name",
   contactEmailLabel: "Email",
   contactMessageLabel: "Message",
   contactSend: "Send message",

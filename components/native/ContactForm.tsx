@@ -1,6 +1,6 @@
 "use client";
 
-// The contact form, per the platform contract: a message field, an email
+// The contact form, per the platform contract: a name field, an email
 // field for the reply, a submit button and a polite status line that says
 // whether the message was stored. The form posts to the site's own Worker,
 // which keeps the message in its D1 table.
@@ -33,6 +33,19 @@ export default function ContactForm({ t }: { t: UiStrings }) {
 
   return (
     <form className="formcard" data-shipsite-contact onSubmit={onSubmit}>
+      <div className="field">
+        <label className="form-label" htmlFor="contact-name">
+          {t.contactNameLabel}
+        </label>
+        <input
+          className="field"
+          id="contact-name"
+          name="name"
+          type="text"
+          required
+          autoComplete="name"
+        />
+      </div>
       <div className="field">
         <label className="form-label" htmlFor="contact-email">
           {t.contactEmailLabel}
