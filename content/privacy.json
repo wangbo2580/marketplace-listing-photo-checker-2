@@ -39,7 +39,7 @@
   "faq": [
     {
       "question": "Do you train a model on my photos?",
-      "answer": "No. Your photos are used to run the check you asked for and are then removed. They are not used to train anything."
+      "answer": "No. Nothing is trained on your photos — not by us and not by the service that runs the vision check for us. What happens to a photo after its check is covered in “How long we keep it” above."
     }
   ],
   "schema": {

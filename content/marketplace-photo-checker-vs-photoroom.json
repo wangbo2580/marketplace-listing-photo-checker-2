@@ -24,7 +24,7 @@
     {
       "id": "what-this-site-does",
       "title": "What Marketplace Photo Checker does",
-      "body": "It is a pass/fail check, not an editor. You pick your marketplace, upload the photos you are about to publish, and each of that platform's published rules is checked on your actual files: dimensions measured, format read, file size and photo count counted, and the background, watermark and text-overlay rules read by a vision model. You get a pass or fail on every line with the source and the date we verified it, and a plain instruction for anything that failed. It is free, one visual check a day, and everything runs in your browser — your photos are used to run the check and are then removed.",
+      "body": "It is a pass/fail check, not an editor. You pick your marketplace, upload the photos you are about to publish, and each of that platform's published rules is checked on your actual files: dimensions measured, format read, file size and photo count counted, and the background, watermark and text-overlay rules read by a vision model. You get a pass or fail on every line with the source and the date we verified it, and a plain instruction for anything that failed. It is free, one visual check a day. The technical checks run entirely in your browser; the visual check sends the photo to our server, where it is used to run the check and is then removed.",
       "items": [
         {
           "title": "Its job",

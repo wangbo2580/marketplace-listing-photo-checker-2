@@ -1,6 +1,6 @@
 {
   "title": "Etsy Listing Photo Size (2025) – Check Yours Free",
-  "description": "What size are Etsy listing photos in 2025? See the current requirements with dated sources, then check your own listing photos free in your browser.",
+  "description": "What size and dimensions are Etsy listing photos in 2025? See the current requirements with dated sources, then check your own listing photos free in your browser.",
   "h1": "Etsy Listing Photo Size: The 2025 Requirements, Checked Against Your Own Photos",
   "heroText": "What size are Etsy listing photos? Etsy publishes the answer itself — dimensions and a minimum resolution, an expected aspect ratio, accepted file formats and a file size ceiling — and it revises those figures from time to time. So instead of pasting numbers that may already be stale, this page names each rule, carries its official source and the date we verified it, and sends you straight into the free checker with the Etsy preset loaded, where the current figures appear on your own photo's result.",
   "ctas": [
@@ -113,6 +113,14 @@
     {
       "answer": "Clear the minimum with room to spare. Etsy's published figure is a floor, not a target: a photo that only just clears it loses detail the moment a buyer zooms in or the listing crops it to Etsy's display shape. Shoot at your phone's full quality and the margin takes care of itself. Your result shows both sides — the requirement line carries Etsy's own figure with its verification date, and a fix line appears when your photo sits too close to that floor. That pair, the floor and a comfortable margin, is the honest answer to the 'best size for Etsy listing photos' question, and it is the one that will not go stale.",
       "question": "What size should Etsy listing photos be for the best results?"
+    },
+    {
+      "answer": "Etsy's seller documentation recommends listing photos at least 2000 pixels wide and tall — the figure sellers usually mean by 'Etsy image size' — so photos stay sharp when a buyer zooms. We verified that number against Etsy's own documentation on 2026-11-30, and the checker reprints the current figure on the resolution line of every result with its verification date, so you are never reading a stale number from an old blog post.",
+      "question": "What are Etsy photo dimensions in pixels?"
+    },
+    {
+      "answer": "An Etsy listing can carry up to 10 product photos, in JPEG, GIF or PNG, and files over 1 MB may fail at upload. All three figures come from Etsy's seller documentation, verified 2026-11-30. The checker tests format and file size in your browser before you ever upload, so a photo that would bounce never reaches the listing.",
+      "question": "How many photos can an Etsy listing have, and in what formats?"
     },
     {
       "answer": "No. This is a non-official, independent tool with no affiliation, partnership or endorsement from Etsy or any other marketplace. Every rule in a result cites Etsy's own published requirement with the date we verified it, so you can always trace the verdict to its source.",

@@ -18,7 +18,7 @@
     {
       "id": "how-to-use",
       "title": "How to use this page",
-      "body": "Find your platform below, read its rules, then photograph your item and run the [free checker](/) — it applies the same preset you just read, rule by rule, and shows a pass or fail with the source and verification date beside each one. Every figure on this page comes from the same verified data the tool checks against, with each rule's verification date shown beside it in the checker's result. Marketplaces do change their rules, so treat the dates as part of the fact: if a platform has updated its documentation since, its own seller help pages are the final word.",
+      "body": "Find your platform below, read its rules, then photograph your item and run the [free checker](/) — it applies the same preset you just read, rule by rule, and shows a pass or fail on each one. Marketplaces do change their rules, so treat the verification dates as part of the fact: if a platform has updated its documentation since, its own seller help pages are the final word.",
       "items": []
     },
     {
@@ -36,7 +36,7 @@
         },
         {
           "title": "Formats (must)",
-          "body": "JPEG, PNG, GIF, WebP, BMP, HEIC, TIFF or AVIF. Verified 2026-11-30."
+          "body": "JPEG, PNG, GIF, WebP, BMP, HEIC, TIFF or AVIF: the only list here that also takes TIFF and AVIF. Verified 2026-11-30."
         },
         {
           "title": "File size (must)",
@@ -102,19 +102,15 @@
     {
       "id": "facebook-marketplace",
       "title": "Facebook Marketplace photo requirements",
-      "body": "Facebook Marketplace publishes fewer hard rules than the selling-focused platforms: it names its accepted formats and expects a clear, uncluttered photo, but sets no published minimum size, file-size ceiling or photo-count cap in its seller documentation.",
+      "body": "Facebook Marketplace publishes fewer hard rules than the selling-focused platforms: it names its accepted formats and expects a clear, uncluttered photo free of watermarks and added branding, but sets no published minimum size, file-size ceiling or photo-count cap in its seller documentation.",
       "items": [
         {
           "title": "Formats (must)",
-          "body": "JPEG, PNG, GIF, BMP or WebP. Verified 2026-11-30."
+          "body": "Photos may be JPEG, PNG, GIF, BMP or WebP. HEIC is not on the list, so convert newer iPhone shots before you upload. Verified 2026-11-30."
         },
         {
           "title": "Background (should)",
           "body": "Clear photo of the item on an uncluttered background. Verified 2026-11-30."
-        },
-        {
-          "title": "Watermarks (should)",
-          "body": "No watermarks or added logos. Verified 2026-11-30."
         },
         {
           "title": "Text overlays (should)",
@@ -171,10 +167,6 @@
           "body": "Clear cover photo of the item on an uncluttered background. Verified 2026-11-30."
         },
         {
-          "title": "Watermarks (should)",
-          "body": "No watermarks or added logos. Verified 2026-11-30."
-        },
-        {
           "title": "Text overlays (should)",
           "body": "No added text over the cover photo. Verified 2026-11-30."
         }
@@ -183,7 +175,7 @@
     {
       "id": "vinted",
       "title": "Vinted listing photo requirements",
-      "body": "Vinted accepts the phone-native HEIC format alongside JPG and PNG, allows up to 20 photos, and wants photos of the actual item rather than catalogue images.",
+      "body": "Vinted accepts the phone-native HEIC format alongside JPG and PNG, allows up to 20 photos, and wants photos of the actual item rather than catalogue images, unbranded and watermark-free.",
       "items": [
         {
           "title": "Formats (must)",
@@ -198,10 +190,6 @@
           "body": "Clear photo of the actual item, not a catalogue image. Verified 2026-11-30."
         },
         {
-          "title": "Watermarks (should)",
-          "body": "No watermarks or added logos. Verified 2026-11-30."
-        },
-        {
           "title": "Text overlays (should)",
           "body": "The photo must carry no captions, logos or graphics. Verified 2026-11-30."
         }
@@ -210,7 +198,7 @@
     {
       "id": "depop",
       "title": "Depop listing photo requirements",
-      "body": "Depop is the tightest on count — 8 photos — and the most forgiving on size, with no published minimum resolution or file-size ceiling in its seller documentation.",
+      "body": "Depop is the tightest on count — 8 photos — and the most forgiving on size, with no published minimum resolution or file-size ceiling in its seller documentation; photos are expected clean, with nothing stamped or branded onto them.",
       "items": [
         {
           "title": "Formats (must)",
@@ -225,12 +213,8 @@
           "body": "Clear photo of the item — good light, plain backdrop reads best. Verified 2026-11-30."
         },
         {
-          "title": "Watermarks (should)",
-          "body": "No watermarks or added logos. Verified 2026-11-30."
-        },
-        {
           "title": "Text overlays (should)",
-          "body": "Keep promotional text and watermarks off the photo. Verified 2026-11-30."
+          "body": "Keep promotional text off the photo. Verified 2026-11-30."
         }
       ]
     },
