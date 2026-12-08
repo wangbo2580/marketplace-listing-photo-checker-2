@@ -1471,10 +1471,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": "/images/hero-seller-photo.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
@@ -1540,6 +1537,12 @@
   ],
   "footerNote": "Marketplace Listing Photo Checker is an independent tool and is not affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Check results are advisory; each platform makes the final call.",
   "attribution": false,
+  "freeFirstLaunch": {
+    "reason": "live_keys_missing",
+    "deferred": [
+      "live_payment_keys"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-LX61W8KM6J",
     "clarity": "zmkbvx2l2t",
@@ -1548,11 +1551,5 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "marketplacelistingphotochecker.com"
     }
-  },
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
   }
 }

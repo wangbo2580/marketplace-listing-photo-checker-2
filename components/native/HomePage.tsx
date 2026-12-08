@@ -158,14 +158,14 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <dl className="faq">
+            <div className="faq">
               {(content.faq ?? []).map((f, j) => (
-                <div key={j}>
-                  <dt>{f.question}</dt>
-                  <dd>{renderCopy(f.answer, `faq-${j}`)}</dd>
-                </div>
+                <details key={j}>
+                  <summary>{f.question}</summary>
+                  <p>{renderCopy(f.answer, `faq-${j}`)}</p>
+                </details>
               ))}
-            </dl>
+            </div>
             <p className="toolcta">
               <a href="#checker">{t.checkNow}</a>
             </p>

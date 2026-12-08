@@ -169,7 +169,7 @@ function renderBelow(s: Section, faq: PageContent["faq"]): ReactNode {
             {s.body ? <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p> : null}
             <div className="faq faq-details">
               {(faq ?? []).map((f, j) => (
-                <details key={j} open>
+                <details key={j}>
                   <summary>{f.question}</summary>
                   <p>{renderCopy(f.answer, `faq-${j}`)}</p>
                 </details>

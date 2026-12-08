@@ -383,8 +383,10 @@ a:hover { color: var(--secondary); }
 .sec-lead { font-size: 17px; color: var(--muted); max-width: 68ch; margin: 0 0 36px; }
 .section.field .sec-lead { color: var(--lightmuted); }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; }
-.steps li strong { display: block; margin-bottom: 4px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--radius-card); padding: 22px 24px; counter-increment: step; font-size: 15.5px; line-height: 1.55; }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--accent); display: block; margin-bottom: 8px; }
+.steps li strong { display: block; margin-bottom: 6px; font-size: 17px; }
 .step .n { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--accent); }
 .step h3 { font-size: 18px; margin: 4px 0 8px; }
 .step p { margin: 0; color: var(--muted); font-size: 15.5px; }
@@ -625,6 +627,10 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .portalline a { color: var(--lighttext); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; }
 .prose { max-width: 72ch; }
 .sec-body { max-width: 72ch; font-size: 16px; line-height: 1.6; color: var(--text); margin: 0; }
+/* One reading measure for everything below the plans: body copy, section
+   titles and FAQ groups share the same right edge (route-2 page-order). */
+.below .sec-title, .below .faq-details { max-width: 740px; }
+.below .lede-p { max-width: 740px; }
 
 /* ---- run2: faq details, legal, contact ---- */
 .faq-details { display: grid; gap: 10px; }

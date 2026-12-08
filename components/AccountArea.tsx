@@ -1,12 +1,14 @@
 "use client";
 
-// The header's account area, at its right end. Before anything is known the
-// signed-out header shows the Google sign-in link (data-shipsite-google-login,
-// the control the platform's session probe looks for); once /api/auth/me
-// answers with a signed-in account it shows the email, the plan's remaining
-// monthly visual checks and a sign-out button. Nothing renders while the
-// session check is in flight, so a signed-out visit never sees a flash of a
-// signed-in state and vice versa.
+// The header's account area, at its right end. The signed-out header shows
+// the Google sign-in link (data-shipsite-google-login, the control the
+// platform's session probe looks for); once /api/auth/me answers with a
+// signed-in account it shows the email, the plan's remaining monthly visual
+// checks and a sign-out button. The sign-in link renders immediately — while
+// the session check is still in flight too — so the prerendered HTML carries
+// the control and a signed-out visit never sees a flash of a signed-in
+// state. A signed-in visitor sees their own account area the moment the
+// session check answers.
 
 import { useEffect, useState } from "react";
 
@@ -52,16 +54,21 @@ export function AccountArea() {
     };
   }, []);
 
-  if (account === undefined) return null;
-
-  if (account === null) {
-    return (
-      <a className="signin" href="/api/auth/google/start" data-shipsite-google-login="true">
-        Sign in
-      </a>
-    );
+  if (account) {
+    return <SignedIn account={account} />;
   }
 
+  // Signed out, or the session check is still in flight: show the sign-in
+  // link (this is also what the prerendered HTML exports, so the control is
+  // present before any client JavaScript runs).
+  return (
+    <a className="signin" href="/api/auth/google/start" data-shipsite-google-login="true">
+      Sign in
+    </a>
+  );
+}
+
+function SignedIn({ account }: { account: Account }) {
   async function signOut() {
     setAccount(null);
     try {
