@@ -5,15 +5,16 @@
 // colour field) and SiteFooter. The chrome contract: config.nav with
 // aria-current (from usePathname, with the optional currentPath prop as the
 // prerender fallback), config.brandLogo, config.footerGroups, named links
-// and buttons, the skip link on every page. The site launches free first:
-// no sign-in and no checkout control until the owner connects them, so the
-// header's action is a link to the checker itself.
+// and buttons, the skip link on every page. The header ends with the
+// account area (Google sign-in; this site has accounts), then its link to
+// the checker as the header's action. It offers no checkout control.
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { renderCopy } from "../native/copy";
+import { AccountArea } from "../AccountArea";
 
 /** Compare route paths ignoring a trailing slash ("/pricing/" === "/pricing"). */
 function normPath(p: string): string {
@@ -112,6 +113,7 @@ export function SiteHeader({
             <span className="cta-short">{t.checkNowShort}</span>
           </a>
         ) : null}
+        <AccountArea />
       </div>
     </header>
   );

@@ -1,0 +1,123 @@
+{
+  "title": "Facebook Marketplace Photo Size (2026) – Check Yours Free",
+  "description": "Facebook Marketplace photo sizes in pixels, aspect ratio and upload limits — plus common rejections and a free checker to test your photos before you list.",
+  "h1": "Facebook Marketplace Photo Size: Pixels, Ratio and Limits",
+  "heroText": "Facebook Marketplace wants square listing photos around 1,200 × 1,200 pixels, landscape shots at 1,200 × 630, and nothing below 500 pixels on a side. That is the short answer. Below, each size rule carries its source and the date we verified it, followed by what Facebook does to your file on upload, the rejections sellers actually hit, and a free checker that tests your photo against all of it before you tap publish.",
+  "ctas": [
+    {
+      "label": "Check your Facebook photos free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "recommended-sizes",
+      "title": "The recommended sizes, with sources",
+      "body": "Facebook Marketplace accepts photos in two shapes, and the pixel targets differ between them. These figures come from Meta's Marketplace photo requirements page on the Facebook Help Center, verified by our team in January 2026 — a caveat worth keeping in mind, because Meta has moved this policy page before and our rules carry verification dates precisely so you can see how fresh each one is.",
+      "items": [
+        {
+          "title": "Square listing photos",
+          "body": "Aim for 1,200 × 1,200 pixels. This is the shape Facebook's own listing flow pushes you toward, and a square photo fills the listing card and the detail view without cropping."
+        },
+        {
+          "title": "Landscape listing photos",
+          "body": "Aim for 1,200 × 630 pixels for a wide shot. Facebook displays landscape photos without a letterbox in the feed, but the corners of a landscape photo are more likely to be trimmed on some surfaces, so keep the item centred."
+        },
+        {
+          "title": "The minimum to aim for",
+          "body": "Never go below 500 × 500 pixels per photo. Anything smaller tends to look soft once Facebook processes it, and the smallest crops of your photo may fall under the line entirely. A phone photo at full size clears this by a wide margin — the photos that fail are almost always screenshots, hard crops, or images that travelled through a messaging app that compressed them."
+        }
+      ]
+    },
+    {
+      "id": "format-and-compression",
+      "title": "Aspect ratio, file size, formats and compression",
+      "body": "The pixel sizes are only half of it. Four more technical rules decide whether your upload goes through cleanly, all from the same Meta requirements page and the same January 2026 verification.",
+      "items": [
+        {
+          "title": "Aspect ratio",
+          "body": "Facebook Marketplace does not force one ratio, but it crops to fill. A square photo at 1:1 displays untouched everywhere; anything else gets fitted to the surface it appears on, which is why the landscape target above exists — it is the widest shape that survives the crop without losing the edges of your item."
+        },
+        {
+          "title": "Maximum file size",
+          "body": "Keep each photo at or under 4 MB. Full-size phone originals can exceed this, in which case export or resize a copy rather than letting Facebook do it for you."
+        },
+        {
+          "title": "Supported formats",
+          "body": "Upload JPG or PNG. Both are accepted for Marketplace listings, and JPG is the natural choice for product photography — smaller files, no transparency to go wrong."
+        },
+        {
+          "title": "How Facebook compresses your photos",
+          "body": "Facebook recompresses every photo on upload to keep listings loading fast. The practical consequence: whatever detail your file loses before upload is lost for good, so upload the sharpest, largest compliant original you have and let Facebook shrink it — never the other way around."
+        }
+      ]
+    },
+    {
+      "id": "common-rejections",
+      "title": "The rejections and removals sellers hit most",
+      "body": "Meeting the pixel targets does not guarantee your listing stays up. These are the photo problems that most often get a Marketplace listing rejected at publish or removed after.",
+      "items": [
+        {
+          "title": "Blurry photos",
+          "body": "Soft focus reads as low quality to buyers, and listings that look careless can be flagged. Shoot in good light, hold the phone steady, and check a photo at full size before you use it."
+        },
+        {
+          "title": "Watermarks",
+          "body": "Logos or usernames stamped on the photo are a common cause of removal — especially watermarks carried over from a listing on another marketplace. Use a clean, unmarked original."
+        },
+        {
+          "title": "Text overlaid on the photo",
+          "body": "Prices, promotions and callouts burned into the image are against Marketplace photo guidelines. Put the details in the listing description instead, where buyers expect to read them."
+        },
+        {
+          "title": "Hard-cropped photos",
+          "body": "A photo cropped so tightly that part of the item is cut off, or cropped from a larger image down toward the 500-pixel minimum, loses quality on both counts. Crop from the full-size original and stay above the minimum."
+        },
+        {
+          "title": "Low resolution",
+          "body": "Screenshots of other listings, images saved from chats, and thumbnails all fall under the minimum resolution. Facebook may accept them technically but they display poorly — and listings with them get reported."
+        }
+      ]
+    },
+    {
+      "id": "check-before-upload",
+      "title": "Check your photos against these rules before you upload",
+      "body": "You can measure all of this by hand, or you can let the checker do it in one pass. This site's free marketplace listing photo checker has a Facebook Marketplace preset that loads every rule on this page and runs your photo against it in your browser — no account, nothing installed.",
+      "items": [
+        {
+          "title": "Pick the Facebook Marketplace preset",
+          "body": "Choose Facebook Marketplace from the platform list and the checker loads exactly these rules — the pixel targets, the minimum, the file size cap and the formats — not generic best practice."
+        },
+        {
+          "title": "Upload and read the verdicts",
+          "body": "Drop in the photo and every rule gets its own pass or fail, with what to change if it fails. Each line shows the rule's source and the date it was verified, so a verdict is never a mystery."
+        },
+        {
+          "title": "Fix and re-run",
+          "body": "If a photo falls short on pixels, the checker offers a resized copy at the platform's target; if the file is over the size cap, resize before uploading rather than trusting Facebook's compression to a borderline file. Re-run until every line is green."
+        }
+      ]
+    },
+    {
+      "id": "other-platforms",
+      "title": "How Facebook's rules compare with other platforms",
+      "body": "If you cross-list, the same photos face different rules everywhere you sell — Etsy wants its cover photo square or landscape at its own targets, and eBay runs a 24-photo cap with a zoom threshold Facebook has no equivalent of. We keep a rules library for every platform we cover, each rule sourced and dated the same way: start from the [photo requirements hub](/photo-requirements/), which collects all of them, and read the [Etsy size guide](/photo-requirements/etsy/) for that platform's details. For eBay, the hub's eBay section has the requirements, and the checker's eBay preset tests photos against them — we have not yet published a dedicated eBay size page. The natural habit: check once per platform before you relist, because a photo that passes on Marketplace can fail elsewhere."
+    },
+    {
+      "id": "disclaimer",
+      "title": "An honest note about this page",
+      "body": "This page is an independent guide and is not affiliated with, endorsed by or connected to Facebook or Meta in any way. The requirements above are citations of Meta's published rules as we found and verified them in January 2026 — dated references, not official statements — and Meta can change its rules at any time. When in doubt, the Facebook Help Center's own Marketplace photo page is the authoritative source, and the checker's result lines always show where each rule came from and when we last confirmed it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do these rules apply to Facebook and Instagram ads too?",
+      "answer": "No. This page covers photos in Marketplace listings, which is what a reseller upload faces. Facebook's paid ads run on separate specs with their own sizes and text rules, so an ad-compliant image is not automatically a Marketplace-compliant one."
+    },
+    {
+      "question": "What happens if I upload a photo over 4 MB?",
+      "answer": "Facebook will usually still process the upload, but it compresses aggressively to bring the file down, and that is where sharpness gets lost. Resize or export a compliant copy yourself — the checker flags over-limit files and offers a resized copy at the pixel target — and you keep control of the quality."
+    }
+  ]
+}

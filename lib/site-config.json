@@ -228,6 +228,17 @@
       "navLabel": "Photo requirements",
       "lastModified": "2026-12-05",
       "canonical": "/photo-requirements/"
+    },
+    {
+      "path": "/photo-requirements/facebook-marketplace/",
+      "contentKey": "photo-requirements-facebook-marketplace",
+      "role": "guide",
+      "title": "Facebook Marketplace Photo Size (2026) – Check Yours Free",
+      "description": "Facebook Marketplace photo sizes in pixels, aspect ratio and upload limits — plus common rejections and a free checker to test your photos before you list.",
+      "index": true,
+      "navLabel": "Facebook Marketplace photo size",
+      "lastModified": "2026-12-08",
+      "canonical": "/photo-requirements/facebook-marketplace/"
     }
   ],
   "nav": [
@@ -1487,6 +1498,10 @@
           "href": "/photo-requirements/etsy/"
         },
         {
+          "label": "Facebook Marketplace photo size",
+          "href": "/photo-requirements/facebook-marketplace/"
+        },
+        {
           "label": "Photo requirements",
           "href": "/photo-requirements/"
         },
@@ -1525,13 +1540,6 @@
   ],
   "footerNote": "Marketplace Listing Photo Checker is an independent tool and is not affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Check results are advisory; each platform makes the final call.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-LX61W8KM6J",
     "clarity": "zmkbvx2l2t",
@@ -1540,5 +1548,11 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "marketplacelistingphotochecker.com"
     }
+  },
+  "freeFirstLaunch": {
+    "reason": "live_keys_missing",
+    "deferred": [
+      "live_payment_keys"
+    ]
   }
 }
