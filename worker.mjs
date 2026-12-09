@@ -428,6 +428,7 @@ async function handleApi(request, env, url) {
     if (path === "/api/pay/return" && method === "GET") return await payReturn(request, env, url);
     if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
     if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
+    if (path === "/api/stats" && method === "GET") return await siteStats(env);
     if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env, url);
     if (path === "/api/pay/cancel" && method === "POST") return await payCancel(request, env, url);
     if (path === "/api/alerts" && method === "GET") return await alertsGet(request, env);
@@ -1347,6 +1348,23 @@ function ensureContactContract(env) {
     });
   }
   return contactContractReady;
+}
+
+// The pricing page's real-results stat: completed visual checks in the last
+// 7 days, summed from this site's own records in usage_counts (one bump per
+// completed check in /api/check/visual, visitor_key 'site', scope
+// 'visual:site:day'). Days with no checks contribute nothing — the number is
+// a real sum, never an estimate. Unavailable reads as null, not as 0.
+async function siteStats(env) {
+  if (!env.DB) return json({ last7days: null, available: false });
+  try {
+    const since = new Date(Date.now() - 6 * 86_400_000).toISOString().slice(0, 10);
+    const row = await first(env, "SELECT COALESCE(SUM(count), 0) AS n FROM usage_counts WHERE visitor_key = ? AND scope = ? AND period >= ?", ["site", "visual:site:day", since]);
+    return json({ last7days: row?.n ?? 0, available: true, since });
+  } catch (err) {
+    console.warn(`stats-unavailable: ${err && err.message ? err.message : err}`);
+    return json({ last7days: null, available: false });
+  }
 }
 
 async function siteContact(request, env) {

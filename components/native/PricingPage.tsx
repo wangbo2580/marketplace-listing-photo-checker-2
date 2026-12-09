@@ -3,9 +3,9 @@
 // in one look at 1440px; below come the comparison table, the market
 // note, billing questions and the trust line. The billing toggle opens on
 // the contract's default (monthly) and only switches which set of cards
-// shows. Paid tiers carry a "Coming soon" note instead of a buy control:
-// the payment platform is not connected yet, so there is nothing to buy
-// today; the cards keep their prices for the day payments connect.
+// shows. Paid tiers take the checkout anchor (data-shipsite-checkout →
+// /api/pay/checkout?plan=<tier>): the Worker charges with the tier's
+// registered price, so the cards keep their prices live.
 
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -15,6 +15,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
 import PricingPlans, { type PlanCardData } from "./PricingPlans";
 import BillingPortal from "./BillingPortal";
+import RecentResults from "./RecentResults";
 
 type Section = PageContent["sections"][number];
 
@@ -210,6 +211,7 @@ export default function PricingPage({
     <>
       <PricingPlans plans={planCards(bodyFor)} defaultBilling="monthly" />
       <BillingPortal manageLabel={t.managePlan} />
+      <RecentResults />
     </>
   );
   return (

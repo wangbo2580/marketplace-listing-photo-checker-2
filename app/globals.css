@@ -709,6 +709,17 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 }
 .plans .yearsummary p { margin: 0 0 12px; }
 .plans .yearsummary p:last-child { margin-bottom: 0; }
+
+/* The real last-7-days results count beside the plans (RecentResults.tsx). */
+.weekstat {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 10px;
+  max-width: 68ch;
+}
+.weekstat-count { margin: 0; font-weight: 600; }
+.weekstat-note { margin: 6px 0 0; font-size: 14px; color: var(--lightmuted); }
 .plans .ctacopy { font-weight: 600; margin: 12px 0 4px; }
 .plans .rennote { color: #52655f; font-size: 14px; }
 

@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick by how many visual checks a month you need. Every plan includes all technical checks in the browser at no cost.",
+      "body": "Pick by how many visual checks a month you need. Every plan includes all technical checks in the browser at no cost. Refunds within 14 days of a payment, cancel anytime — the details are on the [refund policy page](/refund/).",
       "items": [
         {
           "title": "Free",
@@ -133,7 +133,7 @@
     {
       "id": "trust-note",
       "title": "Good to know",
-      "body": "Secure checkout when the plans launch. Cancel anytime; refund terms are answered below."
+      "body": "Secure checkout when the plans launch. Refunds within 14 days of a payment, and cancel anytime from your account settings: cancelling stops the next charge, and your plan runs to the end of the period you already paid for. Full terms on the [refund policy](/refund/) and [terms](/terms/) pages."
     }
   ],
   "faq": [
@@ -151,7 +151,7 @@
     },
     {
       "question": "What is your refund policy?",
-      "answer": "Refund terms are on the [refund policy page](/refund/). In short: if a paid plan does not work for you, contact us through the [contact page](/contact/) within the window the refund policy describes and we will make it right per those terms."
+      "answer": "Refunds within 14 days of a charge. If a paid plan does not work for you, contact us through the [contact page](/contact/) within 14 days of the charge and we refund that charge in full. A renewal charge that goes out after you have cancelled, and a wrong or duplicated charge, are refunded in full too. The details are on the [refund policy page](/refund/)."
     },
     {
       "question": "What happens when my visual checks run out?",
