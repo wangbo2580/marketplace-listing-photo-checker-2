@@ -179,7 +179,7 @@
     },
     {
       "question": "Do my photos stay private?",
-      "answer": "Technical checks, size, aspect ratio, format, file size and count, run entirely in your browser. A visual check sends the photo to our server, where a vision model reads its background, watermark and text overlays. Uploads are not kept by default; the privacy policy lists the details and your deletion rights."
+      "answer": "Technical checks, size, aspect ratio, format, file size and count, run entirely in your browser. For the visual check, the photo is sent to the site's server, which runs the vision check and removes the upload afterwards; 1 check a day without an account. The privacy policy lists the details and your deletion rights."
     },
     {
       "question": "Do watermarks always fail?",

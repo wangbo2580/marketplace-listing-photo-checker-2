@@ -108,7 +108,7 @@
     },
     {
       "question": "Are my uploads stored?",
-      "answer": "For the technical checks, your photo is never uploaded anywhere — the dimensions, aspect ratio, format, file size and photo count are read on your own device. The visual check needs our server to run the review, so that photo is processed there to produce the result."
+      "answer": "For the visual check, the photo is sent to the site's server, which runs the vision check and removes the upload afterwards; 1 check a day without an account. The technical checks — the dimensions, aspect ratio, format, file size and photo count — run entirely in your browser."
     },
     {
       "question": "Is this tool affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop?",
