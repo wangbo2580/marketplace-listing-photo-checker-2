@@ -239,6 +239,17 @@
       "navLabel": "Facebook Marketplace photo size",
       "lastModified": "2026-12-08",
       "canonical": "/photo-requirements/facebook-marketplace/"
+    },
+    {
+      "path": "/photo-requirements/ebay/",
+      "contentKey": "photo-requirements-ebay",
+      "role": "tool_variant",
+      "title": "eBay Photo Requirements (2026) – Check Yours Free",
+      "description": "Check eBay photo size, aspect ratio, format and quality before you list. Every rule with its official source and verified date, then test your own photos free.",
+      "index": true,
+      "navLabel": "eBay Photo Requirements",
+      "lastModified": "2026-12-11",
+      "canonical": "/photo-requirements/ebay/"
     }
   ],
   "nav": [
@@ -1497,6 +1508,10 @@
         {
           "label": "Facebook Marketplace photo size",
           "href": "/photo-requirements/facebook-marketplace/"
+        },
+        {
+          "label": "eBay photo requirements",
+          "href": "/photo-requirements/ebay/"
         },
         {
           "label": "Photo requirements",

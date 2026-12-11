@@ -1,0 +1,153 @@
+{
+  "title": "eBay Photo Requirements (2026) – Check Yours Free",
+  "description": "Check eBay photo size, aspect ratio, format and quality before you list. Every rule with its official source and verified date, then test your own photos free.",
+  "h1": "eBay Photo Requirements: Size, Ratio, Format – Checked Free",
+  "heroText": "Every eBay photo rule a reseller needs is on this page, each with the official source and the date we verified it — and the checker at the top of the page is already preset to eBay, so you can test your own photos against these rules before you list. No account, no paywall on the technical check.",
+  "ctas": [
+    {
+      "label": "All platform photo requirements",
+      "href": "/photo-requirements/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "quick-answers",
+      "title": "The numbers a reseller needs before listing",
+      "body": "If you only read one block on this page, read this one. These are the eBay photo rules that decide whether your listing goes up clean — the checker tests every one of them against your photo.",
+      "items": [
+        {
+          "title": "Minimum resolution",
+          "body": "500 px. Below that, eBay will not accept the photo — screenshots and forwarded images are the usual culprits."
+        },
+        {
+          "title": "Zoom target",
+          "body": "1,600 px on the longest side. eBay is not checking your quality here; buyers are. This is the size that survives pinch-to-zoom on a phone."
+        },
+        {
+          "title": "Aspect ratio",
+          "body": "Square displays best on eBay. The exact current rule wording is read from eBay's own help page and shown with every check."
+        },
+        {
+          "title": "File format",
+          "body": "JPEG. Photograph straight to JPEG on your phone and you are already compliant."
+        },
+        {
+          "title": "File size",
+          "body": "Up to 7 MB per photo."
+        },
+        {
+          "title": "Photos per listing",
+          "body": "Up to 24."
+        }
+      ]
+    },
+    {
+      "id": "official-source",
+      "title": "Where each rule comes from",
+      "body": "Secondhand forum posts about eBay's picture rules age badly — the rules move, and a post from two years ago can cost you a listing. Every rule on this page and in the checker is taken from eBay's own picture requirements help pages, and each one carries the date we last verified it: the eBay rules here were verified against those pages for 2026. When a rule changes, the checker's verdict changes with it, and the date on each line shows you exactly which wording the verdict rests on — so you can re-run the same photo later and trust the answer both times. One thing to be clear about: this is an unofficial tool. We are not affiliated with eBay, and the checker simply holds your photos against the rules eBay publishes."
+    },
+    {
+      "id": "minimum-vs-recommended",
+      "title": "What eBay accepts vs. what actually looks good",
+      "body": "Two sizes matter, and they are not the same size. The minimum is the floor eBay enforces — meet it and your photo is accepted. The zoom target is where buyers can actually see your item.",
+      "items": [
+        {
+          "title": "The minimum gets you accepted",
+          "body": "A photo at the minimum resolution passes the technical check and lists without complaint. On a phone screen at listing size, it can still look fine."
+        },
+        {
+          "title": "The zoom target gets you buyers",
+          "body": "Anyone seriously considering a used item zooms in — on stitching, wear, labels, flaws. At the minimum, zooming turns your photo into mush. At the zoom target, the details stay sharp, and for resale buyers the details are the sale."
+        },
+        {
+          "title": "When a technically-passing photo still looks bad",
+          "body": "A photo can clear the minimum and still fail in practice: heavily cropped so the item fills the frame at the cost of resolution, or taken in bad light and then stretched. The checker flags the zoom line separately from the minimum line, so you always know which one you are meeting — and which one you are merely surviving."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-compression",
+      "title": "Formats, file size and why compression sneaks up on you",
+      "body": "The format and size cap are the easiest rules to satisfy — and the easiest to break without noticing, because other apps break them for you.",
+      "items": [
+        {
+          "title": "The rules themselves",
+          "body": "The format and size values in the quick answers above are all the checker needs from you: if your photo came straight off your phone's camera as a JPEG under the cap, you pass both lines without thinking about them."
+        },
+        {
+          "title": "How photos quietly degrade",
+          "body": "Every app that touches your photo can re-save it: messaging apps compress attachments, some editors re-encode on save, screenshots capture a degraded copy at screen resolution. Each pass costs detail. The result is a photo with the right dimensions on paper but visibly worse quality — the failure mode where everything technically passes and the picture still looks second-hand in the wrong way."
+        },
+        {
+          "title": "The fix is to skip the middleman",
+          "body": "Upload the original from your camera roll or burst, never a copy that travelled through another app. If you must crop, crop the original rather than re-saving an already-processed version."
+        }
+      ]
+    },
+    {
+      "id": "common-rejections",
+      "title": "Why eBay photos get rejected, downgraded or buried",
+      "body": "Rejections and lost visibility on eBay come down to the same handful of causes. None of them are hard to avoid once you know they are being checked.",
+      "items": [
+        {
+          "title": "Undersized images",
+          "body": "Below the minimum resolution — almost always screenshots or compressed forwards rather than originals."
+        },
+        {
+          "title": "Wrong aspect ratio",
+          "body": "A photo shaped in a way eBay's listing layout handles poorly, so the item gets cropped or letterboxed in search results."
+        },
+        {
+          "title": "Borders",
+          "body": "Frames drawn around the photo, often added by listing apps. eBay treats them as clutter, not presentation."
+        },
+        {
+          "title": "Watermarks",
+          "body": "Usernames, store logos, or marks carried over from another marketplace's listing. Cross-posted watermarks are one of the most common ways a reused photo gets flagged."
+        },
+        {
+          "title": "Text overlays",
+          "body": "Prices, promotions or callouts burned into the image. eBay wants the photo to show the item, not advertise it."
+        },
+        {
+          "title": "Placeholder-style first photos",
+          "body": "A graphic, a logo or a generic cover image as photo one. The first photo is what search displays, and eBay suppresses listings whose cover is not a real picture of the item."
+        }
+      ]
+    },
+    {
+      "id": "check-yours",
+      "title": "Check your photos before you upload",
+      "body": "The checker at the top of this page is preset to eBay — you do not configure anything. Upload the photo you were about to list and every rule above is tested against it in your browser: a pass or fail on each line, with a specific fix suggestion on every fail, and the rule's source and verified date on every line. The technical check is free, with no account and no paywall — run it as many times as you like.",
+      "items": [
+        {
+          "title": "What a result looks like",
+          "body": "We ran a 1,200 × 1,000 JPEG through the eBay preset, exactly as you would. Minimum size: pass. File format: pass. File size: pass. Zoom size: advice — the photo clears the floor eBay enforces but sits under the zoom target, so the fix suggestion was to upload the full-size original instead of the cropped copy. That is the difference between a listing that scrapes by and one buyers can inspect."
+        },
+        {
+          "title": "After the technical check",
+          "body": "Dimensions, format and size are what the free check measures. The optional visual check reviews what a measuring tool cannot: background, watermark and text overlay — the lines that cover the rejection causes above. It is offered right on the result, with a small free daily allowance, no account needed."
+        }
+      ]
+    },
+    {
+      "id": "cross-posting",
+      "title": "Selling on more than one platform? The rules do not carry over",
+      "body": "A photo that passes on eBay can fail somewhere else, because every marketplace writes its own rules — different sizes, different shape rules, different rules about what the first photo must show. Etsy, for example, wants the first photo to display landscape or square, so a cover photo shaped for eBay can need a re-check before it goes up there. The full rule sets for each platform live on their own pages, each rule sourced and dated the same way: see the [Etsy photo requirements](/photo-requirements/etsy/) and the [Facebook Marketplace photo requirements](/photo-requirements/facebook-marketplace/), or the [complete list of platform photo requirements](/photo-requirements/) if you sell across several. If you want the full before-you-list routine rather than just the numbers, the guide on [how to check your listing photos](/how-to-check-your-listing-photos/) walks it step by step. Whichever platform is next, the move is the same: switch the checker's preset, upload the same photo, read the new verdict. When you are done with the other platforms, come back to the eBay preset at the top of this page and check your photos one last time before you tap list."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need a white background to sell on eBay?",
+      "answer": "The free technical check measures pixels, ratio, format and size — background is a judgement, not a measurement, so it belongs to the optional visual check, which reviews your photo's background along with watermarks and text overlays. For used and resale items, a clean, uncluttered surface behind the item is what the visual check is looking for; it does not have to be a studio sweep."
+    },
+    {
+      "question": "My photo passed a check before but fails now — why?",
+      "answer": "Platform rules get rewritten, and a verdict only holds against the wording it was checked on. Every rule line in the checker carries its verified date, so when eBay's published requirements move, the verdict moves with them. Re-running the photo against the current rules takes seconds and tells you which line changed."
+    },
+    {
+      "question": "Can I reuse one photo set across eBay and other marketplaces?",
+      "answer": "Usually, yes — but never on faith. Shape rules, cover-photo rules and size targets differ per platform, so the same set needs a fresh check under each platform's preset before you relist there."
+    }
+  ]
+}

@@ -24,7 +24,7 @@
     {
       "id": "ebay",
       "title": "eBay listing photo requirements",
-      "body": "eBay's photo rules are the most detailed of the seven: a hard minimum size, a recommended size that unlocks zoom, a wide list of accepted formats, a file-size ceiling and a photo-count cap, plus rules on backgrounds, watermarks and text on the main photo.",
+      "body": "eBay's photo rules are the most detailed of the seven: a hard minimum size, a recommended size that unlocks zoom, a wide list of accepted formats, a file-size ceiling and a photo-count cap, plus rules on backgrounds, watermarks and text on the main photo. The [eBay photo requirements page](/photo-requirements/ebay/) collects every one of those numbers with its dated source, and the checker's eBay preset runs your photos against them.",
       "items": [
         {
           "title": "Minimum size (must)",
