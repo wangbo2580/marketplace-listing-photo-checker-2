@@ -104,11 +104,11 @@
   "faq": [
     {
       "question": "Does the check work in a phone browser?",
-      "answer": "Yes. The technical checks run entirely in your browser, on a phone as well as a computer, so you can photograph an item and check it in the same sitting, straight from your camera roll."
+      "answer": "Yes. Photograph the item on your phone, pick the shot straight from your camera roll, and read the pass or fail in the same sitting."
     },
     {
       "question": "Are my uploads stored?",
-      "answer": "For the visual check, the photo is sent to the site's server, which runs the vision check and removes the upload afterwards; 1 check a day without an account. The technical checks — the dimensions, aspect ratio, format, file size and photo count — run entirely in your browser."
+      "answer": "For the visual check, the photo is sent to the site's server, which runs the vision check and removes the upload afterwards; 1 check a day without an account. The Compliant resize the tool offers after a size or ratio fail is also made from the photo you already loaded, on your own device — a resized PNG copy is prepared and offered as a download, and nothing is sent anywhere for it."
     },
     {
       "question": "Is this tool affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop?",

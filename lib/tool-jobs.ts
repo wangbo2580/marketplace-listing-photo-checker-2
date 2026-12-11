@@ -65,11 +65,16 @@ function bind(): void {
   window.addEventListener(
     "click",
     (e) => {
+      // The download step is an export wherever it falls in the visit: the
+      // act of saving the result is reported even when the pending job was
+      // already flushed by an earlier action (a preset change, a new photo).
+      const el = e.target instanceof Element ? e.target : null;
+      if (el?.closest("a[download], [data-shipsite-export]")) {
+        trackEvent("export", { tool: pending?.tool ?? "resize-export", fmt: pending?.fmt ?? "file" });
+      }
       if (!pending) return;
       const next = classify(e.target);
       if (!next) return;
-      const job = pending;
-      if (next === "download") trackEvent("export", { tool: job.tool, fmt: job.fmt ?? "file" });
       flush(next);
     },
     true,

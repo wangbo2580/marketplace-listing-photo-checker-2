@@ -211,7 +211,7 @@ a:hover { color: var(--secondary); }
   margin-top: 10px;
   border: 1.5px dashed var(--edge);
   border-radius: var(--radius-control);
-  background: #f7faf9;
+  background: transparent;
   padding: 18px 16px;
   display: flex;
   flex-direction: column;
@@ -357,21 +357,19 @@ a:hover { color: var(--secondary); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 10px 4px 4px;
-  border: none;
-  background: none;
+  padding: 4px 12px 4px 4px;
+  border: 1.5px solid var(--secondary);
+  border-radius: var(--radius-control);
+  background: transparent;
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--secondary);
   cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--edge);
-  text-underline-offset: 3px;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  transition: background 0.15s ease;
 }
 .chip img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; background: var(--chip); }
-.chip:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.chip:hover { background: var(--field); }
 .chip:disabled { opacity: 0.6; cursor: wait; }
 
 /* ---------- sections ---------- */
@@ -427,7 +425,7 @@ table.ktable { width: 100%; border-collapse: collapse; background: var(--surface
 @media (max-width: 860px) {
   .navlinks { display: none; }
   .navrow { position: relative; }
-  .navmenu { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(14, 107, 91, 0.35); border-radius: 999px; font-weight: 600; font-size: 15px; font-family: var(--font-display); background: transparent; color: inherit; cursor: pointer; }
+  .navmenu { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(14, 107, 91, 0.35); border-radius: var(--radius-control); font-weight: 600; font-size: 15px; line-height: 1; font-family: var(--font-display); background: transparent; color: inherit; cursor: pointer; }
   .navmenu[aria-expanded="true"] { background: rgba(14, 107, 91, 0.1); }
   .navdrawer { position: absolute; left: 10px; right: 10px; top: calc(100% + 10px); z-index: 40; display: grid; padding: 8px; gap: 2px; background: var(--surface); color: var(--text); border: 1px solid rgba(14, 107, 91, 0.18); border-radius: 14px; box-shadow: 0 14px 40px rgba(9, 45, 38, 0.28); }
   .navdrawer[hidden] { display: none; }
@@ -588,7 +586,7 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .navrow { display: flex; align-items: center; gap: 20px; min-height: 60px; }
 .navrow > .mark { flex-shrink: 0; white-space: nowrap; }
 .navlinks { margin-left: auto; }
-.signin { appearance: none; border: 1.5px solid rgba(244, 247, 246, 0.55); background: transparent; color: var(--lighttext); font: 600 14.5px/1 var(--font-body); padding: 11px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+.signin { appearance: none; border: 1.5px solid rgba(244, 247, 246, 0.55); background: transparent; color: var(--lighttext); font: 600 14.5px/1 var(--font-body); padding: 11px 16px; border-radius: var(--radius-control); cursor: pointer; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; }
 .signin:hover { background: var(--lighttext); color: var(--secondary); }
 .signin:focus-visible { outline: 2px solid var(--lighttext); outline-offset: 2px; }
 /* Signed-in account pill in the header (same quiet lighttext family as
@@ -671,7 +669,7 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 @media (max-width: 620px) {
   .navrow { gap: 12px; }
   .navlinks { gap: 14px; }
-  .signin { padding: 10px 14px; font-size: 13.5px; }
+  .signin { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; font-size: 13.5px; }
   .navaccount { max-width: 120px; padding: 6px 10px; font-size: 12px; border-radius: 12px; }
   .navaccount-meter { display: none; }
   .docitems { grid-template-columns: 1fr; }
