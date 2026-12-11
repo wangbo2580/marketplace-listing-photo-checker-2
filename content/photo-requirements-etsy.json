@@ -103,7 +103,7 @@
   ],
   "faq": [
     {
-      "answer": "Etsy sets a minimum resolution and a display aspect ratio for the size of Etsy listing photos, and the exact current figures appear on the rule lines of your check result with Etsy's own source and the date we verified them. The numbers have moved before, which is why we print the date instead of quoting from memory — check close to when you publish.",
+      "answer": "Etsy sets a minimum resolution and a display aspect ratio rather than one fixed size, so there is no single number to memorise — both rules are named one at a time in the requirements section above, and the concrete pixel floor is in the dimensions question just below. Etsy has revised these figures before, which is why every number on this page carries the date we verified it rather than a quote from memory.",
       "question": "What size are Etsy listing photos?"
     },
     {

@@ -6,6 +6,7 @@
 import "./globals.css";
 
 import PageView from "@/components/site/PageView";
+import CheckoutEvents from "@/components/site/CheckoutEvents";
 import AnalyticsTags from "@/components/site/AnalyticsTags";
 
 export const metadata = {
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <PageView />
+      <CheckoutEvents />
       <AnalyticsTags />
       {children}
     </>
