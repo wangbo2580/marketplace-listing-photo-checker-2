@@ -1100,10 +1100,10 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <span>
               {formatMessage(t.resizeTargetNote, { target: resize.target, platform: preset.name })}
             </span>
-            <a className="linklike" href={resize.result.url} download={resize.result.name}>
+            <a className="linklike" href={resize.result.url} download={resize.result.name} data-shipsite-export="file">
               {t.downloadResized}
             </a>
-            <a className="linklike" href={resize.png.url} download={resize.png.name}>
+            <a className="linklike" href={resize.png.url} download={resize.png.name} data-shipsite-export="png">
               {t.downloadResizedPng}
             </a>
           </span>
