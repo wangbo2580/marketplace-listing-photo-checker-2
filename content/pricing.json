@@ -132,9 +132,16 @@
     },
     {
       "id": "trust-note",
-      "title": "Good to know",
-      "body": "Secure checkout when the plans launch. Cancel anytime; refund terms are answered below."
+      "title": "Cancel anytime — refund promise",
+      "body": "Pro — $4 for your first month, then $9 a month, 150 visual checks a month. Get it in one click from the button in the plans above. Cancel anytime from your account settings: cancelling stops the next charge and the plan stays active until the period you paid for ends. If a paid plan does not work for you, our [refund policy](/refund/) says plainly which charges are refunded in full — a renewal after you cancelled, or a wrong or duplicated charge — and how to reach us."
     }
+  ],
+  "sectionsOrder": [
+    "plans",
+    "comparison",
+    "how-this-compares",
+    "faq",
+    "trust-note"
   ],
   "faq": [
     {
