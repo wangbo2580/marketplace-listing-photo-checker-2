@@ -557,6 +557,11 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .toolcard .tags { display: grid; gap: 8px; margin-top: 10px; }
 .toolcard .r-count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
 .toolcard .vf-err { font-size: 13.5px; color: #8a2f2b; font-weight: 600; margin: 8px 0 0; }
+.toolcard .upgrade-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; padding: 12px 14px; border: 1px solid var(--accent); border-radius: 10px; background: #e7f1ed; }
+.toolcard .upgrade-prompt .up-copy { display: grid; gap: 2px; min-width: 0; flex: 1 1 240px; }
+.toolcard .upgrade-prompt .up-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.toolcard .upgrade-prompt .up-body { font-size: 13px; color: var(--muted); }
+.toolcard .upgrade-prompt .up-cta { white-space: nowrap; }
 .toolcard .visualout { display: grid; gap: 8px; justify-items: start; margin-top: 8px; max-height: 170px; overflow: auto; padding-right: 2px; width: 100%; }
 .toolcard .visualout .vf-title { font-weight: 600; color: var(--text); font-size: 14px; position: sticky; top: 0; background: var(--surface); }
 .toolcard .visualout .tag { width: 100%; }

@@ -96,6 +96,11 @@ const primary = {
   errLimit: "Today's free visual check is used — it resets tomorrow.",
   errSiteCap: "The free checks are busy right now. Try again in a little while.",
   errQuota: "This month's checks are used up. Pro adds 150 visual checks a month.",
+  upDailyTitle: "That was today's free visual check",
+  upDailyBody: "It resets tomorrow. Pro raises the allowance to 150 visual checks a month — enough to check every listing before it goes live.",
+  upMonthlyTitle: "The free tier's monthly checks are used up",
+  upMonthlyBody: "The free tier allows 30 visual checks a month. Pro raises it to 150, so no listing goes out unchecked.",
+  upCta: "See Pro — 150 checks a month",
   visualFindingsNote: "Findings are advisory. The platform makes the final call.",
 
   // Contact form + billing portal + legal pages' way back

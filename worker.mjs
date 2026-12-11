@@ -688,7 +688,31 @@ async function payWebhook(request, env) {
     case "order.completed":
     case "subscription.activated":
     case "subscription.payment_succeeded": {
-      await recordOrder("completed");
+      const recorded = await recordOrder("completed");
+      if (recorded) {
+        // The purchase funnel's last step: one checkout_completed event per
+        // order that just completed (recorded=false skips duplicate webhook
+        // deliveries of the same order). visitor_key stays null — a webhook
+        // has no visitor; the order's own tier and amount carry the detail.
+        const order = providerOrderId
+          ? await first(env, "SELECT tier, amount_usd FROM orders WHERE provider_order_id=?", [providerOrderId])
+          : null;
+        await env.DB
+          .prepare("INSERT INTO shipsite_events (name, visitor_key, props, created_at) VALUES (?, ?, ?, ?)")
+          .bind(
+            "checkout_completed",
+            null,
+            JSON.stringify({
+              moment: "pay_webhook",
+              offer_id: order?.tier ?? tier ?? "unknown",
+              tier: order?.tier ?? tier ?? null,
+              amount_usd: order?.amount_usd ?? null,
+              provider_order_id: providerOrderId ?? null,
+            }),
+            now,
+          )
+          .run();
+      }
       if (email && tier && TIER_BY_PLAN[tier]) {
         const account = await first(env, "SELECT id FROM accounts WHERE email=?", [email]);
         if (account) await env.DB.prepare("UPDATE accounts SET tier=? WHERE id=?").bind(TIER_BY_PLAN[tier], account.id).run();

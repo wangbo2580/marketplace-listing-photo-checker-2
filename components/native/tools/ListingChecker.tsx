@@ -87,7 +87,7 @@ type VisualState =
   | { status: "idle" }
   | { status: "busy"; late: boolean }
   | { status: "done"; findings: VisualFinding[]; remaining: number; tier: string }
-  | { status: "error"; message: string };
+  | { status: "error"; message: string; paywall?: "daily_limit" | "monthly_quota" };
 type ResizeState =
   | { status: "idle" }
   | { status: "busy" }
@@ -439,7 +439,25 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       kbps: uploadBytes ? Math.round((uploadBytes * 8) / Math.max(1, waited)) : undefined,
     });
     await finishLate(waited > 1300 ? 0 : 1300 - waited);
-    setVisual({ status: "error", message });
+    // Free-allowance paywall: a 429 (the tier's daily or monthly visual
+    // limit — never the site-wide rate cap) or a 402 means the visitor has
+    // run out of their free allowance. Show the in-design upgrade prompt
+    // and record both funnel steps once, here at the moment it shows
+    // (never in render, which re-runs).
+    const detail = typeof (data as { detail?: unknown }).detail === "string" ? ((data as { detail?: string }).detail ?? "") : "";
+    const paywall: "daily_limit" | "monthly_quota" | undefined =
+      response.status === 402
+        ? "monthly_quota"
+        : response.status === 429 && code !== "site_rate_limited"
+          ? detail.startsWith("Monthly")
+            ? "monthly_quota"
+            : "daily_limit"
+          : undefined;
+    if (paywall) {
+      fireToolEvent("paywall_shown", { moment: "visual_check", offer_id: "pro", variant: paywall });
+      fireToolEvent("upgrade_prompt_shown", { moment: "visual_check", offer_id: "pro", variant: paywall });
+    }
+    setVisual({ status: "error", message, paywall });
   }, [work, visual.status, marketplace, t]);
 
   // ---- resize-export: canvas resize in this browser, then download ----
@@ -970,6 +988,17 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <button className="btn-secondary" type="button" data-retry="visual-check" onClick={() => void runVisual()}>
               {t.visualRetry}
             </button>
+            {visual.paywall ? (
+              <div className="upgrade-prompt" role="note">
+                <span className="up-copy">
+                  <strong className="up-title">{visual.paywall === "monthly_quota" ? t.upMonthlyTitle : t.upDailyTitle}</strong>
+                  <span className="up-body">{visual.paywall === "monthly_quota" ? t.upMonthlyBody : t.upDailyBody}</span>
+                </span>
+                <a className="btn-secondary up-cta" href="/pricing/">
+                  {t.upCta}
+                </a>
+              </div>
+            ) : null}
             {usageText ? <span className="usage-note">{usageText}</span> : null}
           </>
         ) : null}
