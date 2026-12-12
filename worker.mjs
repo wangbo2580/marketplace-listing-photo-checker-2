@@ -289,7 +289,8 @@ const SCHEMA_STATEMENTS = [
   "INSERT OR IGNORE INTO plans (tier, name, monthly_usd, annual_usd, visual_checks_per_month) VALUES ('free', 'Free', NULL, NULL, 30), ('pro', 'Pro', 9, 90, 150), ('pro-annual', 'Pro yearly', 9, 90, 150), ('studio', 'Studio', 19, 190, 500), ('studio-annual', 'Studio yearly', 19, 190, 500)",
   "CREATE TABLE IF NOT EXISTS usage_counts ( visitor_key TEXT NOT NULL, scope TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_key, scope, period) )",
   "CREATE TABLE IF NOT EXISTS shipsite_contact_messages ( id TEXT PRIMARY KEY, path TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL )",
-  "CREATE TABLE IF NOT EXISTS shipsite_events ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, visitor_key TEXT, props TEXT, created_at TEXT NOT NULL )",
+  "CREATE TABLE IF NOT EXISTS shipsite_events ( id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, visitor_key TEXT, props TEXT, sid TEXT, occurred_at TEXT NOT NULL )",
+  "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred ON shipsite_events(occurred_at)",
   "CREATE TABLE IF NOT EXISTS alert_platforms ( account_email TEXT NOT NULL, market TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (account_email, market) )",
   "CREATE TABLE IF NOT EXISTS rule_fingerprints ( rule_key TEXT PRIMARY KEY, market TEXT NOT NULL, rule_id TEXT NOT NULL, rule_kind TEXT NOT NULL, label TEXT NOT NULL, requirement TEXT NOT NULL, checked_on TEXT NOT NULL, updated_at TEXT NOT NULL )",
   "CREATE TABLE IF NOT EXISTS alerts ( id TEXT PRIMARY KEY, market TEXT NOT NULL, rule_id TEXT NOT NULL, rule_key TEXT NOT NULL, rule_kind TEXT NOT NULL, rule_label TEXT NOT NULL, change_kind TEXT NOT NULL, old_requirement TEXT, new_requirement TEXT, old_checked_on TEXT, new_checked_on TEXT, detected_at TEXT NOT NULL )",
@@ -418,6 +419,7 @@ async function handleApi(request, env, url) {
   const method = request.method.toUpperCase();
   try {
     if (path === "/api/_site/events" && method === "POST") return await siteEvents(request, env);
+    if (path === "/api/_site/stats" && method === "GET") return await siteStats(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await siteContact(request, env);
     if (path === "/api/check/visual" && method === "POST") return await visualCheck(request, env);
     if (path === "/api/auth/me" && method === "GET") return await authMe(request, env);
@@ -698,8 +700,9 @@ async function payWebhook(request, env) {
           ? await first(env, "SELECT tier, amount_usd FROM orders WHERE provider_order_id=?", [providerOrderId])
           : null;
         await env.DB
-          .prepare("INSERT INTO shipsite_events (name, visitor_key, props, created_at) VALUES (?, ?, ?, ?)")
+          .prepare("INSERT INTO shipsite_events (id, name, visitor_key, props, occurred_at) VALUES (?, ?, NULL, ?, ?)")
           .bind(
+            `evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`,
             "checkout_completed",
             null,
             JSON.stringify({
@@ -1413,8 +1416,19 @@ async function siteContact(request, env) {
   return json({ ok: true, stored: true, message: "Thanks — your message is with us. We reply by email." }, 200, headers);
 }
 
-async function siteEvents(request, env) {
-  if (!env.DB) return json({ ok: false }, 503);
+// Real, non-identifying proof for the pricing page: how many photo checks
+// returned a pass or fail in the last 7 days (probe rows excluded).
+async function siteStats(request, env) {
+  if (!env.DB) return json({ error: "no_db" }, 503);
+  const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
+  const row = await env.DB
+    .prepare("SELECT count(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ? AND COALESCE(json_extract(props, '$.probe'), 0) = 0")
+    .bind(since)
+    .first();
+  return json({ ok: true, results7d: row ? row.n : 0 }, 200, { "Cache-Control": "no-store" });
+}
+
+async function siteEvents(request, env) {  if (!env.DB) return json({ ok: false }, 503);
   const visitor = await ensureVisitor(request, env);
   if (!(await burst(env, `events:${visitor.key}`, "events:minute", 60, 60_000))) return json({ error: "rate_limited" }, 429);
   const payload = await request.json().catch(() => null);
@@ -1429,7 +1443,18 @@ async function siteEvents(request, env) {
       props = null;
     }
   }
-  await env.DB.prepare("INSERT INTO shipsite_events (name, visitor_key, props, created_at) VALUES (?, ?, ?, ?)").bind(payload.name, visitor.key, props, nowIso()).run();
+  // The owner-inbox contract: only the Worker writes the purchase funnel's
+  // events (evs_ rows); a browser may never claim one, so these names are 400.
+  if (/^(checkout|checkout_started|checkout_completed|purchase|refund)$/.test(payload.name)) {
+    return json({ error: "restricted_event" }, 400);
+  }
+  const path = typeof payload.path === "string" && payload.path.length > 0 && payload.path.length <= 300 ? payload.path : null;
+  const sid = typeof payload.sid === "string" && /^[0-9a-f]{16}$/.test(payload.sid) ? payload.sid : null;
+  const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, props, sid, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(id, payload.name, path, visitor.key, props, sid, nowIso())
+    .run();
   const headers = visitor.setCookie ? { "Set-Cookie": visitor.setCookie } : {};
   return json({ ok: true }, 200, headers);
 }
@@ -1510,6 +1535,17 @@ export default {
   // Daily re-verification of the rule library: a rule whose verified date or
   // requirement changed creates an alert record for subscribers' delivery.
   async scheduled(controller, env, ctx) {
+    // The events contract's retention: browser-written event rows (evt_) older
+    // than 90 days are deleted; purchase-funnel rows (evs_) stay.
+    if (env.DB) {
+      ctx.waitUntil(
+        env.DB.prepare("DELETE FROM shipsite_events WHERE id LIKE 'evt%' AND occurred_at < ?")
+          .bind(new Date(Date.now() - 90 * 86_400_000).toISOString())
+          .run()
+          .catch(() => {}),
+      );
+    }
+
     ctx.waitUntil(reverifyRules(env));
   },
 };

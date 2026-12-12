@@ -15,6 +15,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
 import PricingPlans, { type PlanCardData } from "./PricingPlans";
 import BillingPortal from "./BillingPortal";
+import ResultsProof from "./ResultsProof";
 
 type Section = PageContent["sections"][number];
 
@@ -235,6 +236,10 @@ export default function PricingPage({
                 {plansSection.body ? (
                   <p className="sec-body">{renderCopy(plansSection.body, "plans-b")}</p>
                 ) : null}
+                {plansSection.note ? (
+                  <p className="sec-body plans-note">{renderCopy(plansSection.note, "plans-note")}</p>
+                ) : null}
+                <ResultsProof />
               </div>
               {plansBlocks}
             </div>

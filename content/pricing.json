@@ -15,6 +15,7 @@
       "id": "plans",
       "title": "Plans",
       "body": "Pick by how many visual checks a month you need. Every plan includes all technical checks in the browser at no cost.",
+      "note": "Cancel any time from your account settings — cancelling stops the next charge and your plan stays active until the period you paid for ends. A renewal charged after you cancelled, or a wrong or duplicated charge, is refunded in full — [read the refund policy](/refund/).",
       "items": [
         {
           "title": "Free",
