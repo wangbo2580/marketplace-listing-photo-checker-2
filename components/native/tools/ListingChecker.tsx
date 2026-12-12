@@ -214,6 +214,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       const visitorCheck = entries.some(({ meta, example }) => !example && (meta.width ?? 0) > 0 && (meta.height ?? 0) > 0);
       if (visitorCheck) {
         trackEvent("tool_start", { tool: "technical-check", attempt_id: attemptId });
+        trackEvent("tool_used", { tool: "technical-check", attempt_id: attemptId });
       }
       const startedAt = Date.now();
       clearTimers();

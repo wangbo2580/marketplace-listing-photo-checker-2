@@ -15,7 +15,7 @@
       "id": "plans",
       "title": "Plans",
       "body": "Pick by how many visual checks a month you need. Every plan includes all technical checks in the browser at no cost.",
-      "note": "Cancel any time from your account settings — cancelling stops the next charge and your plan stays active until the period you paid for ends. A renewal charged after you cancelled, or a wrong or duplicated charge, is refunded in full — [read the refund policy](/refund/).",
+      "note": "Cancel any time from your account settings — cancelling stops the next charge and your plan stays active until the period you paid for ends. Unused time is not refunded unless required by law. A renewal charged after you cancelled, or a wrong or duplicated charge, is refunded in full — [read the refund policy](/refund/).",
       "items": [
         {
           "title": "Free",
@@ -133,8 +133,8 @@
     },
     {
       "id": "trust-note",
-      "title": "Cancel anytime — refund promise",
-      "body": "Pro — $4 for your first month, then $9 a month, 150 visual checks a month. Get it in one click from the button in the plans above. Cancel anytime from your account settings: cancelling stops the next charge and the plan stays active until the period you paid for ends. If a paid plan does not work for you, our [refund policy](/refund/) says plainly which charges are refunded in full — a renewal after you cancelled, or a wrong or duplicated charge — and how to reach us."
+      "title": "Reporting a billing error",
+      "body": "If a charge looks wrong or appears twice, use the [contact form](/contact/). Include your account email, the charge date and the amount so we can locate it. See the [refund policy](/refund/) for the terms."
     }
   ],
   "sectionsOrder": [
