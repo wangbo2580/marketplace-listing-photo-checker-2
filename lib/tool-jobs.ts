@@ -90,8 +90,8 @@ export function startAttempt(tool: ToolName, retry: boolean): string {
   return attemptId;
 }
 
-export function completeTask(tool: ToolName, attemptId: string): void {
-  trackEvent("task_complete", { tool, attempt_id: attemptId });
+export function completeTask(tool: ToolName, attemptId: string, flags: { excluded?: boolean } = {}): void {
+  trackEvent("task_complete", { tool, attempt_id: attemptId, ...flags });
 }
 
 // reason is a short code of the site's own — never the error's text.

@@ -67,7 +67,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { startAttempt, completeTask, failTask, endToolJob } from "@/lib/tool-jobs";
 import { trackEvent } from "@/lib/track";
 
-type PhotoEntry = { file: File; meta: PhotoMeta };
+type PhotoEntry = { file: File; meta: PhotoMeta; example?: boolean };
 type WorkPhoto = { file: File; meta: PhotoMeta | null };
 
 type VisualFinding = {
@@ -211,6 +211,10 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   const runCheck = useCallback(
     (entries: PhotoEntry[]) => {
       const attemptId = startAttempt("technical-check", phase === "checked");
+      const visitorCheck = entries.some(({ meta, example }) => !example && (meta.width ?? 0) > 0 && (meta.height ?? 0) > 0);
+      if (visitorCheck) {
+        trackEvent("tool_start", { tool: "technical-check", attempt_id: attemptId });
+      }
       const startedAt = Date.now();
       clearTimers();
       setNote("");
@@ -237,7 +241,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           setReport(rows);
           setPct(100);
           setPhase("checked");
-          completeTask("technical-check", attemptId);
+          completeTask("technical-check", attemptId, visitorCheck ? {} : { excluded: true });
           endToolJob({
             tool: "technical-check",
             outcome: "success",
@@ -547,7 +551,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           type: blob.type || "image/jpeg",
         });
         const meta = await readPhoto(file);
-        const entries = [{ file, meta }];
+        const entries = [{ file, meta, example: true }];
         setPhotos(entries);
         setWork({ file, meta });
         setResize({ status: "idle" });

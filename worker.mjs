@@ -1419,13 +1419,27 @@ async function siteContact(request, env) {
 // Real, non-identifying proof for the pricing page: how many photo checks
 // returned a pass or fail in the last 7 days (probe rows excluded).
 async function siteStats(request, env) {
-  if (!env.DB) return json({ error: "no_db" }, 503);
-  const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
-  const row = await env.DB
-    .prepare("SELECT count(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ? AND COALESCE(json_extract(props, '$.probe'), 0) = 0")
-    .bind(since)
-    .first();
-  return json({ ok: true, results7d: row ? row.n : 0 }, 200, { "Cache-Control": "no-store" });
+  const headers = { "Cache-Control": "no-store" };
+  const unavailable = () => json({ ok: false }, 503, headers);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !env.DB) return unavailable();
+  try {
+    const now = Date.now();
+    // Events could not be persisted under the old schema. Do not publish a
+    // partial week as if it were a complete measurement window.
+    const covered = await env.DB.prepare(`SELECT 1 AS ok FROM d1_migrations
+      WHERE name='0003_events_contract.sql' AND julianday(applied_at) <= julianday(?)`)
+      .bind(new Date(now - 7 * 86400000).toISOString()).first();
+    if (!covered?.ok) return unavailable();
+    const row = await env.DB.prepare(`SELECT COUNT(DISTINCT json_extract(props,'$.attempt_id')) AS n
+      FROM shipsite_events WHERE name = 'task_complete' AND occurred_at BETWEEN ? AND ?
+      AND json_extract(props,'$.tool') IN ('technical-check','visual-check')
+      AND length(json_extract(props,'$.attempt_id')) > 0
+      AND coalesce(json_extract(props,'$.probe'),0) = 0
+      AND coalesce(json_extract(props,'$.excluded'),0) = 0
+      AND coalesce(json_extract(props,'$.test'),0) = 0`)
+      .bind(new Date(now - 7 * 86400000).toISOString(), new Date(now).toISOString()).first();
+    return Number.isSafeInteger(row?.n) ? json({ ok: true, results7d: row.n }, 200, headers) : unavailable();
+  } catch { return unavailable(); }
 }
 
 async function siteEvents(request, env) {  if (!env.DB) return json({ ok: false }, 503);
