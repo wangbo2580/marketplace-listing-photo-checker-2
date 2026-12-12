@@ -154,10 +154,6 @@
       "answer": "Yes. A switch takes effect at your next renewal and your monthly allowance stays the same either way. Yearly works out cheaper per month; the exact figures are on each plan's card."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "Cancel from your account settings at any time. Your plan stays active until the end of the period you already paid for, and you are not charged again after that."
-    },
-    {
       "question": "What is your refund policy?",
       "answer": "Refund terms are on the [refund policy page](/refund/). In short: if a paid plan does not work for you, contact us through the [contact page](/contact/) within the window the refund policy describes and we will make it right per those terms."
     },
@@ -187,14 +183,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "When Pro launches, new customers pay $4 for the first month, then $9 a month — once per new customer, monthly Pro plan only. Pro and Studio are coming soon; until they launch, the free daily allowance is what you run on."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel any time from account settings; the plan stays active until the end of the paid period."
             }
           }
         ]
