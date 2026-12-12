@@ -70,7 +70,7 @@ export default function PricingPlans({
           Yearly
         </button>
       </div>
-      <div className="yearsummary" hidden={billing === "yearly"}>
+      <div className="yearsummary ss-flow" hidden={billing === "yearly"}>
         {plans
           .filter((p) => p.billing === "yearly")
           .map((p) => (

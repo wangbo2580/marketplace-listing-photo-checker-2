@@ -48,7 +48,7 @@ export default function ContactPage({
               {write.body ? (
                 <p className="sec-body">{renderCopy(write.body, "write-b")}</p>
               ) : null}
-              <div className="docitems">
+              <div className="ss-flow">
                 {(write.items ?? []).map((item, j) => (
                   <div className="docitem" key={j}>
                     <h3>{item.title}</h3>

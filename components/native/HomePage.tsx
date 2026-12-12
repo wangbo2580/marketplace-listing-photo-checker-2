@@ -1,7 +1,4 @@
-// Home: the approved first-screen comp (petrol field, headline left, tool
-// card right), then the sections below the fold rendered from
-// content/home.json in array order.
-
+import { HeroTool } from "../Layout";
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import ListingChecker from "./tools/ListingChecker";
@@ -53,14 +50,18 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <ol className="steps">
-              {(s.steps ?? []).map((st, j) => (
-                <li key={j}>
-                  <strong>{st.title}</strong>
-                  <span>{renderCopy(st.body, `${s.id}-s${j}`)}</span>
-                </li>
-              ))}
-            </ol>
+            <div className="ss-scroll">
+              <table className="ktable" aria-label={s.title}>
+                <tbody>
+                  {(s.steps ?? []).map((st, j) => (
+                    <tr key={j}>
+                      <th scope="row">{j + 1}. {st.title}</th>
+                      <td>{renderCopy(st.body, `${s.id}-s${j}`)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       );
@@ -137,15 +138,17 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <div className="checkcards">
-              {(s.items ?? []).map((item, j) => (
-                <article className="checkcard" key={j}>
-                  <h3>{item.title}</h3>
-                  {item.body ? (
-                    <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
-                  ) : null}
-                </article>
-              ))}
+            <div className="ss-scroll">
+              <table className="ktable" aria-label={s.title}>
+                <tbody>
+                  {s.items?.map((item, j) => (
+                    <tr key={j}>
+                      <th scope="row">{item.title}</th>
+                      <td>{renderCopy(item.body, `${s.id}-i${j}`)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -214,14 +217,7 @@ export default function HomePage({
       <main id="main">
       <div className="field-hero">
         <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" withCta={false} hideCheckerLinks={route.path === "/"} />
-          <div className="wrap">
-            <section className="first" role="region" aria-label={t.ariaChecker}>
-              <div className="introcol">
-                <h1 className="display">{content.h1}</h1>
-              </div>
-              <div className="toolcol" id="checker">
-                <ListingChecker t={t} />
-              </div>
+        <HeroTool title={content.h1} intro={
               <div className="ledeblock">
                 <p className="lede">{renderCopy(content.heroText, "lede")}</p>
                 {proCta ? (
@@ -230,8 +226,11 @@ export default function HomePage({
                   </p>
                 ) : null}
               </div>
-            </section>
+        }>
+          <div id="checker" role="region" aria-label={t.ariaChecker}>
+            <ListingChecker t={t} />
           </div>
+        </HeroTool>
       </div>
       <div className="below">
         {content.sections.map((s) => renderSection(s, content, t))}

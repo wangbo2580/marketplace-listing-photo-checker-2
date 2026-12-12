@@ -81,8 +81,21 @@ export default function GuidePage({
             {content.sections.map((s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
                 <h2>{s.title}</h2>
-                {s.body ? <p>{renderCopy(s.body, `${s.id}-b`)}</p> : null}
-                {(s.items ?? []).length > 0 ? (
+                {s.body && (route.path === "/how-to-check-your-listing-photos/" && s.id === "run-it-again"
+                  ? s.body.split(/(?<=\.) (?=[A-Z])/).map((part, i) => <p key={i}>{renderCopy(part, `${s.id}-b${i}`)}</p>)
+                  : <p>{renderCopy(s.body, `${s.id}-b`)}</p>)}
+                {route.path === "/how-to-check-your-listing-photos/" && s.items?.length ? (
+                  <div className="ss-scroll">
+                    <table className="ktable" aria-label={s.title}>
+                      <tbody>{s.items.map((item, j) => (
+                        <tr key={j}>
+                          <th scope="row">{item.title}</th>
+                          <td>{renderCopy(item.body, `${s.id}-i${j}`)}</td>
+                        </tr>
+                      ))}</tbody>
+                    </table>
+                  </div>
+                ) : (s.items ?? []).length > 0 ? (
                   <div className="docitems">
                     {(s.items ?? []).map((item, j) => (
                       <div className="docitem" key={j}>
