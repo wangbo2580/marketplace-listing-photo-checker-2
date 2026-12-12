@@ -81,7 +81,8 @@ export default function GuidePage({
             {content.sections.map((s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
                 <h2>{s.title}</h2>
-                {s.body && (route.path === "/how-to-check-your-listing-photos/" && s.id === "run-it-again"
+                {s.body && ((route.path === "/how-to-check-your-listing-photos/" && s.id === "run-it-again") ||
+                  (route.path === "/photo-requirements/" && s.id === "facebook-marketplace")
                   ? s.body.split(/(?<=\.) (?=[A-Z])/).map((part, i) => <p key={i}>{renderCopy(part, `${s.id}-b${i}`)}</p>)
                   : <p>{renderCopy(s.body, `${s.id}-b`)}</p>)}
                 {route.path === "/how-to-check-your-listing-photos/" && s.items?.length ? (
