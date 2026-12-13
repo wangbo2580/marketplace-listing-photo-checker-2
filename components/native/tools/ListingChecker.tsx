@@ -715,16 +715,20 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </button>
       </p>
 
-      <button
-        className="btn-primary"
-        data-primary
-        data-jtbd-action
-        type="button"
-        aria-disabled={photos.length === 0 || phase === "working"}
-        onClick={check}
-      >
-        {photos.length ? t.checkNow : t.addPhotosFirst}
-      </button>
+      <div className={photos.length ? undefined : "ss-action"}>
+        <div>
+          <button
+            className="btn-primary"
+            data-primary
+            data-jtbd-action
+            type="button"
+            aria-disabled={photos.length === 0 || phase === "working"}
+            onClick={check}
+          >
+            {photos.length ? t.checkNow : t.addPhotosFirst}
+          </button>
+        </div>
+      </div>
       {note ? (
         <p className="note-err" role="alert">
           {note}
