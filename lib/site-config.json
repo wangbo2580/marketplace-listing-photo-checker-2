@@ -102,6 +102,33 @@
       "lastModified": "2026-11-30"
     },
     {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Marketplace Listing Photo Checker",
+      "description": "See what cookies do for your account and paid review, what stays on your device, and how to manage cookies in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c76e3234ebc8111003dbb60aed003f0163ed809bd19330b67ba189d75d7733e0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d32772aee1569128602b556c4a6b0215f61f6a3ffef7638e20965fe6d26633de",
+      "verdict": "not_applicable",
+      "publicExposure": true
+    },
+    {
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Service – Marketplace Listing Photo Checker",
@@ -1309,6 +1336,10 @@
         {
           "label": "Privacy",
           "href": "/privacy/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
         },
         {
           "label": "Terms",

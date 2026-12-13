@@ -436,6 +436,7 @@ table.ktable { width: 100%; border-collapse: collapse; background: var(--surface
 }
 
 /* ---------- pricing ---------- */
+.field-hero .plans-note a { color: var(--lighttext); text-decoration: underline; }
 
 .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: stretch; }
 .tier { background: var(--surface); color: var(--text); border-radius: var(--radius-card); padding: 26px; position: relative; display: flex; flex-direction: column; }
@@ -765,7 +766,3 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 /* The marketplace select is the row's only field now that the added-photos
    echo input is gone: it takes the full row. */
 .toolcard .row2 { grid-template-columns: 1fr; }
-
-/* Keep text legible on the mint reading surface and links on petrol. */
-.below .doc-lede, .below .doc-updated, .below .docitem p, .below article p {color:#243f3a}
-.field-hero .plans-note a, .field-hero .plans-note a:visited { color:#fff; text-decoration:underline }

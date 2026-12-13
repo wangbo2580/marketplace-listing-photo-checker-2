@@ -15,6 +15,7 @@ import type { PageContent } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
 import PricingPlans, { type PlanCardData } from "./PricingPlans";
+import BillingPortal from "./BillingPortal";
 import ResultsProof from "./ResultsProof";
 
 type Section = PageContent["sections"][number];
@@ -29,7 +30,7 @@ type TableShape = {
 
 /** The five plan cards, composed from the pricing contract's figures and
  * the approved copy's own facts. The big figure is always what the buyer
- * pays today: $8 intro with $9 struck beside it; yearly as the monthly
+ * pays today: $4 intro with $9 struck beside it; yearly as the monthly
  * equivalent with the saving and the billed-yearly note. */
 function planCards(bodyFor: (title: string) => string): PlanCardData[] {
   return [
@@ -48,59 +49,67 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       ctaHref: "/",
     },
     {
-      key: "review",
+      key: "pro",
       billing: "monthly",
-      name: "Review – most popular",
-      big: "$8",
+      name: "Pro – most popular",
+      big: "$4",
       per: "first month",
-      was: "$10",
-      then: "then $10 a month",
+      was: "$9",
+      then: "then $9 a month",
       highlighted: true,
       features: [
-        "Spot distracting backgrounds, possible watermarks and text overlays",
-        "Pay for a plan only if you need visual feedback",
+        "Rule-change alerts for your selected platforms",
+        "Presets are re-verified by hand before a rule change ships",
       ],
-      body: bodyFor("Review – most popular"),
-      product: "review",
+      body: bodyFor("Pro – most popular"),
+      ctaLabel: "Start Pro",
+      ctaHref: "/api/pay/checkout?plan=pro",
+      product: "pro",
     },
     {
-      key: "review-annual",
+      key: "pro-annual",
       billing: "yearly",
-      name: "Review yearly",
-      big: "$8",
+      name: "Pro yearly",
+      big: "$7.50",
       per: "a month",
-      save: "20% under monthly",
-      billedNote: "billed $96 yearly",
+      save: "17% under monthly",
+      billedNote: "billed $90 yearly",
       features: [
-        "Everything in Review monthly",
+        "Everything in Pro monthly",
       ],
-      body: bodyFor("Review yearly"),
-      product: "review-annual",
+      body: bodyFor("Pro yearly"),
+      ctaLabel: "Start Pro yearly",
+      ctaHref: "/api/pay/checkout?plan=pro-annual",
+      product: "pro-annual",
     },
     {
       key: "studio",
       billing: "monthly",
       name: "Studio",
-      big: "$30",
+      big: "$19",
       per: "a month",
       features: [
-        "Check several angles in one Studio run",
+        "Priority rule-change alerts",
       ],
       body: bodyFor("Studio"),
+      ctaLabel: "Start Studio",
+      ctaHref: "/api/pay/checkout?plan=studio",
       product: "studio",
     },
     {
       key: "studio-annual",
       billing: "yearly",
       name: "Studio yearly",
-      big: "$24",
+      big: "$15.83",
       per: "a month",
-      save: "about 20% under monthly",
-      billedNote: "billed $288 yearly",
+      save: "about 17% under monthly",
+      billedNote: "billed $190 yearly",
       features: [
         "Everything in Studio monthly",
       ],
       body: bodyFor("Studio yearly"),
+      ctaLabel: "Start Studio yearly",
+      ctaHref: "/api/pay/checkout?plan=studio-annual",
       product: "studio-annual",
     },
   ];
@@ -182,6 +191,7 @@ export default function PricingPage({
   const plansBlocks = (
     <>
       <PricingPlans plans={planCards(bodyFor)} defaultBilling="monthly" />
+      <BillingPortal manageLabel={t.managePlan} />
     </>
   );
   return (

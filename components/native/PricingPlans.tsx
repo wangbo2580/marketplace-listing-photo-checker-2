@@ -1,5 +1,15 @@
 "use client";
 
+// The plan cards under the billing toggle. All five plans (monthly and
+// yearly alike) are rendered into the HTML; the toggle only switches which
+// set is visible. Paid tiers carry a "Coming soon" note instead of a buy
+// control: the site launches free first and the payment platform is not
+// connected yet, so there is nothing to buy today. When payments connect,
+// these cards take the checkout anchor back.
+// Figures come from the pricing
+// contract via the page (the big figure is always what the buyer pays
+// today; the struck regular price and "then $X/mo" stand beside it).
+
 import { useState } from "react";
 
 export type PlanCardData = {
@@ -24,8 +34,8 @@ export type PlanCardData = {
   features: string[];
   /** Approved copy body from content/pricing.json plans.items. */
   body: string;
-  ctaLabel?: string;
-  ctaHref?: string;
+  ctaLabel: string;
+  ctaHref: string;
   /** Tier id: marks a paid plan — it renders "Coming soon", not a buy control. */
   product?: string;
   highlighted?: boolean;
@@ -100,7 +110,14 @@ export default function PricingPlans({
             </ul>
             {p.body ? <p className="planbody">{p.body}</p> : null}
             {p.product ? (
-              <p className="small"><strong>Coming soon</strong></p>
+              <>
+                <p className="ctacopy">{p.ctaLabel}</p>
+                <p className="rennote">
+                  {p.name === "Studio"
+                    ? "Coming soon — Studio opens once Pro is live."
+                    : "Coming soon — Pro checkout opens with accounts."}
+                </p>
+              </>
             ) : (
               <a className="btn-primary" href={p.ctaHref}>
                 {p.ctaLabel}
