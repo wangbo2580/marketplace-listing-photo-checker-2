@@ -26,10 +26,35 @@ const headingIds: Record<string, Record<string, string>> = {
     "what-this-site-does": "side-by-side",
     "when-you-need-which": "when-to-use-which",
   },
+  "/photo-requirements/facebook-marketplace/": {
+    "recommended-sizes": "scope",
+    "format-and-compression": "preview",
+    "other-platforms": "reuse",
+  },
+  "/photo-requirements/ebay/": {
+    "quick-answers": "ebay-requirements",
+    "check-yours": "check-again",
+  },
+  "/photo-requirements/etsy/": {
+    requirements: "exports",
+    "run-yours": "check-exports",
+  },
   "/photo-requirements/": {
     ebay: "platform-summary-table",
     etsy: "display-choices",
     "what-we-check": "visual-options",
+  },
+};
+
+const itemIds: Record<string, Record<string, Record<number, string>>> = {
+  "/marketplace-photo-checker-vs-photoroom/": {
+    "what-photoroom-does": { 3: "choose-what-to-pay-for" },
+  },
+  "/photo-requirements/ebay/": {
+    "check-yours": { 0: "worked-example", 1: "review-options" },
+  },
+  "/photo-requirements/etsy/": {
+    requirements: { 0: "pixels", 1: "thumbnail" },
   },
 };
 
@@ -120,7 +145,7 @@ export default function GuidePage({
                   <div className="docitems">
                     {(s.items ?? []).map((item, j) => (
                       <div className="docitem" key={j}>
-                        <h3 id={route.path === "/marketplace-photo-checker-vs-photoroom/" && s.id === "what-photoroom-does" && j === 3 ? "choose-what-to-pay-for" : undefined}>{item.title}</h3>
+                        <h3 id={itemIds[route.path]?.[s.id]?.[j]}>{item.title}</h3>
                         <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
                       </div>
                     ))}
