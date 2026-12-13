@@ -1,46 +1,34 @@
 {
-  "title": "Contact – Marketplace Listing Photo Checker",
-  "description": "Write to Marketplace Listing Photo Checker about a check result, a marketplace rule that looks wrong, billing, or a privacy request.",
-  "h1": "Contact",
-  "heroText": "",
+  "title": "Contact | Marketplace Listing Photo Checker",
+  "description": "Report a photo check result, suggest a feature, or ask about billing or privacy.",
+  "h1": "Contact and support",
+  "heroText": "Use the form to reach Marketplace Listing Photo Checker. Include a reply address so we can follow up; there is no fixed reply time.",
   "ctas": [],
   "sections": [
     {
-      "id": "write-to-us",
-      "title": "Write to us",
-      "body": "Use the message form on this page. The site is run by its owner, who reads every message. Whatever you write about, include the marketplace and, for a result question, the photo or the rule it was about, so the answer is concrete.",
+      "id": "tool-feedback",
+      "title": "Checks and feature requests",
+      "body": "For a result that looks wrong, include the preset, the file details, what the result said and what you expected. For a feature request, describe the listing task you could not finish."
+    },
+    {
+      "id": "billing-privacy",
+      "title": "Billing and privacy",
+      "body": "For billing, include the checkout email and receipt reference; never send card details. For a privacy or deletion request, tell us what information your request concerns.",
       "items": [
         {
-          "title": "A rule that changed",
-          "body": "Marketplaces update their photo rules. If you know that, say, eBay photo requirements or Poshmark photo requirements changed recently, tell us and we will check our source. The same goes for the rules on Facebook Marketplace photos."
-        },
-        {
-          "title": "A result that looks wrong",
-          "body": "Tell us the marketplace, the photo's dimensions in pixels, the file size, and the requirement the result reported — for example a minimum resolution rule — plus what you expected. We will re-run the check and explain the verdict."
-        },
-        {
-          "title": "A rule you wish we checked",
-          "body": "If your marketplace has a photo size requirement we do not list, send the rule and a link to the seller help page that states it, and we will look at adding it."
-        },
-        {
-          "title": "Billing or privacy",
-          "body": "For a charge question, include your account email, the date and the amount charged. For a privacy or deletion request, include the account email so we can find your data."
+          "title": "Before requesting a refund",
+          "body": "Read the [refund and cancellation policy](/refund/) to see what to include with your request."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "We cannot appeal a platform's decision on your listing, tell you why eBay or Facebook Marketplace removed a specific listing, or negotiate with a platform on your behalf. For those, use the platform's own seller support. We also cannot advise on photography styling; the checker reports what it measures and finds, not how to make a better photo."
-    },
-    {
-      "id": "response",
-      "title": "What happens next",
-      "body": "Messages reach the owner directly. There is no ticket system and no phone line; answers come by email to the address you give in the form."
+      "id": "marketplace-support",
+      "title": "Marketplace account issues",
+      "body": "It's an independent site run by its owner and isn't affiliated with the marketplaces it names. For an account restriction, buyer dispute, or rejected listing, contact the marketplace directly."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "ContactPage"
   }
 }

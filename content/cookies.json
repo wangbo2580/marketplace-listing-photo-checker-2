@@ -1,0 +1,69 @@
+{
+  "title": "Marketplace Listing Photo Checker | Cookie Policy",
+  "description": "See what cookies do for your account and paid review, what stays on your device, and how to manage cookies in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "This policy explains how Marketplace Listing Photo Checker uses cookies and how to manage them. It's an independent site run by its owner and isn't affiliated with the marketplaces it names.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-checks",
+      "title": "Free photo checks",
+      "body": "Free checks run on your device, without sign-in or a daily use limit. The file is never uploaded.",
+      "items": [
+        {
+          "title": "Marketplace rules",
+          "body": "For photo size requirements and listing set rules, see the [Mercari photo requirements](/photo-requirements/mercari/) guide."
+        }
+      ]
+    },
+    {
+      "id": "account-cookies",
+      "title": "Account cookies",
+      "body": "Cookies are small pieces of data stored by your browser. They can keep you signed in as you move between pages of your paid account."
+    },
+    {
+      "id": "cloud-review",
+      "title": "Paid photo review",
+      "body": "Every cloud image sends your input to the site's server. Cloud images are sold only on paid plans; there is no free trial or credit.",
+      "items": [
+        {
+          "title": "Review",
+          "body": "$10 a month, 200 cloud images a month. $8 for your first month for new customers, then $10/month."
+        },
+        {
+          "title": "Review (yearly)",
+          "body": "$96 a year, 200 cloud images a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$30 a month, 900 cloud images a month."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$288 a year, 900 cloud images a month."
+        },
+        {
+          "title": "Monthly allowance used",
+          "body": "If you've used this month's cloud image allowance, you can use the free device check or [compare paid plans](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "manage-cookies",
+      "title": "Manage your cookies",
+      "body": "Use your browser settings to block or clear cookies for this site. Clearing them can sign you out.",
+      "items": [
+        {
+          "title": "Questions about your data",
+          "body": "Read the [Privacy Policy](/privacy/) for how the site handles personal data."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://marketplacelistingphotochecker.com/cookies/"
+  }
+}

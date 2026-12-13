@@ -1,40 +1,47 @@
 {
-  "title": "Terms of Service – Marketplace Listing Photo Checker",
-  "description": "The terms that apply when you use Marketplace Listing Photo Checker to check your listing photos.",
-  "h1": "Terms of Service",
-  "heroText": "",
+  "title": "Terms of Use | Marketplace Listing Photo Checker",
+  "description": "Read the terms for checking listing photos and buying paid visual reviews.",
+  "h1": "Terms of Use",
+  "heroText": "Use these terms to understand what your photo check covers and what remains your responsibility as a seller.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Marketplace Listing Photo Checker checks your listing photos against marketplace photo rules. It reads dimensions, aspect ratio, format and file size in your browser, counts your photos, and reports pass or fail per rule. A vision check on our server reviews background, watermark and text overlay findings, and can produce a resized copy of a photo that failed on size or ratio.",
+      "id": "listing-responsibility",
+      "title": "Your photos and listings",
+      "body": "Use only photos you have permission to use and send. You are responsible for checking marketplace policies and preparing the final listing. Visual feedback is advice, not a marketplace decision."
+    },
+    {
+      "id": "processing",
+      "title": "Free and paid checks",
+      "body": "Free checks run on your own device, with no sign-in or usage count, and never upload the file. Each paid cloud image is sent to our server. No cloud images are free."
+    },
+    {
+      "id": "billing",
+      "title": "Subscription terms",
+      "body": "See the [refund and cancellation policy](/refund/) for billing requests and the [privacy policy](/privacy/) for how photo processing differs between checks.",
       "items": [
         {
-          "title": "Independent",
-          "body": "We are an independent site run by its owner. We are not affiliated with, endorsed by, or connected to eBay, Etsy, Facebook Marketplace, Mercari or Poshmark. Their rules can change at any time; each result shows the requirement and its source date."
+          "title": "Review",
+          "body": "$10 a month, 200 cloud images a month. $8 for your first month for new customers, then $10/month."
+        },
+        {
+          "title": "Review (yearly)",
+          "body": "$96 a year, 200 cloud images a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$30 a month, 900 cloud images a month."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$288 a year, 900 cloud images a month."
         }
       ]
     },
     {
-      "id": "accounts-and-plans",
-      "title": "Accounts and plans",
-      "body": "You can use the tool without an account, within the anonymous daily allowance. Signing in with Google gives a monthly free allowance. Paid plans add a larger monthly allowance; what each plan costs and includes is on the pricing page. Plans renew until you cancel them."
-    },
-    {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Upload only photos you have the right to use. Do not use the service to infringe anyone's rights, and do not try to circumvent allowances, rates or access limits."
-    },
-    {
-      "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The service is provided as is. We work to keep the rules current and the checks accurate, but a pass result is not a guarantee that a platform will accept your listing. You remain responsible for your listings and for following each platform's own terms."
-    },
-    {
-      "id": "liability",
-      "title": "Limitation of liability",
-      "body": "To the extent the law allows, we are not liable for lost sales, removed listings, or other damages that follow from using the service or relying on a result."
+      "id": "independence",
+      "title": "Marketplace names",
+      "body": "It's an independent site run by its owner and isn't affiliated with the marketplaces it names. Marketplace names identify where you intend to list."
     }
   ],
   "schema": {

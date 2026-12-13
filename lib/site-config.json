@@ -1,8 +1,8 @@
 {
-  "title": "Marketplace Listing Photo Checker – Free Listing Photo Check",
-  "description": "Pick a marketplace and check your listing photos free: size, ratio, format and count, tested against the platform's published photo rules. No sign-in to start.",
+  "title": "Marketplace Listing Photo Checker",
+  "description": "Check listing photos before you post. See file-level results and count photos in one listing set.",
   "brandName": "Marketplace Listing Photo Checker",
-  "domain": "marketplace-listing-photo-checker-2.shipsite-preview.dev",
+  "domain": "marketplacelistingphotochecker.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -273,80 +273,69 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#eef2f0",
+    "background": "#97e4cc",
     "surface": "#ffffff",
-    "text": "#182b28",
-    "accent": "#0e6b5b",
+    "text": "#102f2b",
+    "accent": "#005843",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "One committed colour field opens every page; the working sur",
-    "navigationModel": "Quiet header: tag mark plus wordmark left, three links group",
-    "heroComposition": "Brand display line top-left on the field; the checker card t",
-    "radiusFamily": "Gently rounded: 14px cards, 9px controls, no shadow at rest.",
-    "buttonGeometry": "Flat filled rectangles, 48px tall, one accent-filled primary",
-    "surfaceTreatment": "White fill one step from the pale ground; edges from fill on",
-    "backgroundTexture": "None — the petrol field and pale ground stay clean.",
-    "dataDisplay": "Every verdict is an inspection tag: rule name, PASS/FAIL sta",
-    "iconLanguage": "2px single-stroke line icons in text ink; the only filled gl",
-    "sectionSequence": [
-      "tool",
-      "how-it-works",
-      "what-gets-checked",
-      "supported-platforms",
-      "why-check-first",
-      "faq-home"
-    ],
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "sectionSequence": [],
     "density": "comfortable",
     "motion": "subtle",
-    "motionMotifs": [
-      "verdict tags stamp in one by one as each photo is read",
-      "one progress bar with named stages during the visual check"
-    ],
-    "typeScale": 1.36,
-    "headingWeight": 600,
+    "motionMotifs": [],
+    "typeScale": 1.28,
+    "headingWeight": 700,
     "headingCase": "none",
-    "contentMeasure": 72,
+    "contentMeasure": 80,
     "maxWidth": 1200,
     "colors": {
-      "background": "#eef2f0",
+      "background": "#97e4cc",
       "surface": "#ffffff",
-      "text": "#182b28",
-      "accent": "#0e6b5b",
-      "secondary": "#103c3a",
+      "text": "#102f2b",
+      "accent": "#005843",
+      "secondary": "#30554c",
       "gradient": {
         "angle": 165,
-        "from": "#d3e2de",
-        "to": "#abcac3"
+        "from": "#85d3bc",
+        "to": "#6abaa3"
       },
-      "font": "'Figtree','Segoe UI',system-ui,sans-serif",
-      "headingFont": "'Space Grotesk','Segoe UI',system-ui,sans-serif"
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Hanken Grotesk', sans-serif"
     },
     "variantDefaults": {
-      "hero": "Display line in white on the field, frozen lede under it, no",
-      "tool": "One bounded white inspector's card holding the whole loop; r",
-      "cards": "White fill, no border, heading inside"
+      "button": "",
+      "primary": "",
+      "secondary": "",
+      "upload": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "tool": "",
+      "hero": "",
+      "actions": ""
     },
-    "aestheticDirection": "inspection tag: petrol field, white checker card, stamped ve",
+    "aestheticDirection": "",
     "customDialect": {
       "space": {
         "related": 1,
-        "group": 1.1,
-        "section": 1.3
+        "group": 1,
+        "section": 1
       },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
+      "textureOpacity": 0
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Know before you list.",
-      "lede": "Check your listing photos against your marketplace's rules and see pass or fail for each one, free."
+      "headline": "Which shot holds up the listing?",
+      "lede": "Check each file and the whole set before you post."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -359,95 +348,32 @@
           "type": "nav"
         },
         {
-          "type": "row",
+          "type": "stack",
           "children": [
             {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "white display line on the petrol field: brand line 'Know bef",
-                  "emphasis": "lead"
-                }
-              ]
+              "type": "hero"
             },
             {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "tool",
-                  "variant": "one white inspector's card: preset select on top, drop zone",
-                  "capability": "technical-check",
-                  "motion": "verdict tags stamp in one by one as each photo is read; the"
-                },
-                {
-                  "type": "tool",
-                  "variant": "quiet second action at the report bay's foot: 'Run visual ch",
-                  "capability": "visual-check"
-                },
-                {
-                  "type": "tool",
-                  "variant": "appears only at a size or ratio failure: one 'Download resiz",
-                  "capability": "resize-export"
-                }
-              ]
+              "type": "tool",
+              "variant": "取景角包围选图区，测量行在操作下展开",
+              "capability": "listing-check"
             }
           ]
         },
         {
-          "type": "steps",
-          "source": "how-it-works"
+          "type": "prose"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "source": "what-gets-checked",
-              "span": 7
-            },
-            {
-              "type": "media",
-              "source": "what-gets-checked",
-              "span": 5
-            }
-          ]
+          "type": "steps"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "table",
-              "source": "supported-platforms",
-              "span": 8
-            },
-            {
-              "type": "media",
-              "source": "supported-platforms",
-              "span": 4
-            }
-          ]
+          "type": "dataGrid"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "source": "why-check-first",
-              "span": 7
-            },
-            {
-              "type": "media",
-              "source": "why-check-first",
-              "span": 5
-            }
-          ]
+          "type": "prose"
         },
         {
-          "type": "faq",
-          "source": "faq-home"
+          "type": "actions"
         },
         {
           "type": "footer"
@@ -456,105 +382,6 @@
     }
   },
   "routeCompositions": {
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "hero",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "capability": "technical-check"
-                  },
-                  {
-                    "type": "tool",
-                    "capability": "visual-check"
-                  },
-                  {
-                    "type": "tool",
-                    "capability": "resize-export"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "source": "what-gets-checked",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "source": "what-gets-checked",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "table",
-                "source": "supported-platforms",
-                "span": 8
-              },
-              {
-                "type": "media",
-                "source": "supported-platforms",
-                "span": 4
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "source": "why-check-first",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "source": "why-check-first",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "source": "faq-home"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/pricing/": {
       "root": {
         "type": "shell",
@@ -563,131 +390,22 @@
             "type": "nav"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "H1, one lede, and a monthly/yearly billing toggle under the",
-                "emphasis": "lead"
-              },
-              {
-                "type": "cards",
-                "variant": "three cards: Free, Pro highlighted, Studio; big first-paymen",
-                "source": "plans",
-                "span": 12
-              }
-            ]
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
           },
           {
             "type": "table",
-            "variant": "one comparison table; mobilePresentation cards",
             "source": "comparison"
           },
           {
-            "type": "prose",
-            "source": "how-this-compares"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "prose",
-            "source": "trust-note",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-collect"
-          },
-          {
-            "type": "prose",
-            "source": "how-long-we-keep-it"
-          },
-          {
-            "type": "prose",
-            "source": "sharing"
-          },
-          {
-            "type": "prose",
-            "source": "cookies"
-          },
-          {
             "type": "faq"
           },
           {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
             "type": "prose",
-            "source": "the-service"
-          },
-          {
-            "type": "prose",
-            "source": "accounts-and-plans"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "no-warranty"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "cancelling"
-          },
-          {
-            "type": "prose",
-            "source": "refunds"
-          },
-          {
-            "type": "prose",
-            "source": "billing-questions"
-          },
-          {
-            "type": "faq"
+            "source": "checkout-note"
           },
           {
             "type": "footer"
@@ -703,58 +421,331 @@
             "type": "nav"
           },
           {
-            "type": "row",
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "使用站点自带 data-shipsite-contact 消息表单及发送状态"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/how-to-check-your-listing-photos/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "media",
+            "source": "steps"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/marketplace-photo-checker-vs-photoroom/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "verdict"
+          },
+          {
+            "type": "table",
+            "source": "side-by-side"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/photo-requirements/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "table",
+            "source": "platform-summary-table"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/photo-requirements/ebay/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "预选 eBay",
+            "capability": "listing-check"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "dataGrid",
+            "source": "worked-example"
+          },
+          {
+            "type": "prose",
+            "source": "review-options"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/photo-requirements/mercari/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "prepare-the-set"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/photo-requirements/etsy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/photo-requirements/facebook-marketplace/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "steps",
+            "source": "preview"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
             "children": [
               {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "form",
-                    "capability": "contact-message",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name",
-                        "name": "name",
-                        "required": true
-                      },
-                      {
-                        "type": "input",
-                        "label": "Email address",
-                        "name": "email",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "Message",
-                        "name": "message",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
+                "type": "hero"
               },
               {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "write-to-us"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-we-cannot-help-with"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "response"
-                  }
-                ]
+                "type": "tool",
+                "variant": "取景角包围选图区，测量行在操作下展开",
+                "capability": "listing-check"
               }
             ]
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "dataGrid"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
           },
           {
             "type": "footer"
@@ -763,71 +754,7 @@
       }
     }
   },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Contact form message",
-      "summary": "Delivers the contact page's message form.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The message and email go to the site owner only.",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
-        },
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Email address",
-          "required": true
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "Message",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Confirmation"
-        }
-      ],
-      "states": {
-        "idle": "Empty form; send reads its not-ready state",
-        "working": "Sending your message…",
-        "success": "Message sent — the owner replies by email.",
-        "error": "Message did not send — try again.",
-        "empty": "No result yet"
-      },
-      "validation": [
-        {
-          "id": "email-shape",
-          "rule": "email contains @",
-          "message": "Enter a valid email address."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 20000,
-        "notes": "One message per submission."
-      },
-      "telemetry": [
-        "contact-submit"
-      ]
-    }
-  ],
+  "capabilities": [],
   "toolSpecs": [
     {
       "id": "technical-check",
@@ -1101,18 +1028,15 @@
   "runtimeRequirements": {
     "requiresCapability": true,
     "requiredCapabilityOperations": [
-      "file-transform",
       "vision-analyze"
     ],
     "toolPromises": [
-      "Given uploaded photos and a chosen marketplace preset, read each photo's dimensions, aspect ratio, format and file size in the visitor's browser, count the photos, and report pass or fail per rule with the requirement and its source date.",
-      "Given one uploaded photo and a chosen marketplace preset, run a vision-model analysis on the site's backend and report background, watermark and text-overlay findings per rule with a pass, fail or review verdict.",
-      "Given a photo that failed only on size or ratio, produce a resized copy that meets the preset's pixel limits and offer it as a download."
+      "Check uploaded listing photos against the selected marketplace preset and report per-file format, dimensions, aspect ratio and size, plus the set count and each verified rule outcome."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1121,121 +1045,133 @@
   "assetPlan": [
     {
       "path": "/images/hero-seller-photo.png",
-      "subject": "A resale seller photographing a used sneaker on a bright table at home",
+      "subject": "",
       "purpose": "",
-      "alt": "A seller photographs a used sneaker on a white table at home",
+      "alt": "Photographer aiming a camera between two studio lights",
       "source": "https://images.pexels.com/photos/17094508/pexels-photo-17094508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/photographer-working-with-camera-and-studio-light-17094508/",
       "license": "pexels-license",
       "attribution": "Amar Preciado via Pexels",
       "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
+      "role": "section-media",
+      "route": "/how-to-check-your-listing-photos/",
+      "sectionId": "steps",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/technical-results.svg",
+      "subject": "Technical results",
+      "purpose": "",
+      "alt": "Technical results",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
       "sectionId": null,
-      "recordKey": null,
+      "recordKey": "Technical results",
       "generatedSvg": null,
       "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Wide exhibit plate in the how-it-works band, slightly desaturated toward the petrol palette, 14px corners, captioned like a report exhibit",
-      "caption": "Shooting the set: most listing photos start on a kitchen table."
+      "fallbackQuery": null
     },
     {
-      "path": "/images/phone-photo-studio.jpg",
-      "subject": "A smartphone photographing a product under window light",
+      "path": "/images/entities/visual-feedback.svg",
+      "subject": "Visual feedback",
       "purpose": "",
-      "alt": "A phone photographs a product on a white surface",
-      "source": "https://images.pexels.com/photos/8148581/pexels-photo-8148581.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/smart-phone-and-a-dry-grass-stalk-on-an-old-wooden-table-8148581/",
-      "license": "pexels-license",
-      "attribution": "Vie Studio via Pexels",
+      "alt": "Visual feedback",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
       "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "what-gets-checked",
-      "recordKey": null,
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Visual feedback",
       "generatedSvg": null,
       "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Plate beside the cards, white mat, captioned"
+      "fallbackQuery": null
     },
     {
-      "path": "/images/closet-rack.jpg",
-      "subject": "A rack of second-hand clothing ready to list",
+      "path": "/images/entities/photoroom-pro.svg",
+      "subject": "Photoroom Pro",
       "purpose": "",
-      "alt": "A rack of second-hand clothing",
-      "source": "https://images.pexels.com/photos/374677/pexels-photo-374677.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/photo-of-woman-near-clothes-374677/",
-      "license": "pexels-license",
-      "attribution": "Burst via Pexels",
+      "alt": "Photoroom Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
       "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "supported-platforms",
-      "recordKey": null,
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "photoroom-pro",
       "generatedSvg": null,
       "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Narrow vertical plate beside the preset table, muted toward palette"
+      "fallbackQuery": null
     },
     {
-      "path": "/images/packing-bench.jpg",
-      "subject": "A shipping box, tape and labels on a packing bench",
+      "path": "/images/entities/photoroom-max.svg",
+      "subject": "Photoroom Max",
       "purpose": "",
-      "alt": "A shipping box with tape and labels on a bench",
-      "source": "https://images.pexels.com/photos/4498136/pexels-photo-4498136.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/crop-man-sealing-carton-box-with-tape-4498136/",
-      "license": "pexels-license",
-      "attribution": "kaboompics via Pexels",
+      "alt": "Photoroom Max",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
       "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "why-check-first",
-      "recordKey": null,
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "photoroom-max",
       "generatedSvg": null,
       "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Wide low plate under the cards, captioned as a report exhibit"
+      "fallbackQuery": null
     },
     {
-      "path": "/images/pricing-workbench.jpg",
-      "subject": "A stack of parcels ready to ship",
+      "path": "/images/entities/photoroom-ultra.svg",
+      "subject": "Photoroom Ultra",
       "purpose": "",
-      "alt": "A stack of parcels ready to ship",
-      "source": "https://images.pexels.com/photos/4440800/pexels-photo-4440800.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/stacks-of-boxes-ready-for-delivery-4440800/",
-      "license": "pexels-license",
-      "attribution": "Polina Tankilevitch via Pexels",
+      "alt": "Photoroom Ultra",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
       "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "how-this-compares",
-      "recordKey": null,
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "photoroom-ultra",
       "generatedSvg": null,
       "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "One quiet plate beside the market-pricing note, small caption"
+      "fallbackQuery": null
     },
     {
-      "path": "/images/contact-desk.jpg",
-      "subject": "A desk with a notebook and laptop, someone writing",
+      "path": "/images/entities/photoroom-enterprise.svg",
+      "subject": "Photoroom Enterprise",
       "purpose": "",
-      "alt": "A desk with a notebook and laptop",
-      "source": "https://images.pexels.com/photos/6953966/pexels-photo-6953966.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-taking-notes-in-notebook-while-using-laptop-6953966/",
-      "license": "pexels-license",
-      "attribution": "George Milton via Pexels",
+      "alt": "Photoroom Enterprise",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
       "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "write-to-us",
-      "recordKey": null,
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "photoroom-enterprise",
       "generatedSvg": null,
       "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small plate beside the form, captioned"
+      "fallbackQuery": null
     },
     {
-      "path": "/images/entities/ebay-preset.svg",
+      "path": "/images/entities/ebay-picture-policy.svg",
       "subject": "eBay",
       "purpose": "",
       "alt": "eBay",
@@ -1247,13 +1183,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "ebay-preset",
+      "recordKey": "ebay-picture-policy",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/etsy-preset.svg",
+      "path": "/images/entities/etsy-image-guide.svg",
       "subject": "Etsy",
       "purpose": "",
       "alt": "Etsy",
@@ -1265,85 +1201,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "etsy-preset",
+      "recordKey": "etsy-image-guide",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/mercari-preset.svg",
-      "subject": "Mercari",
-      "purpose": "",
-      "alt": "Mercari",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "mercari-preset",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/poshmark-preset.svg",
-      "subject": "Poshmark",
-      "purpose": "",
-      "alt": "Poshmark",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "poshmark-preset",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/vinted-preset.svg",
-      "subject": "Vinted",
-      "purpose": "",
-      "alt": "Vinted",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vinted-preset",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/depop-preset.svg",
-      "subject": "Depop",
-      "purpose": "",
-      "alt": "Depop",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "depop-preset",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/facebook-preset.svg",
+      "path": "/images/entities/facebook-guide.svg",
       "subject": "Facebook Marketplace",
       "purpose": "",
       "alt": "Facebook Marketplace",
@@ -1355,16 +1219,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "facebook-preset",
+      "recordKey": "facebook-guide",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-technical.svg",
-      "subject": "Technical checks in the browser",
+      "path": "/images/entities/mercari-guide.svg",
+      "subject": "Mercari",
       "purpose": "",
-      "alt": "Technical checks in the browser",
+      "alt": "Mercari",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1373,112 +1237,19 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-technical",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-anon.svg",
-      "subject": "Visual checks without an account",
-      "purpose": "",
-      "alt": "Visual checks without an account",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-anon",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-free-signed.svg",
-      "subject": "Visual checks signed in, free",
-      "purpose": "",
-      "alt": "Visual checks signed in, free",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-free-signed",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-paid.svg",
-      "subject": "Visual checks on a paid plan",
-      "purpose": "",
-      "alt": "Visual checks on a paid plan",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-paid",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-resize.svg",
-      "subject": "Resized copy for a size or ratio failure",
-      "purpose": "",
-      "alt": "Resized copy for a size or ratio failure",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-resize",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-where.svg",
-      "subject": "Checks run on",
-      "purpose": "",
-      "alt": "Checks run on",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-where",
+      "recordKey": "mercari-guide",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#eef2f0;--surface:#ffffff;--text:#182b28;--accent:#0e6b5b;--accent-deep:#0b5548;--accent-pressed:#093f35;--secondary:#103c3a;--tagfail:#e3e8e6;--edge:#64807a;--radius-card:14px;--radius-control:9px;--container:1200px}html{background:var(--background);color:var(--text);font-family:'Figtree','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.6}body{margin:0;overflow-x:clip}h1,h2,h3{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-0.01em;text-wrap:balance;margin:0}p{margin:0;text-wrap:pretty}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.wrap{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px);min-width:0}.btn-primary{min-height:48px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-control);font:inherit;font-weight:600;cursor:pointer}.btn-primary:hover{background:var(--accent-deep)}.btn-primary:active{background:var(--accent-pressed)}.btn-primary[aria-disabled=true]{background:var(--edge);color:#f4f7f6;cursor:not-allowed}.btn-secondary{min-height:44px;background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-control);font:inherit;font-weight:600;cursor:pointer}.btn-secondary:hover{background:#e3efe9}.btn-secondary:active{background:#cfe3da}.dropzone{border:2px dashed var(--edge);border-radius:var(--radius-card);background:var(--surface)}.dropzone.dragover{border-style:solid;border-color:var(--accent);background:#e3efe9}.field,.chip{background:var(--surface);border:1.5px solid var(--edge);border-radius:var(--radius-control);font:inherit;color:var(--text);min-height:48px}.chip{min-height:44px;font-weight:600;border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer}.chip:hover{border-color:var(--accent);background:#e3efe9}.chip:active{background:#cfe3da}.field:hover{border-color:var(--accent)}.field:focus-visible{outline:none;border:2px solid var(--accent)}select.field{appearance:none;padding-right:36px}.selectwrap{position:relative;display:inline-flex;min-width:0}.selectwrap::after{content:'';position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}.tag-pass{background:var(--accent);color:#fff}.tag-fail{background:var(--tagfail);color:var(--text)}.toolcard{background:var(--surface);border-radius:var(--radius-card);box-shadow:none}@media (max-width:900px){.first{grid-template-columns:1fr;padding-block:24px 48px}.row2{grid-template-columns:1fr}.navlinks{gap:18px}.mark span{display:none}.tag{grid-template-columns:64px 1fr;grid-template-areas:\"stamp req\" \"stamp date\"}.tag .stamp{grid-area:stamp}.tag .req{grid-area:req}.tag .date{grid-area:date}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "recipeCss": ":root{--background:#97e4cc;--surface:#ffffff;--surface-alt:#e5f8f2;--text:#102f2b;--accent:#005843;--on-accent:#ffffff;--line:#45665d;--radius:16px}body,.ss-header{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif;line-height:1.55}h1,h2,h3,.ss-brand{font-family:'Hanken Grotesk',sans-serif;letter-spacing:-.035em;font-weight:700}.ss-tool{background:white;border-radius:var(--radius)}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:8px}.ss-primary{background:var(--accent);color:white}.ss-secondary,input,select,textarea{background:white;color:var(--text);border:2px solid var(--line)}button,select,input,textarea{border-radius:8px;font:inherit}select{appearance:none}button:hover,select:hover,input:hover,textarea:hover,.ss-drop:hover{outline:2px solid var(--accent)}:focus-visible{outline:3px solid var(--text);outline-offset:4px}button:active,select:active,.ss-drop:active{filter:brightness(.8);transform:translateY(2px)}:disabled,[aria-disabled=true]{opacity:.78}.ss-drop.drag-over{background:#97e4cc;border-style:solid}table,.report{font-variant-numeric:tabular-nums}a{color:var(--text)}a,.ss-tool-part,.report{overflow-wrap:anywhere;min-inline-size:0}.report{background:var(--surface-alt);border-radius:8px}[data-state=result] .report>*{animation:land 150ms ease-out}@keyframes land{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){[data-state=result] .report>*{animation:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "contact-message",
-      "technical-check",
-      "visual-check",
-      "resize-export"
+      "listing-check"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
@@ -1550,7 +1321,7 @@
       ]
     }
   ],
-  "footerNote": "Marketplace Listing Photo Checker is an independent tool and is not affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted or Depop. Check results are advisory; each platform makes the final call.",
+  "footerNote": "It's an independent site run by its owner and isn't affiliated with the marketplaces it names.",
   "attribution": false,
   "freeFirstLaunch": {
     "reason": "live_keys_missing",
