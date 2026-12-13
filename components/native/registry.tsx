@@ -6,9 +6,9 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
-import PricingPage from "./PricingPage";
 import LegalPage from "./LegalPage";
 import GuidePage from "./GuidePage";
+import PricingPage from "./PricingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -23,15 +23,17 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
+  "/cookies/": LegalPage,
+  "/how-to-check-your-listing-photos/": GuidePage,
+  "/marketplace-photo-checker-vs-photoroom/": GuidePage,
+  "/photo-requirements/": GuidePage,
+  "/photo-requirements/ebay/": HomePage,
+  "/photo-requirements/etsy/": GuidePage,
+  "/photo-requirements/facebook-marketplace/": GuidePage,
+  "/photo-requirements/mercari/": GuidePage,
   "/pricing/": PricingPage,
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
   "/terms/": LegalPage,
-  "/how-to-check-your-listing-photos/": GuidePage,
-  "/photo-requirements/ebay/": GuidePage,
-  "/photo-requirements/etsy/": GuidePage,
-  "/photo-requirements/facebook-marketplace/": GuidePage,
-  "/photo-requirements/": GuidePage,
-  "/marketplace-photo-checker-vs-photoroom/": GuidePage,
 };
 

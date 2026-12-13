@@ -217,23 +217,19 @@ export default function HomePage({
       <main id="main">
       <div className="field-hero">
         <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" withCta={false} hideCheckerLinks={route.path === "/"} />
-        <HeroTool title={content.h1} intro={
-              <div className="ledeblock">
-                <p className="lede">{renderCopy(content.heroText, "lede")}</p>
-                {proCta ? (
-                  <p className="quietcta">
-                    <a href={proCta.href}>{proCta.label}</a>
-                  </p>
-                ) : null}
-              </div>
-        }>
+        <HeroTool title={content.h1}>
           <div id="checker" role="region" aria-label={t.ariaChecker}>
-            <ListingChecker t={t} />
+            <ListingChecker t={t} initialPlatform={route.path === "/photo-requirements/ebay/" ? "ebay" : undefined} />
           </div>
         </HeroTool>
       </div>
       <div className="below">
+        <div className="checker-intro">
+          <p>{renderCopy(content.heroText, "lede")}</p>
+          {proCta ? <a href={proCta.href}>{proCta.label}</a> : null}
+        </div>
         {content.sections.map((s) => renderSection(s, content, t))}
+        <div className="checker-return"><a href="#checker">{t.checkAgainLink}</a></div>
       </div>
       </main>
       <SiteFooter config={config} t={t} />

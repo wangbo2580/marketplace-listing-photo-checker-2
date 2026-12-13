@@ -21,6 +21,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "For technical checks, the checker reads your photos on this device. Only a visual review sends an image to our server for processing. We do not keep a permanent photo library. Use [contact and support](/contact/) to ask about deletion."
+    },
+    {
       "id": "how-long-we-keep-it",
       "title": "How long we keep it",
       "body": "We keep data only as long as the service needs it. Uploaded photos are used to run your check and are then removed. Account records last as long as your account does. Write to us through the contact page if you want your account and its data deleted, and we will delete them."

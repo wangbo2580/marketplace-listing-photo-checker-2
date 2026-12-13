@@ -1,8 +1,8 @@
 {
   "title": "Listing photo checker pricing – Marketplace",
-  "description": "Listing photo checker pricing: technical checks stay free in your browser, no account needed. Pro and Studio — 150 or 500 visual checks a month — coming soon.",
+  "description": "Compare free listing photo checks with Review and Studio visual reviews. Review is $8 for the first month for new customers, then $10/month.",
   "h1": "Listing photo checker pricing",
-  "heroText": "Plans are for sellers who check whole listings, not single photos. Technical checks stay free for everyone; paid plans add visual checks in bigger monthly batches.",
+  "heroText": "Check file details for free. Choose a plan for visual feedback on individual photos or a whole listing.",
   "ctas": [
     {
       "label": "Check photos free",
@@ -14,127 +14,100 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick by how many visual checks a month you need. Every plan includes all technical checks in the browser at no cost.",
-      "note": "Cancel any time from your account settings — cancelling stops the next charge and your plan stays active until the period you paid for ends. Unused time is not refunded unless required by law. A renewal charged after you cancelled, or a wrong or duplicated charge, is refunded in full — [read the refund policy](/refund/).",
+      "body": "Choose monthly or yearly billing.",
+      "note": "Cancel to stop future renewals. For help with a charge, see the [refund policy](/refund/).",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Technical checks in your browser at no cost: dimensions, aspect ratio, format, file size, photo count. 1 visual check a day without an account."
+          "body": "Check your whole photo set for $0 without signing in."
         },
         {
-          "title": "Pro – most popular",
-          "body": "$4 for your first month, then $9 a month. 150 visual checks a month: background, watermark and text-overlay review on every photo. For a seller listing a few items a week."
+          "title": "Review – most popular",
+          "body": "New customers pay $8 for the first month, then $10/month. Review up to 200 photos each month, one at a time."
         },
         {
-          "title": "Pro yearly",
-          "body": "$7.50 a month, billed $90 yearly. That is 17% under the monthly plan. The same 150 visual checks a month."
+          "title": "Review yearly",
+          "body": "$96/year, equivalent to $8/month. Includes 200 visual reviews per month."
         },
         {
           "title": "Studio",
-          "body": "$19 a month. 500 visual checks a month, for resellers who batch whole closets or stores and check every photo before it goes live."
+          "body": "$30/month for 900 visual reviews each month, up to 24 photos per run."
         },
         {
           "title": "Studio yearly",
-          "body": "$15.83 a month, billed $190 yearly. About 17% under monthly. The same 500 visual checks a month."
+          "body": "$288/year, equivalent to $24/month. Includes 900 visual reviews per month."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The rows below are the only differences between plans.",
+      "body": "A visual review counts only when you receive feedback for that photo.",
       "table": {
-        "caption": "Plan comparison",
         "columns": [
           "What you get",
           "Free",
-          "Pro",
+          "Review",
           "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Technical checks in the browser",
-              "All rules",
-              "All rules",
-              "All rules"
-            ],
-            "status": "working",
-            "recordKey": "cmp-technical",
-            "observedAt": "2026-11-30"
+              "Local file checks",
+              "Included",
+              "Included",
+              "Included"
+            ]
           },
           {
             "cells": [
-              "Visual checks without an account",
-              "1 a day",
-              "Not included",
-              "Not included"
-            ],
-            "status": "working",
-            "recordKey": "cmp-anon",
-            "observedAt": "2026-11-30"
+              "Visual reviews per month",
+              "0",
+              "200",
+              "900"
+            ]
           },
           {
             "cells": [
-              "Visual checks signed in, free",
-              "30 a month",
-              "Not included",
-              "Not included"
-            ],
-            "status": "working",
-            "recordKey": "cmp-free-signed",
-            "observedAt": "2026-11-30"
+              "Photos per visual review run",
+              "None",
+              "1",
+              "24"
+            ]
           },
           {
             "cells": [
-              "Visual checks on a paid plan",
-              "Not included",
-              "150 a month",
-              "500 a month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-paid",
-            "observedAt": "2026-11-30"
+              "Monthly renewal",
+              "$0",
+              "$10",
+              "$30"
+            ]
           },
           {
             "cells": [
-              "Resized copy for a size or ratio failure",
-              "Yes",
-              "Yes",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "cmp-resize",
-            "observedAt": "2026-11-30"
-          },
-          {
-            "cells": [
-              "Checks run on",
-              "Your browser for technical; our server for visual",
-              "Same",
-              "Same"
-            ],
-            "status": "working",
-            "recordKey": "cmp-where",
-            "observedAt": "2026-11-30"
+              "Yearly billing",
+              "$0",
+              "$96",
+              "$288"
+            ]
           }
         ]
       }
     },
     {
       "id": "how-this-compares",
-      "title": "How the market is priced",
-      "body": "Editing suites are the other way sellers spend on photos: Photoroom and Pixelcut sell credits-based subscriptions for making images ([Photoroom pricing](https://www.photoroom.com/pricing), [Pixelcut pricing](https://www.pixelcut.ai/pricing), as of 30 Nov 2026), and Vendoo prices by listing volume ([Vendoo pricing](https://www.vendoo.co/pricing), as of 30 Nov 2026). This site charges for the check itself, not the edit."
+      "title": "Which photos need a visual review?",
+      "body": "A high-resolution photo can still have a distracting background. Review checks one shot at a time for distractions, possible watermarks and text overlays. Studio checks several angles together."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Billing, cancelling and refunds, in the terms the plans are sold under."
+      "body": ""
     },
     {
       "id": "trust-note",
       "title": "Reporting a billing error",
-      "body": "If a charge looks wrong or appears twice, use the [contact form](/contact/). Include your account email, the charge date and the amount so we can locate it. See the [refund policy](/refund/) for the terms."
+      "body": "Visual feedback is guidance, not a guarantee that a marketplace will accept a listing."
     }
   ],
   "sectionsOrder": [
@@ -146,24 +119,24 @@
   ],
   "faq": [
     {
-      "question": "Is there a free trial?",
-      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. To see what they look like, [How to check your marketplace listing photos](/how-to-check-your-listing-photos/) walks through the free check step by step. Paid plans are coming soon — until they launch, the free daily allowance is what you run on."
+      "question": "Do I need a plan to check a listing?",
+      "answer": "No. Use the [listing photo checker](/) to measure files and compare them with available marketplace rules for free."
     },
     {
-      "question": "Can I switch between monthly and yearly?",
-      "answer": "Yes. A switch takes effect at your next renewal and your monthly allowance stays the same either way. Yearly works out cheaper per month; the exact figures are on each plan's card."
+      "question": "Is a visual review included for free?",
+      "answer": "No. Free includes file checks only. You choose whether to send any photos for paid review."
     },
     {
-      "question": "What is your refund policy?",
-      "answer": "Refund terms are on the [refund policy page](/refund/). In short: if a paid plan does not work for you, contact us through the [contact page](/contact/) within the window the refund policy describes and we will make it right per those terms."
+      "question": "Does a failed review count?",
+      "answer": "If no result is delivered for a photo, it does not use a review."
     },
     {
-      "question": "What happens when my visual checks run out?",
-      "answer": "The tool tells you plainly instead of failing silently: technical checks keep working free, and the page offers the next step, sign in for your free monthly checks or upgrade to a bigger batch. Nothing is silently skipped."
+      "question": "Does yearly billing change my allowance?",
+      "answer": "No. You pay once a year, but your plan still has a monthly photo allowance."
     },
     {
-      "question": "How is the listing photo checker priced?",
-      "answer": "Technical checks are free in your browser with no account, for as many photos as you like. When one visual check a day is no longer enough, Pro and Studio are coming soon — each plan's price and monthly allowance is on its card in the plans above."
+      "question": "How do I ask about a payment?",
+      "answer": "Use [contact and support](/contact/) with the email you used to pay, the date and the receipt reference. Never send a full card number."
     }
   ],
   "schema": {
@@ -172,17 +145,49 @@
       {
         "@type": "WebPage",
         "name": "Listing photo checker pricing",
-        "description": "Plans for Marketplace Listing Photo Checker: free technical checks, Pro at $9 a month with 150 visual checks, Studio at $19 a month with 500."
+        "description": "Compare free listing photo checks with Review and Studio visual reviews. Review is $8 for the first month for new customers, then $10/month."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does the first month cost?",
+            "name": "Do I need a plan to check a listing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "When Pro launches, new customers pay $4 for the first month, then $9 a month — once per new customer, monthly Pro plan only. Pro and Studio are coming soon; until they launch, the free daily allowance is what you run on."
+              "text": "No. Use the [listing photo checker](/) to measure files and compare them with available marketplace rules for free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a visual review included for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Free includes file checks only. You choose whether to send any photos for paid review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a failed review count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If no result is delivered for a photo, it does not use a review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does yearly billing change my allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You pay once a year, but your plan still has a monthly photo allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ask about a payment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use [contact and support](/contact/) with the email you used to pay, the date and the receipt reference. Never send a full card number."
             }
           }
         ]

@@ -30,7 +30,7 @@ type TableShape = {
 
 /** The five plan cards, composed from the pricing contract's figures and
  * the approved copy's own facts. The big figure is always what the buyer
- * pays today: $4 intro with $9 struck beside it; yearly as the monthly
+ * pays today: $8 intro with $9 struck beside it; yearly as the monthly
  * equivalent with the saving and the billed-yearly note. */
 function planCards(bodyFor: (title: string) => string): PlanCardData[] {
   return [
@@ -49,47 +49,47 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       ctaHref: "/",
     },
     {
-      key: "pro",
+      key: "review",
       billing: "monthly",
-      name: "Pro – most popular",
-      big: "$4",
+      name: "Review – most popular",
+      big: "$8",
       per: "first month",
-      was: "$9",
-      then: "then $9 a month",
+      was: "$10",
+      then: "then $10 a month",
       highlighted: true,
       features: [
-        "Rule-change alerts for your selected platforms",
-        "Presets are re-verified by hand before a rule change ships",
+        "Spot distracting backgrounds, possible watermarks and text overlays",
+        "Pay for a plan only if you need visual feedback",
       ],
-      body: bodyFor("Pro – most popular"),
-      ctaLabel: "Start Pro",
-      ctaHref: "/api/pay/checkout?plan=pro",
-      product: "pro",
+      body: bodyFor("Review – most popular"),
+      ctaLabel: "Start Review for $8",
+      ctaHref: "/api/pay/checkout?plan=review",
+      product: "review",
     },
     {
-      key: "pro-annual",
+      key: "review-annual",
       billing: "yearly",
-      name: "Pro yearly",
-      big: "$7.50",
+      name: "Review yearly",
+      big: "$8",
       per: "a month",
-      save: "17% under monthly",
-      billedNote: "billed $90 yearly",
+      save: "20% under monthly",
+      billedNote: "billed $96 yearly",
       features: [
-        "Everything in Pro monthly",
+        "Everything in Review monthly",
       ],
-      body: bodyFor("Pro yearly"),
-      ctaLabel: "Start Pro yearly",
-      ctaHref: "/api/pay/checkout?plan=pro-annual",
-      product: "pro-annual",
+      body: bodyFor("Review yearly"),
+      ctaLabel: "Start Review yearly",
+      ctaHref: "/api/pay/checkout?plan=review-annual",
+      product: "review-annual",
     },
     {
       key: "studio",
       billing: "monthly",
       name: "Studio",
-      big: "$19",
+      big: "$30",
       per: "a month",
       features: [
-        "Priority rule-change alerts",
+        "Review several angles in one run",
       ],
       body: bodyFor("Studio"),
       ctaLabel: "Start Studio",
@@ -100,10 +100,10 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       key: "studio-annual",
       billing: "yearly",
       name: "Studio yearly",
-      big: "$15.83",
+      big: "$24",
       per: "a month",
-      save: "about 17% under monthly",
-      billedNote: "billed $190 yearly",
+      save: "about 20% under monthly",
+      billedNote: "billed $288 yearly",
       features: [
         "Everything in Studio monthly",
       ],

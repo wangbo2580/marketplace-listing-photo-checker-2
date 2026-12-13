@@ -104,8 +104,8 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Service – Marketplace Listing Photo Checker",
-      "description": "The terms that apply when you use Marketplace Listing Photo Checker to check your listing photos.",
+      "title": "Terms of Use | Marketplace Listing Photo Checker",
+      "description": "Read the terms for checking listing photos and buying paid visual reviews.",
       "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -132,8 +132,8 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refund Policy – Marketplace Listing Photo Checker",
-      "description": "How to cancel a plan on Marketplace Listing Photo Checker, what cancelling does, and how to raise a billing problem.",
+      "title": "Refund Policy — Marketplace Listing Photo Checker",
+      "description": "Refund Policy for Marketplace Listing Photo Checker: data practices, commitments, and how to reach the operator.",
       "index": false,
       "canonical": "/refund/",
       "navLabel": "Refunds",
@@ -160,8 +160,8 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Contact – Marketplace Listing Photo Checker",
-      "description": "Write to Marketplace Listing Photo Checker about a check result, a marketplace rule that looks wrong, billing, or a privacy request.",
+      "title": "Contact | Marketplace Listing Photo Checker",
+      "description": "Report a photo check result, suggest a feature, or ask about billing or privacy.",
       "index": false,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -211,7 +211,7 @@
       "path": "/marketplace-photo-checker-vs-photoroom/",
       "contentKey": "marketplace-photo-checker-vs-photoroom",
       "role": "comparison",
-      "title": "Marketplace Photo Checker vs Photoroom – Which One a Listing Needs",
+      "title": "Marketplace Photo Checker vs Photoroom: Which One a Listing Needs",
       "description": "Our free checker tests listing photos against each marketplace's own rules; Photoroom removes backgrounds and edits photos. Which a seller needs when.",
       "index": true,
       "navLabel": "Vs Photoroom",
@@ -223,7 +223,7 @@
       "contentKey": "photo-requirements",
       "role": "guide",
       "title": "Marketplace Photo Requirements by Platform (2026) – Checked Free",
-      "description": "The listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop in one place: size, format and photo-count rules with dated sources, plus a free checker for your own photos.",
+      "description": "Listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop: size, format and count rules with dated sources.",
       "index": true,
       "navLabel": "Photo requirements",
       "lastModified": "2026-12-05",
@@ -250,6 +250,28 @@
       "navLabel": "eBay Photo Requirements",
       "lastModified": "2026-12-11",
       "canonical": "/photo-requirements/ebay/"
+    },
+    {
+      "path": "/photo-requirements/mercari/",
+      "contentKey": "photo-requirements-mercari",
+      "role": "guide",
+      "title": "Mercari Photo Requirements | Marketplace Listing Photo Checker",
+      "description": "Prepare a Mercari listing set, separate upload problems from presentation choices, and see which questions still need an answer in your draft.",
+      "index": false,
+      "navLabel": "Mercari photo requirements",
+      "lastModified": "2026-12-13",
+      "canonical": "/photo-requirements/mercari/"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "role": "legal",
+      "title": "Marketplace Listing Photo Checker | Cookie Policy",
+      "description": "See what cookies do for your account and paid review, what stays on your device, and how to manage cookies in your browser.",
+      "index": true,
+      "navLabel": "Cookie policy",
+      "lastModified": "2026-12-13",
+      "canonical": "/cookies/"
     }
   ],
   "nav": [
@@ -1291,6 +1313,10 @@
         {
           "label": "Vs Photoroom",
           "href": "/marketplace-photo-checker-vs-photoroom/"
+        },
+        {
+          "label": "Mercari photo requirements",
+          "href": "/photo-requirements/mercari/"
         }
       ]
     },
@@ -1317,6 +1343,10 @@
         {
           "label": "Refunds",
           "href": "/refund/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
         }
       ]
     }
