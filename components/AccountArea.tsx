@@ -62,7 +62,7 @@ export function AccountArea() {
   // link (this is also what the prerendered HTML exports, so the control is
   // present before any client JavaScript runs).
   return (
-    <a className="signin" href="/api/auth/google/start" data-shipsite-google-login="true">
+    <a className="signin" href="/api/auth/google/start" target="_top" aria-label="Sign in with Google" data-shipsite-google-login="true">
       Sign in
     </a>
   );
