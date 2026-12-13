@@ -1562,6 +1562,7 @@
     "ga4": "G-LX61W8KM6J",
     "clarity": "zmkbvx2l2t",
     "cloudflare": "e1b45e4989e44ac39a51271762b426a6",
+    "gtm": "GTM-TBLGB4DX",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "marketplacelistingphotochecker.com"
