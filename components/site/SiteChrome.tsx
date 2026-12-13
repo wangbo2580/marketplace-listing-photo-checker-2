@@ -119,7 +119,7 @@ export function SiteHeader({
   );
 }
 
-export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) {
+export function SiteFooter({ config, t, noteId }: { config: SiteConfig; t: UiStrings; noteId?: string }) {
   const brand = config.brandName ?? config.title;
   const groups = config.footerGroups ?? [];
   return (
@@ -132,7 +132,7 @@ export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) 
             ) : null}
             {brand}
           </span>
-          <p className="fnote">{renderCopy(config.footerNote, "fnote")}</p>
+          <p id={noteId} className="fnote">{renderCopy(config.footerNote, "fnote")}</p>
         </div>
         {groups.map((group) => (
           <div className="fgroup" key={group.title}>

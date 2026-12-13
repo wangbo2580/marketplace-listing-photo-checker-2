@@ -736,7 +736,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       ) : null}
       <p className="hint">{t.techHint}</p>
 
-      <div className="exrow">
+      <div id="example" className="exrow">
         <button
           className="chip"
           type="button"

@@ -75,7 +75,7 @@ function renderSection(
             ) : null}
             <div className="checkcards">
               {(s.items ?? []).map((item, j) => (
-                <article className="checkcard" key={j}>
+                <article id={j === 1 ? "visual-review" : undefined} className="checkcard" key={j}>
                   <h3>{item.title}</h3>
                   {item.body ? (
                     <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
@@ -173,7 +173,7 @@ function renderSection(
                 </details>
               ))}
             </div>
-            <p className="toolcta">
+            <p id="check-again" className="toolcta">
               <a href="#checker">{t.checkNow}</a>
             </p>
           </div>

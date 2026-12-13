@@ -13,6 +13,26 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 
 type Section = PageContent["sections"][number];
 
+// Preserve the existing section links alongside the published fragment names.
+const headingIds: Record<string, Record<string, string>> = {
+  "/how-to-check-your-listing-photos/": {
+    "three-steps": "steps",
+    "worked-example": "mercari-example",
+    "after-a-result": "review-options",
+    "doc-faq": "faq",
+  },
+  "/marketplace-photo-checker-vs-photoroom/": {
+    "the-short-answer": "verdict",
+    "what-this-site-does": "side-by-side",
+    "when-you-need-which": "when-to-use-which",
+  },
+  "/photo-requirements/": {
+    ebay: "platform-summary-table",
+    etsy: "display-choices",
+    "what-we-check": "visual-options",
+  },
+};
+
 const MONTHS = [
   "January",
   "February",
@@ -80,7 +100,7 @@ export default function GuidePage({
             ))}
             {content.sections.map((s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
-                <h2>{s.title}</h2>
+                <h2 id={headingIds[route.path]?.[s.id]}>{s.title}</h2>
                 {s.body && ((route.path === "/how-to-check-your-listing-photos/" && s.id === "run-it-again") ||
                   (route.path === "/photo-requirements/" && s.id === "facebook-marketplace")
                   ? s.body.split(/(?<=\.) (?=[A-Z])/).map((part, i) => <p key={i}>{renderCopy(part, `${s.id}-b${i}`)}</p>)
@@ -100,7 +120,7 @@ export default function GuidePage({
                   <div className="docitems">
                     {(s.items ?? []).map((item, j) => (
                       <div className="docitem" key={j}>
-                        <h3>{item.title}</h3>
+                        <h3 id={route.path === "/marketplace-photo-checker-vs-photoroom/" && s.id === "what-photoroom-does" && j === 3 ? "choose-what-to-pay-for" : undefined}>{item.title}</h3>
                         <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
                       </div>
                     ))}
@@ -110,7 +130,7 @@ export default function GuidePage({
             ))}
             {faq.length > 0 ? (
               <section className="docsec" id="doc-faq">
-                <h2>Questions</h2>
+                <h2 id={headingIds[route.path]?.["doc-faq"]}>Questions</h2>
                 <div className="faq faq-details">
                   {faq.map((f, j) => (
                     <details key={j} {...(j === 0 ? { open: true } : {})}>
@@ -127,7 +147,7 @@ export default function GuidePage({
           </article>
         </div>
       </main>
-      <SiteFooter config={config} t={t} />
+      <SiteFooter noteId={route.path === "/how-to-check-your-listing-photos/" ? "independence" : undefined} config={config} t={t} />
     </>
   );
 }

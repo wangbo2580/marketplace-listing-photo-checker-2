@@ -23,6 +23,9 @@ export default function LegalPage({
   config: SiteConfig;
 }) {
   const t = uiStringsFor(config.language ?? "en");
+  const anchors: Record<string, string> = route.path === "/privacy/"
+    ? { sharing: "paid-allowances", cookies: "site" }
+    : route.path === "/refund/" ? { refunds: "refund" } : {};
   const faq = content.faq ?? [];
   return (
     <>
@@ -35,13 +38,13 @@ export default function LegalPage({
             <h1 className="doc-title">{content.h1}</h1>
             {content.sections.map((s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
-                <h2>{s.title}</h2>
+                <h2 id={anchors[s.id]}>{s.title}</h2>
                 {s.body ? <p>{renderCopy(s.body, `${s.id}-b`)}</p> : null}
                 {(s.items ?? []).length > 0 ? (
                   <div className="docitems">
                     {(s.items ?? []).map((item, j) => (
                       <div className="docitem" key={j}>
-                        <h3>{item.title}</h3>
+                        <h3 id={route.path === "/privacy/" && s.id === "what-we-collect" ? ["photos", "accounts"][j] : undefined}>{item.title}</h3>
                         <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
                       </div>
                     ))}
@@ -68,7 +71,7 @@ export default function LegalPage({
           </article>
         </div>
       </main>
-      <SiteFooter config={config} t={t} />
+      <SiteFooter noteId={route.path === "/refund/" ? "non-affiliation" : undefined} config={config} t={t} />
     </>
   );
 }
