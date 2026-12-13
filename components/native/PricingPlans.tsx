@@ -110,14 +110,7 @@ export default function PricingPlans({
             </ul>
             {p.body ? <p className="planbody">{p.body}</p> : null}
             {p.product ? (
-              <>
-                <p className="ctacopy">{p.ctaLabel}</p>
-                <p className="rennote">
-                  {p.name === "Studio"
-                    ? "Coming soon — Studio opens once Pro is live."
-                    : "Coming soon — Pro checkout opens with accounts."}
-                </p>
-              </>
+              <p className="ctacopy">Coming soon</p>
             ) : (
               <a className="btn-primary" href={p.ctaHref}>
                 {p.ctaLabel}

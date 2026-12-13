@@ -138,6 +138,8 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
+            <details className="faq">
+              <summary>Listing photo risks by rule</summary>
             <div className="ss-scroll">
               <table className="ktable" aria-label={s.title}>
                 <tbody>
@@ -150,6 +152,8 @@ function renderSection(
                 </tbody>
               </table>
             </div>
+            </details>
+            <a href="/how-to-check-your-listing-photos/">How to Check Your Listing Photos Before You List</a>
           </div>
         </section>
       );

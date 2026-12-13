@@ -112,7 +112,7 @@ a:hover { color: var(--secondary); }
 .navlinks a[aria-current="page"] { background: rgba(14, 107, 91, 0.14); }
 .field-hero .navlinks a:hover { background: rgba(244, 247, 246, 0.12); }
 .field-hero .navlinks a[aria-current="page"] { background: rgba(244, 247, 246, 0.16); }
-.navcta { width: auto; height: 44px; margin-top: 0; white-space: nowrap; padding-inline: 16px; }
+.btn-primary.navcta { flex: none; width: max-content; height: auto; margin-top: 0; white-space: normal; padding-inline: 16px; }
 .navcta .cta-short { display: none; }
 /* The phone menu: a real disclosure, hidden on desktop where the row of links shows. */
 .navmenu { display: none; }
@@ -234,8 +234,10 @@ a:hover { color: var(--secondary); }
 .dropzone.filled .dz-btn { flex: none; }
 
 .btn-primary {
+  padding-inline: 24px;
+  min-height: 48px;
   width: 100%;
-  height: 48px;
+  height: auto;
   margin-top: 16px;
   border: none;
   border-radius: var(--radius-control);
@@ -354,6 +356,7 @@ a:hover { color: var(--secondary); }
 .examples[open] summary.ex-lbl { margin-bottom: 10px; }
 .ex-body { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .chip {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 8px;

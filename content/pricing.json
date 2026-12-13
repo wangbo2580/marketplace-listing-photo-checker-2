@@ -1,6 +1,6 @@
 {
   "title": "Listing photo checker pricing – Marketplace",
-  "description": "Listing photo checker pricing: technical checks stay free in your browser, no account needed. Pro and Studio — 150 or 500 visual checks a month — coming soon.",
+  "description": "Listing photo checker pricing: technical checks stay free in your browser, no account needed. Review and Studio — 200 or 900 visual checks a month — coming soon.",
   "h1": "Listing photo checker pricing",
   "heroText": "Plans are for sellers who check whole listings, not single photos. Technical checks stay free for everyone; paid plans add visual checks in bigger monthly batches.",
   "ctas": [
@@ -19,23 +19,23 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Technical checks in your browser at no cost: dimensions, aspect ratio, format, file size, photo count. 1 visual check a day without an account."
+          "body": "$0. Technical checks in your browser at no cost: dimensions, aspect ratio, format, file size, photo count. Visual checks without an account: 0 a day."
         },
         {
-          "title": "Pro – most popular",
-          "body": "$4 for your first month, then $9 a month. 150 visual checks a month: background, watermark and text-overlay review on every photo. For a seller listing a few items a week."
+          "title": "Review – most popular",
+          "body": "$8 for your first month, then $10 a month. 200 visual checks a month: background, watermark and text-overlay review on every photo. For a seller listing a few items a week."
         },
         {
-          "title": "Pro yearly",
-          "body": "$7.50 a month, billed $90 yearly. That is 17% under the monthly plan. The same 150 visual checks a month."
+          "title": "Review yearly",
+          "body": "$96 billed yearly. That is 20% under the monthly plan. The same 200 visual checks a month."
         },
         {
           "title": "Studio",
-          "body": "$30 a month. 500 visual checks a month, for resellers who batch whole closets or stores and check every photo before it goes live."
+          "body": "$30 a month. 900 visual checks a month, for resellers who batch whole closets or stores and check every photo before it goes live."
         },
         {
           "title": "Studio yearly",
-          "body": "$24 a month, billed $288 yearly. 20% under monthly. The same 500 visual checks a month."
+          "body": "$288 billed yearly. 20% under monthly. The same 900 visual checks a month."
         }
       ]
     },
@@ -48,7 +48,7 @@
         "columns": [
           "What you get",
           "Free",
-          "Pro",
+          "Review",
           "Studio"
         ],
         "rows": [
@@ -66,7 +66,7 @@
           {
             "cells": [
               "Visual checks without an account",
-              "1 a day",
+              "0 a day",
               "Not included",
               "Not included"
             ],
@@ -77,7 +77,7 @@
           {
             "cells": [
               "Visual checks signed in, free",
-              "30 a month",
+              "0 a month",
               "Not included",
               "Not included"
             ],
@@ -89,8 +89,8 @@
             "cells": [
               "Visual checks on a paid plan",
               "Not included",
-              "150 a month",
-              "500 a month"
+              "200 a month",
+              "900 a month"
             ],
             "status": "working",
             "recordKey": "cmp-paid",
@@ -147,7 +147,7 @@
   "faq": [
     {
       "question": "Is there a free trial?",
-      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. To see what they look like, [How to check your marketplace listing photos](/how-to-check-your-listing-photos/) walks through the free check step by step. Paid plans are coming soon — until they launch, the free daily allowance is what you run on."
+      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. To see what they look like, [How to check your marketplace listing photos](/how-to-check-your-listing-photos/) walks through the free check step by step. Paid plans are coming soon — until they launch, technical checks remain free."
     },
     {
       "question": "Can I switch between monthly and yearly?",
@@ -159,11 +159,11 @@
     },
     {
       "question": "What happens when my visual checks run out?",
-      "answer": "The tool tells you plainly instead of failing silently: technical checks keep working free, and the page offers the next step, sign in for your free monthly checks or upgrade to a bigger batch. Nothing is silently skipped."
+      "answer": "The tool tells you plainly instead of failing silently: technical checks keep working free, and the page offers the next step, see the upcoming plans for visual checks. Nothing is silently skipped."
     },
     {
       "question": "How is the listing photo checker priced?",
-      "answer": "Technical checks are free in your browser with no account, for as many photos as you like. When one visual check a day is no longer enough, Pro and Studio are coming soon — each plan's price and monthly allowance is on its card in the plans above."
+      "answer": "Technical checks are free in your browser with no account, for as many photos as you like. For visual checks, Review and Studio are coming soon — each plan's price and monthly allowance is on its card in the plans above."
     }
   ],
   "schema": {
@@ -172,7 +172,7 @@
       {
         "@type": "WebPage",
         "name": "Listing photo checker pricing",
-        "description": "Plans for Marketplace Listing Photo Checker: free technical checks, Pro at $9 a month with 150 visual checks, Studio at $30 a month with 500."
+        "description": "Plans for Marketplace Listing Photo Checker: free technical checks, Review at $10 a month with 200 visual checks, Studio at $30 a month with 900."
       },
       {
         "@type": "FAQPage",
@@ -182,7 +182,7 @@
             "name": "What does the first month cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "When Pro launches, new customers pay $4 for the first month, then $9 a month — once per new customer, monthly Pro plan only. Pro and Studio are coming soon; until they launch, the free daily allowance is what you run on."
+              "text": "When Review launches, new customers pay $8 for the first month, then $10 a month — once per new customer, monthly Review plan only. Review and Studio are coming soon; until they launch, technical checks remain free."
             }
           }
         ]

@@ -221,7 +221,7 @@
     {
       "id": "what-we-check",
       "title": "What the checker adds to this list",
-      "body": "Reading a rules list tells you what the platform wants; the checker tells you whether your photo meets it. Pick your platform, drop in your photos, and each rule above is checked on your actual file — dimensions measured, format read, file size and count counted, and a vision model reading the background, watermark and text-overlay rules — with a pass or fail and the verification date on every line. It is free, one visual check a day, and the [walkthrough](/how-to-check-your-listing-photos/) shows a full run first.",
+      "body": "Reading a rules list tells you what the platform wants; the checker tells you whether your photo meets it. Pick your platform, drop in your photos, and each rule above is checked on your actual file — dimensions measured, format read, file size and count counted, and a vision model reading the background, watermark and text-overlay rules — with a pass or fail and the verification date on every line. Visual checks without an account: 0 a day, and the [walkthrough](/how-to-check-your-listing-photos/) shows a full run first.",
       "items": []
     },
     {
