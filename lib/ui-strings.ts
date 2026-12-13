@@ -15,8 +15,6 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  checkAgainLink: "Check listing photos",
-  mercariSelection: "Add your full set. Mercari US format and photo limits are unverified.",
   // Chrome
   skipToContent: "Skip to the checker",
   menuOpen: "Menu",

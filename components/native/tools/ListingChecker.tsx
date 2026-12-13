@@ -153,13 +153,8 @@ function maxPhotosOf(preset: PlatformPreset): number {
   return typeof v === "number" ? v : 5;
 }
 
-export default function ListingChecker({ t, initialPlatform }: { t: UiStrings; initialPlatform?: string }) {
-  const [marketplace, setMarketplace] = useState(initialPlatform ?? PLATFORMS[0]?.id ?? "ebay");
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("platform")?.toLowerCase();
-    const selected = PLATFORMS.find(p => p.id === requested);
-    if (selected) setMarketplace(selected.id);
-  }, []);
+export default function ListingChecker({ t }: { t: UiStrings }) {
+  const [marketplace, setMarketplace] = useState(PLATFORMS[0]?.id ?? "eBay");
   const preset: PlatformPreset = useMemo(() => presetFor(marketplace), [marketplace]);
 
   const [photos, setPhotos] = useState<PhotoEntry[]>([]);
@@ -690,7 +685,7 @@ export default function ListingChecker({ t, initialPlatform }: { t: UiStrings; i
         </svg>
         <span className="dz-line">{t.dropTitle}</span>
         <span className="dz-sub">
-          {preset.id === "mercari" ? t.mercariSelection : formatMessage(t.dropSub, { formats: fmtNames(preset), count: String(maxPhotosOf(preset)) })}
+          {formatMessage(t.dropSub, { formats: fmtNames(preset), count: String(maxPhotosOf(preset)) })}
         </span>
         <button className="btn-secondary dz-btn" type="button" onClick={(e) => {
           e.stopPropagation();

@@ -15,7 +15,6 @@ import type { PageContent } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
 import PricingPlans, { type PlanCardData } from "./PricingPlans";
-import BillingPortal from "./BillingPortal";
 import ResultsProof from "./ResultsProof";
 
 type Section = PageContent["sections"][number];
@@ -62,8 +61,6 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
         "Pay for a plan only if you need visual feedback",
       ],
       body: bodyFor("Review – most popular"),
-      ctaLabel: "Start Review for $8",
-      ctaHref: "/api/pay/checkout?plan=review",
       product: "review",
     },
     {
@@ -78,8 +75,6 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
         "Everything in Review monthly",
       ],
       body: bodyFor("Review yearly"),
-      ctaLabel: "Start Review yearly",
-      ctaHref: "/api/pay/checkout?plan=review-annual",
       product: "review-annual",
     },
     {
@@ -89,11 +84,9 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       big: "$30",
       per: "a month",
       features: [
-        "Review several angles in one run",
+        "Check several angles in one Studio run",
       ],
       body: bodyFor("Studio"),
-      ctaLabel: "Start Studio",
-      ctaHref: "/api/pay/checkout?plan=studio",
       product: "studio",
     },
     {
@@ -108,8 +101,6 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
         "Everything in Studio monthly",
       ],
       body: bodyFor("Studio yearly"),
-      ctaLabel: "Start Studio yearly",
-      ctaHref: "/api/pay/checkout?plan=studio-annual",
       product: "studio-annual",
     },
   ];
@@ -191,7 +182,6 @@ export default function PricingPage({
   const plansBlocks = (
     <>
       <PricingPlans plans={planCards(bodyFor)} defaultBilling="monthly" />
-      <BillingPortal manageLabel={t.managePlan} />
     </>
   );
   return (

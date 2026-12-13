@@ -2,7 +2,7 @@
   "title": "Listing photo checker pricing – Marketplace",
   "description": "Compare free listing photo checks with Review and Studio visual reviews. Review is $8 for the first month for new customers, then $10/month.",
   "h1": "Listing photo checker pricing",
-  "heroText": "Check file details for free. Choose a plan for visual feedback on individual photos or a whole listing.",
+  "heroText": "Check file details for free. Visual feedback on individual photos or a whole listing is coming soon.",
   "ctas": [
     {
       "label": "Check photos free",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Choose monthly or yearly billing.",
+      "body": "Compare monthly and yearly prices.",
       "note": "Cancel to stop future renewals. For help with a charge, see the [refund policy](/refund/).",
       "items": [
         {
@@ -31,7 +31,7 @@
         },
         {
           "title": "Studio",
-          "body": "$30/month for 900 visual reviews each month, up to 24 photos per run."
+          "body": "Studio costs $30/month for 900 visual reviews each month, up to 24 photos per run."
         },
         {
           "title": "Studio yearly",
