@@ -30,7 +30,7 @@ type TableShape = {
 
 /** The five plan cards, composed from the pricing contract's figures and
  * the approved copy's own facts. The big figure is always what the buyer
- * pays today: $4 intro with $9 struck beside it; yearly as the monthly
+ * pays today: intro with renewal below it; yearly as the monthly
  * equivalent with the saving and the billed-yearly note. */
 function planCards(bodyFor: (title: string) => string): PlanCardData[] {
   return [
@@ -54,7 +54,6 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       name: "Pro – most popular",
       big: "$4",
       per: "first month",
-      was: "$9",
       then: "then $9 a month",
       highlighted: true,
       features: [
@@ -86,7 +85,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       key: "studio",
       billing: "monthly",
       name: "Studio",
-      big: "$19",
+      big: "$30",
       per: "a month",
       features: [
         "Priority rule-change alerts",
@@ -100,10 +99,10 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       key: "studio-annual",
       billing: "yearly",
       name: "Studio yearly",
-      big: "$15.83",
+      big: "$24",
       per: "a month",
-      save: "about 17% under monthly",
-      billedNote: "billed $190 yearly",
+      save: "20% under monthly",
+      billedNote: "billed $288 yearly",
       features: [
         "Everything in Studio monthly",
       ],

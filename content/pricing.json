@@ -31,11 +31,11 @@
         },
         {
           "title": "Studio",
-          "body": "$19 a month. 500 visual checks a month, for resellers who batch whole closets or stores and check every photo before it goes live."
+          "body": "$30 a month. 500 visual checks a month, for resellers who batch whole closets or stores and check every photo before it goes live."
         },
         {
           "title": "Studio yearly",
-          "body": "$15.83 a month, billed $190 yearly. About 17% under monthly. The same 500 visual checks a month."
+          "body": "$24 a month, billed $288 yearly. 20% under monthly. The same 500 visual checks a month."
         }
       ]
     },
@@ -172,7 +172,7 @@
       {
         "@type": "WebPage",
         "name": "Listing photo checker pricing",
-        "description": "Plans for Marketplace Listing Photo Checker: free technical checks, Pro at $9 a month with 150 visual checks, Studio at $19 a month with 500."
+        "description": "Plans for Marketplace Listing Photo Checker: free technical checks, Pro at $9 a month with 150 visual checks, Studio at $30 a month with 500."
       },
       {
         "@type": "FAQPage",
