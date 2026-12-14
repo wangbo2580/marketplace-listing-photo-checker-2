@@ -2,7 +2,7 @@
   "title": "Facebook Marketplace Photo Size (2026) – Check Yours Free",
   "description": "Facebook Marketplace photo sizes in pixels, aspect ratio and upload limits — plus common rejections and a free checker to test your photos before you list.",
   "h1": "Facebook Marketplace Photo Size: Pixels, Ratio and Limits",
-  "heroText": "Facebook Marketplace wants square listing photos around 1,200 × 1,200 pixels, landscape shots at 1,200 × 630, and nothing below 500 pixels on a side. That is the short answer. Below, each size rule carries its source and the date we verified it, followed by what Facebook does to your file on upload, the rejections sellers actually hit, and a free checker that tests your photo against all of it before you tap publish.",
+  "heroText": "A good Facebook Marketplace photo size for a cover is 1,200 × 1,200 pixels. For a wide shot, try 1,200 × 630 and aim for at least 500 pixels on the shorter side after cropping. These are framing targets, not a guarantee that every preview will show the whole item. Below, compare sizes, see how compression affects detail and check your file before you list.",
   "ctas": [
     {
       "label": "Check your Facebook photos free",
@@ -18,15 +18,15 @@
       "items": [
         {
           "title": "Square listing photos",
-          "body": "Aim for 1,200 × 1,200 pixels. This is the shape Facebook's own listing flow pushes you toward, and a square photo fills the listing card and the detail view without cropping."
+          "body": "Aim for 1,200 × 1,200 pixels. A square cover fits a square listing card without needing to trim the sides."
         },
         {
           "title": "Landscape listing photos",
-          "body": "Aim for 1,200 × 630 pixels for a wide shot. Facebook displays landscape photos without a letterbox in the feed, but the corners of a landscape photo are more likely to be trimmed on some surfaces, so keep the item centred."
+          "body": "Aim for 1,200 × 630 pixels for a wide shot. Keep the item centred because a narrower preview can trim both sides."
         },
         {
           "title": "The minimum to aim for",
-          "body": "Never go below 500 × 500 pixels per photo. Anything smaller tends to look soft once Facebook processes it, and the smallest crops of your photo may fall under the line entirely. A phone photo at full size clears this by a wide margin — the photos that fail are almost always screenshots, hard crops, or images that travelled through a messaging app that compressed them."
+          "body": "Aim for at least 500 × 500 pixels after cropping. Smaller images can look soft after processing. Start with a full-size phone photo rather than a screenshot, a tight crop or a copy compressed by a messaging app."
         }
       ]
     },
@@ -37,7 +37,7 @@
       "items": [
         {
           "title": "Aspect ratio",
-          "body": "Facebook Marketplace does not force one ratio, but it crops to fill. A square photo at 1:1 displays untouched everywhere; anything else gets fitted to the surface it appears on, which is why the landscape target above exists — it is the widest shape that survives the crop without losing the edges of your item."
+          "body": "Divide width by height. A square has a 1:1 ratio, while 1,200 × 630 is about 1.90:1. Resizing a wide photo proportionally keeps that ratio. Cropping it to a square changes which parts of the scene buyers see."
         },
         {
           "title": "Maximum file size",
@@ -81,21 +81,57 @@
       ]
     },
     {
-      "id": "check-before-upload",
-      "title": "Check your photos against these rules before you upload",
-      "body": "You can measure all of this by hand, or you can let the checker do it in one pass. This site's free marketplace listing photo checker has a Facebook Marketplace preset that loads every rule on this page and runs your photo against it in your browser — no account, nothing installed.",
+      "id": "square-crop",
+      "title": "What a square crop keeps",
+      "body": "For a quick FB Marketplace photo size check, set your editor’s crop tool to 1:1 without saving. On a wide photo, the largest possible square keeps the full height. Slide the square left and right to see whether the whole product fits with room around it.",
+      "items": []
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: a 1,200 × 630 product photo",
+      "body": "Imagine a centred 630 × 630 square on a 1,200 × 630 photo of a handbag. The crop removes 1,200 − 630 = 570 pixels of width, or 285 pixels from each side. This is a framing test, not a prediction of how Facebook will display the photo.",
       "items": [
         {
-          "title": "Pick the Facebook Marketplace preset",
-          "body": "Choose Facebook Marketplace from the platform list and the checker loads exactly these rules — the pixel targets, the minimum, the file size cap and the formats — not generic best practice."
+          "title": "Centred",
+          "body": "A 500-pixel-wide bag centred in the photo has 65 pixels of space on each side inside the square."
         },
         {
-          "title": "Upload and read the verdicts",
-          "body": "Drop in the photo and every rule gets its own pass or fail, with what to change if it fails. Each line shows the rule's source and the date it was verified, so a verdict is never a mystery."
+          "title": "Off-centre",
+          "body": "Move the same bag 100 pixels to the right. The crop now cuts off 35 pixels of the bag, which could hide a strap buckle. The file dimensions haven’t changed."
+        }
+      ]
+    },
+    {
+      "id": "recrop-or-retake",
+      "title": "When to recrop or retake the cover photo",
+      "body": "Look at the square at thumbnail size. Can a buyer see both ends of the strap and tell where the bag closes?",
+      "items": [
+        {
+          "title": "Recrop",
+          "body": "If the buckle is in the original, slide the square towards it. In the example, moving the crop 100 pixels right restores the margin on both sides."
         },
         {
-          "title": "Fix and re-run",
-          "body": "If a photo falls short on pixels, the checker offers a resized copy at the platform's target; if the file is over the size cap, resize before uploading rather than trusting Facebook's compression to a borderline file. Re-run until every line is green."
+          "title": "Retake",
+          "body": "If the strap is already outside the photo or the bag spans more than 630 pixels across, step back and shoot again. Leave space around the item and keep the wide shot as a second view."
+        }
+      ]
+    },
+    {
+      "id": "check-before-upload",
+      "title": "Check your own photo before listing",
+      "body": "Use this site’s free Facebook Marketplace preset to check the file format in your browser. You can read the dimensions and check the ratio yourself. The preset does not predict how Facebook will crop your cover.",
+      "items": [
+        {
+          "title": "Choose the preset",
+          "body": "In the checker, select Facebook Marketplace under Marketplace. Choose your cover photo, then select “Check my listing photos”."
+        },
+        {
+          "title": "Check the ratio",
+          "body": "Read the width and height in pixels beside the file name. Equal numbers mean a square. For a wider file, divide width by height and use a 1:1 crop in your photo editor to inspect the edges."
+        },
+        {
+          "title": "Adjust and recheck",
+          "body": "If the crop clips the item, reframe the original or retake the shot. Export a new copy, remove the old photo from the checker and run the same check on the new file. Confirm the dimensions and review the listing preview before publishing."
         }
       ]
     },
@@ -117,7 +153,7 @@
     },
     {
       "question": "What happens if I upload a photo over 4 MB?",
-      "answer": "Facebook will usually still process the upload, but it compresses aggressively to bring the file down, and that is where sharpness gets lost. Resize or export a compliant copy yourself — the checker flags over-limit files and offers a resized copy at the pixel target — and you keep control of the quality."
+      "answer": "Facebook will usually still process the upload, but it compresses aggressively to bring the file down, and that is where sharpness gets lost. Resize or export a compliant copy yourself. The Facebook Marketplace preset does not flag files over 4 MB, so check the file size in your device’s photo details."
     }
   ]
 }
