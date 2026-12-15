@@ -1,54 +1,49 @@
 {
   "title": "Privacy Policy – Marketplace Listing Photo Checker",
-  "description": "How Marketplace Listing Photo Checker handles the listing photos you upload, your account data, and your check results.",
-  "h1": "Privacy Policy",
-  "heroText": "",
+  "description": "How Marketplace Listing Photo Checker handles your photos and data: technical checks never leave your device, cloud photo reviews are processed server-side.",
+  "h1": "Privacy policy",
+  "heroText": "Short version: the free technical checks happen on your own device and your photo file is never uploaded. Only the paid cloud photo reviews send a photo anywhere, and then only to be reviewed against the rules you picked.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "A check needs two things: the listing photos you upload and the marketplace preset you pick. Photos are sent to our server so a vision model can review background, watermark and text overlay findings. The file details we read in your browser — dimensions, format, file size, aspect ratio — never leave your device.",
+      "id": "photos-you-check",
+      "title": "Photos you check",
+      "body": "The technical checks — format, dimensions, aspect ratio, file size, set count — read the file in your browser. That file is never uploaded, stored or transmitted. When you buy a plan and run a cloud photo review, that one photo is sent to the site's server, reviewed against your chosen marketplace's preset, and used to produce your result.",
       "items": [
         {
-          "title": "Your photos",
-          "body": "Uploaded for each vision check, and used only to run it and show you the result."
-        },
+          "title": "What the server keeps from a cloud review",
+          "body": "The photo you sent, the preset it was reviewed against and the result, so your plan's monthly count stays accurate. They are kept only as long as needed for that."
+        }
+      ]
+    },
+    {
+      "id": "data-we-keep",
+      "title": "Account, payment and messages",
+      "body": "If you buy a plan, we keep the account details needed to recognise your subscription and your review allowance, and our payment provider handles the payment itself; card details go to it, not to this site. Messages you send through the contact form are kept so they can be answered.",
+      "items": [
         {
-          "title": "Your account",
-          "body": "If you sign in with Google, we store your name, email address and how many checks you have used."
+          "title": "Cookies",
+          "body": "The site keeps cookies to a minimum; what is set and why is on [the cookie policy page](/cookies/), and the terms of using the site are on [the terms page](/terms/)."
         }
       ]
     },
     {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "For technical checks, the checker reads your photos on this device. Only a visual review sends an image to our server for processing. We do not keep a permanent photo library. Use [contact and support](/contact/) to ask about deletion."
-    },
-    {
-      "id": "how-long-we-keep-it",
-      "title": "How long we keep it",
-      "body": "We keep data only as long as the service needs it. Uploaded photos are used to run your check and are then removed. Account records last as long as your account does. Write to us through the contact page if you want your account and its data deleted, and we will delete them."
-    },
-    {
-      "id": "sharing",
-      "title": "Sharing",
-      "body": "We do not sell your data. Photos are processed by the service that runs the vision check for us, and we share only what that check needs. Payments, if you buy a plan, run through Waffo, which handles your payment details; we never see your card number."
-    },
-    {
-      "id": "cookies",
-      "title": "Cookies and sign-in",
-      "body": "We use a cookie to remember your sign-in and your remaining allowance. No advertising cookies. Your browser can block cookies, but the tool needs its own cookie to know how many checks you have left."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do you train a model on my photos?",
-      "answer": "No. Nothing is trained on your photos — not by us and not by the service that runs the vision check for us. What happens to a photo after its check is covered in “How long we keep it” above."
+      "title": "Your files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as a photo's dimensions, format and whether the check passed), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Marketplace Listing Photo Checker"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Marketplace Listing Photo Checker"
+    }
   }
 }
