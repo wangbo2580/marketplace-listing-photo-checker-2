@@ -612,6 +612,11 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .field-inner { padding-block: clamp(36px, 6vw, 64px) clamp(48px, 7vw, 88px); }
 .below { background: var(--background); padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 96px); }
 .below .sec + .sec { margin-top: clamp(16px, 3vw, 36px); }
+/* One section rhythm across the site: pricing's kit sections inside .below
+   follow the same between-section step as every page's .sec sections above
+   (the kit's 72px padding each side doubled it to 144px). */
+.below .ss-section { padding-block: 0; }
+.below .ss-section + .ss-section { margin-top: clamp(16px, 3vw, 36px); }
 .display-sm { font-family: var(--font-display); font-size: clamp(30px, 4.5vw, 44px); line-height: 1.12; letter-spacing: -0.5px; color: var(--lighttext); margin: 0 0 14px; text-wrap: balance; }
 .lede-p { max-width: 70ch; color: var(--lightmuted); font-size: 17px; line-height: 1.55; margin: 0; }
 .quietcta { margin-top: 16px; }
@@ -672,7 +677,7 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 /* A guide's further CTAs (e.g. the walkthrough link on the Etsy guide)
    render as quiet underlined links, one per line under the primary button. */
 .doccta-alt { display: block; width: fit-content; margin-top: 12px; color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; }
-.contactgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 34px; }
+.contactgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 34px; }
 .writeside h2 { margin: 0 0 8px; }
 .writeside > p { margin: 0; color: var(--muted); line-height: 1.6; }
 @media (max-width: 620px) {
@@ -682,7 +687,6 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
   .navaccount { max-width: 120px; padding: 6px 10px; font-size: 12px; border-radius: 12px; }
   .navaccount-meter { display: none; }
   .docitems { grid-template-columns: 1fr; }
-  .contactgrid { grid-template-columns: 1fr; }
 }
 
 /* ---- run 3 additions: centred contact column, lead measure ---- */
@@ -691,6 +695,9 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 
 .soonnote { text-align: left; color: var(--lightmuted); font-size: 14px; margin: 0 0 24px; }
 .planshead h2 { font-size: clamp(20px, 2vw, 24px); margin: 26px 0 8px; }
+/* The plans-note reads at the page's reading measure, not the hero's 880px
+   lead width: ~111 characters a line loses the next line's start. */
+.planshead .plans-note { max-width: 680px; }
 .planshead .sec-body { color: var(--lightmuted); max-width: 68ch; margin: 0 0 18px; }
 .tier .btn-primary[data-soon="true"] { cursor: default; }
 
