@@ -100,6 +100,20 @@
           },
           {
             "cells": [
+              "First photo shape",
+              "First photo displays landscape or square",
+              "The first photo's orientation, checked against this rule"
+            ],
+            "status": "working",
+            "recordKey": "etsy-first-photo-shape",
+            "evidenceRefs": [
+              "ev_038"
+            ],
+            "observedAt": "2026-11-30",
+            "sourceUrl": "https://www.etsy.com/seller-handbook"
+          },
+          {
+            "cells": [
               "Background and watermark policy",
               "Etsy's listing best practices ask for a clean background and no watermark or promotional overlay",
               "Judged per photo in the paid cloud review"
