@@ -1,12 +1,12 @@
 import { Section as ReadingSection } from "../Layout";
 // Pricing: the page buyers know. The petrol field opens the page and
-// carries the h1, the one lede and the three plan cards with every price
-// in one look at 1440px; below come the comparison table, the market
-// note, billing questions and the trust line. The billing toggle opens on
-// the contract's default (monthly) and only switches which set of cards
-// shows. Paid tiers carry a "Coming soon" note instead of a buy control:
-// the payment platform is not connected yet, so there is nothing to buy
-// today; the cards keep their prices for the day payments connect.
+// carries the h1, the one lede and the plan cards with every price in one
+// look at 1440px; below come the comparison table, billing questions and
+// the trust line. The billing toggle opens on the contract's default
+// (monthly) and only switches which set of cards shows; both sets stay in
+// the HTML. Paid tiers take the checkout anchor straight to that plan's
+// own checkout at the contract's prices ($9/$90 Pro, $19/$190 Studio);
+// the Free card returns to the checker.
 
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -16,7 +16,6 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
 import PricingPlans, { type PlanCardData } from "./PricingPlans";
 import BillingPortal from "./BillingPortal";
-import ResultsProof from "./ResultsProof";
 
 type Section = PageContent["sections"][number];
 
@@ -41,8 +40,9 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       big: "$0",
       per: "",
       features: [
-        "Presets for eBay, Etsy, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace",
-        "Every finding is advisory — the marketplace makes the final call",
+        "Unlimited on-device technical checks — size, ratio, format, duplicates",
+        "Presets for eBay, Etsy and Facebook Marketplace",
+        "No account, no daily count",
       ],
       body: bodyFor("Free"),
       ctaLabel: "Check photos free",
@@ -51,33 +51,34 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
     {
       key: "pro",
       billing: "monthly",
-      name: "Review",
-      big: "$8",
-      per: "first month",
-      then: "then $10 a month",
+      name: "Pro",
+      big: "$9",
+      per: "a month",
       highlighted: true,
       features: [
-        "Rule-change alerts for your selected platforms",
-        "Presets are re-verified by hand before a rule change ships",
+        "60 cloud photo reviews a month",
+        "Per-photo fix notes against your marketplace's rules",
+        "Unlimited on-device technical checks",
       ],
-      body: bodyFor("Review – most popular"),
-      ctaLabel: "Start Review",
+      body: bodyFor("Pro"),
+      ctaLabel: "Start Pro",
       ctaHref: "/api/pay/checkout?plan=pro",
       product: "pro",
     },
     {
       key: "pro-annual",
       billing: "yearly",
-      name: "Review",
-      big: "$96",
-      per: "a year",
-      save: "20% under monthly",
-      billedNote: "billed $96 yearly",
+      name: "Pro yearly",
+      big: "$7.50",
+      per: "a month",
+      save: "save 17%",
+      billedNote: "billed $90 yearly",
       features: [
-        "Everything in Review monthly",
+        "Everything in Pro monthly",
+        "60 cloud photo reviews a month",
       ],
-      body: bodyFor("Review yearly"),
-      ctaLabel: "Start Review yearly",
+      body: bodyFor("Pro yearly"),
+      ctaLabel: "Start Pro yearly",
       ctaHref: "/api/pay/checkout?plan=pro-annual",
       product: "pro-annual",
     },
@@ -85,10 +86,12 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       key: "studio",
       billing: "monthly",
       name: "Studio",
-      big: "$30",
+      big: "$19",
       per: "a month",
       features: [
-        "Priority rule-change alerts",
+        "200 cloud photo reviews a month",
+        "The same per-photo fix notes as Pro",
+        "Unlimited on-device technical checks",
       ],
       body: bodyFor("Studio"),
       ctaLabel: "Start Studio",
@@ -98,13 +101,14 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
     {
       key: "studio-annual",
       billing: "yearly",
-      name: "Studio",
-      big: "$288",
-      per: "a year",
-      save: "20% under monthly",
-      billedNote: "billed $288 yearly",
+      name: "Studio yearly",
+      big: "$15.83",
+      per: "a month",
+      save: "save 17%",
+      billedNote: "billed $190 yearly",
       features: [
         "Everything in Studio monthly",
+        "200 cloud photo reviews a month",
       ],
       body: bodyFor("Studio yearly"),
       ctaLabel: "Start Studio yearly",
@@ -219,7 +223,6 @@ export default function PricingPage({
                 {plansSection.note ? (
                   <p className="plans-note">{renderCopy(plansSection.note, "plans-note")}</p>
                 ) : null}
-                <ResultsProof />
               </div>
               {plansBlocks}
             </div>
@@ -229,13 +232,6 @@ export default function PricingPage({
       </div>
       <div className="below">
         {content.sections.map((s) => renderBelow(s, content.faq))}
-        <ReadingSection id="related-guide" title="Related guide">
-          <p>
-              New to listing-photo rules, or relisting a photo a marketplace rejected?{" "}
-              <a href="/how-to-check-your-listing-photos/">How to check your marketplace listing photos</a>{" "}
-              walks through the free check step by step.
-          </p>
-        </ReadingSection>
       </div>
       </main>
       <SiteFooter config={config} t={t} />

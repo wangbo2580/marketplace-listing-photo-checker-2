@@ -2,13 +2,12 @@
 
 // The plan cards under the billing toggle. All five plans (monthly and
 // yearly alike) are rendered into the HTML; the toggle only switches which
-// set is visible. Paid tiers carry a "Coming soon" note instead of a buy
-// control: the site launches free first and the payment platform is not
-// connected yet, so there is nothing to buy today. When payments connect,
-// these cards take the checkout anchor back.
+// set is visible. Paid tiers take the checkout anchor straight to that
+// plan's own checkout (data-shipsite-checkout): the page price and the
+// charge are the contract's — $9/$90 Pro, $19/$190 Studio.
 // Figures come from the pricing
 // contract via the page (the big figure is always what the buyer pays
-// today; the struck regular price and "then $X/mo" stand beside it).
+// today; yearly cards lead with the per-month equivalent and the saving).
 
 import { useState } from "react";
 
@@ -36,8 +35,10 @@ export type PlanCardData = {
   body: string;
   ctaLabel: string;
   ctaHref: string;
-  /** Tier id: marks a paid plan — it renders "Coming soon", not a buy control. */
+  /** Tier id: marks a paid plan — its button goes straight to that plan's checkout. */
   product?: string;
+  /** Offer id for the selling funnel; defaults to the product. */
+  offer?: string;
   highlighted?: boolean;
 };
 
@@ -70,15 +71,6 @@ export default function PricingPlans({
           Yearly
         </button>
       </div>
-      <div className="yearsummary ss-flow" hidden={billing === "yearly"}>
-        {plans
-          .filter((p) => p.billing === "yearly")
-          .map((p) => (
-            <p key={p.key}>
-              <strong>{p.name}:</strong> {p.body}
-            </p>
-          ))}
-      </div>
       <div className="tiers">
         {plans.map((p) => (
           <article
@@ -110,7 +102,17 @@ export default function PricingPlans({
             </ul>
             {p.body ? <p className="planbody">{p.body}</p> : null}
             {p.product ? (
-              <p className="ctacopy">Coming soon</p>
+              <a
+                className="btn-primary"
+                href={p.ctaHref}
+                data-shipsite-checkout
+                data-product={p.product}
+                data-shipsite-cta
+                data-shipsite-moment="page"
+                data-shipsite-offer={p.offer ?? p.product}
+              >
+                {p.ctaLabel}
+              </a>
             ) : (
               <a className="btn-primary" href={p.ctaHref}>
                 {p.ctaLabel}

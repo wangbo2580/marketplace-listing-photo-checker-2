@@ -36,6 +36,9 @@ export default function LegalPage({
         <div className="wrap">
           <article className="legal legaldoc">
             <h1 className="doc-title">{content.h1}</h1>
+            {content.heroText ? (
+              <p className="doc-lede">{renderCopy(content.heroText, "legal-lede")}</p>
+            ) : null}
             {content.sections.map((s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
                 <h2 id={anchors[s.id]}>{s.title}</h2>

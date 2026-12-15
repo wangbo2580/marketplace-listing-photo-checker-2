@@ -1,100 +1,110 @@
 {
-  "title": "Listing photo checker pricing – Marketplace",
-  "description": "Listing photo checker pricing: technical checks stay free in your browser, no account needed. Review and Studio — 200 or 900 visual checks a month — coming soon.",
-  "h1": "Listing photo checker pricing",
-  "heroText": "Plans are for sellers who check whole listings, not single photos. Technical checks stay free for everyone; paid plans add visual checks in bigger monthly batches.",
+  "title": "Pricing – Marketplace Listing Photo Checker",
+  "description": "Technical photo checks free in your browser, as often as you need. Cloud photo reviews from $9 a month with 60 reviews. Compare Pro and Studio plans.",
+  "h1": "Marketplace Listing Photo Checker pricing",
+  "heroText": "Choose a plan by how often you list. The technical checks that catch the wrong photo size, format or aspect ratio stay free in your browser; the paid plans add cloud photo reviews that read each photo against your marketplace's rules and tell you how to fix what fails.",
   "ctas": [
     {
-      "label": "Check photos free",
+      "label": "Try the free checker",
       "href": "/",
       "primary": false
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/api/pay/checkout?plan=pro",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Get Studio monthly",
+      "href": "/api/pay/checkout?plan=studio",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick by how many visual checks a month you need. Every plan includes all technical checks in the browser at no cost.",
+      "body": "Every plan includes the same on-device checker. The plans differ in one thing: how many cloud photo reviews you get each month.",
       "note": "Cancel any time from your account settings — cancelling stops the next charge and your plan stays active until the period you paid for ends. Unused time is not refunded unless required by law. A renewal charged after you cancelled, or a wrong or duplicated charge, is refunded in full — [read the refund policy](/refund/).",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Technical checks in your browser at no cost: dimensions, aspect ratio, format, file size, photo count. Visual checks without an account: 0 a day."
+          "body": "$0. Unlimited technical checks in your browser — dimensions, aspect ratio, file size, format and duplicate detection — for a single photo or a full set up to the marketplace's own cap (24 photos on eBay). No account and no daily count: photos never leave your device."
         },
         {
-          "title": "Review – most popular",
-          "body": "$8 for your first month, then $10 a month. 200 visual checks a month: background, watermark and text-overlay review on every photo. For a seller listing a few items a week."
+          "title": "Pro",
+          "body": "$9 a month. 60 cloud photo reviews a month: each reads one photo against your marketplace's current rules — background, watermark policy, text overlays, main-image rules — and returns what to change, photo by photo. Technical checks stay unlimited."
         },
         {
-          "title": "Review yearly",
-          "body": "$96 billed yearly. That is 20% under the monthly plan. The same 200 visual checks a month."
+          "title": "Pro yearly",
+          "body": "$7.50 a month, save 17%. The same 60 cloud photo reviews a month and every Pro feature, billed $90 yearly. For a seller who lists most weeks."
         },
         {
           "title": "Studio",
-          "body": "$30 a month. 900 visual checks a month, for resellers who batch whole closets or stores and check every photo before it goes live."
+          "body": "$19 a month. 200 cloud photo reviews a month, the same per-photo fix notes as Pro. For a shop that photographs a full catalogue of listings."
         },
         {
           "title": "Studio yearly",
-          "body": "$288 billed yearly. 20% under monthly. The same 900 visual checks a month."
+          "body": "$15.83 a month, save 17%. The same 200 cloud photo reviews a month, billed $190 yearly."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The rows below are the only differences between plans.",
+      "body": "One row per difference, nothing else between them.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "Marketplace Listing Photo Checker plans compared",
         "columns": [
           "What you get",
           "Free",
-          "Review",
+          "Pro",
           "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Technical checks in the browser",
-              "All rules",
-              "All rules",
-              "All rules"
-            ],
-            "status": "working",
-            "recordKey": "cmp-technical",
-            "observedAt": "2026-11-30"
+              "Monthly price",
+              "$0",
+              "$9",
+              "$19"
+            ]
           },
           {
             "cells": [
-              "Visual checks without an account",
-              "0 a day",
-              "Not included",
-              "Not included"
-            ],
-            "status": "working",
-            "recordKey": "cmp-anon",
-            "observedAt": "2026-11-30"
+              "Yearly price",
+              "—",
+              "$90 ($7.50 a month)",
+              "$190 ($15.83 a month)"
+            ]
           },
           {
             "cells": [
-              "Visual checks signed in, free",
-              "0 a month",
-              "Not included",
-              "Not included"
-            ],
-            "status": "working",
-            "recordKey": "cmp-free-signed",
-            "observedAt": "2026-11-30"
+              "Cloud photo reviews a month",
+              "0",
+              "60",
+              "200"
+            ]
           },
           {
             "cells": [
-              "Visual checks on a paid plan",
-              "Not included",
-              "200 a month",
-              "900 a month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-paid",
-            "observedAt": "2026-11-30"
+              "On-device technical checks",
+              "No stated cap",
+              "No stated cap",
+              "No stated cap"
+            ]
+          },
+          {
+            "cells": [
+              "Photos per check",
+              "The preset's cap — 24 on eBay",
+              "The preset's cap — 24 on eBay",
+              "The preset's cap — 24 on eBay"
+            ]
           },
           {
             "cells": [
@@ -102,52 +112,33 @@
               "Yes",
               "Yes",
               "Yes"
-            ],
-            "status": "working",
-            "recordKey": "cmp-resize",
-            "observedAt": "2026-11-30"
+            ]
           },
           {
             "cells": [
               "Checks run on",
-              "Your browser for technical; our server for visual",
+              "Your browser for technical; our server for cloud reviews",
               "Same",
               "Same"
-            ],
-            "status": "working",
-            "recordKey": "cmp-where",
-            "observedAt": "2026-11-30"
+            ]
           }
         ]
       }
     },
     {
-      "id": "how-this-compares",
-      "title": "How the market is priced",
-      "body": "Editing suites are the other way sellers spend on photos: Photoroom and Pixelcut sell credits-based subscriptions for making images ([Photoroom pricing](https://www.photoroom.com/pricing), [Pixelcut pricing](https://www.pixelcut.ai/pricing), as of 30 Nov 2026), and Vendoo prices by listing volume ([Vendoo pricing](https://www.vendoo.co/pricing), as of 30 Nov 2026). This site charges for the check itself, not the edit."
-    },
-    {
       "id": "faq",
       "title": "Billing questions",
       "body": "Billing, cancelling and refunds, in the terms the plans are sold under."
-    },
-    {
-      "id": "trust-note",
-      "title": "Reporting a billing error",
-      "body": "If a charge looks wrong or appears twice, use the [contact form](/contact/). Include your account email, the charge date and the amount so we can locate it. See the [refund policy](/refund/) for the terms."
     }
-  ],
-  "sectionsOrder": [
-    "plans",
-    "comparison",
-    "how-this-compares",
-    "faq",
-    "trust-note"
   ],
   "faq": [
     {
-      "question": "Is there a free trial?",
-      "answer": "No trial, and no card is needed to try the tool: technical checks run without an account at all. To see what they look like, [How to check your marketplace listing photos](/how-to-check-your-listing-photos/) walks through the free check step by step. Paid plans are coming soon — until they launch, technical checks remain free."
+      "question": "Is there a discount if I pay yearly?",
+      "answer": "Yes. Pro is $90 a year — that is $7.50 a month, a 17% saving against monthly. Studio is $190 a year, $15.83 a month, also a 17% saving. Both carry the same monthly allowances as their monthly plans."
+    },
+    {
+      "question": "What happens when my monthly cloud reviews run out?",
+      "answer": "The tool tells you plainly instead of failing silently: technical checks keep running free in your browser, and the page offers Pro as the next step. Nothing is silently skipped, and your review count resets on the 1st of the month."
     },
     {
       "question": "Can I switch between monthly and yearly?",
@@ -158,34 +149,36 @@
       "answer": "Refund terms are on the [refund policy page](/refund/). In short: if a paid plan does not work for you, contact us through the [contact page](/contact/) within the window the refund policy describes and we will make it right per those terms."
     },
     {
-      "question": "What happens when my visual checks run out?",
-      "answer": "The tool tells you plainly instead of failing silently: technical checks keep working free, and the page offers the next step, see the upcoming plans for visual checks. Nothing is silently skipped."
-    },
-    {
-      "question": "How is the listing photo checker priced?",
-      "answer": "Technical checks are free in your browser with no account, for as many photos as you like. For visual checks, Review and Studio are coming soon — each plan's price and monthly allowance is on its card in the plans above."
+      "question": "Do technical checks stay free on paid plans?",
+      "answer": "Yes. Every plan includes the same on-device technical checks at no cost. Cloud photo reviews are the only metered feature: Pro adds 60 a month and Studio adds 200."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "Marketplace Listing Photo Checker — plans",
+    "description": "Technical photo checks free in the browser; cloud photo reviews from $9 a month.",
+    "offers": [
       {
-        "@type": "WebPage",
-        "name": "Listing photo checker pricing",
-        "description": "Plans for Marketplace Listing Photo Checker: free technical checks, Review at $10 a month with 200 visual checks, Studio at $30 a month with 900."
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD",
+        "category": "free"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What does the first month cost?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "When Review launches, new customers pay $8 for the first month, then $10 a month — once per new customer, monthly Review plan only. Review and Studio are coming soon; until they launch, technical checks remain free."
-            }
-          }
-        ]
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "category": "monthly subscription"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "19.00",
+        "priceCurrency": "USD",
+        "category": "monthly subscription"
       }
     ]
   }
