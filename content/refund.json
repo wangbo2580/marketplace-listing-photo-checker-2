@@ -8,12 +8,12 @@
     {
       "id": "cancelling",
       "title": "Cancelling",
-      "body": "You can cancel a paid plan at any time. Cancelling stops the next charge; your plan and its allowance stay active until the end of the period you already paid for. After that, your account returns to the free allowance. Unused time is not refunded unless required by law."
+      "body": "You can cancel a paid plan at any time from the Manage plan link on the pricing page — it opens the billing portal, where you can cancel. Cancelling stops the next charge; your plan and its allowance stay active until the end of the period you already paid for. After that, your account returns to the free allowance. Unused time is not refunded unless required by law."
     },
     {
       "id": "refunds",
       "title": "Refunds",
-      "body": "When Review and Studio launch, Review is $8 for the first month then $10 a month (200 visual checks a month), Review yearly is $96 billed yearly, Studio is $30 a month and Studio yearly is $288 billed yearly — all as shown on the pricing page. Until they launch, technical checks remain free. A renewal charge that goes out after you have cancelled is refunded in full, and a wrong or duplicated charge is refunded in full too. If something went wrong with a charge, write to us through the contact page with your account email, the date and the amount charged, and we will work out a fair solution with you."
+      "body": "Pro is $9 a month for 60 cloud photo reviews, Pro yearly is $90 billed yearly, Studio is $19 a month for 200 cloud photo reviews, and Studio yearly is $190 billed yearly — all as shown on the pricing page. Technical checks stay free in your browser. A renewal charge that goes out after you have cancelled is refunded in full, and a wrong or duplicated charge is refunded in full too. If something went wrong with a charge, write to us through the contact page with your account email, the date and the amount charged, and we will work out a fair solution with you."
     },
     {
       "id": "billing-questions",

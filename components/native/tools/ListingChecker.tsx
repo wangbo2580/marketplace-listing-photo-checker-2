@@ -49,6 +49,7 @@ function fireToolEvent(name: string, props: Record<string, unknown> = {}) {
 // imports lib/site-config or page content.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { LimitCard, OfferCard } from "@/components/Paywall";
 import {
   PLATFORMS,
   presetFor,
@@ -95,7 +96,7 @@ type ResizeState =
   | { status: "error"; message: string };
 
 const VISUAL_FREE_DAILY = 1;
-const TIER_MONTHLY: Record<string, number> = { free: 30, pro: 150, studio: 500 };
+const TIER_MONTHLY: Record<string, number> = { free: 0, pro: 60, studio: 200 };
 
 /** Budget for the client-side downscale before the check sends the original
  * file instead: in a fresh/headless context the canvas preprocess can stall
@@ -645,12 +646,15 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <select
               id="marketplace"
               className="field"
-              data-tool-input="marketplace"
-              value={marketplace}
-              onChange={(e) => onMarketplace(e.target.value)}
+              data-tool-input="preset"
+              value={preset.name}
+              onChange={(e) => {
+                const found = PLATFORMS.find((p) => p.name === e.target.value);
+                if (found) onMarketplace(found.id);
+              }}
             >
               {PLATFORMS.map((p) => (
-                <option key={p.id} value={p.id}>
+                <option key={p.id} value={p.name}>
                   {p.name}
                 </option>
               ))}
@@ -900,23 +904,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           <label className="lbl" htmlFor="photo">
             {t.pickPhoto}
           </label>
-          <select
-            className="field vr-set"
-            id="visual-marketplace"
-            aria-label={t.platformLabel}
-            data-tool-input="marketplace"
-            value={preset.name}
-            onChange={(e) => {
-              const found = PLATFORMS.find((p) => p.name === e.target.value);
-              if (found) onMarketplace(found.id);
-            }}
-          >
-            {PLATFORMS.map((p) => (
-              <option key={p.id} value={p.name}>
-                {p.name}
-              </option>
-            ))}
-          </select>
           {photos.length > 1 ? (
             <select
               className="field vr-set"
@@ -949,7 +936,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           </button>
           <button
             className="btn-secondary"
-            data-primary
             data-jtbd-action
             type="button"
             aria-disabled={!work || visual.status === "busy"}
@@ -960,7 +946,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           <input
             ref={visualInput}
             id="photo"
-            data-tool-input="photo"
             className="vh"
             type="file"
             accept="image/*"
@@ -997,16 +982,26 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <button className="btn-secondary" type="button" data-retry="visual-check" onClick={() => void runVisual()}>
               {t.visualRetry}
             </button>
-            {visual.paywall ? (
-              <div className="upgrade-prompt" role="note">
-                <span className="up-copy">
-                  <strong className="up-title">{visual.paywall === "monthly_quota" ? t.upMonthlyTitle : t.upDailyTitle}</strong>
-                  <span className="up-body">{visual.paywall === "monthly_quota" ? t.upMonthlyBody : t.upDailyBody}</span>
-                </span>
-                <a className="btn-secondary up-cta" href="/pricing/">
-                  {t.upCta}
-                </a>
-              </div>
+            {visual.paywall === "daily_limit" ? (
+              <LimitCard
+                offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
+                variant="daily_limit"
+                title={t.upDailyTitle}
+                limit={{ free: 1, paid: 60, unit: "visual review" }}
+                freeLabel={t.paywallFreeLabel}
+                paidLabel={t.paywallPaidLabel}
+                formatValue={(value: number) => (value === 1 ? t.upFreeFigure : t.upPaidFigure)}
+                workaround={t.upWorkaround}
+              />
+            ) : null}
+            {visual.paywall === "monthly_quota" ? (
+              <OfferCard
+                moment="result"
+                offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
+                variant="monthly_quota"
+                title={t.upMonthlyTitle}
+                bullets={[t.offerProBullet1, t.offerProBullet2]}
+              />
             ) : null}
             {usageText ? <span className="usage-note">{usageText}</span> : null}
           </>
@@ -1030,9 +1025,13 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             })}
             <span className="usage-note">{usageText}</span>
             <span className="usage-note">{t.visualFindingsNote}</span>
-            <a className="linklike" href="/pricing/">
-              {t.proLink}
-            </a>
+            <OfferCard
+              moment="result"
+              offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
+              title={t.offerResultTitle}
+              bullets={[t.offerProBullet1, t.offerProBullet2]}
+              workaround={t.offerResultFree}
+            />
           </span>
         ) : null}
       </div>
@@ -1060,7 +1059,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           className="field vr-set"
           id="resize-marketplace"
           aria-label={t.platformLabel}
-          data-tool-input="marketplace"
           value={preset.name}
           onChange={(e) => {
             const found = PLATFORMS.find((p) => p.name === e.target.value);
@@ -1075,7 +1073,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </select>
         <button
           className="btn-secondary"
-          data-primary
           data-jtbd-action
           type="button"
           aria-disabled={!work || resize.status === "busy"}
@@ -1086,7 +1083,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         <input
           ref={resizeInput}
           id="photo-resize"
-          data-tool-input="photo"
           className="vh"
           type="file"
           accept="image/*"

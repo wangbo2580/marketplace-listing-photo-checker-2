@@ -1,11 +1,11 @@
 {
   "name": "Marketplace Listing Photo Checker",
   "short_name": "Marketplace Listing Phot",
-  "description": "Check listing photos before you post. See file-level results and count photos in one listing set.",
+  "description": "Check your marketplace listing photos free in your browser. Pick a platform, upload, and get per-photo verdicts with every rule's source and check date.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#97e4cc",
-  "theme_color": "#97e4cc",
+  "background_color": "#e8eae7",
+  "theme_color": "#e8eae7",
   "icons": [
     {
       "src": "/favicon.svg",

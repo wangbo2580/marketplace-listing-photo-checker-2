@@ -342,6 +342,9 @@ a:hover { color: var(--secondary); }
 .visualfoot { margin-top: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
 .visualrow { margin-top: 6px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
 .visualrow .vr-name { font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+/* Phones: a comparison table keeps its cells readable and scrolls in its
+   container instead of squeezing to a 28px column. */
+.ss-scroll .ktable { min-inline-size: 640px; }
 .usage-note { font-size: 13px; }
 
 /* ---------- examples ---------- */
@@ -374,6 +377,7 @@ a:hover { color: var(--secondary); }
 .chip img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; background: var(--chip); }
 .chip:hover { background: var(--field); }
 .chip:disabled { opacity: 0.6; cursor: wait; }
+.chip.pass, .chip.fail { color: var(--on-accent); }
 
 /* ---------- sections ---------- */
 

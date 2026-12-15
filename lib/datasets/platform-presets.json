@@ -1,0 +1,63 @@
+{
+ "collection": "platform-presets",
+ "observedAt": "2026-12-15T06:35:36.987Z",
+ "recordCount": 7,
+ "records": [
+  {
+   "name": "eBay",
+   "fields": {
+    "checks-applied": "Technical, background, watermark, text overlay",
+    "rule-status": "Verified 30 Nov 2026"
+   },
+   "sourceUrl": "https://marketplacelistingphotochecker.com/"
+  },
+  {
+   "name": "Etsy",
+   "fields": {
+    "checks-applied": "Technical, background, watermark, text overlay",
+    "rule-status": "Verified 30 Nov 2026"
+   },
+   "sourceUrl": "https://marketplacelistingphotochecker.com/"
+  },
+  {
+   "name": "Mercari",
+   "fields": {
+    "checks-applied": "Technical, background, watermark, text overlay",
+    "rule-status": "Verified 30 Nov 2026"
+   },
+   "sourceUrl": "https://marketplacelistingphotochecker.com/"
+  },
+  {
+   "name": "Poshmark",
+   "fields": {
+    "checks-applied": "Technical, background, watermark, text overlay",
+    "rule-status": "Verified 30 Nov 2026"
+   },
+   "sourceUrl": "https://marketplacelistingphotochecker.com/"
+  },
+  {
+   "name": "Vinted",
+   "fields": {
+    "checks-applied": "Technical, background, watermark, text overlay",
+    "rule-status": "Verified 30 Nov 2026"
+   },
+   "sourceUrl": "https://marketplacelistingphotochecker.com/"
+  },
+  {
+   "name": "Depop",
+   "fields": {
+    "checks-applied": "Technical, background, watermark, text overlay",
+    "rule-status": "Verified 30 Nov 2026"
+   },
+   "sourceUrl": "https://marketplacelistingphotochecker.com/"
+  },
+  {
+   "name": "Facebook Marketplace",
+   "fields": {
+    "checks-applied": "Technical, background, watermark, text overlay",
+    "rule-status": "Verified 30 Nov 2026"
+   },
+   "sourceUrl": "https://marketplacelistingphotochecker.com/"
+  }
+ ]
+}

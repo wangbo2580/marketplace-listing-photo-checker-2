@@ -1,30 +1,12 @@
 "use client";
 
-// The self-serve control the pricing contract asks for: once /api/pay/plan
-// answers and the visitor is signed in on a paid plan, the page carries a
-// link to the billing portal (manage or cancel, no support ticket needed).
-// Before that answer — signed out, free tier, payments not connected — the
-// page renders nothing extra.
-
-import { useEffect, useState } from "react";
+// The self-serve control the pricing contract asks for: a visible link to
+// the billing portal, where a buyer can update the payment method or
+// cancel the plan. Rendered for every visitor — the portal itself asks a
+// signed-out visitor to sign in first, and a buyer who cannot find where
+// to cancel is the buyer who disputes the charge with their bank.
 
 export default function BillingPortal({ manageLabel }: { manageLabel: string }) {
-  const [portal, setPortal] = useState(false);
-  useEffect(() => {
-    let dead = false;
-    fetch("/api/pay/plan", { headers: { accept: "application/json" } })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: unknown) => {
-        if (dead || !data || typeof data !== "object") return;
-        const viewer = data as { tier?: string; signed_in?: boolean };
-        if (viewer.signed_in && viewer.tier && viewer.tier !== "free") setPortal(true);
-      })
-      .catch(() => {});
-    return () => {
-      dead = true;
-    };
-  }, []);
-  if (!portal) return null;
   return (
     <p className="portalline">
       <a data-shipsite-billing-portal href="/api/pay/portal">

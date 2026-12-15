@@ -1,34 +1,56 @@
 {
-  "title": "Contact | Marketplace Listing Photo Checker",
-  "description": "Report a photo check result, suggest a feature, or ask about billing or privacy.",
-  "h1": "Contact and support",
-  "heroText": "Use the form to reach Marketplace Listing Photo Checker. Include a reply address so we can follow up; there is no fixed reply time.",
-  "ctas": [],
+  "title": "Contact – Marketplace Listing Photo Checker",
+  "description": "Write to the owner of Marketplace Listing Photo Checker: a result that looks wrong, a missing marketplace preset, a billing question or a privacy request.",
+  "h1": "Contact Marketplace Listing Photo Checker",
+  "heroText": "This site is run by its owner, and the message form below reaches them directly. Tell us what you need and we will get back to you.",
+  "ctas": [
+    {
+      "label": "Check a photo now",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "tool-feedback",
-      "title": "Checks and feature requests",
-      "body": "For a result that looks wrong, include the preset, the file details, what the result said and what you expected. For a feature request, describe the listing task you could not finish."
-    },
-    {
-      "id": "billing-privacy",
-      "title": "Billing and privacy",
-      "body": "For billing, include the checkout email and receipt reference; never send card details. For a privacy or deletion request, tell us what information your request concerns.",
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Every kind of message is welcome through the form. Whichever you send, include the marketplace preset you were using so the answer is specific.",
       "items": [
         {
-          "title": "Before requesting a refund",
-          "body": "Read the [refund and cancellation policy](/refund/) to see what to include with your request."
+          "title": "A result that looks wrong",
+          "body": "If a photo passed or failed against a rule you believe is incorrect, say which photos you uploaded, what the checker reported and what result you expected."
+        },
+        {
+          "title": "A missing feature or preset",
+          "body": "If your marketplace is not in the list, tell us which one and we will look at adding its photo requirements."
+        },
+        {
+          "title": "Billing questions",
+          "body": "For a charge, a plan change or cancelling, say which plan and roughly when you subscribed."
+        },
+        {
+          "title": "Privacy requests",
+          "body": "To ask what data is kept or to have it deleted, say so in the message; the practice itself is described on [the privacy page](/privacy/)."
         }
       ]
     },
     {
-      "id": "marketplace-support",
-      "title": "Marketplace account issues",
-      "body": "It's an independent site run by its owner and isn't affiliated with the marketplaces it names. For an account restriction, buyer dispute, or rejected listing, contact the marketplace directly."
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We do not run the marketplaces, so we cannot look into your Etsy, eBay or Facebook account, reverse a rejected listing after upload, or advise on a dispute with a buyer. Those go to each platform's own support. Questions about the checker, its presets or your plan here are exactly what the form is for."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage"
+    "@type": "Article",
+    "headline": "Contact Marketplace Listing Photo Checker",
+    "author": {
+      "@type": "Organization",
+      "name": "Marketplace Listing Photo Checker"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Marketplace Listing Photo Checker"
+    }
   }
 }

@@ -4,9 +4,8 @@ import { Section as ReadingSection } from "../Layout";
 // in one look at 1440px; below come the comparison table, the market
 // note, billing questions and the trust line. The billing toggle opens on
 // the contract's default (monthly) and only switches which set of cards
-// shows. Paid tiers carry a "Coming soon" note instead of a buy control:
-// the payment platform is not connected yet, so there is nothing to buy
-// today; the cards keep their prices for the day payments connect.
+// shows. Every paid tier's card carries its own checkout anchor
+// (data-shipsite-checkout) straight to /api/pay/checkout?plan=<tier id>.
 
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -30,8 +29,8 @@ type TableShape = {
 
 /** The five plan cards, composed from the pricing contract's figures and
  * the approved copy's own facts. The big figure is always what the buyer
- * pays today: intro with renewal below it; yearly as the monthly
- * equivalent with the saving and the billed-yearly note. */
+ * pays today; yearly is the monthly equivalent with the saving
+ * (two months free vs monthly) and the billed-yearly note. */
 function planCards(bodyFor: (title: string) => string): PlanCardData[] {
   return [
     {
@@ -42,6 +41,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       per: "",
       features: [
         "Presets for eBay, Etsy, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace",
+        "The full technical check on up to 30 photos per group — size, ratio, format, duplicates",
         "Every finding is advisory — the marketplace makes the final call",
       ],
       body: bodyFor("Free"),
@@ -51,33 +51,32 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
     {
       key: "pro",
       billing: "monthly",
-      name: "Review",
-      big: "$8",
-      per: "first month",
-      then: "then $10 a month",
+      name: "Pro",
+      big: "$9",
+      per: "a month",
       highlighted: true,
       features: [
-        "Rule-change alerts for your selected platforms",
-        "Presets are re-verified by hand before a rule change ships",
+        "60 cloud photo reviews a month — background, light, composition and platform style",
+        "Each verdict names the model and the rule behind the call",
       ],
-      body: bodyFor("Review – most popular"),
-      ctaLabel: "Start Review",
+      body: bodyFor("Pro – best value"),
+      ctaLabel: "Start Pro",
       ctaHref: "/api/pay/checkout?plan=pro",
       product: "pro",
     },
     {
       key: "pro-annual",
       billing: "yearly",
-      name: "Review",
-      big: "$96",
-      per: "a year",
-      save: "20% under monthly",
-      billedNote: "billed $96 yearly",
+      name: "Pro",
+      big: "$7.50",
+      per: "a month",
+      save: "two months free vs monthly",
+      billedNote: "billed $90 yearly",
       features: [
-        "Everything in Review monthly",
+        "Everything in Pro monthly",
       ],
-      body: bodyFor("Review yearly"),
-      ctaLabel: "Start Review yearly",
+      body: bodyFor("Pro yearly"),
+      ctaLabel: "Start Pro yearly",
       ctaHref: "/api/pay/checkout?plan=pro-annual",
       product: "pro-annual",
     },
@@ -85,10 +84,11 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       key: "studio",
       billing: "monthly",
       name: "Studio",
-      big: "$30",
+      big: "$19",
       per: "a month",
       features: [
-        "Priority rule-change alerts",
+        "200 cloud photo reviews a month — about three times Pro",
+        "Batch-review report (one PDF) for the whole group",
       ],
       body: bodyFor("Studio"),
       ctaLabel: "Start Studio",
@@ -99,10 +99,10 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       key: "studio-annual",
       billing: "yearly",
       name: "Studio",
-      big: "$288",
-      per: "a year",
-      save: "20% under monthly",
-      billedNote: "billed $288 yearly",
+      big: "$15.83",
+      per: "a month",
+      save: "two months free vs monthly",
+      billedNote: "billed $190 yearly",
       features: [
         "Everything in Studio monthly",
       ],
@@ -162,12 +162,16 @@ function renderBelow(s: Section, faq: PageContent["faq"]): ReactNode {
       return (
         <ReadingSection id={s.id} key={s.id} title={s.title}>
           {s.body ? <p>{renderCopy(s.body, `${s.id}-b`)}</p> : null}
-          {s.id === "faq" ? (faq ?? []).map((f, j) => (
-            <details key={j}>
-              <summary>{f.question}</summary>
-              <p>{renderCopy(f.answer, `faq-${j}`)}</p>
-            </details>
-          )) : null}
+          {s.id === "faq" ? (
+            <div className="faq">
+              {(faq ?? []).map((f, j) => (
+                <details key={j}>
+                  <summary>{f.question}</summary>
+                  <p>{renderCopy(f.answer, `faq-${j}`)}</p>
+                </details>
+              ))}
+            </div>
+          ) : null}
         </ReadingSection>
       );
   }
