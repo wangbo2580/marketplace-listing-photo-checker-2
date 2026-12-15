@@ -648,6 +648,10 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
    titles and FAQ groups share the same right edge (route-2 page-order). */
 .below .sec-title, .below .faq-details { max-width: 740px; }
 .below .lede-p { max-width: 740px; }
+/* Pricing's own section paragraphs read at the same measure as every other
+   reading paragraph on the site: at the container's full width they run past
+   90 characters a line (route-2 reading-rhythm). */
+.below .ss-section > .ss-container > p { max-width: 72ch; }
 
 /* ---- run2: faq details, legal, contact ---- */
 .faq-details { display: grid; gap: 10px; }
@@ -678,6 +682,14 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
    render as quiet underlined links, one per line under the primary button. */
 .doccta-alt { display: block; width: fit-content; margin-top: 12px; color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; }
 .contactgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 34px; }
+/* Wide viewport: the form keeps its own reading-width column and the
+   "what to write" section fills the column beside it — at the container's
+   full width the form floats in 1111px of column with a third of it empty,
+   an accident of the grid, not breathing room. Stacks below 861px like
+   every other two-column block on the site. */
+@media (min-width: 861px) {
+  .contactgrid { grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); }
+}
 .writeside h2 { margin: 0 0 8px; }
 .writeside > p { margin: 0; color: var(--muted); line-height: 1.6; }
 @media (max-width: 620px) {
