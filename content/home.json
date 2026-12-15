@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "See what Review adds",
+      "label": "See Review — $8 first month, then $10/month",
       "href": "/pricing/",
       "primary": false
     }
@@ -46,7 +46,7 @@
         },
         {
           "title": "Visual checks: Coming soon",
-          "body": "A vision model reviews background, watermark and text overlays against the preset's rules. Visual checks without an account: 0 a day."
+          "body": "A vision model reviews background, watermark and text overlays against the preset's rules. Free includes 0 visual checks. Review will include 200 per month."
         },
         {
           "title": "What it does not do",

@@ -1,20 +1,160 @@
 {
-  "title": "Marketplace Photo Checker vs Photoroom: Which One a Listing Needs",
-  "description": "Our free checker tests listing photos against each marketplace's own rules; Photoroom removes backgrounds and edits photos. Which a seller needs when.",
+  "title": "Marketplace Photo Checker vs Photoroom | Marketplace Listing Photo Checker",
+  "description": "Marketplace photo checker vs Photoroom: decide whether your listing needs a file check, a visual review, or a new edit before you publish.",
   "h1": "Marketplace Photo Checker vs Photoroom",
-  "heroText": "Use Photoroom to edit your product photo. Before you list, check the exported file against your marketplace’s photo requirements. A clean background won’t tell you whether the crop left enough pixels.",
+  "heroText": "Marketplace photo checker vs Photoroom comes down to what you need back. Pick Photoroom when you need to change the picture. Pick Marketplace Listing Photo Checker when you need to know which files in a listing set need attention.",
   "ctas": [
     {
-      "label": "Check your photos free",
+      "label": "Check my listing photos free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See each platform's rules",
-      "href": "/photo-requirements/"
     }
   ],
   "sections": [
+    {
+      "id": "verdict",
+      "title": "Choose by the result",
+      "body": "If the background needs to change, start with Photoroom. Its [pricing page](https://www.photoroom.com/pricing), read 2026-11-30, lists AI Backgrounds on Pro, Max, and Ultra.",
+      "items": [
+        {
+          "title": "When the cause isn't visible",
+          "body": "A listing form may reject a photo that looks fine in your gallery. A file check gives you something concrete to investigate rather than asking you to brighten or crop a picture at random."
+        },
+        {
+          "title": "When the whole set matters",
+          "body": "A cover shot can meet every measured condition while another file holds up the set. A set result lets you locate the affected shot without treating the cover as a sample for the others."
+        },
+        {
+          "title": "When a result has limits",
+          "body": "A rule outcome applies to the preset and rule checked. It isn't a promise that the marketplace will publish the listing or that the photo meets category-specific policies outside the check."
+        },
+        {
+          "title": "When nothing needs changing",
+          "body": "Keep the original if it does the job. An extra export adds a new file to track, and it can leave you wondering which version you meant to attach to the listing."
+        }
+      ]
+    },
+    {
+      "id": "side-by-side",
+      "title": "Side by side",
+      "body": "Compare the units before comparing plans. A cloud image review is an opinion on an existing photo; an export allowance serves a different workflow.",
+      "items": [
+        {
+          "title": "Free file checks",
+          "body": "The free result is made on your own device and that file is never uploaded. There is no sign-in and no daily count."
+        },
+        {
+          "title": "Paid visual feedback",
+          "body": "Each cloud image sends your input to the site's server. Cloud images are paid only. A stronger cloud model comments on backgrounds, watermarks, and text overlays; those comments are advice, not rule decisions."
+        },
+        {
+          "title": "Review",
+          "body": "$10 a month, 200 cloud images a month. $8 for your first month for new customers, then $10/month. Review (yearly): $96 a year, 200 cloud images a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$30 a month, 900 cloud images a month. Studio (yearly): $288 a year, 900 cloud images a month."
+        },
+        {
+          "title": "When you reach the allowance",
+          "body": "If this month's cloud image allowance is used, continue with free device checks or see the [visual review plans](/pricing/) for a larger allowance."
+        },
+        {
+          "title": "Who runs the site",
+          "body": "It's an independent site run by its owner and isn't affiliated with the marketplaces it names."
+        }
+      ],
+      "table": {
+        "caption": "Photoroom plan details, read 2026-11-30",
+        "columns": [
+          "Plan",
+          "Listed allowance or focus",
+          "What to consider"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Photoroom Pro",
+              "8,000 AI credits and 1,000 exports per month on yearly billing",
+              "Core tools and AI Fashion Models; video for ads and product pages is not included."
+            ],
+            "status": "working",
+            "recordKey": "photoroom-pro",
+            "evidenceRefs": [
+              "ev_139"
+            ],
+            "observedAt": "2026-11-30",
+            "sourceUrl": "https://www.photoroom.com/pricing"
+          },
+          {
+            "cells": [
+              "Photoroom Max",
+              "25,000 AI credits and 3,000 exports per month on yearly billing",
+              "Includes video for ads and product pages."
+            ],
+            "status": "working",
+            "recordKey": "photoroom-max",
+            "evidenceRefs": [
+              "ev_139"
+            ],
+            "observedAt": "2026-11-30",
+            "sourceUrl": "https://www.photoroom.com/pricing"
+          },
+          {
+            "cells": [
+              "Photoroom Ultra",
+              "75,000 AI credits and 10,000 exports per month on yearly billing",
+              "Includes 4K images and HD video."
+            ],
+            "status": "working",
+            "recordKey": "photoroom-ultra",
+            "evidenceRefs": [
+              "ev_055"
+            ],
+            "observedAt": "2026-11-30",
+            "sourceUrl": "https://www.photoroom.com/pricing"
+          },
+          {
+            "cells": [
+              "Photoroom Enterprise",
+              "Flexible pricing through sales",
+              "For tailored workflows rather than a fixed allowance shown here."
+            ],
+            "status": "working",
+            "recordKey": "photoroom-enterprise",
+            "evidenceRefs": [
+              "ev_055"
+            ],
+            "observedAt": "2026-11-30",
+            "sourceUrl": "https://www.photoroom.com/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "when-to-use-which",
+      "title": "When to use each",
+      "body": "Decide what to do from the symptom, not from the number of photos waiting in your folder.",
+      "steps": [
+        {
+          "title": "Start with the destination",
+          "body": "Name the marketplace you will publish to first. When you reuse a folder on another channel, look up its own [listing photo requirements](/photo-requirements/) instead of carrying over your previous conclusion."
+        },
+        {
+          "title": "Keep the evidence of condition",
+          "body": "If you replace a busy background, compare the new image with the original before using it. Check edges around straps, transparent parts, and other details the buyer needs to recognize."
+        },
+        {
+          "title": "Decide which version travels",
+          "body": "Keep one final copy of each shot in the folder you will use for the listing. If you have both a brightened copy and an original, label them differently so you can find the right one later."
+        },
+        {
+          "title": "Inspect placement in the draft",
+          "body": "For [Facebook Marketplace photos](/photo-requirements/facebook-marketplace/) or any other channel you're reusing them on, open the draft and look at how it frames the item. An aspect ratio describes shape, not what stays inside a crop."
+        }
+      ]
+    },
     {
       "id": "the-short-answer",
       "title": "How to check a Photoroom export before listing",
@@ -31,50 +171,113 @@
       ]
     },
     {
-      "id": "what-this-site-does",
-      "title": "What Marketplace Photo Checker does",
-      "body": "Technical checks run in your browser. A visual check sends the photo to our server for analysis. A result covers only the rules checked, not a guarantee that a marketplace will accept your listing.",
-      "items": []
-    },
-    {
-      "id": "what-photoroom-does",
-      "title": "What Photoroom does",
-      "body": "Use Photoroom to remove a distracting background, retouch the product shot or resize it for export. See [Photoroom’s plans](https://www.photoroom.com/pricing) for feature availability.",
-      "items": []
-    },
-    {
-      "id": "when-you-need-which",
-      "title": "Which tool do you need?",
-      "body": "If the item blends into the background, start in the editor. If the image looks right but you’re unsure about the file, start with the checker.",
-      "items": []
-    },
-    {
-      "id": "how-they-complement",
-      "title": "When to check again",
-      "body": "Changing the export format can change file size even if the pixel dimensions stay the same. Recheck the exact copy you plan to publish.",
-      "items": []
-    },
-    {
-      "id": "what-this-site-does-not-do",
-      "title": "What the checker won’t fix",
-      "body": "It won’t retouch the item or rebuild detail lost in a thumbnail. Keep your full-resolution original for edits.",
-      "items": []
-    },
-    {
-      "id": "run-yours",
-      "title": "Check your finished listing photo",
-      "body": "[Check the exported file](/) or [compare marketplace requirements](/photo-requirements/) before listing on another platform.",
-      "items": []
+      "id": "choose-what-to-pay-for",
+      "title": "Choose what to fund",
+      "body": "Use one representative listing to estimate what you would need from a paid plan before comparing monthly bills.",
+      "items": [
+        {
+          "title": "Budget by exceptions",
+          "body": "Look at how many photos you would actually want a second opinion on. If only the cover shot is in doubt, don't budget as though every angle needs feedback."
+        },
+        {
+          "title": "Separate review from production",
+          "body": "Write down the deliverable you want from the next job. A note about distracting lettering can help you decide whether to reshoot, while a new version of the picture is a separate deliverable."
+        },
+        {
+          "title": "Check the billing view",
+          "body": "Use the same billing period when comparing offers. If you're comparing a yearly subscription with monthly billing, consider whether you'll still be doing this work after the current batch of inventory sells."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Can I skip editing?",
-      "answer": "Yes. If your original already shows the item clearly, check that file directly."
+      "question": "Can I use two versions of the same shot?",
+      "answer": "Yes, but make each photo earn its place. Use a wider view for context and a closer one for a detail a buyer couldn't see in the full view."
     },
     {
-      "question": "Does a square export meet every marketplace’s requirements?",
-      "answer": "No. A square describes the proportions, not the pixel count, format or file size."
+      "question": "What if the source photo is out of focus?",
+      "answer": "Retake it when you can. Brace your phone on a stable surface and check the detail at full size before moving the item. The small gallery thumbnail may hide blur."
+    },
+    {
+      "question": "Should I edit out a scratch?",
+      "answer": "No. Show the scratch clearly if it's part of the item you're selling. Keep edits focused on making the picture easier to read, not changing what the buyer expects to receive."
+    },
+    {
+      "question": "How do I compare two possible cover shots?",
+      "answer": "View them at the same small size. Pick the one that makes the item easiest to identify without zooming, then use a detail shot later in the set."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Marketplace Photo Checker vs Photoroom",
+        "url": "https://marketplacelistingphotochecker.com/marketplace-photo-checker-vs-photoroom/",
+        "author": {
+          "@type": "Organization",
+          "name": "Marketplace Listing Photo Checker"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Marketplace Listing Photo Checker"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Marketplace Listing Photo Checker",
+            "item": "https://marketplacelistingphotochecker.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare with Photoroom",
+            "item": "https://marketplacelistingphotochecker.com/marketplace-photo-checker-vs-photoroom/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use two versions of the same shot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, but make each photo earn its place. Use a wider view for context and a closer one for a detail a buyer couldn't see in the full view."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the source photo is out of focus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Retake it when you can. Brace your phone on a stable surface and check the detail at full size before moving the item. The small gallery thumbnail may hide blur."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I edit out a scratch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Show the scratch clearly if it's part of the item you're selling. Keep edits focused on making the picture easier to read, not changing what the buyer expects to receive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I compare two possible cover shots?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "View them at the same small size. Pick the one that makes the item easiest to identify without zooming, then use a detail shot later in the set."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

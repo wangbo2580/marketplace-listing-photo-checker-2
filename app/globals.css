@@ -407,7 +407,7 @@ a:hover { color: var(--secondary); }
 /* ---------- tables ---------- */
 
 .tablewrap { overflow-x: auto; border-radius: var(--radius-card); }
-table.ktable { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 15px; }
+table.ktable { width: 100%; overflow-wrap: normal; word-break: normal; border-collapse: collapse; background: var(--surface); font-size: 15px; }
 .ktable th:not([scope="row"]) { font-family: var(--font-display); font-size: 14px; text-align: left; padding: 12px 16px; border-bottom: 2px solid var(--text); white-space: nowrap; }
 .ktable th[scope="row"] { text-align: left; font-family: var(--font-display); white-space: nowrap; }
 .ktable th[scope="row"], .ktable td { padding: 12px 16px; border-bottom: 1px solid var(--edge-soft); vertical-align: top; }

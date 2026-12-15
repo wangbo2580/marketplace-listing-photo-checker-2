@@ -87,7 +87,7 @@ const primary = {
   visualFindingsTitle: "Visual check findings",
   usageLine: "{left} of {limit} free checks left today",
   usageSignedLine: "{left} of {limit} checks left this month",
-  proLink: "See what Review adds",
+  proLink: "See Review — $8 first month, then $10/month",
   errNoPhoto: "Choose the photo to review first.",
   errNet: "The check service isn't answering. Your photo wasn't checked and your free check wasn't spent.",
   errTimeout: "The visual check timed out before an answer came back — please try again in a moment.",
@@ -97,10 +97,10 @@ const primary = {
   errSiteCap: "The free checks are busy right now. Try again in a little while.",
   errQuota: "This month's checks are used up. Review adds 200 visual checks a month.",
   upDailyTitle: "Visual checks: Coming soon",
-  upDailyBody: "Review will include 200 visual checks a month — enough to check every listing before it goes live.",
+  upDailyBody: "Free includes 0 visual checks a day without an account. Review will include 200 a month.",
   upMonthlyTitle: "Visual checks: Coming soon",
-  upMonthlyBody: "Review will include 200 visual checks a month, so no listing goes out unchecked.",
-  upCta: "See Review — 200 checks a month",
+  upMonthlyBody: "Free includes 0 visual checks a month. Review will include 200 a month.",
+  upCta: "See Review — $8 first month, then $10/month",
   visualFindingsNote: "Findings are advisory. The platform makes the final call.",
 
   // Contact form + billing portal + legal pages' way back
