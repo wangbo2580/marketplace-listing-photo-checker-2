@@ -795,7 +795,13 @@ async function payPortal(request, env, url) {
   if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
   const session = await sessionFor(request, env);
   if (!session) {
-    if (wantsHtml(request)) return pageHtml("Manage plan", `<h1>Sign in to manage your plan</h1><p>Your plan, its renewal and its cancellation live behind your account.</p>`, 401);
+    // A browser following the "Manage plan" link is sent to sign-in, which
+    // carries the portal on once the buyer returns; a page's fetch call gets
+    // the JSON error.
+    if (wantsHtml(request)) {
+      const startUrl = `/api/auth/google/start?next=${encodeURIComponent(`${url.pathname}${url.search}`)}`;
+      return new Response(null, { status: 302, headers: { Location: startUrl } });
+    }
     return json({ error: "auth_required" }, 401);
   }
   const orders = await env.DB.prepare("SELECT id, tier, status, amount_usd, provider_subscription_id, created_at, updated_at FROM orders WHERE account_email=? ORDER BY created_at DESC LIMIT 20").bind(session.email).all();

@@ -101,12 +101,12 @@ export default function PricingPlans({
                 {[p.save, p.billedNote].filter(Boolean).join(" · ")}
               </p>
             ) : null}
+            {p.body ? <p className="planbody">{p.body}</p> : null}
             <ul>
               {p.features.map((f, i) => (
                 <li key={i}>{f}</li>
               ))}
             </ul>
-            {p.body ? <p className="planbody">{p.body}</p> : null}
             {p.product ? (
               <a
                 className="btn-primary"
