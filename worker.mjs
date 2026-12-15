@@ -430,6 +430,7 @@ async function handleApi(request, env, url) {
     if (path === "/api/pay/return" && method === "GET") return await payReturn(request, env, url);
     if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
     if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
+    if (path === "/api/pay/status" && method === "GET") return await payStatus(request, env);
     if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env, url);
     if (path === "/api/pay/cancel" && method === "POST") return await payCancel(request, env, url);
     if (path === "/api/alerts" && method === "GET") return await alertsGet(request, env);
@@ -789,6 +790,24 @@ async function payPlan(request, env) {
     200,
     headers,
   );
+}
+
+// Shipsite's payments contract reads this on the live site: which keys the
+// checkout charges with (live or test), this project id, and the product id
+// each tier's checkout uses.
+async function payStatus(request, env) {
+  const products = {};
+  if (env.DB) {
+    const rows = await env.DB.prepare("SELECT tier, provider_product_id FROM plans WHERE active=1").all();
+    for (const row of rows.results ?? []) products[row.tier] = row.provider_product_id ?? null;
+  }
+  return json({
+    keysBound: paymentConfigured(env),
+    mode: waffoCreds(env).test ? "test" : "live",
+    provider: "waffo",
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    products,
+  });
 }
 
 async function payPortal(request, env, url) {
