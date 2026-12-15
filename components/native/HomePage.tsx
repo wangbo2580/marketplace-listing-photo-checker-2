@@ -50,14 +50,18 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <ol className="steps">
-              {(s.steps ?? []).map((st, j) => (
-                <li key={j}>
-                  <strong>{st.title}</strong>
-                  {st.body ? <p>{renderCopy(st.body, `${s.id}-s${j}`)}</p> : null}
-                </li>
-              ))}
-            </ol>
+            <div className="ss-scroll">
+              <table className="ktable" aria-label={s.title}>
+                <tbody>
+                  {(s.steps ?? []).map((st, j) => (
+                    <tr key={j}>
+                      <th scope="row">{j + 1}. {st.title}</th>
+                      <td>{renderCopy(st.body, `${s.id}-s${j}`)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       );
@@ -82,7 +86,7 @@ function renderSection(
           </div>
         </section>
       );
-    case "platform-presets":
+    case "supported-platforms":
       return (
         <section className="sec" id={s.id} key={s.id}>
           <div className="wrap">
@@ -90,7 +94,7 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <div className="ss-scroll">
+            <div className="tablewrap">
               {s.table ? (
                 <table className="ktable">
                   <caption className="tbl-cap">{s.table.caption}</caption>
@@ -126,30 +130,34 @@ function renderSection(
           </div>
         </section>
       );
-    case "first-impression":
+    case "why-check-first":
       return (
-        <section className="sec" id={s.id} key={s.id}>
+        <section className="sec tone" id={s.id} key={s.id}>
           <div className="wrap">
             <h2 className="sec-title">{s.title}</h2>
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            {(s.items ?? []).length > 0 ? (
-              <div className="checkcards">
-                {(s.items ?? []).map((item, j) => (
-                  <article className="checkcard" key={j}>
-                    <h3>{item.title}</h3>
-                    {item.body ? (
-                      <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
-                    ) : null}
-                  </article>
-                ))}
-              </div>
-            ) : null}
+            <details className="faq">
+              <summary>Listing photo risks by rule</summary>
+            <div className="ss-scroll">
+              <table className="ktable" aria-label={s.title}>
+                <tbody>
+                  {s.items?.map((item, j) => (
+                    <tr key={j}>
+                      <th scope="row">{item.title}</th>
+                      <td>{renderCopy(item.body, `${s.id}-i${j}`)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            </details>
+            <a href="/how-to-check-your-listing-photos/">How to Check Your Listing Photos Before You List</a>
           </div>
         </section>
       );
-    case "faq":
+    case "faq-home":
       return (
         <section className="sec" id={s.id} key={s.id}>
           <div className="wrap">
@@ -165,22 +173,9 @@ function renderSection(
                 </details>
               ))}
             </div>
-          </div>
-        </section>
-      );
-    case "check-now":
-      return (
-        <section className="sec tone checknow" id={s.id} key={s.id}>
-          <div className="wrap checknow-inner">
-            <div className="checknow-text">
-              <h2 className="sec-title">{s.title}</h2>
-              {s.body ? (
-                <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
-              ) : null}
-            </div>
-            <a className="btn-primary checknow-btn" href="#checker">
-              {t.checkNow}
-            </a>
+            <p id="check-again" className="toolcta">
+              <a href="#checker">{t.checkNow}</a>
+            </p>
           </div>
         </section>
       );
@@ -225,7 +220,7 @@ export default function HomePage({
     <>
       <main id="main">
       <div className="field-hero">
-        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" />
+        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" withCta={false} hideCheckerLinks={route.path === "/"} />
         <HeroTool title={content.h1} intro={
               <div className="ledeblock">
                 <p className="lede">{renderCopy(content.heroText, "lede")}</p>

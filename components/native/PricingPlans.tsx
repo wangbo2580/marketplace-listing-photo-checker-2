@@ -2,12 +2,11 @@
 
 // The plan cards under the billing toggle. All five plans (monthly and
 // yearly alike) are rendered into the HTML; the toggle only switches which
-// set is visible. Paid tiers take the checkout anchor straight to that
-// plan's own checkout (data-shipsite-checkout): the page price and the
-// charge are the contract's — $9/$90 Pro, $19/$190 Studio.
-// Figures come from the pricing
-// contract via the page (the big figure is always what the buyer pays
-// today; yearly cards lead with the per-month equivalent and the saving).
+// set is visible. Every paid tier's card carries its own checkout anchor
+// (data-shipsite-checkout) to /api/pay/checkout?plan=<tier id>.
+// Figures come from the pricing contract via the page (the big figure is
+// what the buyer pays today; yearly shows the monthly equivalent with the
+// saving and the billed-yearly note).
 
 import { useState } from "react";
 
@@ -35,10 +34,8 @@ export type PlanCardData = {
   body: string;
   ctaLabel: string;
   ctaHref: string;
-  /** Tier id: marks a paid plan — its button goes straight to that plan's checkout. */
+  /** Tier id: wired to the checkout anchor (data-shipsite-checkout). */
   product?: string;
-  /** Offer id for the selling funnel; defaults to the product. */
-  offer?: string;
   highlighted?: boolean;
 };
 
@@ -70,6 +67,15 @@ export default function PricingPlans({
         >
           Yearly
         </button>
+      </div>
+      <div className="yearsummary ss-flow" hidden={billing === "yearly"}>
+        {plans
+          .filter((p) => p.billing === "yearly")
+          .map((p) => (
+            <p key={p.key}>
+              <strong>{p.name}:</strong> {p.body}
+            </p>
+          ))}
       </div>
       <div className="tiers">
         {plans.map((p) => (
@@ -107,9 +113,6 @@ export default function PricingPlans({
                 href={p.ctaHref}
                 data-shipsite-checkout
                 data-product={p.product}
-                data-shipsite-cta
-                data-shipsite-moment="page"
-                data-shipsite-offer={p.offer ?? p.product}
               >
                 {p.ctaLabel}
               </a>

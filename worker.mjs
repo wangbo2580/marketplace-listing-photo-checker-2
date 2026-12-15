@@ -179,7 +179,7 @@ const MARKET_NAMES = {
 };
 const PAID_PLANS = ["pro", "pro-annual", "studio", "studio-annual"];
 const TIER_BY_PLAN = { pro: "pro", "pro-annual": "pro", studio: "studio", "studio-annual": "studio" };
-const TIER_MONTHLY_CHECKS = { free: 0, pro: 60, studio: 200 };
+const TIER_MONTHLY_CHECKS = { free: 30, pro: 150, studio: 500 };
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { ...JSONH, ...extra } });
@@ -286,7 +286,7 @@ const SCHEMA_STATEMENTS = [
   "CREATE INDEX IF NOT EXISTS idx_orders_session ON orders(provider_session_id)",
   "CREATE INDEX IF NOT EXISTS idx_orders_provider_order ON orders(provider_order_id)",
   "CREATE TABLE IF NOT EXISTS plans ( tier TEXT PRIMARY KEY, name TEXT NOT NULL, monthly_usd REAL, annual_usd REAL, visual_checks_per_month INTEGER NOT NULL, provider_product_id TEXT, provider_coupon_id TEXT, active INTEGER NOT NULL DEFAULT 1 )",
-  "INSERT OR IGNORE INTO plans (tier, name, monthly_usd, annual_usd, visual_checks_per_month) VALUES ('free', 'Free', NULL, NULL, 0), ('pro', 'Pro', 9, 90, 60), ('pro-annual', 'Pro yearly', 9, 90, 60), ('studio', 'Studio', 19, 190, 200), ('studio-annual', 'Studio yearly', 19, 190, 200)",
+  "INSERT OR IGNORE INTO plans (tier, name, monthly_usd, annual_usd, visual_checks_per_month) VALUES ('free', 'Free', NULL, NULL, 30), ('pro', 'Pro', 9, 90, 150), ('pro-annual', 'Pro yearly', 9, 90, 150), ('studio', 'Studio', 19, 190, 500), ('studio-annual', 'Studio yearly', 19, 190, 500)",
   "CREATE TABLE IF NOT EXISTS usage_counts ( visitor_key TEXT NOT NULL, scope TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_key, scope, period) )",
   "CREATE TABLE IF NOT EXISTS shipsite_contact_messages ( id TEXT PRIMARY KEY, path TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL )",
   "CREATE TABLE IF NOT EXISTS shipsite_events ( id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, visitor_key TEXT, props TEXT, sid TEXT, occurred_at TEXT NOT NULL )",
@@ -585,12 +585,17 @@ async function payCheckout(request, env, url) {
     if (wantsHtml(request)) return pageHtml("Checkout", `<h1>Checkout is not set up for this plan yet</h1><p>The ${plan} plan is not wired to a payment product yet. Nothing was charged.</p>`, 503);
     return json({ error: "payment_not_connected" }, 503);
   }
-  // The pricing contract sells no intro price: every buyer pays the plan's
-  // listed price from the first period.
+  // The first-month $4 intro price is for a customer's first purchase only:
+  // the coupon is attached when this buyer has no completed order yet.
+  let couponId = null;
+  if (plan === "pro") {
+    const prior = await first(env, "SELECT COUNT(*) AS n FROM orders WHERE account_email=? AND status IN ('completed','paid','active')", [session.email]);
+    if ((prior?.n ?? 0) === 0) couponId = planRow.provider_coupon_id ?? null;
+  }
   const orderId = crypto.randomUUID();
   const amountUsd = plan.endsWith("-annual") ? planRow.annual_usd : planRow.monthly_usd;
   await env.DB.prepare("INSERT INTO orders (id, account_email, tier, provider, provider_session_id, status, amount_usd, created_at) VALUES (?, ?, ?, 'waffo', NULL, 'pending', ?, ?)")
-    .bind(orderId, session.email, plan, amountUsd, nowIso())
+    .bind(orderId, session.email, plan, couponId ? 4 : amountUsd, nowIso())
     .run();
   const created = await waffoRequest(env, "POST", "/v1/actions/checkout/create-session", {
     storeId: env.WAFFO_STORE_ID,
@@ -600,6 +605,7 @@ async function payCheckout(request, env, url) {
     metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: plan, account_email: session.email },
     successUrl: `${url.origin}/api/pay/return?order=${orderId}`,
     buyerEmail: session.email,
+    ...(couponId ? { couponId } : {}),
   });
   const payload = created.data?.data ?? created.data ?? {};
   const checkoutUrl = payload.checkoutUrl ?? payload.url;

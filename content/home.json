@@ -1,27 +1,18 @@
 {
-  "primary_keyword": "Marketplace listing photo checker",
-  "title": "Marketplace Listing Photo Checker – Check Listing Photos Free",
-  "description": "Check listing photos against Etsy, eBay, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace rules. Free technical checks in your browser, no account needed.",
+  "title": "Marketplace Listing Photo Checker – Free Check",
+  "description": "Check your listing photos against marketplace photo requirements before you upload. Pick a platform, get pass or fail per rule, and fix size or ratio in one click. Free.",
   "h1": "Marketplace Listing Photo Checker",
-  "image": {
-    "src": "/images/hero-seller-photo.png",
-    "alt": "Seller photographing a product with studio lighting for an online listing",
-    "credit": "Amar Preciado via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/photographer-working-with-camera-and-studio-light-17094508/"
-  },
-  "heroText": "Upload your photos, pick your marketplace, and get a pass or fail on every rule before you list. This marketplace listing photo checker reads the rules for you: the technical checks run free in your browser, with no account and no sign-in, and your files never leave your device. The supported image formats are JPG, PNG, GIF and WEBP, up to 24 photos per check.",
+  "heroText": "Upload your product photos, choose your marketplace, and see pass or fail against that platform's photo requirements: size, aspect ratio, format, count, background, watermark policy and text overlays. Technical checks run free in your browser. Your first photo check each day is free, no sign-up.",
   "ctas": [
     {
       "label": "Check my listing photos",
       "href": "/",
-      "primary": true,
-      "action": "link"
+      "primary": true
     },
     {
-      "label": "See the paid plans",
+      "label": "See what Review adds",
       "href": "/pricing/",
-      "primary": false,
-      "action": "link"
+      "primary": false
     }
   ],
   "sections": [
@@ -32,244 +23,205 @@
       "steps": [
         {
           "title": "Choose your marketplace",
-          "body": "Seven presets: eBay, Etsy, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace, each showing the date its rules were last verified, so you always know which listing photo requirements your set is judged against."
+          "body": "Seven presets: eBay, Etsy, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace, each with the date its rules were last verified."
         },
         {
           "title": "Upload your photos",
-          "body": "Add one photo or the whole set, straight from your phone's camera roll or your computer. The check runs on your device, so nothing is uploaded and nothing waits in a queue."
+          "body": "Add one photo or the whole set, straight from your phone's camera roll or your computer."
         },
         {
           "title": "Read your results",
-          "body": "Pass or fail on every rule, with the requirement and its verification date beside it, so you know exactly which photo to reshoot before the listing goes up."
+          "body": "Pass or fail on every rule, with the requirement and its source date. A photo that only misses a size limit comes back with a resized copy that meets it, ready to download."
         }
       ]
     },
     {
       "id": "what-gets-checked",
       "title": "What gets checked",
-      "body": "Two kinds of checks. One is free and stays on your device; the other looks at the picture itself and is sold on the paid plans.",
+      "body": "Two kinds of checks. One is free and stays on your device; the other looks at the picture itself.",
       "items": [
         {
           "title": "Technical checks: free",
-          "body": "Format, dimensions, aspect ratio, file size and photo count, judged against the preset's limits. These run in your browser at no cost, as often as you need."
+          "body": "Resolution, aspect ratio, format, file size and photo count, checked in your browser at no cost, as often as you need."
         },
         {
-          "title": "Visual review: paid",
-          "body": "A stronger cloud model reviews the picture itself against the preset's rules: whether the background is clean and white where the marketplace expects a white background, whether a watermark or seller handle is overlaid, and whether text sits on the photo. Each photo comes back with what to change. These reviews are part of the [paid plans](/pricing/)."
+          "title": "Visual checks: Coming soon",
+          "body": "A vision model reviews background, watermark and text overlays against the preset's rules. Visual checks without an account: 0 a day."
         },
         {
           "title": "What it does not do",
-          "body": "The checker reports; it does not retouch, replace backgrounds or stage product shots. How that differs from an editing tool is laid out in the [comparison with Photoroom](/marketplace-photo-checker-vs-photoroom/)."
+          "body": "It checks, it does not edit. For retouching, background replacement or AI models, sellers use photo tools like [Photoroom](https://www.photoroom.com/pricing) (their plans, as of 30 Nov 2026). This tool tells you what your platform will reject before you pay for anything."
         }
       ]
     },
     {
-      "id": "first-impression",
-      "title": "Why check before you list",
-      "body": "Photos are the only thing a buyer sees before they click. Getting them right the first time is the cheapest improvement a listing gets.",
-      "items": [
-        {
-          "title": "A rejected photo costs days",
-          "body": "When a platform rejects a photo for missing a size or format rule, the item sits unsold while you work out why. Checking first catches it in seconds."
-        },
-        {
-          "title": "Rules differ by marketplace",
-          "body": "The same photo can pass on Depop and fail on Etsy. Each preset reads your set against one marketplace's current rules, so a set shot for one platform is checked in one pass."
-        },
-        {
-          "title": "Cheaper than a reshoot",
-          "body": "Finding a too-small photo after the listing is live means reshooting and re-uploading. Finding it before listing costs nothing."
-        }
-      ]
-    },
-    {
-      "id": "platform-presets",
+      "id": "supported-platforms",
       "title": "Supported platforms",
-      "body": "One preset per marketplace. Presets are verified by hand against each platform's official rules before they ship, and every result names the date it was checked. The full written rules live on their own pages: [Etsy photo size](/photo-requirements/etsy/), [eBay photo requirements](/photo-requirements/ebay/), [Facebook Marketplace photos](/photo-requirements/facebook-marketplace/), and the other marketplaces under [Photo Requirements](/photo-requirements/).",
+      "body": "One preset per marketplace. Presets are verified by hand before they ship, and each rule shows the date it was checked.",
       "table": {
-        "caption": "The seven marketplace presets and the checks each one applies.",
+        "caption": "Marketplace presets in this checker",
         "columns": [
           "Marketplace",
           "Checks applied",
-          "Rules verified"
+          "Rule status"
         ],
         "rows": [
           {
             "cells": [
               "eBay",
               "Technical, background, watermark, text overlay",
-              "30 Nov 2026"
+              "Verified 30 Nov 2026"
             ],
-            "status": "working",
-            "recordKey": "ebay",
-            "evidenceRefs": [
-              "ev_037"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://marketplacelistingphotochecker.com/"
+            "status": "unconfirmed",
+            "recordKey": "ebay-preset",
+            "observedAt": "2026-11-30"
           },
           {
             "cells": [
               "Etsy",
               "Technical, background, watermark, text overlay",
-              "30 Nov 2026"
+              "Verified 30 Nov 2026"
             ],
-            "status": "working",
-            "recordKey": "etsy",
-            "evidenceRefs": [
-              "ev_037"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://marketplacelistingphotochecker.com/"
+            "status": "unconfirmed",
+            "recordKey": "etsy-preset",
+            "observedAt": "2026-11-30"
           },
           {
             "cells": [
               "Mercari",
               "Technical, background, watermark, text overlay",
-              "30 Nov 2026"
+              "Verified 30 Nov 2026"
             ],
-            "status": "working",
-            "recordKey": "mercari",
-            "evidenceRefs": [
-              "ev_037"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://marketplacelistingphotochecker.com/"
+            "status": "unconfirmed",
+            "recordKey": "mercari-preset",
+            "observedAt": "2026-11-30"
           },
           {
             "cells": [
               "Poshmark",
               "Technical, background, watermark, text overlay",
-              "30 Nov 2026"
+              "Verified 30 Nov 2026"
             ],
-            "status": "working",
-            "recordKey": "poshmark",
-            "evidenceRefs": [
-              "ev_037"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://marketplacelistingphotochecker.com/"
+            "status": "unconfirmed",
+            "recordKey": "poshmark-preset",
+            "observedAt": "2026-11-30"
           },
           {
             "cells": [
               "Vinted",
               "Technical, background, watermark, text overlay",
-              "30 Nov 2026"
+              "Verified 30 Nov 2026"
             ],
-            "status": "working",
-            "recordKey": "vinted",
-            "evidenceRefs": [
-              "ev_037"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://marketplacelistingphotochecker.com/"
+            "status": "unconfirmed",
+            "recordKey": "vinted-preset",
+            "observedAt": "2026-11-30"
           },
           {
             "cells": [
               "Depop",
               "Technical, background, watermark, text overlay",
-              "30 Nov 2026"
+              "Verified 30 Nov 2026"
             ],
-            "status": "working",
-            "recordKey": "depop",
-            "evidenceRefs": [
-              "ev_037"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://marketplacelistingphotochecker.com/"
+            "status": "unconfirmed",
+            "recordKey": "depop-preset",
+            "observedAt": "2026-11-30"
           },
           {
             "cells": [
               "Facebook Marketplace",
               "Technical, background, watermark, text overlay",
-              "30 Nov 2026"
+              "Verified 30 Nov 2026"
             ],
-            "status": "working",
-            "recordKey": "facebook-marketplace",
-            "evidenceRefs": [
-              "ev_037"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://marketplacelistingphotochecker.com/"
+            "status": "unconfirmed",
+            "recordKey": "facebook-preset",
+            "observedAt": "2026-11-30"
           }
-        ],
-        "lastCheckedAt": "2026-11-30"
+        ]
       }
     },
     {
-      "id": "faq",
-      "title": "FAQ",
-      "body": "Questions sellers ask before their first check."
+      "id": "why-check-first",
+      "title": "Why check before you list",
+      "body": "A rejected or buried listing costs a sale. Marketplaces quietly apply a watermark policy, minimum sizes, a standard aspect ratio and, for many categories, a plain white background, and a photo that looks fine on your phone can fail them.",
+      "items": [
+        {
+          "title": "Pass the first time",
+          "body": "Know which photo fails and exactly which rule it breaks, with the requirement written out: no guessing, no re-uploading until something sticks."
+        },
+        {
+          "title": "Compare presets before you list",
+          "body": "Run the same photo set under two presets and see which rules differ between the platforms you sell on, before you decide where the listing goes."
+        },
+        {
+          "title": "An unofficial checker",
+          "body": "This is an independent tool, not affiliated with any marketplace it checks. A pass means your photo meets the rules on file; the platform still makes the final call."
+        }
+      ]
     },
     {
-      "id": "check-now",
-      "title": "Run your first check",
-      "body": "Pick your marketplace, drop in your photos, and read the verdicts in seconds.",
-      "ctaLabel": "Check my listing photos"
+      "id": "faq-home",
+      "title": "Questions sellers ask",
+      "body": "The answers below cover the rules and limits this page does not spell out."
     }
   ],
   "faq": [
     {
-      "question": "Is the checker free, and do I need an account?",
-      "answer": "The technical checks are free with no account and no daily count: you can check as many sets as you list. The cloud visual review of backgrounds, watermarks and text overlays is the part that costs, and it is included in the [paid plans](/pricing/)."
+      "question": "What are Etsy's photo requirements?",
+      "answer": "Etsy photo requirements: list up to 10 photos per listing, use JPEG, GIF or PNG, and keep each file under Etsy's published size limit. Etsy also recommends at least 2000 pixels wide and a clean, evenly lit background for clothing. This checker reads your file's dimensions, aspect ratio, format and count against the current Etsy preset and shows pass or fail with the date each rule was verified."
     },
     {
-      "question": "Are my photos uploaded anywhere?",
-      "answer": "Not on the free checks: they run on your device and the files never leave it. A paid cloud review sends each photo to the site's server for the review itself, and it is not kept after the request."
+      "question": "What are Mercari's photo requirements?",
+      "answer": "Mercari photo requirements: up to 12 photos per listing, JPEG or PNG, and no watermarks or logos that are not yours. The Mercari preset applies every one of these to your uploads. Count and format are reported as pass or fail, and a rule the tool cannot measure comes back as review rather than a guess — every failing photo names the exact requirement it breaks."
     },
     {
-      "question": "My photo missed only the size rule. Now what?",
-      "answer": "Resize it to meet the limit and re-run the check until it passes; the result tells you the exact dimensions the preset wants, so you know what to set. A photo that fails a content rule, such as a watermark or a busy background, needs a retake; the result says which."
+      "question": "Does a pass guarantee my listing gets approved?",
+      "answer": "No. Platforms change rules without notice and make the final call themselves. Each rule shows the date it was last verified, so a pass on a freshly verified preset is a strong signal, but the check is advisory, not the platform's own review."
     },
     {
-      "question": "Where can I read the Mercari photo requirements and the other marketplaces' rules?",
-      "answer": "Every preset's written rules, with its verification date, are on the [photo requirements hub](/photo-requirements/). The tool checks against exactly those rules, so what you read there is what your photos are judged against."
+      "question": "Do my photos stay private?",
+      "answer": "Technical checks, size, aspect ratio, format, file size and count, run entirely in your browser. For the visual check, the photo is sent to the site's server, which runs the vision check and removes the upload afterwards. The privacy policy lists the details and your deletion rights."
+    },
+    {
+      "question": "Do watermarks always fail?",
+      "answer": "Not always. Most marketplaces reject photos with watermarks or added text made to look professional, but each preset's watermark policy decides, and some cases need a human eye. That is why the visual check reports watermark findings as pass, fail or review rather than a bare yes or no."
+    },
+    {
+      "question": "Something looks wrong. How do I report it?",
+      "answer": "Write through the form on the [contact page](/contact/). Include the marketplace you selected, the photo's dimensions, and the verdict you expected. Preset errors get checked and fixed fastest that way."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Marketplace Listing Photo Checker",
-        "url": "https://marketplacelistingphotochecker.com/",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any modern web browser",
-        "description": "Checks marketplace listing photos against seven marketplace presets for format, dimensions, aspect ratio, file size, photo count, background, watermark and text overlay rules."
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Checks marketplace listing photos against platform photo requirements: dimensions, aspect ratio, format, count, background, watermark and text overlays, with pass or fail per rule."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the checker free, and do I need an account?",
+            "name": "What are Etsy's photo requirements?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The technical checks are free with no account and no daily count: you can check as many sets as you list. The cloud visual review of backgrounds, watermarks and text overlays is the part that costs, and it is included in the paid plans."
+              "text": "Up to 10 photos per listing, JPEG, GIF or PNG, with published file size limits; Etsy recommends at least 2000 pixels wide. This checker applies the current Etsy preset and shows pass or fail per rule with the verification date."
             }
           },
           {
             "@type": "Question",
-            "name": "Are my photos uploaded anywhere?",
+            "name": "Does a pass guarantee my listing gets approved?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not on the free checks: they run on your device and the files never leave it. A paid cloud review sends each photo to the site's server for the review itself, and it is not kept after the request."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "My photo missed only the size rule. Now what?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Resize it to meet the limit and re-run the check until it passes; the result tells you the exact dimensions the preset wants. A photo that fails a content rule, such as a watermark or a busy background, needs a retake; the result says which."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where can I read the Mercari photo requirements and the other marketplaces' rules?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every preset's written rules, with its verification date, are on the photo requirements hub. The tool checks against exactly those rules, so what you read there is what your photos are judged against."
+              "text": "No. The check is advisory: it compares your photos to the rules on file, dated per rule. Platforms change rules without notice and make the final decision."
             }
           }
         ]

@@ -27,20 +27,20 @@
       "body": "Every cloud image sends your input to the site's server. Cloud images are sold only on paid plans; there is no free trial or credit.",
       "items": [
         {
-          "title": "Review",
-          "body": "$10 a month, 200 cloud images a month. $8 for your first month for new customers, then $10/month."
+          "title": "Pro",
+          "body": "$9 a month, 60 cloud photo reviews a month."
         },
         {
-          "title": "Review (yearly)",
-          "body": "$96 a year, 200 cloud images a month."
+          "title": "Pro (yearly)",
+          "body": "$90 billed yearly, 60 cloud photo reviews a month."
         },
         {
           "title": "Studio",
-          "body": "$30 a month, 900 cloud images a month."
+          "body": "$19 a month, 200 cloud photo reviews a month."
         },
         {
           "title": "Studio (yearly)",
-          "body": "$288 a year, 900 cloud images a month."
+          "body": "$190 billed yearly, 200 cloud photo reviews a month."
         },
         {
           "title": "Monthly allowance used",

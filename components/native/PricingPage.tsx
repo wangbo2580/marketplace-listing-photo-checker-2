@@ -1,12 +1,11 @@
 import { Section as ReadingSection } from "../Layout";
 // Pricing: the page buyers know. The petrol field opens the page and
-// carries the h1, the one lede and the plan cards with every price in one
-// look at 1440px; below come the comparison table, billing questions and
-// the trust line. The billing toggle opens on the contract's default
-// (monthly) and only switches which set of cards shows; both sets stay in
-// the HTML. Paid tiers take the checkout anchor straight to that plan's
-// own checkout at the contract's prices ($9/$90 Pro, $19/$190 Studio);
-// the Free card returns to the checker.
+// carries the h1, the one lede and the three plan cards with every price
+// in one look at 1440px; below come the comparison table, the market
+// note, billing questions and the trust line. The billing toggle opens on
+// the contract's default (monthly) and only switches which set of cards
+// shows. Every paid tier's card carries its own checkout anchor
+// (data-shipsite-checkout) straight to /api/pay/checkout?plan=<tier id>.
 
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -16,6 +15,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
 import PricingPlans, { type PlanCardData } from "./PricingPlans";
 import BillingPortal from "./BillingPortal";
+import ResultsProof from "./ResultsProof";
 
 type Section = PageContent["sections"][number];
 
@@ -29,8 +29,8 @@ type TableShape = {
 
 /** The five plan cards, composed from the pricing contract's figures and
  * the approved copy's own facts. The big figure is always what the buyer
- * pays today: intro with renewal below it; yearly as the monthly
- * equivalent with the saving and the billed-yearly note. */
+ * pays today; yearly is the monthly equivalent with the saving
+ * (two months free vs monthly) and the billed-yearly note. */
 function planCards(bodyFor: (title: string) => string): PlanCardData[] {
   return [
     {
@@ -40,9 +40,9 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       big: "$0",
       per: "",
       features: [
-        "Unlimited on-device technical checks — size, ratio, format, duplicates",
-        "Presets for eBay, Etsy and Facebook Marketplace",
-        "No account, no daily count",
+        "Presets for eBay, Etsy, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace",
+        "The full technical check on up to 30 photos per group — size, ratio, format, duplicates",
+        "Every finding is advisory — the marketplace makes the final call",
       ],
       body: bodyFor("Free"),
       ctaLabel: "Check photos free",
@@ -56,11 +56,10 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       per: "a month",
       highlighted: true,
       features: [
-        "60 cloud photo reviews a month",
-        "Per-photo fix notes against your marketplace's rules",
-        "Unlimited on-device technical checks",
+        "60 cloud photo reviews a month — background, light, composition and platform style",
+        "Each verdict names the model and the rule behind the call",
       ],
-      body: bodyFor("Pro"),
+      body: bodyFor("Pro – best value"),
       ctaLabel: "Start Pro",
       ctaHref: "/api/pay/checkout?plan=pro",
       product: "pro",
@@ -68,14 +67,13 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
     {
       key: "pro-annual",
       billing: "yearly",
-      name: "Pro yearly",
+      name: "Pro",
       big: "$7.50",
       per: "a month",
-      save: "save 17%",
+      save: "two months free vs monthly",
       billedNote: "billed $90 yearly",
       features: [
         "Everything in Pro monthly",
-        "60 cloud photo reviews a month",
       ],
       body: bodyFor("Pro yearly"),
       ctaLabel: "Start Pro yearly",
@@ -89,9 +87,8 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       big: "$19",
       per: "a month",
       features: [
-        "200 cloud photo reviews a month",
-        "The same per-photo fix notes as Pro",
-        "Unlimited on-device technical checks",
+        "200 cloud photo reviews a month — about three times Pro",
+        "Batch-review report (one PDF) for the whole group",
       ],
       body: bodyFor("Studio"),
       ctaLabel: "Start Studio",
@@ -101,14 +98,13 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
     {
       key: "studio-annual",
       billing: "yearly",
-      name: "Studio yearly",
+      name: "Studio",
       big: "$15.83",
       per: "a month",
-      save: "save 17%",
+      save: "two months free vs monthly",
       billedNote: "billed $190 yearly",
       features: [
         "Everything in Studio monthly",
-        "200 cloud photo reviews a month",
       ],
       body: bodyFor("Studio yearly"),
       ctaLabel: "Start Studio yearly",
@@ -166,12 +162,16 @@ function renderBelow(s: Section, faq: PageContent["faq"]): ReactNode {
       return (
         <ReadingSection id={s.id} key={s.id} title={s.title}>
           {s.body ? <p>{renderCopy(s.body, `${s.id}-b`)}</p> : null}
-          {s.id === "faq" ? (faq ?? []).map((f, j) => (
-            <details key={j}>
-              <summary>{f.question}</summary>
-              <p>{renderCopy(f.answer, `faq-${j}`)}</p>
-            </details>
-          )) : null}
+          {s.id === "faq" ? (
+            <div className="faq">
+              {(faq ?? []).map((f, j) => (
+                <details key={j}>
+                  <summary>{f.question}</summary>
+                  <p>{renderCopy(f.answer, `faq-${j}`)}</p>
+                </details>
+              ))}
+            </div>
+          ) : null}
         </ReadingSection>
       );
   }
@@ -223,6 +223,7 @@ export default function PricingPage({
                 {plansSection.note ? (
                   <p className="plans-note">{renderCopy(plansSection.note, "plans-note")}</p>
                 ) : null}
+                <ResultsProof />
               </div>
               {plansBlocks}
             </div>
@@ -232,6 +233,13 @@ export default function PricingPage({
       </div>
       <div className="below">
         {content.sections.map((s) => renderBelow(s, content.faq))}
+        <ReadingSection id="related-guide" title="Related guide">
+          <p>
+              New to listing-photo rules, or relisting a photo a marketplace rejected?{" "}
+              <a href="/how-to-check-your-listing-photos/">How to check your marketplace listing photos</a>{" "}
+              walks through the free check step by step.
+          </p>
+        </ReadingSection>
       </div>
       </main>
       <SiteFooter config={config} t={t} />

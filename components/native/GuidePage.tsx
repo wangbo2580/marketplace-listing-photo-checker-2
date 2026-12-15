@@ -1,11 +1,9 @@
-// The seller's guides: the photo-requirements directory, the Etsy, eBay and
-// Facebook Marketplace pages, the how-to walkthrough and the Photoroom
-// comparison. One document reader: the slim petrol field opens the page,
-// the guide reads in the centred document column, its tables keep their
-// verified captions (a rule row the record has not confirmed says so beside
-// its name), numbered steps and captioned media render straight from the
-// copy's own steps and image fields, and the questions close as details.
-// Every page ends back at the checker on the home page.
+// The seller's guide: "How to Check Your Marketplace Listing Photos".
+// Same reader as the legal documents — the slim petrol field opens the
+// page, the guide itself reads in the centred document column, and its
+// questions close as details — with the frozen copy's own lede and the
+// primary CTA to the checker under it. The guide hands the reader to
+// the tool at the top of the home page; it never embeds the tool here.
 
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderCopy } from "./copy";
@@ -15,16 +13,49 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 
 type Section = PageContent["sections"][number];
 
-type GuideRow = { cells: string[]; status?: string; observedAt?: string };
-type GuideTable = { columns: string[]; rows: GuideRow[]; caption?: string };
-type GuideImage = {
-  src: string;
-  alt: string;
-  caption?: string;
-  credit?: string;
-  sourceUrl?: string;
-  width?: number;
-  height?: number;
+// Preserve the existing section links alongside the published fragment names.
+const headingIds: Record<string, Record<string, string>> = {
+  "/how-to-check-your-listing-photos/": {
+    "three-steps": "steps",
+    "worked-example": "mercari-example",
+    "after-a-result": "review-options",
+    "doc-faq": "faq",
+  },
+  "/marketplace-photo-checker-vs-photoroom/": {
+    "the-short-answer": "verdict",
+    "what-this-site-does": "side-by-side",
+    "when-you-need-which": "when-to-use-which",
+  },
+  "/photo-requirements/facebook-marketplace/": {
+    "recommended-sizes": "scope",
+    "format-and-compression": "preview",
+    "other-platforms": "reuse",
+  },
+  "/photo-requirements/ebay/": {
+    "quick-answers": "ebay-requirements",
+    "check-yours": "check-again",
+  },
+  "/photo-requirements/etsy/": {
+    requirements: "exports",
+    "run-yours": "check-exports",
+  },
+  "/photo-requirements/": {
+    ebay: "platform-summary-table",
+    etsy: "display-choices",
+    "what-we-check": "visual-options",
+  },
+};
+
+const itemIds: Record<string, Record<string, Record<number, string>>> = {
+  "/marketplace-photo-checker-vs-photoroom/": {
+    "what-photoroom-does": { 3: "choose-what-to-pay-for" },
+  },
+  "/photo-requirements/ebay/": {
+    "check-yours": { 0: "worked-example", 1: "review-options" },
+  },
+  "/photo-requirements/etsy/": {
+    requirements: { 0: "pixels", 1: "thumbnail" },
+  },
 };
 
 const MONTHS = [
@@ -48,112 +79,6 @@ function formatGuideDate(iso: string): string {
   return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : iso;
 }
 
-/** A rule row the record has not confirmed reads "Not yet verified" beside
- *  its name; confirmed rows leave the date to the caption, which states it
- *  once for the whole table. */
-function rowStamp(row: GuideRow): string | null {
-  if (!row.status && !row.observedAt) return null;
-  return row.status === "working" && row.observedAt ? null : "Not yet verified";
-}
-
-function MediaFigure({ image }: { image: GuideImage }) {
-  return (
-    <figure className="docmedia">
-      <img
-        src={image.src}
-        alt={image.alt}
-        width={image.width ?? 1200}
-        height={image.height ?? 800}
-        loading="lazy"
-      />
-      <figcaption>
-        {image.caption ?? image.alt}
-        {image.credit && image.sourceUrl ? (
-          <>
-            {" "}
-            <a href={image.sourceUrl} target="_blank" rel="noreferrer noopener">
-              {image.credit}
-            </a>
-          </>
-        ) : null}
-      </figcaption>
-    </figure>
-  );
-}
-
-function GuideTable({ tbl }: { tbl: GuideTable }) {
-  return (
-    <div className="ss-scroll">
-      <table className="ktable">
-        {tbl.caption ? <caption className="tbl-cap">{tbl.caption}</caption> : null}
-        <thead>
-          <tr>
-            {tbl.columns.map((h, j) => (
-              <th key={j} scope="col">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {tbl.rows.map((row, j) => {
-            const stamp = rowStamp(row);
-            return (
-              <tr key={j}>
-                {row.cells.map((cell, k) =>
-                  k === 0 ? (
-                    <th key={k} scope="row">
-                      {cell}
-                      {stamp ? <span className="stampchip">{stamp}</span> : null}
-                    </th>
-                  ) : (
-                    <td key={k}>{cell}</td>
-                  ),
-                )}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function SectionBody({ s }: { s: Section }) {
-  const steps = s.steps ?? [];
-  const items = s.items ?? [];
-  const tbl = s.table as unknown as GuideTable | undefined;
-  return (
-    <>
-      {s.body ? <p>{renderCopy(s.body, `${s.id}-b`)}</p> : null}
-      {tbl ? <GuideTable tbl={tbl} /> : null}
-      {steps.length > 0 ? (
-        <>
-          <ol className="steps">
-            {steps.map((st, j) => (
-              <li key={j}>
-                <strong>{st.title}</strong>
-                {st.body ? <p>{renderCopy(st.body, `${s.id}-s${j}`)}</p> : null}
-              </li>
-            ))}
-          </ol>
-          {s.image ? <MediaFigure image={s.image as unknown as GuideImage} /> : null}
-        </>
-      ) : null}
-      {items.length > 0 ? (
-        <div className="docitems">
-          {items.map((item, j) => (
-            <div className="docitem" key={j}>
-              <h3>{item.title}</h3>
-              <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </>
-  );
-}
-
 export default function GuidePage({
   route,
   content,
@@ -168,8 +93,6 @@ export default function GuidePage({
   const ctas = content.ctas ?? [];
   const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
   const secondaryCtas = ctas.filter((c) => c !== primaryCta);
-  const faqSection = content.sections.find((s) => s.id === "faq");
-  const bodySections = content.sections.filter((s) => s !== faqSection);
   return (
     <>
       <div className="field-hero field-slim">
@@ -191,52 +114,57 @@ export default function GuidePage({
               </p>
             ) : null}
             {primaryCta ? (
-              <>
-                <a className="btn-primary doccta-btn" href={primaryCta.href}>
-                  {primaryCta.label}
-                </a>
-                {secondaryCtas.map((c, i) => (
-                  <a className="doccta-alt" href={c.href} key={`${c.href}-${i}`}>
-                    {c.label}
-                  </a>
-                ))}
-              </>
+              <a className="btn-primary doccta-btn" href={primaryCta.href}>
+                {primaryCta.label}
+              </a>
             ) : null}
-            {bodySections.map((s: Section) => (
+            {secondaryCtas.map((c, i) => (
+              <a className="doccta-alt" href={c.href} key={`${c.href}-${i}`}>
+                {c.label}
+              </a>
+            ))}
+            {content.sections.map((s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
-                <h2>{s.title}</h2>
-                <SectionBody s={s} />
+                <h2 id={headingIds[route.path]?.[s.id]}>{s.title}</h2>
+                {s.body && ((route.path === "/how-to-check-your-listing-photos/" && s.id === "run-it-again") ||
+                  (route.path === "/photo-requirements/" && s.id === "facebook-marketplace")
+                  ? s.body.split(/(?<=\.) (?=[A-Z])/).map((part, i) => <p key={i}>{renderCopy(part, `${s.id}-b${i}`)}</p>)
+                  : <p>{renderCopy(s.body, `${s.id}-b`)}</p>)}
+                {route.path === "/how-to-check-your-listing-photos/" && s.items?.length ? (
+                  <div className="ss-scroll">
+                    <table className="ktable" aria-label={s.title}>
+                      <tbody>{s.items.map((item, j) => (
+                        <tr key={j}>
+                          <th scope="row">{item.title}</th>
+                          <td>{renderCopy(item.body, `${s.id}-i${j}`)}</td>
+                        </tr>
+                      ))}</tbody>
+                    </table>
+                  </div>
+                ) : (s.items ?? []).length > 0 ? (
+                  <div className="docitems">
+                    {(s.items ?? []).map((item, j) => (
+                      <div className="docitem" key={j}>
+                        <h3 id={itemIds[route.path]?.[s.id]?.[j]}>{item.title}</h3>
+                        <p>{renderCopy(item.body, `${s.id}-i${j}`)}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </section>
             ))}
-            {faq.length > 0 || faqSection ? (
-              faqSection ? (
-                <section className="docsec" id={faqSection.id}>
-                  <h2>{faqSection.title}</h2>
-                  {faqSection.body ? (
-                    <p>{renderCopy(faqSection.body, "faq-b")}</p>
-                  ) : null}
-                  <div className="faq faq-details">
-                    {faq.map((f, j) => (
-                      <details key={j} {...(j === 0 ? { open: true } : {})}>
-                        <summary>{f.question}</summary>
-                        <p>{renderCopy(f.answer, `gfaq-${j}`)}</p>
-                      </details>
-                    ))}
-                  </div>
-                </section>
-              ) : (
-                <section className="docsec" id="doc-faq">
-                  <h2>Questions</h2>
-                  <div className="faq faq-details">
-                    {faq.map((f, j) => (
-                      <details key={j} {...(j === 0 ? { open: true } : {})}>
-                        <summary>{f.question}</summary>
-                        <p>{renderCopy(f.answer, `gfaq-${j}`)}</p>
-                      </details>
-                    ))}
-                  </div>
-                </section>
-              )
+            {faq.length > 0 ? (
+              <section className="docsec" id="doc-faq">
+                <h2 id={headingIds[route.path]?.["doc-faq"]}>Questions</h2>
+                <div className="faq faq-details">
+                  {faq.map((f, j) => (
+                    <details key={j} {...(j === 0 ? { open: true } : {})}>
+                      <summary>{f.question}</summary>
+                      <p>{renderCopy(f.answer, `gfaq-${j}`)}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
             ) : null}
             <p className="toolcta">
               <a href="/">{t.backToChecker}</a>
