@@ -225,13 +225,13 @@
     },
     {
       "path": "/photo-requirements/etsy/",
-      "contentKey": "photo-requirements-etsy",
-      "role": "guide",
-      "title": "Etsy Listing Photo Size: Dimensions, Ratio and File Format",
-      "description": "Check Etsy listing photo dimensions, aspect ratio and file format. See dated sources, then test your own photo against the same rules.",
-      "index": true,
-      "navLabel": "Etsy photo size",
-      "lastModified": "2026-12-06",
+ "contentKey": "photo-requirements-etsy",
+ "role": "guide",
+ "title": "Etsy Listing Photo Size & Requirements (2026)",
+ "description": "Etsy listing photo size, format and count rules, each with its verified date — checked against Etsy's own seller docs in 2026. Free photo checker inside.",
+ "index": true,
+ "navLabel": "Etsy photo size",
+ "lastModified": "2026-12-16",
       "canonical": "/photo-requirements/etsy/"
     },
     {
