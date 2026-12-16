@@ -2,7 +2,7 @@
   "title": "Marketplace Listing Photo Checker – Free Check",
   "description": "Check your listing photos against marketplace photo requirements before you upload. Pick a platform, get pass or fail per rule, and fix size or ratio in one click. Free.",
   "h1": "Marketplace Listing Photo Checker",
-  "heroText": "Upload your product photos, choose your marketplace, and see pass or fail against that platform's photo requirements: size, aspect ratio, format, count, background, watermark policy and text overlays. Technical checks run free in your browser. Your first photo check each day is free, no sign-up.",
+  "heroText": "Upload your product photos, choose your marketplace, and see pass or fail against that platform's photo requirements: size, aspect ratio, format, count, background, watermark policy and text overlays. Your first photo check each day is free, no sign-up.",
   "ctas": [
     {
       "label": "Check my listing photos",
@@ -40,7 +40,7 @@
     {
       "id": "free-tech-check",
       "title": "What the free technical check verifies today",
-      "body": "This listing photo checker is free for the technical checks, and they run in your browser: the photo never leaves your device, and you can run them as often as you need. Each preset has a requirements guide behind it — the [Poshmark photo requirements](/photo-requirements/poshmark/) page, for one, collects that platform's rules in a single place.",
+      "body": "Run the checks on the original file before you crop or re-export: the per-rule verdict tells you which edit, if any, is worth making. Each preset has a requirements guide behind it — the [Poshmark photo requirements](/photo-requirements/poshmark/) page, for one, collects that platform's rules in a single place.",
       "items": [
         { "title": "Dimensions", "body": "Pixel width and height read from the file itself and measured against the preset's minimum and its zoom recommendation." },
         { "title": "Aspect ratio", "body": "Read from the file and reported on the result, so you can compare it with what the marketplace's guide recommends before you crop." },
@@ -52,7 +52,7 @@
     {
       "id": "visual-not-yet",
       "title": "What visual checks do not do yet",
-      "body": "The visual check reads the picture itself — background, watermark and text overlays — against the preset's rules. Here is what it does not do:",
+      "body": "When the visual checks arrive they run on the same upload you already checked — no second upload, no re-picking of the preset. Here is what they will not do:",
       "items": [
         { "title": "It does not edit", "body": "It checks and reports — no retouching, background replacement or AI-generated visuals. A checker that also edits would grade its own homework; for editing, sellers use photo tools." },
         { "title": "It does not judge taste", "body": "Styling, staging and angles stay your call. The visual check looks for the rejection causes platforms publish, not whether the product looks pretty." },

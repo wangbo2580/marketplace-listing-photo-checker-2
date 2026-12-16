@@ -669,6 +669,7 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .docsec { margin-top: 34px; }
 .docsec h2 { font-size: 22px; margin: 0 0 10px; }
 .docsec p { margin: 0; line-height: 1.6; }
+.docsec p + p { margin-top: var(--space-xs-s, 12px); }
 .docitems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: 18px; }
 .docitem h3 { font-size: 16px; margin: 0 0 6px; }
 .docitem p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
@@ -678,7 +679,7 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 /* The guide page: the lede under the document title and its primary CTA
    to the checker (the button keeps its 48px height but only the width
    its label needs, instead of the tool cards' full-width row). */
-.legal .doc-lede { font-size: 17px; color: var(--muted); }
+.legal .doc-lede { font-size: 17px; color: var(--muted); max-inline-size: 880px; text-wrap: balance; }
 .doc-updated { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 .doccta-btn { margin-top: 18px; }
 .doccta-btn.btn-primary { width: auto; display: inline-flex; align-items: center; justify-content: center; padding-inline: 26px; }
