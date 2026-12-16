@@ -130,6 +130,62 @@ function renderSection(
           </div>
         </section>
       );
+    case "worked-example":
+      return (
+        <section className="sec" id={s.id} key={s.id}>
+          <div className="wrap">
+            <h2 className="sec-title">{s.title}</h2>
+            {s.body ? (
+              <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
+            ) : null}
+            <div className="tablewrap">
+              {s.table ? (
+                <table className="ktable">
+                  <caption className="tbl-cap">{s.table.caption}</caption>
+                  <thead>
+                    <tr>
+                      {s.table.columns.map((h, j) => (
+                        <th key={j} scope="col">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((row, j) => (
+                      <tr key={j}>
+                        {row.cells.map((cell, k) =>
+                          k === 0 ? (
+                            <th key={k} scope="row">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={k}>{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      );
+    case "check-photos-now":
+      return (
+        <section className="sec tone" id={s.id} key={s.id}>
+          <div className="wrap">
+            <h2 className="sec-title">{s.title}</h2>
+            {s.body ? (
+              <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
+            ) : null}
+            <p className="toolcta">
+              <a href="#checker">{t.checkNow}</a>
+            </p>
+          </div>
+        </section>
+      );
     case "why-check-first":
       return (
         <section className="sec tone" id={s.id} key={s.id}>

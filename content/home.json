@@ -17,6 +17,54 @@
   ],
   "sections": [
     {
+      "id": "what-checker-does",
+      "title": "What a marketplace listing photo checker does (the direct answer)",
+      "body": "A marketplace photo checker reads the photo files you already have against a marketplace's published listing rules and answers one question per rule: does this photo meet it or not. Pick the marketplace, add your photos, and every rule — minimum size, aspect ratio, format, file size, photo count, background, watermark and text overlay — comes back as pass, fail or needs a human look, with the requirement written out and the date it was verified. When a photo misses a size limit, the checker hands you the fix, not just the verdict: a resized copy that meets the rule, prepared on your own device. That is the job — check listing photos before you upload them — and it is the difference between a listing that goes live and one that gets buried under a rule you could have met in one click."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: one real photo, pass and fail rows",
+      "body": "One real file, the kind every seller has in the camera roll: an old phone snapshot, 400×300 pixels, JPEG, 0.4 MB, photo 1 of 6, checked against the eBay preset. The failing row carries its own fix — the checker prepares a resized copy that clears the 500 px minimum, right beside the result.",
+      "table": {
+        "caption": "One 400×300 JPEG, checked against the eBay preset",
+        "columns": ["Rule", "What the file shows", "Verdict"],
+        "rows": [
+          { "cells": ["Minimum size — at least 500 px on the longest side", "Longest side is 300 px", "Fail — resized copy offered"] },
+          { "cells": ["Zoom size — 1600 px or more, recommended", "Far below the zoom-friendly size", "Short of the recommendation"] },
+          { "cells": ["File format", "JPEG, an accepted format", "Pass"] },
+          { "cells": ["File size — up to 7 MB", "0.4 MB", "Pass"] },
+          { "cells": ["Photo count — up to 24 per listing", "Photo 1 of 6", "Pass"] }
+        ]
+      }
+    },
+    {
+      "id": "free-tech-check",
+      "title": "What the free technical check verifies today",
+      "body": "This listing photo checker is free for the technical checks, and they run in your browser: the photo never leaves your device, and you can run them as often as you need. Each preset has a requirements guide behind it — the [Poshmark photo requirements](/photo-requirements/poshmark/) page, for one, collects that platform's rules in a single place.",
+      "items": [
+        { "title": "Dimensions", "body": "Pixel width and height read from the file itself and measured against the preset's minimum and its zoom recommendation." },
+        { "title": "Aspect ratio", "body": "Read from the file and reported on the result, so you can compare it with what the marketplace's guide recommends before you crop." },
+        { "title": "File format", "body": "Read from the file's actual bytes, not the extension, and matched against the preset's accepted list." },
+        { "title": "File size and count", "body": "Each file's size and the whole set's count against the listing cap." },
+        { "title": "The fix", "body": "A photo that only misses a size limit comes back with a resized copy that meets the rule, prepared on your own device and offered as a download." }
+      ]
+    },
+    {
+      "id": "visual-not-yet",
+      "title": "What visual checks do not do yet",
+      "body": "The visual check reads the picture itself — background, watermark and text overlays — against the preset's rules. Here is what it does not do:",
+      "items": [
+        { "title": "It does not edit", "body": "It checks and reports — no retouching, background replacement or AI-generated visuals. A checker that also edits would grade its own homework; for editing, sellers use photo tools." },
+        { "title": "It does not judge taste", "body": "Styling, staging and angles stay your call. The visual check looks for the rejection causes platforms publish, not whether the product looks pretty." },
+        { "title": "It keeps a human in the loop", "body": "Findings come back pass, fail or review, and the marketplace makes the final decision either way. Every finding is advisory and dated, like every technical rule." }
+      ]
+    },
+    {
+      "id": "check-photos-now",
+      "title": "Check your photos now",
+      "body": "The free technical check runs on this page. Pick your marketplace, add the photos, and read pass or fail per rule — with a corrected, resized copy ready to download for any photo that misses a size rule. Nothing to install, no account needed for the technical checks."
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "Three steps, one answer per photo. Pick the preset first so every rule is read against the marketplace you sell on. The full walkthrough, with a worked example, is on the [photo guide](/how-to-check-your-listing-photos/).",
