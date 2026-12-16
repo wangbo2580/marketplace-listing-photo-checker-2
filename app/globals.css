@@ -446,14 +446,14 @@ table.ktable { width: 100%; border-collapse: collapse; background: var(--surface
 .field-hero .plans-note a { color: var(--lighttext); text-decoration: underline; }
 
 .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: stretch; }
-.tier { background: var(--surface); color: var(--text); border-radius: var(--radius-card); padding: 26px; position: relative; display: flex; flex-direction: column; }
+.tier { background: var(--surface); color: var(--text); border-radius: var(--radius-card); padding: 13px; position: relative; display: flex; flex-direction: column; }
 .tier .reco-tag { position: absolute; top: -13px; left: 24px; background: var(--accent); color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; }
-.tier h3 { font-size: 20px; margin: 0 0 10px; }
-.tier .forwho { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
-.tier .price { font-family: var(--font-display); font-size: clamp(30px, 3vw, 40px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.tier h3 { font-size: 20px; margin: 0 0 4px; }
+.tier .forwho { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.tier .price { font-family: var(--font-display); font-size: clamp(28px, 3vw, 32px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
 .tier .price-note { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
 .tier .was { color: var(--muted); font-size: 15px; margin-top: 2px; text-decoration: line-through; }
-.tier ul { list-style: none; margin: 16px 0 20px; padding: 0; display: grid; gap: 9px; font-size: 15px; }
+.tier ul { list-style: none; margin: 10px 0 8px; padding: 0; display: grid; gap: 5px; font-size: 15px; }
 .tier li { display: flex; gap: 9px; align-items: baseline; }
 .tier li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 999px; background: var(--accent); transform: translateY(-1px); }
 .tier .btn-primary { margin-top: auto; }
@@ -478,8 +478,8 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .legal .legal-lead { font-size: 17px; color: var(--muted); }
 .legal ul { padding-left: 1.2em; margin: 10px 0; }
 .updated { font-size: 14px; color: var(--muted); }
-.pagehead { padding-block: clamp(40px, 6vw, 72px) 0; }
-.pagehead .display-sm { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 12px; }
+.pagehead { padding-block: clamp(28px, 6vw, 32px) 0; }
+.pagehead .display-sm { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 8px; }
 .pagehead .lede-p { font-size: 17px; color: var(--lightmuted); max-width: 68ch; margin: 0; }
 
 /* ---------- end band ---------- */
@@ -609,7 +609,7 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .fmark { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; color: var(--lighttext); font-size: 16px; }
 .fnote { margin: 10px 0 0; color: var(--lightmuted); font-size: 13.5px; line-height: 1.5; max-width: 36ch; }
 .field-slim { padding-block: clamp(40px, 7vw, 72px); }
-.field-inner { padding-block: clamp(36px, 6vw, 64px) clamp(48px, 7vw, 88px); }
+.field-inner { padding-block: clamp(28px, 6vw, 30px) clamp(40px, 6vw, 72px); }
 .below { background: var(--background); padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 96px); }
 .below .sec + .sec { margin-top: clamp(16px, 3vw, 36px); }
 /* One section rhythm across the site: pricing's kit sections inside .below
@@ -619,25 +619,25 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .below .ss-section + .ss-section { margin-top: clamp(16px, 3vw, 36px); }
 .display-sm { font-family: var(--font-display); font-size: clamp(30px, 4.5vw, 44px); line-height: 1.12; letter-spacing: -0.5px; color: var(--lighttext); margin: 0 0 14px; text-wrap: balance; }
 .lede-p { max-width: 70ch; color: var(--lightmuted); font-size: 17px; line-height: 1.55; margin: 0; }
-.quietcta { margin-top: 16px; }
-.quietcta a { color: var(--lightmuted); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; }
+.quietcta { margin-top: 6px; }
+.quietcta a { color: var(--lightmuted); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; padding: 3px 2px; }
 .quietcta a:hover { color: var(--lighttext); }
 
 /* ---- run2: pricing cards + toggle ---- */
-.plans { margin-top: 34px; }
-.billingtoggle { display: flex; justify-content: flex-start; margin-bottom: 12px; }
+.plans { margin-top: 2px; }
+.billingtoggle { display: flex; justify-content: flex-start; margin-bottom: 6px; }
 .billingtoggle .billbtn { appearance: none; border: 0; background: transparent; color: var(--lightmuted); font: 600 15px/1 var(--font-body); padding: 12px 20px; border-radius: 999px; cursor: pointer; min-height: 40px; }
 .billingtoggle .billbtn[aria-pressed="true"] { background: var(--lighttext); color: var(--secondary); }
 .billingtoggle .billbtn:not([aria-pressed="true"]):hover { color: var(--lighttext); }
 .billingtoggle .billbtn:focus-visible { outline: 2px solid var(--lighttext); outline-offset: 2px; }
 .tier[hidden] { display: none; }
 .tier.reco { border: 2px solid var(--accent); }
-.priceline { display: flex; align-items: baseline; gap: 7px; margin: 12px 0 0; }
+.priceline { display: flex; align-items: baseline; gap: 7px; margin: 6px 0 0; }
 .per { font-size: 15px; color: var(--muted); }
 .then { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
 .yearnote { font-size: 14px; color: var(--accent-deep); font-weight: 600; margin: 4px 0 0; }
-.planbody { font-size: 15px; line-height: 1.5; color: var(--muted); margin: 14px 0 0; padding-top: 12px; }
-.rennote { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.planbody { font-size: 15px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; padding-top: 6px; }
+.rennote { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
 .tabletime { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
 .visually-hidden-caption { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .portalline { margin-top: 22px; text-align: center; }
@@ -706,14 +706,14 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .legal-lead, .field-hero .legal-lead { max-width: 40em; }
 
 .soonnote { text-align: left; color: var(--lightmuted); font-size: 14px; margin: 0 0 24px; }
-.planshead h2 { font-size: clamp(20px, 2vw, 24px); margin: 26px 0 8px; }
+.planshead h2 { font-size: 20px; margin: 4px 0 4px; }
 /* The plans-note reads at the page's reading measure, not the hero's 880px
    lead width: ~111 characters a line loses the next line's start. */
 .plans .plans-note { max-width: 680px; margin: 22px 0 0; }
 /* The proof line sits on the hero's dark band: .sec-body's page ink is
    unreadable there, so it carries the band's own muted ink. */
 .resultsproof { color: var(--lightmuted); margin: 16px 0 0; }
-.planshead .sec-body { color: var(--lightmuted); max-width: 68ch; margin: 0 0 18px; }
+.planshead .sec-body { color: var(--lightmuted); max-width: 68ch; margin: 0 0 10px; }
 .tier .btn-primary[data-soon="true"] { cursor: default; }
 
 .visualfoot, .resize { background: var(--surface); color: var(--text); border-radius: 14px; padding: 12px clamp(14px, 1.6vw, 20px); }
