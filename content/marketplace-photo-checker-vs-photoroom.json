@@ -61,6 +61,12 @@
       "items": []
     },
     {
+      "id": "pricing-shape",
+      "title": "What each one costs to try",
+      "body": "The checker's technical checks cost nothing and ask nothing; the paid plans start at Pro, $9 a month for 60 cloud photo reviews. Photoroom gates everything behind its plans' free trial, with tiers billed yearly and priced by credits and export counts. Full figures for both live on the [pricing page](/pricing/) and on Photoroom's own page above — this page compares the shape of the offers, not every line of them.",
+      "items": []
+    },
+    {
       "id": "run-yours",
       "title": "Check your finished listing photo",
       "body": "[Check the exported file](/) or [compare marketplace requirements](/photo-requirements/) before listing on another platform.",

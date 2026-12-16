@@ -68,15 +68,6 @@ export default function PricingPlans({
           Yearly
         </button>
       </div>
-      <div className="yearsummary ss-flow" hidden={billing === "yearly"}>
-        {plans
-          .filter((p) => p.billing === "yearly")
-          .map((p) => (
-            <p key={p.key}>
-              <strong>{p.name}:</strong> {p.body}
-            </p>
-          ))}
-      </div>
       <div className="tiers">
         {plans.map((p) => (
           <article
@@ -85,6 +76,7 @@ export default function PricingPlans({
             hidden={!visible(p.billing)}
             data-plan={p.key}
           >
+            {p.highlighted ? <span className="reco-tag">Best value</span> : null}
             <h3>{p.name}</h3>
             <p className="priceline">
               <span className="price">{p.big}</span>

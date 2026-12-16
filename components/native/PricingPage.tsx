@@ -220,12 +220,14 @@ export default function PricingPage({
                 {plansSection.body ? (
                   <p>{renderCopy(plansSection.body, "plans-b")}</p>
                 ) : null}
-                {plansSection.note ? (
-                  <p className="plans-note">{renderCopy(plansSection.note, "plans-note")}</p>
-                ) : null}
-                <ResultsProof />
               </div>
               {plansBlocks}
+              {/* The manage/cancel note and the proof line sit under the cards
+                  so every price clears the first screen at 1440x900. */}
+              {plansSection.note ? (
+                <p className="plans-note">{renderCopy(plansSection.note, "plans-note")}</p>
+              ) : null}
+              <ResultsProof />
             </div>
           ) : (
             <div className="wrap">{plansBlocks}</div>
