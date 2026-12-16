@@ -138,7 +138,37 @@ export default function GuidePage({
                   (route.path === "/photo-requirements/" && s.id === "facebook-marketplace")
                   ? s.body.split(/(?<=\.) (?=[A-Z])/).map((part, i) => <p key={i}>{renderCopy(part, `${s.id}-b${i}`)}</p>)
                   : <p>{renderCopy(s.body, `${s.id}-b`)}</p>)}
-                {route.path === "/how-to-check-your-listing-photos/" && s.items?.length ? (
+                {s.table ? (
+                  <div className="ss-scroll">
+                    <table className="ktable">
+                      {s.table.caption ? <caption className="tbl-cap">{s.table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {s.table.columns.map((h, j) => (
+                            <th key={j} scope="col">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {s.table.rows.map((row, j) => (
+                          <tr key={j}>
+                            {row.cells.map((cell, k) =>
+                              k === 0 ? (
+                                <th key={k} scope="row">
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td key={k}>{renderCopy(cell, `${s.id}-t${j}-${k}`)}</td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : route.path === "/how-to-check-your-listing-photos/" && s.items?.length ? (
                   <div className="ss-scroll">
                     <table className="ktable" aria-label={s.title}>
                       <tbody>{s.items.map((item, j) => (
