@@ -2,7 +2,7 @@
   "title": "Etsy Listing Photo Size & Requirements (2026)",
   "description": "Etsy listing photo size, format and count rules, each with its verified date — checked against Etsy's own seller docs in 2026. Free photo checker inside.",
   "h1": "Etsy Listing Photo Size & Requirements",
-  "heroText": "Etsy accepts up to 10 photos per listing and recommends photos at least 2000 pixels wide so buyers can zoom in on detail. The table below lists each rule this site verifies, checked against Etsy's own documentation on 30 November 2026. You can verify your own photos against it with the [free checker](/), which runs in your browser and never uploads your files.",
+  "heroText": "Etsy accepts up to 10 photos per listing and recommends photos at least 2000 pixels wide so buyers can zoom in on detail. The table below lists each rule this site verifies against Etsy's own documentation. You can verify your own photos against it with the [free checker](/), which runs in your browser and never uploads your files.",
   "ctas": [
     {
       "label": "Check my Etsy photos now",
@@ -21,7 +21,7 @@
       "title": "Etsy's verified photo requirements",
       "body": "Every row below is a rule the checker applies from the Etsy preset. Technical rows are verified against Etsy's documentation; quality rules are judged only in the paid cloud review.",
       "table": {
-        "caption": "Etsy listing photo requirements, verified 30 Nov 2026",
+        "caption": "Etsy listing photo requirements",
         "columns": [
           "Rule",
           "Etsy's requirement",
@@ -144,7 +144,7 @@
   "faq": [
     {
       "question": "Has Etsy changed its photo requirements recently?",
-      "answer": "Not since our last verification on 30 November 2026. Etsy's published guidance has stayed at up to 10 photos per listing, JPEG GIF PNG formats and a 2000 px recommended width. We re-verify each marketplace's rules and date the check, so a changed rule is caught here."
+      "answer": "Not in the wording this checker applies. Etsy's published guidance has stayed at up to 10 photos per listing, JPEG GIF PNG formats and a 2000 px recommended width. We re-verify each marketplace's rules against its own published guidance, so a changed rule is caught here."
     },
     {
       "question": "Is this page officially from Etsy?",
