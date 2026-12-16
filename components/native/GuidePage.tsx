@@ -23,8 +23,9 @@ const headingIds: Record<string, Record<string, string>> = {
   },
   "/marketplace-photo-checker-vs-photoroom/": {
     "the-short-answer": "verdict",
-    "what-this-site-does": "side-by-side",
-    "when-you-need-which": "when-to-use-which",
+    "what-this-site-does": "checker-stronger",
+    "what-photoroom-does": "photoroom-stronger",
+    "when-you-need-which": "compare",
   },
   "/photo-requirements/facebook-marketplace/": {
     "recommended-sizes": "scope",
