@@ -142,7 +142,7 @@
     {
       "id": "why-check-first",
       "title": "Why check before you list",
-      "body": "A rejected or buried listing costs a sale. Marketplaces quietly apply a watermark policy, minimum sizes, a standard aspect ratio and, for many categories, a plain white background, and a photo that looks fine on your phone can fail them.",
+      "body": "A rejected or buried listing costs a sale. Marketplaces quietly apply a watermark policy, minimum sizes, a standard aspect ratio and, for many categories, a plain white background, and a photo that looks fine on your phone can fail them. That is the gap a marketplace listing photo checker closes: it reads each marketplace's rules against your actual file before you list, not after the listing is buried in search.",
       "items": [
         {
           "title": "Pass the first time",

@@ -772,6 +772,12 @@ async function payPlan(request, env) {
   const ent = paidAlertsTier(tier);
   const plans = (planRows.results ?? []).map((p) => ({
     ...p,
+    // Answer with the same numbers the Worker enforces (TIER_MONTHLY_CHECKS),
+    // never a stale plans-table value: a signed-out visitor on the free plan
+    // gets their real allowance here.
+    visual_checks_per_month:
+      TIER_MONTHLY_CHECKS[p.tier] ??
+      (p.tier === "pro-annual" ? TIER_MONTHLY_CHECKS.pro : p.tier === "studio-annual" ? TIER_MONTHLY_CHECKS.studio : p.visual_checks_per_month),
     rule_change_alerts: paidAlertsTier(p.tier).paid,
     priority_rule_change_alerts: paidAlertsTier(p.tier).priority,
     technical_checks: "unlimited",

@@ -90,7 +90,7 @@ function renderSection(
       return (
         <section className="sec" id={s.id} key={s.id}>
           <div className="wrap">
-            <h2 className="sec-title">{s.title}</h2>
+            <h2 className="sec-title" id="platform-presets">{s.title}</h2>
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
@@ -134,7 +134,7 @@ function renderSection(
       return (
         <section className="sec tone" id={s.id} key={s.id}>
           <div className="wrap">
-            <h2 className="sec-title">{s.title}</h2>
+            <h2 className="sec-title" id="first-impression">{s.title}</h2>
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
@@ -232,6 +232,7 @@ export default function HomePage({
               </div>
         }>
           <div id="checker" role="region" aria-label={t.ariaChecker}>
+            <span id="check-now" aria-hidden="true" />
             <ListingChecker t={t} />
           </div>
         </HeroTool>

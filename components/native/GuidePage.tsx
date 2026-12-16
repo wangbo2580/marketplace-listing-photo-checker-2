@@ -19,6 +19,7 @@ const headingIds: Record<string, Record<string, string>> = {
     "three-steps": "steps",
     "worked-example": "mercari-example",
     "after-a-result": "review-options",
+    "common-rejections": "platform-answers",
     "doc-faq": "faq",
   },
   "/marketplace-photo-checker-vs-photoroom/": {
@@ -33,8 +34,9 @@ const headingIds: Record<string, Record<string, string>> = {
     "other-platforms": "reuse",
   },
   "/photo-requirements/ebay/": {
-    "quick-answers": "ebay-requirements",
-    "check-yours": "check-again",
+    "minimum-vs-recommended": "zoom",
+    "quick-answers": "rules",
+    "check-yours": "checking",
   },
   "/photo-requirements/etsy/": {
     requirements: "exports",
@@ -44,6 +46,9 @@ const headingIds: Record<string, Record<string, string>> = {
     ebay: "platform-summary-table",
     etsy: "display-choices",
     "what-we-check": "visual-options",
+    "how-to-use": "verified",
+    "run-yours": "platform-presets-directory",
+    "doc-faq": "faq",
   },
 };
 
@@ -53,6 +58,7 @@ const itemIds: Record<string, Record<string, Record<number, string>>> = {
   },
   "/photo-requirements/ebay/": {
     "check-yours": { 0: "worked-example", 1: "review-options" },
+    "quick-answers": { 5: "twenty-four-shots" },
   },
   "/photo-requirements/etsy/": {
     requirements: { 0: "pixels", 1: "thumbnail" },
@@ -124,7 +130,8 @@ export default function GuidePage({
                 {c.label}
               </a>
             ))}
-            {content.sections.map((s: Section) => (
+            {(() => {
+              const renderSection = (s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>
                 <h2 id={headingIds[route.path]?.[s.id]}>{s.title}</h2>
                 {s.body && ((route.path === "/how-to-check-your-listing-photos/" && s.id === "run-it-again") ||
@@ -152,8 +159,18 @@ export default function GuidePage({
                     ))}
                   </div>
                 ) : null}
-              </section>
-            ))}
+              </section>);
+              if (route.path !== "/photo-requirements/") return content.sections.map(renderSection);
+              const from = content.sections.findIndex((s) => s.id === "ebay");
+              const to = content.sections.findIndex((s) => s.id === "depop");
+              return (
+                <>
+                  {content.sections.slice(0, from).map(renderSection)}
+                  <div id="platform-list">{content.sections.slice(from, to + 1).map(renderSection)}</div>
+                  {content.sections.slice(to + 1).map(renderSection)}
+                </>
+              );
+            })()}
             {faq.length > 0 ? (
               <section className="docsec" id="doc-faq">
                 <h2 id={headingIds[route.path]?.["doc-faq"]}>Questions</h2>
