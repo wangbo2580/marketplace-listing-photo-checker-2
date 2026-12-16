@@ -167,6 +167,19 @@ export default function GuidePage({
                 </div>
               </section>
             ) : null}
+            {route.path === "/photo-requirements/poshmark/" ? (
+              <section className="docsec" id="related-guides">
+                <h2>Other platforms, other rules</h2>
+                <p>
+                  Every marketplace writes its own photo rules. The{" "}
+                  <a href="/photo-requirements/">complete list of platform photo requirements</a>{" "}
+                  collects them all, and each platform page verifies its numbers with a dated source:{" "}
+                  <a href="/photo-requirements/ebay/">eBay photo requirements</a>,{" "}
+                  <a href="/photo-requirements/etsy/">Etsy photo requirements</a> and{" "}
+                  <a href="/photo-requirements/facebook-marketplace/">Facebook Marketplace photo size</a>.
+                </p>
+              </section>
+            ) : null}
             <p className="toolcta">
               <a href="/">{t.backToChecker}</a>
             </p>

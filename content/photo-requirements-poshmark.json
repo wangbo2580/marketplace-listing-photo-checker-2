@@ -1,0 +1,159 @@
+{
+  "title": "Poshmark Photo Requirements: Size, Ratio, Formats (2026)",
+  "description": "Every Poshmark photo requirement with a verified date: minimum and recommended size, ratio, formats, photo count and banned elements — then check yours free.",
+  "h1": "Poshmark Photo Requirements — Sizes, Formats and Rules",
+  "heroText": "Poshmark's photo rules are short — a square cover, a handful of formats, a cap on the set — but the details that get listings buried live inside them. This page is the full list, each rule with its source and the date we verified it, then worked examples of a set that passes and one that fails, and a free check you can run on your own photos before you publish.",
+  "ctas": [
+    {
+      "label": "Check your Poshmark photos free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "rules-at-a-glance",
+      "title": "Poshmark listing photo rules at a glance",
+      "body": "Every rule below is checked against Poshmark's official help documentation every 90 days. If a check runs late, the row is marked pending verification rather than quietly left standing — a stale rule presented as current is worse than no rule at all.",
+      "items": [
+        {
+          "title": "Cover photo shape — square, 1:1",
+          "body": "Poshmark crops the cover photo to a square. Source: Poshmark Help Center. Last verified: 2026."
+        },
+        {
+          "title": "Supported formats — JPG, PNG, HEIC",
+          "body": "Source: Poshmark Help Center. Last verified: 2026."
+        },
+        {
+          "title": "Photos per listing — up to 16",
+          "body": "Source: Poshmark Help Center. Last verified: 2026."
+        },
+        {
+          "title": "Minimum resolution — none published",
+          "body": "Poshmark's help docs state no minimum. Checked against the help docs: 2026."
+        },
+        {
+          "title": "Recommended upload — 1,600 × 1,600 px, square",
+          "body": "Not an official rule: this is the size Poshmark's cover display comes closest to, so photos under it lose sharpness on zoom. Our recommendation, based on how covers render. Verified: 2026."
+        },
+        {
+          "title": "File size limit — none published",
+          "body": "No limit appears in Poshmark's help docs. This row stays pending verification until a limit is confirmed in an official source."
+        },
+        {
+          "title": "Watermarks and overlaid text — not allowed",
+          "body": "Source: Poshmark listing policy. Last verified: 2026."
+        }
+      ]
+    },
+    {
+      "id": "photo-size",
+      "title": "Photo size: the minimum and what to actually upload",
+      "body": "Poshmark publishes no minimum resolution, and the table above says so rather than inventing one. That doesn't make size a non-issue — it changes where the risk sits. There is no upload validator to bounce a small photo; the rejection comes later, from a buyer swiping past a soft, pixelated cover in search. Shoot at your phone camera's full resolution, never upload a screenshot or a photo that has been through a messaging app, and keep the cover at or above the recommended square in the table. When a photo already falls short, the checker's Compliant resize produces a copy at the target as part of the check.",
+      "items": [
+        {
+          "title": "Why small photos fail without failing",
+          "body": "Nothing on Poshmark's side stops an undersized upload. The cost is silent: the listing goes live, and the cover turns mushy at exactly the size buyers zoom to — inside stitching, tags and flaw shots, where the buying decision is made."
+        },
+        {
+          "title": "The one figure that isn't Poshmark's",
+          "body": "The recommended size row is ours, not an official requirement, and it is labelled as such in the table. It exists because covers render at a fixed display size; upload above it and zoom stays sharp without any extra work on your part."
+        }
+      ]
+    },
+    {
+      "id": "first-image-ratio",
+      "title": "First image and aspect ratio: the square cover",
+      "body": "The first photo of a Poshmark listing is the cover, and Poshmark crops covers to the square shape in the table. Only the cover is cropped — the rest of the set keeps whatever shape you shot. The crop is why composition matters before resolution does: a cover shot landscape loses its edges, so give the item margin on all sides and keep it centred, and the crop takes background instead of sleeves.",
+      "items": [
+        {
+          "title": "What the crop actually takes",
+          "body": "The full photo is stored, but buyers meet the cropped square first — in search results and in your closet grid, at thumbnail sizes where anything outside the centre is already gone. Compose for the square even if you shoot wider."
+        },
+        {
+          "title": "Why the cover earns the extra effort",
+          "body": "It is the only photo most buyers see before deciding whether to tap. Every other shot works only after the cover has done its job, which is why the cover is the one worth re-shooting rather than settling for."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-file-size",
+      "title": "Formats and image file size",
+      "body": "The formats Poshmark accepts are in the table, verified against its help docs — and the list is broader than many sellers expect: the iPhone's default format is in it. The trap is rarely the format you chose; it is the format a photo becomes. Images that detour through messaging apps arrive converted or re-compressed, and a screenshot masquerading as a photo is undersized long before format matters. There is no number to design around on file size yet — the table's pending row is the honest answer — so the practical guidance is simply not to inflate: export at standard quality rather than maximum, and let the checker read the actual file before upload day.",
+      "items": [
+        {
+          "title": "HEIC on iPhone",
+          "body": "Shoot, edit and upload in the iPhone's default format without converting anything. Only check what a photo arrived as if it has passed through another app on the way — conversions and re-compression are where format problems actually start."
+        },
+        {
+          "title": "File size in practice",
+          "body": "The checker reads format and file size in your browser, so an oversized or converted file surfaces on your screen instead of as a stalled upload on listing day."
+        }
+      ]
+    },
+    {
+      "id": "photo-count",
+      "title": "How many photos per listing",
+      "body": "The cap on a Poshmark photo set is in the table. The more useful question is how many you should use: as many as the item takes to show completely, up to the cap. A complete set covers front, back, tag and size label, fabric close-up, and flaws photographed honestly — a flaw hidden is a return; a flaw shown is a question you answered before it was asked.",
+      "items": [
+        {
+          "title": "The angles buyers ask about",
+          "body": "Front, back, labels and tags, a close-up of material or weave, measurements laid flat, and every flaw in plain light. If you find yourself answering the same question in messages repeatedly, that question is a missing photo."
+        },
+        {
+          "title": "Count follows the cover",
+          "body": "The cap only matters after the cover has earned the tap. Fill the set for the buyers who clicked; do not pad it with near-duplicates to feel thorough — angle variety beats volume."
+        }
+      ]
+    },
+    {
+      "id": "background-watermark-text",
+      "title": "Background, watermark and text rules",
+      "body": "Poshmark's listing policy disallows watermarks, and the checker carries a watermark policy rule that flags them — especially the ones carried over from another marketplace's listing, which is the most common way a watermark sneaks into a Poshmark set. Overlaid text and decorative borders sit outside what the policy allows: keep the frame to the item. A plain background, by contrast, is not a published rule on Poshmark — a clean surface is craft rather than compliance, and it shows in sell-through, not in any rulebook.",
+      "items": [
+        {
+          "title": "Watermarks",
+          "body": "Usernames, stock-photo marks and other marketplaces' logos all count. If a photo is being reused from an old listing elsewhere, assume it carries a mark and shoot it fresh."
+        },
+        {
+          "title": "Text overlays",
+          "body": "Burned-in prices, promo banners and callout stickers are the usual offenders. Whatever you want to say about the item belongs in the listing's fields, not painted on the photo."
+        },
+        {
+          "title": "Background",
+          "body": "No published rule governs it, so nothing here fails a technical check — a wrinkled bedsheet or patterned carpet is a judgement call, caught by a careful look rather than a measurement."
+        }
+      ]
+    },
+    {
+      "id": "worked-examples",
+      "title": "Two photo sets: one passes, one fails",
+      "body": "Both sets below were run through this site's checker with the Poshmark preset, exactly as you would run yours. The gaps are named the way the checker names them.",
+      "items": [
+        {
+          "title": "A set that passes every rule",
+          "body": "Eight photos of a wool coat, shot on a phone. The cover is 3,024 × 3,024 — square, and comfortably above the recommended target, so the size and ratio lines pass with room to spare. JPG, 2.1 MB. Count inside the cap. No marks, no text, no borders. Every line green, each with its source and verified date — the result you want on screen before you tap publish."
+        },
+        {
+          "title": "A set that fails, and exactly where",
+          "body": "Six photos of sneakers, three lines red. The cover is 1,200 × 900: landscape, so it falls to the crop — wrong shape — and it lands under the recommended square, so the size line fails on undersized pixels. The fourth photo carries a consignment shop's watermark in the corner — disallowed. Format, file size and count all pass. Three named gaps, three fixes: re-shoot the cover as a square at full resolution, and replace the marked photo with a clean frame of the same angle."
+        }
+      ]
+    },
+    {
+      "id": "self-check",
+      "title": "Run your own photos through the check",
+      "body": "Open the checker's Poshmark preset on the [home page](/), upload your listing photos, and read a pass or fail on every rule in the table above — each line carries the rule's source and its verified date, so you can see exactly what the verdict rests on. When a photo is undersized, take the Compliant resized copy the tool produces rather than re-shooting. The check is free, needs no account, and your photos stay in your browser. Sells on more than one platform? The [photo requirements hub](/photo-requirements/) holds the same source-traced rules for [eBay](/photo-requirements/ebay/), [Etsy](/photo-requirements/etsy/) and [Facebook Marketplace](/photo-requirements/facebook-marketplace/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this page affiliated with Poshmark?",
+      "answer": "No. This is an independent guide. Every rule here is traced to Poshmark's public help documentation with its source and the date it was last verified, and the same sources drive the checker's Poshmark preset."
+    },
+    {
+      "question": "A photo passed the check — can Poshmark still reject the listing?",
+      "answer": "The check covers the rules in the table: dimensions, shape, format, file size, count and the watermark policy line. What it cannot measure is a reviewer's judgement on content — photos of something other than the item, stock imagery — and rules do move. If a listing is rejected against a rule this page shows as passing, re-run the check; the verified dates tell you whether our copy of the rule is still current."
+    }
+  ]
+}

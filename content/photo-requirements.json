@@ -148,7 +148,7 @@
     {
       "id": "poshmark",
       "title": "Poshmark listing photo requirements",
-      "body": "Poshmark's cover photo is the one that matters: it displays as a square, so keep the item centred, and the usual no-watermark, no-text rules apply to it.",
+      "body": "Poshmark's cover photo is the one that matters: it displays as a square, so keep the item centred, and the usual no-watermark, no-text rules apply to it. The [Poshmark photo requirements page](/photo-requirements/poshmark/) collects every one of those rules with its verified date, and the checker's Poshmark preset runs your photos against them.",
       "items": [
         {
           "title": "Formats (must)",
