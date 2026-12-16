@@ -277,6 +277,17 @@
       "navLabel": "eBay Photo Requirements",
       "lastModified": "2026-12-11",
       "canonical": "/photo-requirements/ebay/"
+    },
+    {
+      "path": "/photo-requirements/poshmark/",
+      "contentKey": "photo-requirements-poshmark",
+      "role": "guide",
+      "title": "Poshmark Photo Requirements: Size, Ratio, Formats (2026)",
+      "description": "Every Poshmark photo requirement with a verified date: minimum and recommended size, ratio, formats, photo count and banned elements — then check yours free.",
+      "index": true,
+      "navLabel": "Poshmark photo requirements",
+      "lastModified": "2026-12-16",
+      "canonical": "/photo-requirements/poshmark/"
     }
   ],
   "nav": [
@@ -300,6 +311,10 @@
         {
           "label": "Photo Requirements",
           "href": "/photo-requirements/"
+        },
+        {
+          "label": "Poshmark photo requirements",
+          "href": "/photo-requirements/poshmark/"
         },
         {
           "label": "Checker vs Photoroom",
@@ -2183,6 +2198,10 @@
         {
           "label": "Photo requirements",
           "href": "/photo-requirements/"
+        },
+        {
+          "label": "Poshmark photo requirements",
+          "href": "/photo-requirements/poshmark/"
         },
         {
           "label": "Vs Photoroom",
