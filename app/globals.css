@@ -710,6 +710,9 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 /* The plans-note reads at the page's reading measure, not the hero's 880px
    lead width: ~111 characters a line loses the next line's start. */
 .plans .plans-note { max-width: 680px; margin: 22px 0 0; }
+/* The proof line sits on the hero's dark band: .sec-body's page ink is
+   unreadable there, so it carries the band's own muted ink. */
+.resultsproof { color: var(--lightmuted); margin: 16px 0 0; }
 .planshead .sec-body { color: var(--lightmuted); max-width: 68ch; margin: 0 0 18px; }
 .tier .btn-primary[data-soon="true"] { cursor: default; }
 
