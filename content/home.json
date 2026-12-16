@@ -57,7 +57,7 @@
     {
       "id": "supported-platforms",
       "title": "Supported platforms",
-      "body": "One preset per marketplace. Presets are verified by hand before they ship, and each rule shows the date it was checked.",
+      "body": "One preset per marketplace. What you read on this page is the same set the marketplace listing photo checker runs on your files, so the rules and the verdict never drift apart. Presets are verified by hand before they ship, and each rule shows the date it was checked.",
       "table": {
         "caption": "Marketplace presets in this checker",
         "columns": [

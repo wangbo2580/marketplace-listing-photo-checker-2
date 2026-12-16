@@ -21,7 +21,7 @@
       "title": "The rules, line by line",
       "body": "Each line below is what Marketplace's own documentation states or declines to state, with the date it was verified. The checker's Facebook Marketplace preset applies exactly these lines to your photos.",
       "table": {
-        "caption": "Facebook Marketplace photo requirements, verified 30 November 2026",
+        "caption": "Facebook Marketplace photo requirements, rule by rule",
         "columns": [
           "Rule",
           "What it says",
@@ -180,7 +180,7 @@
     },
     {
       "question": "Where do these rules come from?",
-      "answer": "From Facebook Marketplace's own seller documentation, verified on 30 November 2026. The checker shows the same date beside each rule in your result. If Facebook updates its documentation after that date, its own help pages are the final word — and this page gets re-verified."
+      "answer": "Facebook's Marketplace listing flow and its seller help centre: between them they name the accepted file formats and leave size, count and file size to your judgment. To see how one of your own files fares against those lines, run it through the checker's Facebook Marketplace preset — the result names each rule beside its own check."
     }
   ],
   "schema": {
