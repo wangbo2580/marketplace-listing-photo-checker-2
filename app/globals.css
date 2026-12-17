@@ -191,7 +191,9 @@ a:hover { color: var(--secondary); }
 }
 .selectwrap select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(14, 107, 91, 0.16); }
 
-.hint { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+/* Reading measure: a helper line at the container's full width runs ~190
+   characters and the eye loses the next line's start. */
+.hint { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; max-width: 80ch; }
 /* The refusal on an empty run must read as a state change, not as more
    helper text: a distinct alert chip directly under the button. */
 .toolcard .note-err {
@@ -416,13 +418,16 @@ table.ktable { width: 100%; border-collapse: collapse; background: var(--surface
 .ktable th[scope="row"] { text-align: left; font-family: var(--font-display); white-space: nowrap; }
 .ktable th[scope="row"], .ktable td { padding: 12px 16px; border-bottom: 1px solid var(--edge-soft); vertical-align: top; }
 .ktable td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* A step's or rule's body cell spans the table's full width (~130 characters
+   a line); cap it at the page's reading measure. Short cells are untouched. */
+.ktable td { max-width: 72ch; }
 .ktable tbody tr:last-child td { border-bottom: none; }
 .ktable .src-link { font-size: 12.5px; white-space: nowrap; }
 .table-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
 /* ---------- FAQ ---------- */
 
-.faq { display: grid; gap: 10px; max-width: 78ch; }
+.faq { display: grid; gap: 10px; max-width: 72ch; }
 .faq details { background: var(--surface); border-radius: var(--radius-control); padding: 0 18px; }
 .faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; font-size: 16px; font-family: var(--font-display); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -493,6 +498,9 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .site-footer { background: var(--field-deep); color: var(--lightmuted); padding: clamp(44px, 6vw, 72px) 0 28px; font-size: 14.5px; }
 .site-footer a { color: var(--lighttext); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
+/* The small print runs the footer's full width (~130 characters a line);
+   cap it at a reading measure. */
+.ss-footer-small { max-inline-size: 80ch; }
 .fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
 .fbrand { font-size: 14.5px; }
 .fbrand .mark { color: var(--lighttext); font-size: 16px; }
@@ -683,7 +691,9 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 /* The guide page: the lede under the document title and its primary CTA
    to the checker (the button keeps its 48px height but only the width
    its label needs, instead of the tool cards' full-width row). */
-.legal .doc-lede { font-size: 17px; color: var(--muted); max-inline-size: min(72ch, 660px); text-wrap: balance; }
+/* Not scoped to .legal: the contact page's lede is the same reading text
+   and needs the same measure. */
+.doc-lede { font-size: 17px; color: var(--muted); max-inline-size: min(72ch, 660px); text-wrap: balance; }
 .doc-updated { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 .doccta-btn { margin-top: 18px; }
 .doccta-btn.btn-primary { width: auto; display: inline-flex; align-items: center; justify-content: center; padding-inline: 26px; }
@@ -718,11 +728,11 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .planshead h2 { font-size: 20px; margin: 4px 0 4px; }
 /* The plans-note reads at the page's reading measure, not the hero's 880px
    lead width: ~111 characters a line loses the next line's start. */
-.plans .plans-note { max-width: 680px; margin: 22px 0 0; }
+.plans-note { max-width: 680px; margin: 22px 0 0; }
 /* The proof line sits on the hero's dark band: .sec-body's page ink is
    unreadable there, so it carries the band's own muted ink. */
 .resultsproof { color: var(--lightmuted); margin: 16px 0 0; }
-.planshead > p { text-wrap: balance; max-width: 880px; }
+.planshead > p { text-wrap: balance; max-width: 68ch; }
 .planshead .sec-body { color: var(--lightmuted); max-width: 68ch; margin: 0 0 10px; }
 .tier .btn-primary[data-soon="true"] { cursor: default; }
 
