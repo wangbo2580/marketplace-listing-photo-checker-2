@@ -17,6 +17,25 @@
   ],
   "sections": [
     {
+      "id": "direct-answer",
+      "title": "Direct answer: at least 2000 px wide, first photo square or landscape",
+      "body": "The shortest true answer to \"what size should Etsy listing photos be\": make every photo at least 2000 px on its longest side, keep the first photo square or landscape, and hold each file under about 1 MB. Etsy names the 2000 px width as a recommendation, not a hard rule — a smaller photo still uploads, but buyers cannot zoom into detail, and zoom is where handmade work sells. The first photo is the one Etsy shows in search grids and it displays as landscape or square, so compose it for that shape; the other nine follow it in the listing's own gallery.",
+      "items": [
+        {
+          "title": "2000 px, every photo",
+          "body": "Etsy's published recommendation is at least 2000 px wide and tall. Photos below it are not rejected, but zoom degrades — and the checker flags them as advice with the one-click fix."
+        },
+        {
+          "title": "First photo: square or landscape",
+          "body": "Etsy's search grid displays the first photo as landscape or square. A portrait shot gets letterboxed or cropped in the grid; square 1:1 is the safest master shape."
+        },
+        {
+          "title": "10 photos, 1 MB each",
+          "body": "Up to 10 photos per listing, at least 1 required. Files over 1 MB may fail to upload, so keep each export under that ceiling."
+        }
+      ]
+    },
+    {
       "id": "requirements",
       "title": "Etsy's verified photo requirements",
       "body": "Every row below is a rule the checker applies from the Etsy preset. Technical rows are verified against Etsy's documentation; quality rules are judged only in the paid cloud review.",
@@ -131,6 +150,89 @@
       }
     },
     {
+      "id": "thumbnail-crop",
+      "title": "Thumbnail crop: the square grid versus 4:5, and how to choose the first photo",
+      "body": "Etsy shows your listing in two crops, and they disagree. Search results and category grids crop close to a square, while the listing page's own thumbnails sit at 4:5 — so a square photo fills the grid edge to edge but leaves small bands on the listing page, and a 4:5 photo does the reverse. There is no hard rule; 4:5 is simply the ratio Etsy's grids favour most. The practical resolution: shoot or crop the master photo square, keep the item centred so both crops keep the subject, and let the detail shots carry the 4:5 composition. Whatever shape you choose, the first photo is the one every crop acts on — a wide landscape of a long table reads well, a tall portrait gets the worst of both crops, so save portrait framing for shot five, not shot one."
+    },
+    {
+      "id": "order-ten",
+      "title": "How to order your 10 photos: first photo, details, size annotations",
+      "items": [
+        {
+          "title": "Photo 1 — the listing card",
+          "body": "The item alone, square or landscape, filling the frame on a clean background. No text, no watermark, no props competing with the piece: this one photo decides the click."
+        },
+        {
+          "title": "Photos 2–5 — the details a buyer zooms into",
+          "body": "Close-ups of texture, stitching, hallmarks, joins and any flaw, each at 2000 px so the zoom stays sharp. A flaw photographed honestly costs fewer refunds than a flaw discovered in the post."
+        },
+        {
+          "title": "Photos 6–8 — scale and context",
+          "body": "The item held, worn or placed — a hand, a doorway, a table setting gives the size words cannot. Put a coin or a ruler beside small pieces."
+        },
+        {
+          "title": "Photos 9–10 — size annotation and packaging",
+          "body": "One photo with the measurements written beside the item (a plain card with the numbers, not a text overlay on the photo), and one of how it ships. Etsy also gives every listing a text dimensions field — fill it; the annotation photo is the visual backup."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A real example: a small photo, judged line by line, then fixed to 2000 px",
+      "body": "Take a brooch shot on an older phone: brooch.jpg, 800 × 600 pixels, JPEG, 0.3 MB — a file that uploads fine and still fails Etsy's real bar. Run through the checker's Etsy preset, it is judged against every technical row of the table above, and one click rebuilds it to the recommended size on the device.",
+      "table": {
+        "caption": "Before and after: the same brooch photo against the Etsy preset",
+        "columns": [
+          "Rule",
+          "Before: 800 × 600 JPEG, 0.3 MB",
+          "After the one-click fix: 2000 × 1500 JPEG"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Recommended size (should)",
+              "Advice — 800 px is below Etsy's 2000 px recommendation; the checker offers the fix",
+              "Pass — 2000 px longest side"
+            ]
+          },
+          {
+            "cells": [
+              "File formats (must)",
+              "Pass — JPEG",
+              "Pass — JPEG"
+            ]
+          },
+          {
+            "cells": [
+              "File size (should)",
+              "Pass — 0.3 MB, under 1 MB",
+              "Pass — re-encoded to stay under 1 MB"
+            ]
+          },
+          {
+            "cells": [
+              "First photo shape (should)",
+              "Pass — 4:3 landscape is an allowed shape",
+              "Pass — unchanged landscape"
+            ]
+          },
+          {
+            "cells": [
+              "Photos per listing (must)",
+              "Pass — 1 of up to 10",
+              "Pass — count untouched by the fix"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "What the fix saves",
+          "body": "One click resizes the photo on your device so the longest side reaches 2000 px — 800 × 600 becomes 2000 × 1500 — and saves a copy named brooch-2000px.jpg, re-encoding the JPEG with the quality stepped down until the file sits inside Etsy's 1 MB ceiling, plus a PNG copy. The original file is left untouched, and nothing is uploaded anywhere."
+        }
+      ]
+    },
+    {
       "id": "cloud-review",
       "title": "Beyond the numbers: how each photo looks",
       "body": "Passing the technical rules does not tell you whether a photo is dark, cluttered or badly cropped. For that, the site sells a cloud review on its [paid plans](/pricing/): each photo is reviewed against Etsy's quality expectations and you get a concrete fix for each one. The technical checks stay free and run on your device."
@@ -138,10 +240,18 @@
     {
       "id": "closing",
       "title": "Check your Etsy photos now",
-      "body": "The free checker applies the Etsy preset and verifies every row of the table above on your own device. Learn the full routine in the guide to [checking your listing photos](/how-to-check-your-listing-photos/) first, or go straight to the tool. Selling on Poshmark as well? The [Poshmark photo requirements](/photo-requirements/poshmark/) page collects that platform's size, format and count rules the same way."
+      "body": "The free checker applies the Etsy preset in your browser, with no sign-in: pick Etsy, drop in your photos, and each file is verified line by line against the table above — width against 2000 px, the count against 10, the format and the first photo's orientation — with the checked date beside each verdict. When a photo sits below 2000 px, the checker offers a one-click fix that rebuilds a compliant copy on your device, sized for Etsy and kept under the 1 MB ceiling. Learn the full routine in the guide to [checking your listing photos](/how-to-check-your-listing-photos/) first, or go straight to the tool. Selling on Poshmark as well? The [Poshmark photo requirements](/photo-requirements/poshmark/) page collects that platform's size, format and count rules the same way."
     }
   ],
   "faq": [
+    {
+      "question": "How big should Etsy photos be?",
+      "answer": "At least 2000 px on the longest side. Etsy publishes that width as a recommendation so buyers can zoom into detail; smaller photos upload but lose the zoom. Pair the size with the practical ceilings: up to 10 photos per listing and roughly 1 MB per file."
+    },
+    {
+      "question": "What size should Etsy listing photos be in inches or print terms?",
+      "answer": "Pixels, not inches — Etsy displays on screens. 2000 px at a typical 300 DPI print setting is about 6.7 inches, but the number that matters is the pixel width: keep every photo at 2000 px or more and under about 1 MB."
+    },
     {
       "question": "Has Etsy changed its photo requirements recently?",
       "answer": "Not in the wording this checker applies. Etsy's published guidance has stayed at up to 10 photos per listing, JPEG GIF PNG formats and a 2000 px recommended width. We re-verify each marketplace's rules against its own published guidance, so a changed rule is caught here."
@@ -179,6 +289,27 @@
           "url": "https://marketplacelistingphotochecker.com/"
         },
         "mainEntityOfPage": "https://marketplacelistingphotochecker.com/photo-requirements/etsy/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How big should Etsy photos be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At least 2000 px on the longest side — Etsy publishes that width as a recommendation so buyers can zoom into detail. Keep each file under about 1 MB and the set at up to 10 photos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size works best for Etsy's thumbnails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Etsy's grids crop to a 4:5 ratio, so a photo composed for 4:5 fills the thumbnail edge to edge. There is no hard rule, but it is the one ratio worth composing for."
+            }
+          }
+        ]
       }
     ]
   }

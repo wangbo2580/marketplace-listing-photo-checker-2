@@ -1,6 +1,6 @@
 {
   "title": "Facebook Marketplace Photo Size & Requirements (Verified)",
-  "description": "Facebook Marketplace photo size and requirements, verified 30 November 2026: formats, background and text rules — and how to check your photos free in your browser.",
+  "description": "Facebook Marketplace photo size and requirements, verified 30 November 2026: the best image size, the minimum side, thumbnail cropping, formats and count — and how to check your photos free in your browser.",
   "h1": "Facebook Marketplace photo size and requirements",
   "heroText": "Facebook Marketplace publishes fewer hard rules than the selling-focused platforms: the only published must is the file format, and it does not name a minimum size, a file-size ceiling or a photo-count cap in its seller documentation. What it does expect is a clear photo of the item on an uncluttered background, with no watermarks, added branding or text over the picture. Every figure on this page was verified against Facebook's own seller documentation on 30 November 2026.",
   "ctas": [
@@ -17,8 +17,27 @@
   ],
   "sections": [
     {
+      "id": "direct-answer",
+      "title": "Direct answer: the best image size and the minimum side",
+      "body": "The best image size for Facebook Marketplace is 1200 × 1200 for a square shot, or 1200 × 630 for a wide item — big enough to stay crisp at the small card size the feed shows, without the bands a mismatched ratio leaves. There is no published minimum side: Marketplace names no minimum resolution in its seller documentation at all. What works in practice is a working floor of 800 px on the longest side — the floor this site's checker applies as advice — because anything smaller looks soft both on the listing page and in the feed card.",
+      "items": [
+        {
+          "title": "Best size: 1200 × 1200",
+          "body": "A square shot at this size keeps the item crisp at card size, and the 1:1 aspect ratio fills the feed frame without bands above or below."
+        },
+        {
+          "title": "Landscape: 1200 × 630",
+          "body": "For wide items such as furniture or bikes, this landscape size reads clearly in the feed and previews."
+        },
+        {
+          "title": "Minimum side: none published, 800 px in practice",
+          "body": "Marketplace publishes no minimum. The checker's working floor is 800 px on the longest side, applied as advice rather than as a Facebook rule; below it, photos visibly lose detail at card size."
+        }
+      ]
+    },
+    {
       "id": "rules",
-      "title": "The rules, line by line",
+      "title": "The verified rules: size, ratio, format, per-file size and count, each with its checked date",
       "body": "Each line below is what Marketplace's own documentation states or declines to state, with the date it was verified. The checker's Facebook Marketplace preset applies exactly these lines to your photos.",
       "table": {
         "caption": "Facebook Marketplace photo requirements, rule by rule",
@@ -100,6 +119,20 @@
           },
           {
             "cells": [
+              "Aspect ratio",
+              "No required ratio published — the feed card crops close to a square, so 1:1 displays without clipping",
+              "Not specified"
+            ],
+            "status": "working",
+            "recordKey": "fbm-aspect-ratio",
+            "evidenceRefs": [
+              "ev_043"
+            ],
+            "observedAt": "2026-11-30",
+            "sourceUrl": "https://marketplacelistingphotochecker.com/photo-requirements/"
+          },
+          {
+            "cells": [
               "Image file size",
               "No published ceiling per photo",
               "Not specified"
@@ -131,41 +164,81 @@
       }
     },
     {
-      "id": "photo-size-targets",
-      "title": "Photo size targets that still make sense",
-      "body": "No published minimum does not mean any size works. Marketplace shows each listing as a small card in a feed, so a photo that only reads at full size fails in practice — buyers scroll past what they cannot identify.",
+      "id": "thumbnail-crop",
+      "title": "How the thumbnail crops: the square card in the list and your first photo",
+      "body": "Marketplace names no required aspect ratio, but its feed shows each listing as a small card cropped close to a square. Square crops display without surprises; tall phone photos get their sides clipped in the card, and a wide item can lose its ends. Your first photo is the one that becomes that card, so compose it for the square: the item centred, filling most of the frame, with its edges inside the crop. Sellers who also list on Poshmark already know the shape — Poshmark's cover photo displays as a square too, so a square master photo serves both; the platform-by-platform details, including [Poshmark photo requirements](/photo-requirements/poshmark/), are on the [photo requirements hub](/photo-requirements/)."
+    },
+    {
+      "id": "worked-example",
+      "title": "A real example: a 400 × 300 old phone photo, judged line by line",
+      "body": "Take an old phone shot of a lamp: 400 × 300 pixels, JPEG, 96 KB. Run through the checker's Facebook Marketplace preset, it is judged against every line of the table above — and because Marketplace publishes no ratio, file-size or count rules, the preset judges format and size only, and says so. The fix is one click: the checker offers to rebuild the photo on your device at the 800 px floor.",
+      "table": {
+        "caption": "Before and after: the same lamp photo against the Facebook Marketplace preset",
+        "columns": [
+          "Rule",
+          "Before: 400 × 300 JPEG, 96 KB",
+          "After the one-click fix: 800 × 600 JPEG"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Formats (must)",
+              "Pass — JPEG",
+              "Pass — JPEG"
+            ]
+          },
+          {
+            "cells": [
+              "Minimum resolution (not published)",
+              "Advice — 400 px longest side is below the 800 px working floor; the checker offers the fix",
+              "Pass — 800 px longest side"
+            ]
+          },
+          {
+            "cells": [
+              "Aspect ratio, per-file size, count",
+              "Not judged — Marketplace publishes no rule, so the preset reports no verdict",
+              "Not judged — unchanged by the fix"
+            ]
+          }
+        ]
+      },
       "items": [
         {
-          "title": "Aim for 1200 × 1200",
-          "body": "A square shot at this size keeps the item crisp at card size, and the 1:1 aspect ratio fills the feed frame without bands above or below."
-        },
-        {
-          "title": "Landscape: 1200 × 630",
-          "body": "For wide items such as furniture or bikes, this landscape size reads clearly in the feed and previews."
-        },
-        {
-          "title": "Keep the item large in frame",
-          "body": "Shoot in even light and let the item fill most of the frame — a photo that still reads clearly at thumbnail size passes every published rule with room to spare."
+          "title": "What the fix saves",
+          "body": "One click resizes the photo on your device to 800 × 600 — the longest side at the working floor — and saves a copy named photo-800px.jpg in the same format, plus a PNG copy. The original file is left untouched, and nothing is uploaded anywhere."
         }
       ]
     },
     {
-      "id": "aspect-ratio",
-      "title": "Aspect ratio and the square feed",
-      "body": "Marketplace names no required aspect ratio, but its feed crops cards close to a square. Square crops display without surprises; tall phone photos get their sides clipped in the card. Sellers who also list on Poshmark already know the shape: Poshmark's cover photo displays as a square too, so a square master photo serves both — the platform-by-platform details, including [Poshmark photo requirements](/photo-requirements/poshmark/), are on the [photo requirements hub](/photo-requirements/)."
-    },
-    {
-      "id": "heic",
-      "title": "Why HEIC fails and what to do",
-      "body": "Newer iPhones save photos as HEIC by default, and Marketplace accepts standard web image formats only — an HEIC upload is rejected at the picker. Switch your camera to 'Most Compatible' in settings, or convert before uploading. Note the difference between platforms: eBay and Vinted both take HEIC natively, so the same photo can pass on [eBay](/photo-requirements/ebay/) and fail here — one more reason to check per platform before you list."
+      "id": "common-fails",
+      "title": "The ways photos most often fail here",
+      "items": [
+        {
+          "title": "Portrait ratio clipped in the square card",
+          "body": "A tall 9:16 phone photo is not rejected — Marketplace has no ratio rule — but the square feed card crops its sides, and on a full-height shot of a dress the hem or the label can fall outside the crop. Compose the first photo square or shoot a second, square pass for the card."
+        },
+        {
+          "title": "HEIC format rejected at the picker",
+          "body": "Newer iPhones save photos as HEIC by default, and Marketplace accepts standard web image formats only — an HEIC upload is rejected at the picker. Switch your camera to 'Most Compatible' in settings, or convert before uploading. The contrast matters per platform: eBay and Vinted both take HEIC natively, so the same photo can pass on [eBay](/photo-requirements/ebay/) and fail here — one more reason to check per platform before you list."
+        },
+        {
+          "title": "Watermarked screenshots",
+          "body": "A screenshot of another listing, or a photo with your shop name stamped over it, breaks two should-rules at once: no watermarks or added branding, and no text over the photo. Marketplace may still accept the upload, but the card reads as resold stock rather than your own item — photograph the real object instead."
+        }
+      ]
     },
     {
       "id": "checking",
-      "title": "Checking photos against this preset",
-      "body": "The checker's Facebook Marketplace preset measures each file's format, dimensions, aspect ratio and size on your own device, free, with no sign-in. The should-rules — background, watermark and text overlays — are read by a stronger cloud model on the paid plans, one review at a time with a suggested fix each time."
+      "title": "Check your photos against this preset, and fix them in one click",
+      "body": "The free checker runs the Facebook Marketplace preset in your browser on your own device, with no sign-in: pick the preset, drop in your photos, and each file is checked line by line against the table above — format, size against the 800 px working floor — with the checked date beside each verdict. When a photo falls below the floor, the checker offers a one-click fix that rebuilds a compliant copy at the right size on your device. The should-rules — background, watermark and text overlays — are judged by a stronger cloud model on the paid plans, one review at a time with a suggested fix each time; the technical checks stay free."
     }
   ],
   "faq": [
+    {
+      "question": "What is the best image size for Facebook Marketplace?",
+      "answer": "No official minimum exists, so the honest answer is an aim, not a rule: 1200 × 1200 for a square shot or 1200 × 630 for landscape keeps a photo crisp at the card size the feed actually shows. Anything much smaller looks soft on the listing page — keep the longest side at 800 px or more as a floor."
+    },
     {
       "question": "How many photos can a Facebook Marketplace listing have?",
       "answer": "Marketplace publishes no photo-count cap in its seller documentation, unlike eBay's 24 or Etsy's 10. In practice you rarely need more than 8–10: front, back, any label, flaws, and the item in use. Fewer, sharper photos beat a long set of near-duplicates in a feed that shows the first picture as a small card."
@@ -175,8 +248,8 @@
       "answer": "The technical checks — format, dimensions, aspect ratio, file size and count — run in your browser on your own device, so the files never leave it. A paid cloud review does send the photo to the site's server, one photo per review, and each result comes back with what to fix."
     },
     {
-      "question": "What is the best photo size for Facebook Marketplace?",
-      "answer": "No official minimum exists, so the honest answer is an aim, not a rule: 1200 × 1200 for a square shot or 1200 × 630 for landscape keeps a photo crisp at the card size the feed actually shows. Anything much smaller looks soft on the listing page."
+      "question": "Does Facebook Marketplace crop my photos to a square?",
+      "answer": "The feed card crops close to a square, whatever the photo's own shape. A square photo fills the card exactly; a portrait photo loses its sides and a very wide one its ends. Marketplace publishes no required ratio, so the fix is composition, not conversion."
     },
     {
       "question": "Where do these rules come from?",
@@ -199,6 +272,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best image size for Facebook Marketplace?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No official minimum exists, so the honest answer is an aim, not a rule: 1200 × 1200 for a square shot or 1200 × 630 for landscape keeps a photo crisp at the card size the feed actually shows."
+            }
+          },
           {
             "@type": "Question",
             "name": "How many photos can a Facebook Marketplace listing have?",

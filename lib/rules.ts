@@ -283,8 +283,10 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
         for (const m of photos) {
           const l = longest(m);
           if (l == null) rows.push(rowFor(rule, m, "review", dims(m)));
-          else if (l < rec) rows.push(rowFor(rule, m, "advice", `${dims(m)}`));
-          else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
+          else if (l < rec) {
+            rows.push(rowFor(rule, m, "advice", `${dims(m)}`));
+            noteResize(m);
+          } else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
         }
         break;
       }
