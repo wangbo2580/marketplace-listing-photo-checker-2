@@ -29,9 +29,8 @@ const headingIds: Record<string, Record<string, string>> = {
     "when-you-need-which": "compare",
   },
   "/photo-requirements/facebook-marketplace/": {
-    "recommended-sizes": "scope",
-    "format-and-compression": "preview",
-    "other-platforms": "reuse",
+    "direct-answer": "photo-size-targets",
+    "thumbnail-crop": "aspect-ratio",
   },
   "/photo-requirements/ebay/": {
     "minimum-vs-recommended": "zoom",
@@ -62,6 +61,9 @@ const itemIds: Record<string, Record<string, Record<number, string>>> = {
   },
   "/photo-requirements/etsy/": {
     requirements: { 0: "pixels", 1: "thumbnail" },
+  },
+  "/photo-requirements/facebook-marketplace/": {
+    "common-fails": { 1: "heic" },
   },
 };
 
