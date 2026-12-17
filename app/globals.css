@@ -662,7 +662,11 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 .faq-details details p { margin: 8px 0 0; color: var(--muted); line-height: 1.55; }
 .legaldoc { margin-inline: auto; }
 .doc-title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.4px; margin: 0 0 22px; }
-.legaldoc, .doc-title, .wrap { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+/* .legaldoc keeps .legal's reading measure (min(72ch, 660px)); a
+   max-width: 100% here would override it and let paragraphs run past
+   90 characters a line (route-5/8/11 reading-rhythm). */
+.doc-title, .wrap { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.legaldoc { min-width: 0; overflow-wrap: anywhere; }
 .legaldoc :where(p, li, h1, h2, h3, h4, td, th) { overflow-wrap: anywhere; }
 .legaldoc :where(img, pre, table) { max-width: 100%; }
 .legaldoc pre { white-space: pre-wrap; }
@@ -679,7 +683,7 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 /* The guide page: the lede under the document title and its primary CTA
    to the checker (the button keeps its 48px height but only the width
    its label needs, instead of the tool cards' full-width row). */
-.legal .doc-lede { font-size: 17px; color: var(--muted); max-inline-size: 880px; text-wrap: balance; }
+.legal .doc-lede { font-size: 17px; color: var(--muted); max-inline-size: min(72ch, 660px); text-wrap: balance; }
 .doc-updated { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 .doccta-btn { margin-top: 18px; }
 .doccta-btn.btn-primary { width: auto; display: inline-flex; align-items: center; justify-content: center; padding-inline: 26px; }
