@@ -124,8 +124,16 @@
       "body": "Mercari keeps its published rules short: two accepted formats, a cap of 12 photos, and expectations about what the picture shows.",
       "items": [
         {
+          "title": "Minimum size (must)",
+          "body": "None published — Mercari's help pages name no minimum pixel size, and the checker's Mercari preset enforces none. Verified 2026-12-18."
+        },
+        {
           "title": "Formats (must)",
           "body": "JPEG or PNG. Verified 2026-11-30."
+        },
+        {
+          "title": "File size (must)",
+          "body": "None published — Mercari's help pages name no file-size ceiling; camera-direct JPEGs upload as they are. Verified 2026-12-18."
         },
         {
           "title": "Photo count (must)",
@@ -234,7 +242,7 @@
   "faq": [
     {
       "question": "Where do these numbers come from?",
-      "answer": "Each figure is taken from the platform's own seller documentation and recorded with the date we verified it — 2026-11-30 for all rules on this page. The checker shows the same source and date beside each rule in your result."
+      "answer": "Each figure is taken from the platform's own seller documentation and recorded with the date we verified it, shown beside every rule on this page. The checker shows the same source and date beside each rule in your result."
     },
     {
       "question": "Why do some platforms have fewer rules than others?",
