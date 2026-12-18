@@ -69,7 +69,7 @@ import { startAttempt, completeTask, failTask, endToolJob } from "@/lib/tool-job
 import { trackEvent } from "@/lib/track";
 
 type PhotoEntry = { file: File; meta: PhotoMeta; example?: boolean };
-type WorkPhoto = { file: File; meta: PhotoMeta | null };
+type WorkPhoto = { file: File; meta: PhotoMeta | null; example?: boolean };
 
 type VisualFinding = {
   rule?: string;
@@ -347,6 +347,9 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     try {
       const body = new FormData();
       body.set("marketplace", marketplace);
+      // A run of the tool's own example photo is marked as a sample so the
+      // server's trial-task settlement can exclude it from production usage.
+      if (picked.example) body.set("sample", "1");
       // The client-side downscale can stall and never settle in a fresh or
       // headless browser context. Never wait on it forever: past the budget
       // (or on any failure) send the original file, which the server
@@ -555,7 +558,10 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         const meta = await readPhoto(file);
         const entries = [{ file, meta, example: true }];
         setPhotos(entries);
-        setWork({ file, meta });
+        // Carry the example marker onto the work photo: a visual check run on
+        // the sample settles as a sample (props.excluded), never as production
+        // usage.
+        setWork({ file, meta, example: true });
         setResize({ status: "idle" });
         setNote("");
         runCheck(entries);

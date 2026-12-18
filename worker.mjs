@@ -180,6 +180,12 @@ const MARKET_NAMES = {
 const PAID_PLANS = ["pro", "pro-annual", "studio", "studio-annual"];
 const TIER_BY_PLAN = { pro: "pro", "pro-annual": "pro", studio: "studio", "studio-annual": "studio" };
 const TIER_MONTHLY_CHECKS = { free: 30, pro: 150, studio: 500 };
+// Annual plans are the base tier's allowance at a discount (pricing contract),
+// so every allowance lookup goes through this, never TIER_MONTHLY_CHECKS[tier]
+// directly — an annual tier id would otherwise read as the free limit.
+function monthlyChecksForTier(tier) {
+  return TIER_MONTHLY_CHECKS[TIER_BY_PLAN[tier] ?? tier] ?? TIER_MONTHLY_CHECKS.free;
+}
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { ...JSONH, ...extra } });
@@ -407,6 +413,7 @@ async function waffoRequest(env, method, path, bodyObj) {
 // browser tool reads (wrangler bundles it into the worker).
 import RULE_LIBRARY from "./lib/marketplace-rules.json" with { type: "json" };
 import { shrinkDecision, shrinkForModel } from "./backend/shrink.mjs";
+import { costMicrosFromUsage, newTrialTaskJobId, settleTrialTask } from "./backend/trial-task.mjs";
 
 // ---------------------------------------------------------------------------
 // router
@@ -538,7 +545,7 @@ async function authMe(request, env) {
   const { key, setCookie } = await ensureVisitor(request, env);
   const meterKey = `acc:${session.email}`;
   const used = await countFor(env, meterKey, "visual:allowance", new Date().toISOString().slice(0, 7));
-  const perMonth = TIER_MONTHLY_CHECKS[session.tier] ?? 30;
+  const perMonth = monthlyChecksForTier(session.tier);
   const headers = setCookie ? { "Set-Cookie": setCookie } : {};
   return json({ account: { email: session.email, name: session.name, tier: session.tier, visual_checks: { per_month: perMonth, used_this_month: used, remaining: Math.max(0, perMonth - used) } } }, 200, headers);
 }
@@ -761,7 +768,7 @@ async function payPlan(request, env) {
   const session = await sessionFor(request, env);
   const { key, setCookie } = await ensureVisitor(request, env);
   const tier = session?.tier ?? "free";
-  const perMonth = TIER_MONTHLY_CHECKS[tier] ?? 30;
+  const perMonth = monthlyChecksForTier(tier);
   const period = session ? new Date().toISOString().slice(0, 7) : new Date().toISOString().slice(0, 10);
   const meterKey = session ? `acc:${session.email}` : key;
   const used = await countFor(env, meterKey, "visual:allowance", period);
@@ -833,7 +840,7 @@ async function payPortal(request, env, url) {
   const rows = orders.results ?? [];
   const active = rows.find((o) => o.status === "completed" && (o.tier === "pro" || o.tier === "studio" || o.tier === "pro-annual" || o.tier === "studio-annual"));
   const tier = session.tier;
-  const perMonth = TIER_MONTHLY_CHECKS[tier] ?? 30;
+  const perMonth = monthlyChecksForTier(tier);
   const used = await countFor(env, `acc:${session.email}`, "visual:allowance", new Date().toISOString().slice(0, 7));
   const subscription = active
     ? { status: active.status === "completed" ? "active" : active.status, tier: active.tier, since: active.created_at, subscription_id: active.provider_subscription_id ?? null, provider: "waffo" }
@@ -1270,7 +1277,7 @@ async function visualCheck(request, env) {
   const now = new Date();
   const dayPeriod = now.toISOString().slice(0, 10);
   const monthPeriod = now.toISOString().slice(0, 7);
-  const tierLimit = session ? (TIER_MONTHLY_CHECKS[session.tier] ?? 30) : 1;
+  const tierLimit = session ? monthlyChecksForTier(session.tier) : 1;
   const period = session ? monthPeriod : dayPeriod;
   if (!(await burst(env, `visual:${meterKey}`, "visual:burst", 10, 60_000))) return json({ error: "rate_limited", message: "Too many checks in a minute — wait a moment." }, 429);
   const used = await countFor(env, meterKey, "visual:allowance", period);
@@ -1294,6 +1301,29 @@ async function visualCheck(request, env) {
   const shrunk = await shrinkForModel(bytes, type);
   const modelBytes = shrunk ? shrunk.bytes : bytes;
   const modelType = shrunk ? shrunk.type : type;
+  // Trial-task settlement (server-only, one row per logical job): measurement
+  // reads only what the server reserved and delivered — never the lane, the
+  // page's copy, the price or the plan shown. Owner, sample, probe and test
+  // runs still settle (the cost is real) but carry props.excluded=1 and never
+  // claim the allowance hit.
+  const userAgent = request.headers.get("user-agent") ?? "";
+  const trialExcluded =
+    form.get("sample") === "1" ||
+    request.headers.get("x-shipsite-probe") === "1" ||
+    /headless|playwright|puppeteer|curl\/|python-requests|Wget|QAProbe/i.test(userAgent) ||
+    Boolean(env.SHIPSITE_OWNER_EMAIL && session?.email === env.SHIPSITE_OWNER_EMAIL);
+  const trialJob = {
+    stableJobId: newTrialTaskJobId(),
+    projectId: env.SHIPSITE_PROJECT_ID ?? "prj_440e01ea-f02",
+    visitorKey: meterKey,
+    path: "/api/check/visual",
+    occurredAt: now.toISOString(),
+    tier: session ? session.tier : "anonymous",
+    access: session && session.tier !== "free" ? "paid" : "free",
+    allowance: session ? monthlyChecksForTier(session.tier) : TIER_MONTHLY_CHECKS.free,
+    reachedLimit: used === tierLimit - 1,
+    excluded: trialExcluded,
+  };
   const ruleText = VISUAL_RULES.map((r) => `- "${r.rule}": ${r.requirement}`).join("\n");
   const prompt = `You are checking one marketplace listing photo against ${market} photo rules.
 Step 1 — transcribe: read every piece of text, lettering, logo or @handle visible anywhere on the photo — including diagonal, tilted, repeated and semi-transparent stamps burned into the image — and list each one in "text_seen", comma separated; write "none" only when there is no text or logo of any kind.
@@ -1303,6 +1333,7 @@ Rules:
 ${ruleText}
 Respond with ONLY minified JSON, no prose before or after, exactly in this shape:
 {"text_seen":"<every word/mark you see, or none>","findings":[{"rule":"<rule name>","verdict":"pass|fail|review","note":"<what you see, under 10 words>"}]}`;
+  const aiUsage = [];
   let text = null;
   for (let attempt = 0; attempt < 2 && !text; attempt++) {
     try {
@@ -1319,6 +1350,7 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
         ],
         max_tokens: 900,
       });
+      if (result?.usage && typeof result.usage === "object") aiUsage.push(result.usage);
       // The platform returns a string for prose answers and an already-parsed
       // object when the model emitted valid JSON — accept both.
       const raw = result?.response;
@@ -1349,6 +1381,7 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
   const unjudged = !findings || findings.every((f) => f.verdict === "review");
   if (unjudged) {
     console.warn(`visual-ai-unjudged: ${text ? `len=${text.length} head=${text.slice(0, 240).replace(/\s+/g, " ")}` : "no text"}`);
+    await settleTrialTask(env, { ...trialJob, outcome: "error", reachedLimit: false, costMicros: costMicrosFromUsage(aiUsage) });
     return json(
       {
         error: "visual_check_unjudged",
@@ -1360,6 +1393,7 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
   }
   await bump(env, meterKey, "visual:allowance", period);
   await bump(env, "site", "visual:site:day", dayPeriod);
+  await settleTrialTask(env, { ...trialJob, outcome: "ok", costMicros: costMicrosFromUsage(aiUsage) });
   const usage = { remaining_today: Math.max(0, tierLimit - used - 1), tier: session ? session.tier : "anonymous", per_month: tierLimit };
   const headers = visitor.setCookie ? { "Set-Cookie": visitor.setCookie } : {};
   return json({ findings, usage }, 200, headers);
@@ -1489,8 +1523,9 @@ async function siteEvents(request, env) {  if (!env.DB) return json({ ok: false 
     }
   }
   // The owner-inbox contract: only the Worker writes the purchase funnel's
-  // events (evs_ rows); a browser may never claim one, so these names are 400.
-  if (/^(checkout|checkout_started|checkout_completed|purchase|refund)$/.test(payload.name)) {
+  // events and the trial-task settlement (evs_ rows); a browser may never
+  // claim one, so these names are 400.
+  if (/^(checkout|checkout_started|checkout_completed|purchase|refund|trial_task)$/.test(payload.name)) {
     return json({ error: "restricted_event" }, 400);
   }
   const path = typeof payload.path === "string" && payload.path.length > 0 && payload.path.length <= 300 ? payload.path : null;
