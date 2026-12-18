@@ -63,7 +63,7 @@
     {
       "id": "etsy",
       "title": "Etsy listing photo requirements",
-      "body": "Etsy cares most about how the first photo displays and how sharp it renders. We have a dedicated page for Etsy with a worked example: [Etsy listing photo size](/photo-requirements/etsy/).",
+      "body": "Etsy cares most about how the first photo displays and how sharp it renders. We have a dedicated page for Etsy with a worked example: [Etsy listing photo size](/photo-requirements/etsy/). The rules below are verified against [Etsy's Seller Handbook](https://www.etsy.com/seller-handbook), dated 2026-11-30.",
       "items": [
         {
           "title": "Formats (must)",
@@ -148,7 +148,7 @@
     {
       "id": "poshmark",
       "title": "Poshmark listing photo requirements",
-      "body": "Poshmark's cover photo is the one that matters: it displays as a square, so keep the item centred, and the usual no-watermark, no-text rules apply to it. The [Poshmark photo requirements page](/photo-requirements/poshmark/) collects every one of those rules with its verified date, and the checker's Poshmark preset runs your photos against them.",
+      "body": "Poshmark's cover photo is the one that matters: it displays as a square, so keep the item centred, and the usual no-watermark, no-text rules apply to it. The [Poshmark photo requirements page](/photo-requirements/poshmark/) collects every one of those rules with its verified date, and the checker's Poshmark preset runs your photos against them, verified against [Poshmark's own seller FAQ](https://poshmark.com/faq).",
       "items": [
         {
           "title": "Formats (must)",

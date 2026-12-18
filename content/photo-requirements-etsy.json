@@ -152,7 +152,29 @@
     {
       "id": "thumbnail-crop",
       "title": "Thumbnail crop: the square grid versus 4:5, and how to choose the first photo",
-      "body": "Etsy shows your listing in two crops, and they disagree. Search results and category grids crop close to a square, while the listing page's own thumbnails sit at 4:5 — so a square photo fills the grid edge to edge but leaves small bands on the listing page, and a 4:5 photo does the reverse. There is no hard rule; 4:5 is simply the ratio Etsy's grids favour most. The practical resolution: shoot or crop the master photo square, keep the item centred so both crops keep the subject, and let the detail shots carry the 4:5 composition. Whatever shape you choose, the first photo is the one every crop acts on — a wide landscape of a long table reads well, a tall portrait gets the worst of both crops, so save portrait framing for shot five, not shot one."
+      "body": "Etsy shows your listing in two crops, and they disagree.",
+      "items": [
+        {
+          "title": "The two crops",
+          "body": "Search results and category grids crop close to a square, while the listing page's own thumbnails sit at 4:5."
+        },
+        {
+          "title": "What each shape does",
+          "body": "A square photo fills the grid edge to edge but leaves small bands on the listing page; a 4:5 photo does the reverse."
+        },
+        {
+          "title": "Is there a hard rule?",
+          "body": "No. 4:5 is simply the ratio Etsy's grids favour most."
+        },
+        {
+          "title": "The practical resolution",
+          "body": "Shoot or crop the master photo square, keep the item centred so both crops keep the subject, and let the detail shots carry the 4:5 composition."
+        },
+        {
+          "title": "Whatever shape you choose, the first photo is the one every crop acts on",
+          "body": "A wide landscape of a long table reads well, a tall portrait gets the worst of both crops — save portrait framing for shot five, not shot one."
+        }
+      ]
     },
     {
       "id": "order-ten",
