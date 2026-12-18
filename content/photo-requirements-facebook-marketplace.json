@@ -38,7 +38,7 @@
     {
       "id": "rules",
       "title": "The verified rules: size, ratio, format, per-file size and count, each with its checked date",
-      "body": "Each line below is what Marketplace's own documentation states or declines to state, with the date it was verified. The checker's Facebook Marketplace preset applies exactly these lines to your photos.",
+      "body": "Each line below is what Marketplace's own documentation states or declines to state, with the date it was verified.",
       "table": {
         "caption": "Facebook Marketplace photo requirements, rule by rule",
         "columns": [
