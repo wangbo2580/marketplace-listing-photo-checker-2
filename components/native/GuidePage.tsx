@@ -67,6 +67,13 @@ const itemIds: Record<string, Record<string, Record<number, string>>> = {
   },
 };
 
+/** Routes whose guide shows the visible "On this page" jump list (owner, 2026-12-18:
+ *  on /photo-requirements/facebook-marketplace/ visitors click the contents and cannot
+ *  reach 照片尺寸目标 / 宽高比 / HEIC — the anchored headings existed but nothing linked
+ *  to them). Entries come from the headingIds/itemIds maps, so a link is only shown
+ *  when its anchor is really rendered. */
+const TOC_ROUTES = new Set(["/photo-requirements/facebook-marketplace/"]);
+
 const MONTHS = [
   "January",
   "February",
@@ -102,6 +109,19 @@ export default function GuidePage({
   const ctas = content.ctas ?? [];
   const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
   const secondaryCtas = ctas.filter((c) => c !== primaryCta);
+  const toc = TOC_ROUTES.has(route.path)
+    ? content.sections.flatMap((s) => {
+        const entries: { href: string; label: string; sub?: boolean }[] = [
+          { href: `#${headingIds[route.path]?.[s.id] ?? s.id}`, label: s.title },
+        ];
+        const subs = itemIds[route.path]?.[s.id] ?? {};
+        for (const [idx, id] of Object.entries(subs)) {
+          const label = s.items?.[Number(idx)]?.title;
+          if (label) entries.push({ href: `#${id}`, label, sub: true });
+        }
+        return entries;
+      })
+    : [];
   return (
     <>
       <div className="field-hero field-slim">
@@ -132,6 +152,18 @@ export default function GuidePage({
                 {c.label}
               </a>
             ))}
+            {toc.length > 1 ? (
+              <nav className="doc-toc" aria-label="On this page">
+                <p className="doc-toc-label">On this page</p>
+                <ol className="doc-toc-list">
+                  {toc.map((e) => (
+                    <li key={e.href} className={e.sub ? "doc-toc-sub" : undefined}>
+                      <a href={e.href}>{e.label}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
             {(() => {
               const renderSection = (s: Section) => (
               <section className="docsec" id={s.id} key={s.id}>

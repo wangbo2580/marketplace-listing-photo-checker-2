@@ -700,6 +700,16 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 /* A guide's further CTAs (e.g. the walkthrough link on the Etsy guide)
    render as quiet underlined links, one per line under the primary button. */
 .doccta-alt { display: block; width: fit-content; margin-top: 12px; color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; }
+
+/* The guide page's "On this page" jump list (owner, 2026-12-18): the anchored
+   headings existed but nothing linked to them, so a visitor clicking the
+   contents could not reach the section. One measure with the lede. */
+.doc-toc { max-inline-size: min(72ch, 660px); margin-top: 18px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--radius-card); }
+.doc-toc-label { margin: 0; font-size: 14px; font-weight: 600; font-family: var(--font-display); color: var(--muted); }
+.doc-toc-list { margin: 8px 0 0; padding: 0 0 0 18px; display: grid; gap: 4px; }
+.doc-toc-list a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
+.doc-toc-sub { margin-top: 2px; }
+.doc-toc-sub a { font-size: 15px; }
 .contactgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 34px; }
 /* Wide viewport: the form keeps its own reading-width column and the
    "what to write" section fills the column beside it — at the container's
