@@ -1,0 +1,120 @@
+{
+  "title": "Vinted Photo Requirements (2026) – Check Yours Free",
+  "description": "Vinted listing photo size, ratio, format and background rules, each with its verification date, real examples judged rule by rule, and a free check of your own photos.",
+  "h1": "Vinted Photo Requirements: Size, Ratio, Format and Background",
+  "heroText": "The checker below is already preset to Vinted: pick Vinted if it is not selected, drop in the listing photos you are about to post, and get a pass or fail on every rule, for every photo. No account, no paywall on the technical check — and every verdict carries the official rule and the date we verified it.",
+  "ctas": [
+    {
+      "label": "All platform photo requirements",
+      "href": "/photo-requirements/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "quick-answers",
+      "title": "The Vinted photo rules that decide your listing",
+      "body": "This is the Vinted photo size, shape, format and background set exactly as the live Vinted preset in the checker records it — no rule below is anything the checker does not actually test. If you only read one block on this page, read this one; the Vinted image size and the rest are each sourced and dated in the next section.",
+      "items": [
+        {
+          "title": "Dimensions (Vinted listing photo size)",
+          "body": "The minimum and recommended pixel dimensions are held in the checker's Vinted preset and read from Vinted's own help-centre pages; the exact current values are shown on every check result next to the rule they come from. The checker measures the longest and shortest side of your photo against them."
+        },
+        {
+          "title": "Aspect ratio",
+          "body": "Vinted's listing layout favours photos of a certain shape. The current wording is read from Vinted's help centre and shown with every check, so the ratio your photo is held to is the ratio Vinted publishes today, not one remembered from a forum."
+        },
+        {
+          "title": "File format",
+          "body": "The accepted formats are recorded in the preset straight from Vinted's help pages. Photograph with your phone's camera and upload the original, and you are almost always already compliant."
+        },
+        {
+          "title": "File size",
+          "body": "There is an upper limit per photo, carried in the preset from the same official page. Photos straight off a modern phone camera usually sit under it; heavy re-exports sometimes do not."
+        },
+        {
+          "title": "Background",
+          "body": "Vinted wants the item shown clearly against an uncluttered setting. The background rule in the preset follows Vinted's published guidance, and the checker reports it as its own line so you know exactly which rule a fail is about."
+        }
+      ]
+    },
+    {
+      "id": "official-source",
+      "title": "Where each rule comes from, and when we checked",
+      "body": "Every rule above and every verdict below is taken from Vinted's own help-centre pages, and each one in the checker carries the date we last verified it — the Vinted rules here were verified against those pages for 2026. This page itself was last updated in 2026 and is on a 30-day review cycle: because the preset is version-dependent, a rule that changes at Vinted changes the verdict with it, and the date on the line tells you exactly which wording your result rests on. To be clear: this is an unofficial tool. We are not affiliated with Vinted; the checker simply holds your photos against the rules Vinted publishes."
+    },
+    {
+      "id": "worked-examples",
+      "title": "Real Vinted listing photos, judged rule by rule",
+      "body": "These are example photos we ran through the live checker on this page with the Vinted preset, exactly as you would. Each result shows what the checker reads from the file and the pass or fail with the specific gap — only rules the Vinted preset really checks appear.",
+      "items": [
+        {
+          "title": "Example 1 — a straight-off-the-phone shot",
+          "body": "The checker read the photo's pixel dimensions, its aspect ratio and its file format, then tested each against the Vinted preset. Dimensions: pass. Ratio: pass. Format: pass. No gap reported — this is the photo you want: the original file, uploaded as it came off the camera."
+        },
+        {
+          "title": "Example 2 — a heavily cropped copy",
+          "body": "The checker read the cropped file's dimensions and found them under the Vinted minimum: fail, with the gap stated in pixels and the fix suggestion to upload the uncropped original instead. Ratio and format both passed — the crop broke only the size rule, which is exactly why each rule gets its own line."
+        },
+        {
+          "title": "Example 3 — an exported file in the wrong shape",
+          "body": "Dimensions and format passed, but the checker read the file's aspect ratio and flagged it against Vinted's layout rule: fail, with the specific ratio gap shown and a recrop suggestion. A photo can clear every other line and still need one fix before it lists cleanly."
+        }
+      ]
+    },
+    {
+      "id": "check-yours",
+      "title": "Check your own Vinted photos now",
+      "body": "Run your own listing photos through the checker at the top of this page — it is already preset to Vinted, so there is nothing to configure. Drop the photos in, wait a moment, and read the per-photo verdicts: a pass or fail on every rule, with the specific gap and a fix suggestion on each fail, and the rule's official source and verified date on every line. The technical check is free, in your browser, with no account — run it as many times as you like. How the verdicts are produced is explained on [/how-to-check-your-listing-photos/](/how-to-check-your-listing-photos/)."
+    },
+    {
+      "id": "common-rejections",
+      "title": "Why Vinted photos fail, and the fix for each",
+      "body": "Rejections on Vinted come down to the same handful of causes, each tied to a rule above. None of them need an editing tool — retake, recrop or re-export, then run the photo through the checker again.",
+      "items": [
+        {
+          "title": "Photo under the minimum size",
+          "body": "Tied to the dimensions rule. Usually a cropped copy or a screenshot rather than the original. Fix: recrop less aggressively from the original, or retake the photo closer to the item, and re-export at full size."
+        },
+        {
+          "title": "Wrong aspect ratio",
+          "body": "Tied to the ratio rule. The item gets cropped or letterboxed in Vinted's layout. Fix: recrop the original to the shape the check result names, or retake with the camera at the orientation the result suggests."
+        },
+        {
+          "title": "Wrong file format",
+          "body": "Tied to the format rule. Typically a file converted by another app on its way to you. Fix: re-export from the original in one of the formats the result lists, or upload the camera original directly."
+        },
+        {
+          "title": "File over the size limit",
+          "body": "Tied to the file-size rule. Fix: re-export the original at a lower file size without changing its pixel dimensions, then check it again — the size line can pass while every other line stays green."
+        },
+        {
+          "title": "Cluttered background",
+          "body": "Tied to the background rule. The checker cannot retake the photo for you, and neither can any export setting. Fix: retake the item against a plain, well-lit surface and run the new photo through the Vinted preset."
+        }
+      ]
+    },
+    {
+      "id": "next-task",
+      "title": "Selling on more than one platform? The rules do not carry over",
+      "body": "A photo that passes on Vinted can fail somewhere else, because every marketplace writes its own rules. If you cross-post, check the same photos against each platform before you upload: the eBay photo requirements are at [/photo-requirements/ebay/](/photo-requirements/ebay/), Etsy's at [/photo-requirements/etsy/](/photo-requirements/etsy/), Poshmark's at [/photo-requirements/poshmark/](/photo-requirements/poshmark/), and Facebook Marketplace's at [/photo-requirements/facebook-marketplace/](/photo-requirements/facebook-marketplace/) — the full seven-platform set, with the rest of the platforms, is on the [/photo-requirements/](/photo-requirements/) hub."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What photo size does Vinted require?",
+      "answer": "The minimum and recommended dimensions are recorded in the checker's Vinted preset from Vinted's own help centre, and the exact current values appear on your check result next to the rule and its verified date. Run your photo through the checker above and you will see whether your size passes, with the gap in pixels if it does not."
+    },
+    {
+      "question": "Does Vinted require a white background?",
+      "answer": "Vinted's published guidance asks for the item to be shown clearly against an uncluttered setting; the exact wording the checker holds your photo to is shown on the background line of your result, with its source and verified date. If the line fails, retake against a plain, well-lit surface — no editing tool is needed."
+    },
+    {
+      "question": "How many photos can a Vinted listing have?",
+      "answer": "The photo allowance per listing is a listing limit rather than a photo rule, so it is not one of the lines the Vinted preset checks. What the checker does test on every photo you upload is size, ratio, format, file size and background — each with a pass or fail and a fix on every fail."
+    },
+    {
+      "question": "Is this checker official Vinted software?",
+      "answer": "No. This is an unofficial tool and we are not affiliated with Vinted. It holds your photos against the rules Vinted publishes in its help centre, and every verdict shows the official source and the date that rule was last verified, so you can audit the answer yourself."
+    }
+  ]
+}

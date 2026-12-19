@@ -33,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/photo-requirements/etsy/": GuidePage,
   "/photo-requirements/facebook-marketplace/": GuidePage,
   "/photo-requirements/poshmark/": GuidePage,
+  "/photo-requirements/vinted/": GuidePage,
   "/photo-requirements/": GuidePage,
   "/marketplace-photo-checker-vs-photoroom/": GuidePage,
 };

@@ -156,7 +156,7 @@
     {
       "id": "poshmark",
       "title": "Poshmark listing photo requirements",
-      "body": "Poshmark's cover photo is the one that matters: it displays as a square, so keep the item centred, and the usual no-watermark, no-text rules apply to it. The [Poshmark photo requirements page](/photo-requirements/poshmark/) collects every one of those rules with its verified date, and the checker's Poshmark preset runs your photos against them, verified against [Poshmark's own seller FAQ](https://poshmark.com/faq).",
+      "body": "Poshmark's cover photo is the one that matters: it displays as a square, so keep the item centred, and the usual no-watermark, no-text rules apply to it. The [Vinted photo requirements page](/photo-requirements/vinted/) does the same for Vinted. nd the checker's Poshmark preset runs your photos against them, verified against [Poshmark's own seller FAQ](https://poshmark.com/faq).",
       "items": [
         {
           "title": "Formats (must)",
