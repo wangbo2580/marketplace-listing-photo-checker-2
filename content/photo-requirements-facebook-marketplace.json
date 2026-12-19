@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "direct-answer",
-      "title": "Direct answer: the best image size and the minimum side",
+      "title": "The best image size and the minimum side",
       "body": "The best image size for Facebook Marketplace is 1200 × 1200 for a square shot, or 1200 × 630 for a wide item — big enough to stay crisp at the small card size the feed shows, without the bands a mismatched ratio leaves. There is no published minimum side: Marketplace names no minimum resolution in its seller documentation at all. What works in practice is a working floor of 800 px on the longest side — the floor this site's checker applies as advice — because anything smaller looks soft both on the listing page and in the feed card.",
       "items": [
         {
@@ -166,7 +166,7 @@
     {
       "id": "thumbnail-crop",
       "title": "How the thumbnail crops: the square card in the list and your first photo",
-      "body": "Marketplace names no required aspect ratio, but its feed shows each listing as a small card cropped close to a square. Square crops display without surprises; tall phone photos get their sides clipped in the card, and a wide item can lose its ends. Your first photo is the one that becomes that card, so compose it for the square: the item centred, filling most of the frame, with its edges inside the crop. Sellers who also list on Poshmark already know the shape — Poshmark's cover photo displays as a square too, so a square master photo serves both; the platform-by-platform details, including [Poshmark photo requirements](/photo-requirements/poshmark/), are on the [photo requirements hub](/photo-requirements/), alongside the [Vinted photo requirements]](/photo-requirements/vinted/)."
+      "body": "Marketplace names no required aspect ratio, but its feed shows each listing as a small card cropped close to a square. Square crops display without surprises; tall phone photos get their sides clipped in the card, and a wide item can lose its ends. Your first photo is the one that becomes that card, so compose it for the square: the item centred, filling most of the frame, with its edges inside the crop. Sellers who also list on Poshmark already know the shape — Poshmark's cover photo displays as a square too, so a square master photo serves both; the platform-by-platform details, including [Poshmark photo requirements](/photo-requirements/poshmark/), are on the [photo requirements hub](/photo-requirements/), alongside the [Vinted photo requirements](/photo-requirements/vinted/)."
     },
     {
       "id": "worked-example",
