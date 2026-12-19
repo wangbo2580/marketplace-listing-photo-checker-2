@@ -31,6 +31,21 @@
       "id": "your-files",
       "title": "Your files",
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as a photo's dimensions, format and whether the check passed), never a file's content or name."
+    },
+    {
+      "id": "your-data-rights",
+      "title": "Your data rights",
+      "body": "You have the following rights over your personal data: to see what we hold about you, to have anything wrong corrected, to ask for your data to be deleted, and to close your account. To use any of them, write through the contact form and say which right you want to use.",
+      "items": [
+        {
+          "title": "How to ask, and how long it takes",
+          "body": "Write through the contact form from the email address you signed in with, and say what you want: a copy of your data, a correction, a deletion or account closure. We reply within 30 days. A deletion or account closure removes your account details, the photos and results kept from your cloud reviews, and the messages you sent us, except for anything we must keep by law (such as payment records, which are kept for the legally required period)."
+        },
+        {
+          "title": "Rights that depend on where you live",
+          "body": "Depending on where you live, you may also have the right to receive your data in a portable format, to object to or restrict how we use it, and to complain to your local data protection authority."
+        }
+      ]
     }
   ],
   "schema": {
