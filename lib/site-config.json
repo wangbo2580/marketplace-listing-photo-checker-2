@@ -225,13 +225,13 @@
     },
     {
       "path": "/photo-requirements/etsy/",
- "contentKey": "photo-requirements-etsy",
- "role": "guide",
- "title": "Etsy Listing Photo Size & Requirements (2026)",
- "description": "Etsy listing photo size, format and count rules, each with its verified date — checked against Etsy's own seller docs in 2026. Free photo checker inside.",
- "index": true,
- "navLabel": "Etsy photo size",
- "lastModified": "2026-12-16",
+      "contentKey": "photo-requirements-etsy",
+      "role": "guide",
+      "title": "Etsy Listing Photo Size & Requirements (2026)",
+      "description": "Etsy listing photo size, format and count rules, each with its verified date — checked against Etsy's own seller docs in 2026. Free photo checker inside.",
+      "index": true,
+      "navLabel": "Etsy photo size",
+      "lastModified": "2026-12-16",
       "canonical": "/photo-requirements/etsy/"
     },
     {
@@ -288,6 +288,17 @@
       "navLabel": "Poshmark photo requirements",
       "lastModified": "2026-12-16",
       "canonical": "/photo-requirements/poshmark/"
+    },
+    {
+      "path": "/photo-requirements/vinted/",
+      "contentKey": "photo-requirements-vinted",
+      "role": "tool_variant",
+      "title": "Vinted Photo Requirements (2026) – Check Yours Free",
+      "description": "Vinted listing photo size, ratio, format and background rules, each with its verification date, real examples judged rule by rule, and a free check of your own photos.",
+      "index": true,
+      "navLabel": "Vinted",
+      "lastModified": "2026-12-19",
+      "canonical": "/photo-requirements/vinted/"
     }
   ],
   "nav": [
@@ -311,6 +322,10 @@
         {
           "label": "Photo Requirements",
           "href": "/photo-requirements/"
+        },
+        {
+          "label": "Vinted photo requirements",
+          "href": "/photo-requirements/vinted/"
         },
         {
           "label": "Poshmark photo requirements",
@@ -2198,6 +2213,10 @@
         {
           "label": "Photo requirements",
           "href": "/photo-requirements/"
+        },
+        {
+          "label": "Vinted photo requirements",
+          "href": "/photo-requirements/vinted/"
         },
         {
           "label": "Poshmark photo requirements",
