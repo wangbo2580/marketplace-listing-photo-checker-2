@@ -34,6 +34,9 @@ export type PlatformPreset = {
   name: string;
   tech: RuleSpec[];
   visual: VisualSection;
+  /** A preset whose platform prefers square product photos (Shopify): the
+   * one-click resize then fits the photo into a square canvas. */
+  square?: boolean;
 };
 
 type RuleBook = {
@@ -280,11 +283,12 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
       }
       case "recommend-pixels": {
         const rec = Number(p.recLongestSide);
+        const square = p.square === true;
         for (const m of photos) {
           const l = longest(m);
           if (l == null) rows.push(rowFor(rule, m, "review", dims(m)));
-          else if (l < rec) {
-            rows.push(rowFor(rule, m, "advice", `${dims(m)}`));
+          else if (l < rec || (square && orientation(m) !== "square")) {
+            rows.push(rowFor(rule, m, "advice", `${dims(m)}${square && orientation(m) !== "square" ? " — not square" : ""}`));
             noteResize(m);
           } else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
         }
@@ -299,6 +303,19 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
             rows.push(rowFor(rule, m, "advice", `${dims(m)}`));
             noteResize(m);
           } else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
+        }
+        break;
+      }
+      case "max-pixels": {
+        const maxSide = Number(p.maxLongestSide);
+        const maxMp = Number(p.maxMegapixels);
+        for (const m of photos) {
+          if (m.width == null || m.height == null) continue;
+          const mp = (m.width * m.height) / 1e6;
+          // Shopify publishes "up to 4472 x 4472 px, or 25 megapixels": a photo is
+          // over only when it breaks both bounds.
+          const over = Math.max(m.width, m.height) > maxSide && mp > maxMp;
+          rows.push(rowFor(rule, m, over ? "fail" : "pass", `${dims(m)} — ${Math.round(mp * 10) / 10} MP`));
         }
         break;
       }
@@ -370,6 +387,7 @@ export type ResizeResult = { url: string; name: string; width: number; height: n
 async function renderResized(
   meta: PhotoMeta,
   target: number,
+  square = false,
 ): Promise<{ canvas: HTMLCanvasElement; w: number; h: number }> {
   if (meta.width == null || meta.height == null) throw new Error("unreadable");
   const l = Math.max(meta.width, meta.height);
@@ -390,6 +408,17 @@ async function renderResized(
   if (!ctx) throw new Error("no-canvas");
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
+  if (square) {
+    // A square copy (Shopify's 2048 x 2048 recommendation): the photo keeps
+    // its aspect ratio, longest side = target, centred on a white square
+    // canvas — nothing is cropped away.
+    canvas.width = target;
+    canvas.height = target;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, target, target);
+    ctx.drawImage(img, Math.round((target - w) / 2), Math.round((target - h) / 2), w, h);
+    return { canvas, w: target, h: target };
+  }
   ctx.drawImage(img, 0, 0, w, h);
   return { canvas, w, h };
 }
@@ -484,8 +513,9 @@ export async function resizePhotoWithPng(
   meta: PhotoMeta,
   target: number,
   capBytes?: number | null,
+  square = false,
 ): Promise<{ result: ResizeResult; png: ResizeResult }> {
-  const { canvas, w, h } = await renderResized(meta, target);
+  const { canvas, w, h } = await renderResized(meta, target, square);
   const base = meta.name.replace(/\.[^.]+$/, "") || "photo";
   const png = encodeResizedSync(canvas, w, h, "image/png", base, target);
   const result =

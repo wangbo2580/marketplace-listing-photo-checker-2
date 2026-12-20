@@ -12,7 +12,7 @@ import AnalyticsTags from "@/components/site/AnalyticsTags";
 export const metadata = {
   title: "Marketplace Listing Photo Checker",
   description:
-    "Check your product photos against eBay, Etsy, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace listing rules — every rule dated to its source.",
+    "Check your product photos against eBay, Etsy, Mercari, Poshmark, Vinted, Depop, Facebook Marketplace and Shopify listing rules — every rule dated to its source.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

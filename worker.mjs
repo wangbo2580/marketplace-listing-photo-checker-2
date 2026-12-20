@@ -176,6 +176,7 @@ const MARKET_NAMES = {
   depop: "Depop",
   facebook: "Facebook Marketplace",
   facebookmarketplace: "Facebook Marketplace",
+  shopify: "Shopify",
 };
 const PAID_PLANS = ["pro", "pro-annual", "studio", "studio-annual"];
 const TIER_BY_PLAN = { pro: "pro", "pro-annual": "pro", studio: "studio", "studio-annual": "studio" };

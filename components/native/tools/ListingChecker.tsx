@@ -494,7 +494,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         // their encoded file the moment the result renders — in every browser
         // context, fresh and headless included. A genuine failure lands in the
         // catch below as an explicit error, never as dead-text labels.
-        const { result, png } = await resizePhotoWithPng(picked.meta, target, cap);
+        const { result, png } = await resizePhotoWithPng(picked.meta, target, cap, preset.square === true);
         const w0 = picked.meta.width ?? 0;
         const h0 = picked.meta.height ?? 0;
         setWork(picked);
