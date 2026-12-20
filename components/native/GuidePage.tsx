@@ -90,7 +90,7 @@ const MONTHS = [
 ];
 
 // "2026-12-02" -> "December 2, 2026", split by hand so no timezone can move the day.
-function formatGuideDate(iso: string): string {
+export function formatGuideDate(iso: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
   return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : iso;
 }

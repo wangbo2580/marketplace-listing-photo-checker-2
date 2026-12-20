@@ -8,6 +8,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
+import { formatGuideDate } from "./GuidePage";
 
 export default function CheckImageSizePage({
   route,
@@ -25,6 +26,12 @@ export default function CheckImageSizePage({
         <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#checker" withCta={false} hideCheckerLinks={route.path === "/"} />
         <div className="wrap">
           <h1 className="doc-title">{content.h1}</h1>
+          {route.lastModified ? (
+            <p className="doc-updated">
+              Last updated{" "}
+              <time dateTime={route.lastModified}>{formatGuideDate(route.lastModified)}</time>
+            </p>
+          ) : null}
           {content.heroText ? <p className="lede">{renderCopy(content.heroText, "lede")}</p> : null}
           <div id="checker" role="region" aria-label={t.ariaChecker}>
             <ListingChecker t={t} />

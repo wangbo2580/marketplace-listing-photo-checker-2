@@ -39,7 +39,11 @@
       "items": [
         {
           "title": "How to ask, and how long it takes",
-          "body": "Write through the contact form from the email address you signed in with, and say what you want: a copy of your data, a correction, a deletion or account closure. We reply within 30 days. A deletion or account closure removes your account details, the photos and results kept from your cloud reviews, and the messages you sent us, except for anything we must keep by law (such as payment records, which are kept for the legally required period)."
+          "body": "Write through the contact form from the email address you signed in with, and say what you want: a copy of your data, a correction, a deletion or account closure. We reply within 30 days."
+        },
+        {
+          "title": "What a deletion or account closure removes",
+          "body": "A deletion or account closure removes your account details, the photos and results kept from your cloud reviews, and the messages you sent us, except for anything we must keep by law (such as payment records, which are kept for the legally required period)."
         },
         {
           "title": "Rights that depend on where you live",
