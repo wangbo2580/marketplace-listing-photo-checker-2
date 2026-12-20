@@ -16,6 +16,28 @@
       "body": "The technical photo checks run in your own browser, and photos checked that way are never uploaded to us. The optional paid cloud review sends your photo to the site's server for review and is governed by the plan you bought; its prices, allowances and refund terms live on the pricing and refund pages. You can manage or cancel a plan at any time through the Manage plan link on the pricing page — it opens the billing portal, where you can update your payment method or cancel. You agree to submit only photos you have the right to use. Our data practices are set out in the [privacy policy](/privacy/)."
     },
     {
+      "id": "breach",
+      "title": "Breach and your liability",
+      "body": "If you breach these terms, you are responsible for the consequences. That includes submitting photos you have no right to use, misusing the cloud review (for example to review photos for resale, to resell the service or to get around your plan's allowance), or reverse-engineering or abusing the service. You agree to cover reasonable losses, claims or costs that your breach causes the site owner or third parties.",
+      "items": [
+        {
+          "title": "Our liability to you",
+          "body": "The site owner's total liability to you for any claim is limited to the amount you paid to the site in the 12 months before the claim, or, where no payment was made, to the extent the law allows. Nothing in these terms limits liability that cannot be limited by law."
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Account handling",
+      "body": "The owner may restrict, suspend or close an account or a plan if it is used in breach of these terms, if payment fails, or in cases of fraud, abuse or risk to the service or its users. Where practical, we tell you first by the account's email address and say why. You can close your account and ask for your data to be deleted at any time through the [contact page](/contact/), as described on the [privacy policy page](/privacy/).",
+      "items": [
+        {
+          "title": "Unused prepaid time",
+          "body": "When a paid plan is suspended or closed, unused prepaid time is refunded where the law or the [refund policy](/refund/) requires it."
+        }
+      ]
+    },
+    {
       "id": "liability",
       "title": "No warranty",
       "body": "The service is provided as is. We verify each published requirement against its marketplace's documentation and date the verification, but platforms change their rules, so we cannot warrant that every figure is current when you read it. Questions or corrections are welcome through the [message form on the contact page](/contact/); include the marketplace, the rule and the photo's dimensions so we can check it."
