@@ -299,6 +299,17 @@
       "navLabel": "Vinted",
       "lastModified": "2026-12-19",
       "canonical": "/photo-requirements/vinted/"
+    },
+    {
+      "path": "/check-image-size/",
+      "contentKey": "check-image-size",
+      "role": "tool_variant",
+      "title": "Check Image Size: Pixels, Ratio & File Size Online",
+      "description": "Check an image's pixel dimensions, aspect ratio, format and file size in your browser, see which marketplace rules it passes, and get a compliant resized copy.",
+      "index": true,
+      "navLabel": "Check image size",
+      "lastModified": "2026-12-20",
+      "canonical": "/check-image-size/"
     }
   ],
   "nav": [
@@ -334,6 +345,10 @@
         {
           "label": "Checker vs Photoroom",
           "href": "/marketplace-photo-checker-vs-photoroom/"
+        },
+        {
+          "label": "Check image size",
+          "href": "/check-image-size/"
         }
       ]
     }
@@ -2197,6 +2212,10 @@
         {
           "label": "Listing photo guide",
           "href": "/how-to-check-your-listing-photos/"
+        },
+        {
+          "label": "Check image size",
+          "href": "/check-image-size/"
         },
         {
           "label": "Etsy photo size",
