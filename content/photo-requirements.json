@@ -24,7 +24,7 @@
     {
       "id": "ebay",
       "title": "eBay listing photo requirements",
-      "body": "eBay's photo rules are the most detailed of the seven: a hard minimum size, a recommended size that unlocks zoom, a wide list of accepted formats, a file-size ceiling and a photo-count cap, plus rules on backgrounds, watermarks and text on the main photo. The [ebay photo size requirements](/photo-requirements/ebay/) page collects every one of those numbers with its dated source, and the checker's eBay preset runs your photos against them.",
+      "body": "eBay's photo rules are the most detailed of the eight: a hard minimum size, a recommended size that unlocks zoom, a wide list of accepted formats, a file-size ceiling and a photo-count cap, plus rules on backgrounds, watermarks and text on the main photo. The [ebay photo size requirements](/photo-requirements/ebay/) page collects every one of those numbers with its dated source, and the checker's eBay preset runs your photos against them.",
       "items": [
         {
           "title": "Minimum size (must)",
@@ -235,7 +235,7 @@
     {
       "id": "run-yours",
       "title": "Check your photos against your platform",
-      "body": "The checker on the [home page](/) carries all seven presets above. If you sell on more than one marketplace, run the same photos against each preset before you publish — the rules differ enough that a set that passes on eBay can fail on Mercari's format list.",
+      "body": "The checker on the [home page](/) carries all eight presets above. If you sell on more than one marketplace, run the same photos against each preset before you publish — the rules differ enough that a set that passes on eBay can fail on Mercari's format list.",
       "items": []
     }
   ],

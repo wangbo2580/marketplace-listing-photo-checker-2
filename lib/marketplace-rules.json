@@ -11,7 +11,9 @@
           "label": "Minimum size",
           "requirement": "Minimum 500 px on the longest side",
           "severity": "must",
-          "params": { "minLongestSide": 500 },
+          "params": {
+            "minLongestSide": 500
+          },
           "source": "eBay Help Center — using pictures in your listings",
           "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
           "checkedOn": "2026-11-30"
@@ -21,7 +23,9 @@
           "label": "Zoom size",
           "requirement": "1600 px or more on the longest side, so buyers can zoom",
           "severity": "should",
-          "params": { "recLongestSide": 1600 },
+          "params": {
+            "recLongestSide": 1600
+          },
           "source": "eBay Help Center — using pictures in your listings",
           "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
           "checkedOn": "2026-11-30"
@@ -31,7 +35,21 @@
           "label": "File format",
           "requirement": "JPEG, PNG, GIF, WebP, BMP, HEIC, TIFF or AVIF",
           "severity": "must",
-          "params": { "allowed": ["jpeg", "jpg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff", "tif", "avif"] },
+          "params": {
+            "allowed": [
+              "jpeg",
+              "jpg",
+              "png",
+              "gif",
+              "webp",
+              "bmp",
+              "heic",
+              "heif",
+              "tiff",
+              "tif",
+              "avif"
+            ]
+          },
           "source": "eBay Help Center — using pictures in your listings",
           "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
           "checkedOn": "2026-11-30"
@@ -41,7 +59,9 @@
           "label": "File size",
           "requirement": "Up to 7 MB per photo",
           "severity": "must",
-          "params": { "maxBytes": 7340032 },
+          "params": {
+            "maxBytes": 7340032
+          },
           "source": "eBay Help Center — using pictures in your listings",
           "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
           "checkedOn": "2026-11-30"
@@ -51,7 +71,9 @@
           "label": "Photo count",
           "requirement": "Up to 24 photos per listing",
           "severity": "must",
-          "params": { "maxPhotos": 24 },
+          "params": {
+            "maxPhotos": 24
+          },
           "source": "eBay Help Center — using pictures in your listings",
           "sourceUrl": "https://www.ebay.com/help/selling/listing-photos/pictures-listings?id=4979",
           "checkedOn": "2026-11-30"
@@ -99,7 +121,14 @@
           "label": "File format",
           "requirement": "JPEG, GIF or PNG",
           "severity": "must",
-          "params": { "allowed": ["jpeg", "jpg", "png", "gif"] },
+          "params": {
+            "allowed": [
+              "jpeg",
+              "jpg",
+              "png",
+              "gif"
+            ]
+          },
           "source": "Etsy Help Center — requirements and best practices for images",
           "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015663347",
           "checkedOn": "2026-11-30"
@@ -109,7 +138,9 @@
           "label": "Recommended size",
           "requirement": "At least 2000 px wide and tall, so photos render sharp",
           "severity": "should",
-          "params": { "recLongestSide": 2000 },
+          "params": {
+            "recLongestSide": 2000
+          },
           "source": "Etsy Help Center — requirements and best practices for images",
           "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015663347",
           "checkedOn": "2026-11-30"
@@ -119,7 +150,9 @@
           "label": "File size",
           "requirement": "Files over 1 MB may fail to upload",
           "severity": "should",
-          "params": { "maxBytes": 1048576 },
+          "params": {
+            "maxBytes": 1048576
+          },
           "source": "Etsy Help Center — requirements and best practices for images",
           "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015663347",
           "checkedOn": "2026-11-30"
@@ -129,7 +162,9 @@
           "label": "Photo count",
           "requirement": "Up to 10 photos per listing",
           "severity": "must",
-          "params": { "maxPhotos": 10 },
+          "params": {
+            "maxPhotos": 10
+          },
           "source": "Etsy Help Center — listing photos",
           "sourceUrl": "https://help.etsy.com/hc/en-us/sections/360000066967-Listing-Photos",
           "checkedOn": "2026-11-30"
@@ -139,7 +174,12 @@
           "label": "First photo shape",
           "requirement": "First photo displays landscape or square",
           "severity": "should",
-          "params": { "orientations": ["landscape", "square"] },
+          "params": {
+            "orientations": [
+              "landscape",
+              "square"
+            ]
+          },
           "source": "Etsy Help Center — requirements and best practices for images",
           "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015663347",
           "checkedOn": "2026-11-30"
@@ -187,7 +227,13 @@
           "label": "File format",
           "requirement": "JPEG or PNG",
           "severity": "must",
-          "params": { "allowed": ["jpeg", "jpg", "png"] },
+          "params": {
+            "allowed": [
+              "jpeg",
+              "jpg",
+              "png"
+            ]
+          },
           "source": "Mercari Help Center — listing photos",
           "sourceUrl": "https://help.mercari.com/",
           "checkedOn": "2026-11-30"
@@ -197,7 +243,9 @@
           "label": "Photo count",
           "requirement": "Up to 12 photos per listing",
           "severity": "must",
-          "params": { "maxPhotos": 12 },
+          "params": {
+            "maxPhotos": 12
+          },
           "source": "Mercari Help Center — listing photos",
           "sourceUrl": "https://help.mercari.com/",
           "checkedOn": "2026-11-30"
@@ -245,7 +293,15 @@
           "label": "File format",
           "requirement": "JPEG, PNG or HEIC",
           "severity": "must",
-          "params": { "allowed": ["jpeg", "jpg", "png", "heic", "heif"] },
+          "params": {
+            "allowed": [
+              "jpeg",
+              "jpg",
+              "png",
+              "heic",
+              "heif"
+            ]
+          },
           "source": "Poshmark Help Center — listing photos",
           "sourceUrl": "https://help.poshmark.com/",
           "checkedOn": "2026-11-30"
@@ -255,7 +311,9 @@
           "label": "Photo count",
           "requirement": "Up to 16 photos per listing",
           "severity": "must",
-          "params": { "maxPhotos": 16 },
+          "params": {
+            "maxPhotos": 16
+          },
           "source": "Poshmark Help Center — listing photos",
           "sourceUrl": "https://help.poshmark.com/",
           "checkedOn": "2026-11-30"
@@ -265,7 +323,9 @@
           "label": "Cover crop",
           "requirement": "Cover photo displays as a square — keep the item centred",
           "severity": "should",
-          "params": { "squareCrop": true },
+          "params": {
+            "squareCrop": true
+          },
           "source": "Poshmark Help Center — listing photos",
           "sourceUrl": "https://help.poshmark.com/",
           "checkedOn": "2026-11-30"
@@ -313,7 +373,15 @@
           "label": "File format",
           "requirement": "JPG, PNG or HEIC",
           "severity": "must",
-          "params": { "allowed": ["jpeg", "jpg", "png", "heic", "heif"] },
+          "params": {
+            "allowed": [
+              "jpeg",
+              "jpg",
+              "png",
+              "heic",
+              "heif"
+            ]
+          },
           "source": "Vinted Help Center — item listings",
           "sourceUrl": "https://www.vinted.com/help-center",
           "checkedOn": "2026-11-30"
@@ -323,7 +391,9 @@
           "label": "Photo count",
           "requirement": "Up to 20 photos per listing",
           "severity": "must",
-          "params": { "maxPhotos": 20 },
+          "params": {
+            "maxPhotos": 20
+          },
           "source": "Vinted Help Center — item listings",
           "sourceUrl": "https://www.vinted.com/help-center",
           "checkedOn": "2026-11-30"
@@ -371,7 +441,13 @@
           "label": "File format",
           "requirement": "JPG or PNG",
           "severity": "must",
-          "params": { "allowed": ["jpeg", "jpg", "png"] },
+          "params": {
+            "allowed": [
+              "jpeg",
+              "jpg",
+              "png"
+            ]
+          },
           "source": "Depop Help Center — listing items",
           "sourceUrl": "https://help.depop.com/",
           "checkedOn": "2026-11-30"
@@ -381,7 +457,9 @@
           "label": "Photo count",
           "requirement": "Up to 8 photos per listing",
           "severity": "must",
-          "params": { "maxPhotos": 8 },
+          "params": {
+            "maxPhotos": 8
+          },
           "source": "Depop Help Center — listing items",
           "sourceUrl": "https://help.depop.com/",
           "checkedOn": "2026-11-30"
@@ -429,7 +507,16 @@
           "label": "File format",
           "requirement": "JPEG, PNG, GIF, BMP or WebP",
           "severity": "must",
-          "params": { "allowed": ["jpeg", "jpg", "png", "gif", "bmp", "webp"] },
+          "params": {
+            "allowed": [
+              "jpeg",
+              "jpg",
+              "png",
+              "gif",
+              "bmp",
+              "webp"
+            ]
+          },
           "source": "Facebook Help Center — Marketplace photos",
           "sourceUrl": "https://www.facebook.com/help/",
           "checkedOn": "2026-11-30"
@@ -467,6 +554,104 @@
           "checkedOn": "2026-11-30"
         }
       }
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "square": true,
+      "tech": [
+        {
+          "id": "recommend-pixels",
+          "label": "Recommended size",
+          "requirement": "Shopify says square product images at 2048 x 2048 px usually display best. This is a recommendation, not an upload limit: smaller photos still upload, and photos that are not square display with a different shape in the collection grid.",
+          "severity": "should",
+          "params": {
+            "recLongestSide": 2048,
+            "square": true
+          },
+          "source": "Shopify Help Center — Image sizes for your store",
+          "sourceUrl": "https://help.shopify.com/en/manual/online-store/images/theme-images",
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "id": "max-pixels",
+          "label": "Maximum dimensions",
+          "requirement": "Up to 4472 x 4472 px per image, or 25 megapixels in total, whichever is larger.",
+          "severity": "must",
+          "params": {
+            "maxLongestSide": 4472,
+            "maxMegapixels": 25
+          },
+          "source": "Shopify Help Center — Product media types",
+          "sourceUrl": "https://help.shopify.com/en/manual/products/product-media/product-media-types",
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "id": "max-file-size",
+          "label": "File size",
+          "requirement": "Up to 20 MB per image.",
+          "severity": "must",
+          "params": {
+            "maxBytes": 20971520
+          },
+          "source": "Shopify Help Center — Product media types",
+          "sourceUrl": "https://help.shopify.com/en/manual/products/product-media/product-media-types",
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "id": "formats",
+          "label": "Accepted formats",
+          "requirement": "JPG, PNG, GIF, HEIC and WebP. The checker reads HEIC files by name; browsers that cannot open them are marked for review, not failed.",
+          "severity": "must",
+          "params": {
+            "allowed": [
+              "JPEG",
+              "PNG",
+              "GIF",
+              "HEIC",
+              "WebP"
+            ]
+          },
+          "source": "Shopify Help Center — Product media types",
+          "sourceUrl": "https://help.shopify.com/en/manual/products/product-media/product-media-types",
+          "checkedOn": "2026-12-20"
+        }
+      ],
+      "visual": {
+        "background": {
+          "id": "background",
+          "label": "Background",
+          "requirement": "Shopify's product photography guide suggests a plain, consistent background so the product stands out; this is the site's reading of that guidance, not a rule Shopify enforces.",
+          "severity": "should",
+          "params": {},
+          "source": "Shopify Help Center — Product photography",
+          "sourceUrl": "https://help.shopify.com/en/manual/products/product-media/product-photography",
+          "checkedOn": "2026-12-20",
+          "own": true
+        },
+        "watermark": {
+          "id": "watermark",
+          "label": "Watermarks and text",
+          "requirement": "Shopify's guide does not ask for text over the photo; keep borders, badges and price stamps off the image and put them in the listing.",
+          "severity": "advice",
+          "params": {},
+          "source": "Shopify Help Center — Product photography",
+          "sourceUrl": "https://help.shopify.com/en/manual/products/product-media/product-photography",
+          "checkedOn": "2026-12-20",
+          "own": true
+        },
+        "textOverlay": {
+          "id": "text-overlay",
+          "label": "Text overlays",
+          "requirement": "Same as watermarks: no text over the product photo.",
+          "severity": "advice",
+          "params": {},
+          "source": "Shopify Help Center — Product photography",
+          "sourceUrl": "https://help.shopify.com/en/manual/products/product-media/product-photography",
+          "checkedOn": "2026-12-20",
+          "own": true
+        }
+      }
     }
   ],
   "guidance": [
@@ -475,7 +660,9 @@
       "label": "Sharpness floor",
       "requirement": "800 px or more on the longest side, so the photo stays sharp in search",
       "severity": "advice",
-      "params": { "minLongestSide": 800 },
+      "params": {
+        "minLongestSide": 800
+      },
       "source": "Listing Photo Checker guidance",
       "own": true
     }

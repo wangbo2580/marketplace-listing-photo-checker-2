@@ -40,7 +40,7 @@ function planCards(bodyFor: (title: string) => string): PlanCardData[] {
       big: "$0",
       per: "",
       features: [
-        "Presets for eBay, Etsy, Mercari, Poshmark, Vinted, Depop and Facebook Marketplace",
+        "Presets for eBay, Etsy, Mercari, Poshmark, Vinted, Depop, Facebook Marketplace and Shopify",
         "The full technical check on up to 30 photos per group — size, ratio, format, duplicates",
         "Every finding is advisory — the marketplace makes the final call",
       ],

@@ -1,7 +1,7 @@
 {
  "collection": "platform-presets",
  "observedAt": "2026-12-15T06:35:36.987Z",
- "recordCount": 7,
+ "recordCount": 8,
  "records": [
   {
    "name": "eBay",
@@ -58,6 +58,14 @@
     "rule-status": "Verified 30 Nov 2026"
    },
    "sourceUrl": "https://marketplacelistingphotochecker.com/"
+  },
+  {
+   "name": "Shopify",
+   "fields": {
+    "checks-applied": "Technical, background, watermark, text overlay",
+    "rule-status": "Verified 20 Dec 2026"
+   },
+   "sourceUrl": "https://help.shopify.com/en/manual/online-store/images/theme-images"
   }
  ]
 }
