@@ -40,7 +40,7 @@
     {
       "id": "free-tech-check",
       "title": "What the free technical check verifies today",
-      "body": "Run the checks on the original file before you crop or re-export: the per-rule verdict tells you which edit, if any, is worth making. Each preset has a requirements guide behind it: the [ebay photo size requirements](/photo-requirements/ebay/) page and the [etsy listing photo size](/photo-requirements/etsy/) page collect those platforms' rules in a single place.",
+      "body": "Run the checks on the original file before you crop or re-export: the per-rule verdict tells you which edit, if any, is worth making. Each preset has a requirements guide behind it: the [ebay photo size requirements](/photo-requirements/ebay/) page and the [etsy listing photo size](/photo-requirements/etsy/) page collect those platforms' rules in a single place. Before you edit, it also helps to [check image size](/check-image-size/) on the file as it is.",
       "items": [
         { "title": "Dimensions", "body": "Pixel width and height read from the file itself and measured against the preset's minimum and its zoom recommendation." },
         { "title": "Aspect ratio", "body": "Read from the file and reported on the result, so you can compare it with what the marketplace's guide recommends before you crop." },
