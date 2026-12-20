@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
 import LegalPage from "./LegalPage";
 import GuidePage from "./GuidePage";
+import CheckImageSizePage from "./CheckImageSizePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": LegalPage,
   "/terms/": LegalPage,
   "/how-to-check-your-listing-photos/": GuidePage,
+  "/check-image-size/": CheckImageSizePage,
   "/photo-requirements/ebay/": GuidePage,
   "/photo-requirements/etsy/": GuidePage,
   "/photo-requirements/facebook-marketplace/": GuidePage,

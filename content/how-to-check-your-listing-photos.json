@@ -33,7 +33,7 @@
     {
       "id": "worked-example",
       "title": "A real photo, failed and then fixed",
-      "body": "This is a genuine seller listing — 26 photos of a pair of sneakers shot on a phone, one of them a 1,200 × 900 room shot — run through this site's own checker for eBay, exactly as you would run it. Here is what came back.",
+      "body": "This is a genuine seller listing — 26 photos of a pair of sneakers shot on a phone, one of them a 1,200 × 900 room shot — run through this site's own checker for eBay, exactly as you would run it. Here is what came back.\n\nTo read a photo’s width, height, ratio and file size on its own, use the [image size checker](/check-image-size/).",
       "items": [
         {
           "title": "The failing result",

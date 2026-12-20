@@ -1,0 +1,130 @@
+{
+  "title": "Check Image Size: Pixels, Ratio & File Size Online",
+  "description": "Check an image's pixel dimensions, aspect ratio, format and file size in your browser, see which marketplace rules it passes, and get a compliant resized copy.",
+  "h1": "Check image size, ratio and file size — and which platform rules it passes",
+  "heroText": "Pick your target platform in the preset control, drop a photo onto the checker, and read its pixel dimensions, aspect ratio, format and file size — with a pass or fail against that platform's rules on every line. Everything runs in your browser: your photos never leave your device.",
+  "ctas": [
+    {
+      "label": "All platform photo requirements",
+      "href": "/photo-requirements/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-first",
+      "title": "The checker, preset for your platform",
+      "body": "The platform control at the top of the tool loads that marketplace's current photo rules — the same audited rules, each with its official source and last-verified date, that power every check on this site. Upload a photo and the readout appears directly below: the numbers the file actually contains, and next to them the verdict each platform rule gives. No account, no upload to a server; the reading happens on your own device."
+    },
+    {
+      "id": "reading-the-result",
+      "title": "How to read the result",
+      "body": "Four numbers tell you everything the checker measured, and each verdict line names the rule it rests on, where that rule is published, and when we last verified it.",
+      "items": [
+        {
+          "title": "Pixel dimensions",
+          "body": "Width × height in pixels, read from the image itself. Each platform's minimum sits next to it, with the official help page it comes from and the date we verified it."
+        },
+        {
+          "title": "Aspect ratio",
+          "body": "The shape of the frame, reduced to its simplest form (a 400 × 300 photo is 4:3). The verdict cites the platform's current ratio rule and its verified date."
+        },
+        {
+          "title": "Format",
+          "body": "JPEG, PNG and so on — read from the file's bytes, not from its extension, because a renamed file lies about what it is. The rule's source and verification date sit on the same line."
+        },
+        {
+          "title": "File size",
+          "body": "How many megabytes the file takes, held against the platform's per-photo cap. Again: the cap's official source and the date it was last checked."
+        }
+      ]
+    },
+    {
+      "id": "real-example",
+      "title": "A real result: the 400 × 300 phone snapshot",
+      "body": "This is the sample from the homepage demo — a 400 × 300 JPEG weighing 0.4 MB — run through the eBay preset, exactly as the tool produced it:",
+      "items": [
+        {
+          "title": "Pixel dimensions: fail",
+          "body": "400 × 300 is under eBay's minimum resolution, so this line fails with a fix suggestion: upload the full-size original rather than a copy that was shrunk along the way."
+        },
+        {
+          "title": "Aspect ratio: 4:3",
+          "body": "The readout shows the frame's shape reduced to its simplest form, next to eBay's current ratio rule and its source."
+        },
+        {
+          "title": "Format: pass",
+          "body": "The bytes identify a genuine JPEG, which is what eBay asks for."
+        },
+        {
+          "title": "File size: pass",
+          "body": "0.4 MB is well inside eBay's per-photo cap."
+        },
+        {
+          "title": "Zoom target: fail",
+          "body": "The longest side sits far under the size that survives pinch-to-zoom, flagged separately from the enforced minimum so you know which line is a rejection risk and which is a buyer-experience one."
+        }
+      ]
+    },
+    {
+      "id": "from-size-to-rules",
+      "title": "When a rule fails, what next",
+      "body": "A fail is a specific gap, not a dead end — and the checker's fix suggestion tells you which kind of gap it is.",
+      "items": [
+        {
+          "title": "Misses a size limit only",
+          "body": "If the photo is fine but simply over a dimension or file-size cap, the tool prepares a resized copy for you — on your own device, so the photo still goes nowhere — ready to download and upload to your listing."
+        },
+        {
+          "title": "Too small to fix",
+          "body": "A photo under a minimum can't be honestly enlarged; the fix is to re-upload the original or retake the shot. The suggestion on the fail line says so."
+        },
+        {
+          "title": "Wrong shape or format",
+          "body": "A ratio or format fail usually means exporting the original differently — the checker's per-platform rules on the photo requirements pages show the target for each marketplace."
+        }
+      ]
+    },
+    {
+      "id": "dimensions-vs-resolution-vs-size",
+      "title": "Pixel dimensions, resolution and file size — three different numbers",
+      "body": "The readout uses all three terms, so here they are once, briefly.",
+      "items": [
+        {
+          "title": "Pixel dimensions",
+          "body": "How many pixels wide and tall the image is — 400 × 300, for instance. This is what marketplace minimums are written against."
+        },
+        {
+          "title": "Resolution",
+          "body": "Pixel density, usually pixels per inch. It matters for printing, not for marketplace rules, which care about the raw pixel count."
+        },
+        {
+          "title": "File size",
+          "body": "How much disk the file takes — a matter of compression, not of dimensions. Two photos can be the same pixel size and very different megabytes."
+        }
+      ]
+    },
+    {
+      "id": "check-your-own",
+      "title": "Check your own photo now",
+      "body": "Drop the photo you were about to list onto the checker above — it's still set to your platform, and the verdicts appear in seconds. If you're not sure which rules apply to a marketplace you're new to, the photo requirements pages hold every platform's current rules with their sources, and the how-to guide walks through checking a whole batch of listing photos. Then check your photo with the tool above."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this an image dimension checker or an image size checker?",
+      "answer": "Both, in the senses that matter: it reads the pixel dimensions (width × height), the aspect ratio, the format and the file size, then checks each against the marketplace rules."
+    },
+    {
+      "question": "How do I find the dimensions of an image without opening an editor?",
+      "answer": "Upload it here. The checker reads the width and height from the image file itself in your browser and shows them in the readout, next to the platform's minimum."
+    },
+    {
+      "question": "Does the photo dimensions readout work on my phone?",
+      "answer": "Yes. The upload and the readout work on a small phone screen as well as on desktop, and the photo never leaves the device it's on."
+    },
+    {
+      "question": "Why does the checker read the format from the file instead of the extension?",
+      "answer": "Extensions can be renamed; the bytes can't lie. Reading the actual file contents means a file called .jpg that isn't a real JPEG gets flagged instead of passing."
+    }
+  ]
+}
