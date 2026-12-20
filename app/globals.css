@@ -681,6 +681,9 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 /* .below's reading text: the kit's 80ch is about 106 characters in this
    font (route-2 reading-rhythm); 62ch measures 85–90. */
 .below .ss-flow { --ss-measure: 62ch; }
+/* Reading text on every inner page: 80ch of this typeface held ~106 characters a
+   line at 1440px (post-launch reading-rhythm finding); 62ch lands lines at 45–90. */
+[data-reading] { --ss-measure: 62ch; }
 .docsec { margin-top: 34px; }
 .docsec h2 { font-size: 22px; margin: 0 0 10px; }
 .docsec p { margin: 0; line-height: 1.6; }
