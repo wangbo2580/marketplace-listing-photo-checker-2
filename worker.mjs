@@ -767,12 +767,16 @@ async function payWebhook(request, env) {
 async function payPlan(request, env) {
   if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
   const session = await sessionFor(request, env);
-  const { key, setCookie } = await ensureVisitor(request, env);
+  // A cookie-free visitor gets the free plan and the public limits only: no
+  // visitor key is minted, no meter is read, and buyer identity (used counts,
+  // selected alert platforms) stays behind the verified session.
+  const isPublic = !session;
+  const { key, setCookie } = isPublic ? { key: null, setCookie: null } : await ensureVisitor(request, env);
   const tier = session?.tier ?? "free";
   const perMonth = monthlyChecksForTier(tier);
   const period = session ? new Date().toISOString().slice(0, 7) : new Date().toISOString().slice(0, 10);
   const meterKey = session ? `acc:${session.email}` : key;
-  const used = await countFor(env, meterKey, "visual:allowance", period);
+  const used = meterKey ? await countFor(env, meterKey, "visual:allowance", period) : 0;
   const planRows = await env.DB
     .prepare("SELECT tier, name, monthly_usd, annual_usd, visual_checks_per_month FROM plans WHERE active=1 ORDER BY CASE WHEN monthly_usd IS NULL THEN 0 ELSE monthly_usd END")
     .all();
@@ -796,7 +800,9 @@ async function payPlan(request, env) {
     {
       tier,
       signed_in: Boolean(session),
-      visual_checks: { per_month: perMonth, used_this_period: used, remaining: Math.max(0, perMonth - used) },
+      visual_checks: isPublic
+        ? { per_month: perMonth }
+        : { per_month: perMonth, used_this_period: used, remaining: Math.max(0, perMonth - used) },
       anonymous_daily_allowance: 1,
       alerts: { included: ent.paid, priority: ent.priority, selected_platforms: selected },
       plans,
