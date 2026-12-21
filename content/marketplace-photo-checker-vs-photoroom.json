@@ -2,11 +2,11 @@
   "title": "Marketplace Photo Checker vs Photoroom: Which One a Listing Needs",
   "description": "Marketplace Photo Checker vs Photoroom: one checks your listing photos against marketplace rules, the other edits them. See which one your listing needs.",
   "h1": "Marketplace photo checker vs Photoroom",
-  "heroText": "These two tools do different jobs on the same photo. Photoroom edits and generates product visuals: it cuts the item out of the frame, places it on a new backdrop, retouches, and turns product shots into video ads. Marketplace Listing Photo Checker judges the photo you already have against a marketplace's published rules — dimensions, aspect ratio, formats, count, background, watermark policy and text overlays — and tells you what to fix before you list. One improves the picture; the other tells you whether it will pass.",
+  "heroText": "Photoroom retouches a listing photo. This checker tells you whether a marketplace will accept it. Run one photo below and read every pass or fail next to the rule's published source.",
   "ctas": [
     {
-      "label": "Check my photos against the rules",
-      "href": "/",
+      "label": "Check a photo with the rules below",
+      "href": "#checker",
       "primary": true,
       "action": "link"
     },
@@ -19,155 +19,83 @@
   ],
   "sections": [
     {
-      "id": "compare",
-      "title": "Side by side",
-      "body": "The honest summary first: where a photo needs to look better, Photoroom is the tool. Where a photo is good and the question is whether it meets the platform's rules, that is the checker's whole job.",
-      "table": {
-        "caption": "Marketplace Listing Photo Checker vs Photoroom, as of 15 December 2026",
-        "columns": [
-          "",
-          "Marketplace Listing Photo Checker",
-          "Photoroom"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Main job",
-              "Checks listing photos against marketplace photo rules",
-              "Edits and generates product visuals"
-            ],
-            "recordKey": "vs-job",
-            "evidenceRefs": [
-              "ev_037",
-              "ev_038"
-            ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://www.photoroom.com/pricing",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "What you get back",
-              "Pass or fail per rule, with what to fix",
-              "Retouched or newly generated images"
-            ],
-            "recordKey": "vs-result",
-            "evidenceRefs": [
-              "ev_037",
-              "ev_038"
-            ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://www.photoroom.com/pricing",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Free use",
-              "Technical checks run free in your browser, no sign-in",
-              "Free trial of the paid plans"
-            ],
-            "recordKey": "vs-free",
-            "evidenceRefs": [
-              "ev_037",
-              "ev_038"
-            ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://www.photoroom.com/pricing",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Plans",
-              "Pro $9/month for 60 cloud reviews; Studio $19/month for 200",
-              "Pro, Max and Ultra tiers billed yearly, priced in AI credits and monthly export allowances (8,000 credits and 1,000 exports on Pro)"
-            ],
-            "recordKey": "vs-plans",
-            "evidenceRefs": [
-              "ev_038"
-            ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://www.photoroom.com/pricing",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Strongest at",
-              "Rule compliance before you list — size, aspect ratio, formats, count, background, watermarks, overlays",
-              "New backdrops, retouching, image generation and video ads for channels beyond listings"
-            ],
-            "recordKey": "vs-strength",
-            "evidenceRefs": [
-              "ev_037",
-              "ev_038"
-            ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://www.photoroom.com/pricing",
-            "status": "working"
-          }
-        ],
-        "lastCheckedAt": "2026-12-15"
-      }
+      "id": "verdict",
+      "title": "Verdict first: use this site to check platform rules, use Photoroom only to retouch",
+      "body": "For the question \"does this photo meet the marketplace's photo rules?\" the answer comes from a checker, because the answer has to cite a published rule. Photoroom is an AI photo editor: it removes and replaces backgrounds, relights, upscales and resizes exports. Neither its export dialog nor its listing templates quote a marketplace's minimum pixel size, file size cap, format list or photo count limit, and it returns no per-rule verdict. When you search for a Photoroom alternative for listing photos, what you usually need at the moment of listing is not another editor but a verification step: pick the marketplace, drop in the finished photo, and get pass or fail per rule.",
+      "items": [
+        {
+          "title": "Use this checker when",
+          "body": "The photo is finished and you want to know whether a specific marketplace will take it: size, shape, format, file size and photo count on the free technical check, and the background, watermark and text-overlay rules on a review. Every line names its source and the date it was checked."
+        },
+        {
+          "title": "Use Photoroom when",
+          "body": "The photo itself still needs work: a clean white or studio backdrop, a shadow, a brighter exposure, a batch with one consistent look, or a resize for a channel. That is editing, and it is what Photoroom is built for."
+        },
+        {
+          "title": "What this page does not claim",
+          "body": "Photoroom's export settings were not measured here. Where a Photoroom result would be needed to make a comparison, this page says so instead of quoting a number we did not verify. Everything the checker reports below is computed from the preset rules in this site's own rulebook, each with its source and checked date."
+        }
+      ]
     },
     {
-      "id": "photoroom-stronger",
-      "title": "Where Photoroom is the better tool",
-      "body": "Photoroom earns its subscription when the photo itself is the problem. A seller who shoots on a cluttered table and wants lifestyle backdrops, consistent brand styling across a catalog, or video ads for social channels gets things from Photoroom that no rules checker offers — its plans include AI backgrounds, retouching, image generation and, on the higher tiers, video ads for product pages ([Photoroom pricing](https://www.photoroom.com/pricing), read 15 December 2026). If the goal is a prettier picture, start there. What Photoroom does not return is a verdict: none of its plans include a per-rule compliance check against eBay's, Etsy's or Facebook Marketplace's published requirements. To see what that verdict looks like step by step, follow the [listing photo check walkthrough](/how-to-check-your-listing-photos/) with a real photo that failed and then passed."
+      "id": "same-photo",
+      "title": "The same real product photo, checked here",
+      "body": "Below is the site's own sample product photo, run through the checker's preset rules at load time. Nothing in this table is typed in by hand: each verdict is the checker's real result for this file against the rulebook. Change the marketplace in the tool above and run your own photo to get the same kind of answer for your file."
     },
     {
-      "id": "checker-stronger",
-      "title": "Where the checker is the better tool",
-      "body": "The checker fits the moment after the photos are taken, when the listing is ready and the only question left is whether the set survives the platform's requirements. It reports what Photoroom's editor never measures: the file's dimensions against the platform's minimum, its aspect ratio against the display shape, its format and size against the accepted lists, the set count against the cap, and — on a paid review — the background, watermark and text-overlay rules, each with a pass, a fail and the fix. The technical checks are free in your browser, with no sign-in, so there is nothing to subscribe to for a plain compliance pass. Sellers who use both use them in order: edit first if the photo needs it, check before you publish."
+      "id": "rule-by-rule",
+      "title": "Rule by rule: verdict, source and checked date, beside the editing output",
+      "body": "A checker's job is to name the rule, the verdict, the source and the date. An editor's job is to change pixels. The table lists every technical rule in the selected preset with the verdict it returns for the sample photo and where the rule comes from; the last column states plainly whether the editing step has anything to say about that rule."
+    },
+    {
+      "id": "when-to-use-which",
+      "title": "When to use which: check first, edit, then check again",
+      "body": "The two tools cover different moments. Run the order below and neither step duplicates the other.",
+      "items": [
+        {
+          "title": "1. Check the photo you have",
+          "body": "Pick the marketplace and drop the photo into the checker above. A free technical check takes seconds and tells you which rules the file already meets. If everything passes, you are done: there is nothing for an editor to fix."
+        },
+        {
+          "title": "2. Edit only what failed or looks weak",
+          "body": "Take the failing lines into Photoroom when the fix is visual: replace a cluttered background, brighten the item, add a shadow, or export at a larger size. Keep the marketplace's format and size limits in mind when you export, because the editor does not enforce them."
+        },
+        {
+          "title": "3. Re-check the export before you list",
+          "body": "Editing changes the file: a new background can add a different pixel size, a JPEG re-export changes the file size, and a template can add text or a border the marketplace does not allow. Drop the exported file back into the checker on this page. Only the re-check tells you the listing photo is ready."
+        }
+      ]
     },
     {
       "id": "pricing-shape",
       "title": "What each one costs to try",
-      "body": "The checker's technical checks cost nothing and ask nothing; the paid plans start at Pro, $9 a month for 60 cloud photo reviews. Photoroom gates everything behind its plans' free trial, with tiers billed yearly and priced by credits and export counts. Full figures for both live on the [pricing page](/pricing/) and on Photoroom's own page above — this page compares the shape of the offers, not every line of them."
+      "body": "The checker's technical check on this page is free and runs in your browser: no sign-in, no upload and no daily cap. Photoroom's editing is a subscription product with a free trial level. "
     }
   ],
   "faq": [
     {
-      "question": "Can I use Photoroom instead of a photo checker?",
-      "answer": "Not for compliance. Photoroom edits and generates visuals but does not report whether a photo meets a marketplace's published requirements — resolution floors, format lists, photo caps or the background and watermark rules. A beautifully edited photo can still be rejected for size or format; the checker catches exactly those."
+      "question": "Is there a free Photoroom alternative for listing photos?",
+      "answer": "For checking, yes: this checker's technical check is free and needs no account. For editing, Photoroom's own free tier is the starting point; this site does not retouch photos, and a checker that also edited would be grading its own homework."
+    },
+    {
+      "question": "Can Photoroom tell me if my photo meets eBay or Etsy photo requirements?",
+      "answer": "Not as a per-rule verdict. Photoroom edits and exports; it does not compare a file with a marketplace's published size, format, count and background rules, and it shows no rule source or checked date. That comparison is what the checker above does."
+    },
+    {
+      "question": "Which marketplaces does the checker have presets for?",
+      "answer": "eBay, Etsy, Mercari, Poshmark, Vinted, Depop, Facebook Marketplace and Shopify. Each preset's rules come from the marketplace's own help pages, and every verdict on the page names its source and the date it was checked."
     },
     {
       "question": "Do I need both tools?",
-      "answer": "Often, for different moments. Edit first when the photo itself needs work — a new backdrop, retouching, consistent styling. Then check before you list, because editing tools can export files that no longer meet the platform's size or format rules. Many sellers run the free checks as the last step before publishing."
+      "answer": "Often, for different moments. Edit first when the photo needs a new backdrop, retouching or a consistent look. Then check before you list, because editors can export files that no longer meet the platform's size or format rules. The last step before publishing is always the check."
     },
     {
-      "question": "Which is cheaper for an occasional seller?",
-      "answer": "The checker's technical checks are free, with no stated cap, and run in the browser; the paid plans exist only for the cloud photo reviews. An occasional seller who just needs to know the photos pass can stay on the free tier, while Photoroom's value begins with a paid subscription and its yearly-billed tiers."
+      "question": "Does the checker edit my photos?",
+      "answer": "No. It checks and reports: dimensions, aspect ratio, formats, count on the technical check, and the background, watermark and text rules on a review. It tells you what to fix but does not retouch or generate images."
     },
     {
-      "question": "Does the checker edit my photos too?",
-      "answer": "No. It checks and reports — dimensions, aspect ratio, formats, count, and the visual rules on paid reviews — and tells you what to fix, but it does not retouch or generate images. That division of labor is deliberate: a checker that also edits would be grading its own homework."
+      "question": "Why does each verdict show a source and a date?",
+      "answer": "Because marketplaces change their rules. A verdict is only worth acting on when you can see which published rule it rests on and when that rule was last read. When a rule changes, the preset is updated and the date moves."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Marketplace photo checker vs Photoroom",
-        "about": "Comparison of Marketplace Listing Photo Checker and Photoroom",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Marketplace Listing Photo Checker",
-          "url": "https://marketplacelistingphotochecker.com/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I use Photoroom instead of a photo checker?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not for compliance: Photoroom edits and generates visuals but does not report whether a photo meets a marketplace's published requirements."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }

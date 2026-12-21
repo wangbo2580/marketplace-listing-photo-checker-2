@@ -10,6 +10,7 @@ import PricingPage from "./PricingPage";
 import LegalPage from "./LegalPage";
 import GuidePage from "./GuidePage";
 import CheckImageSizePage from "./CheckImageSizePage";
+import ComparisonPage from "./ComparisonPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -37,6 +38,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/photo-requirements/poshmark/": GuidePage,
   "/photo-requirements/vinted/": GuidePage,
   "/photo-requirements/": GuidePage,
-  "/marketplace-photo-checker-vs-photoroom/": GuidePage,
+  "/marketplace-photo-checker-vs-photoroom/": ComparisonPage,
 };
 
