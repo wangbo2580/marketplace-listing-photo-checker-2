@@ -245,7 +245,7 @@
         },
         {
           "title": "Read one photo yourself",
-          "body": "To read one photo’s own width, height, ratio and file size, and see which platform rules it passes, use the [image size checker](/check-image-size/)."
+          "body": "To read one photo’s own width, height, ratio and file size, and see which platform rules it passes, use the [check image size](/check-image-size/)."
         }
       ]
     },
