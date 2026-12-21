@@ -156,7 +156,7 @@
       "items": [
         {
           "title": "The two crops",
-          "body": "Search results and category grids crop close to a square, while the listing page's own thumbnails sit at 4:5."
+          "body": "Both crops are made from the same master: the square one is what a buyer sees first in search, and the 4:5 one is what they see once they click through to the listing."
         },
         {
           "title": "What each shape does",
@@ -275,7 +275,7 @@
     {
       "id": "check-etsy-preset",
       "title": "Check your photos against the Etsy preset",
-      "body": "Do not take the table's word for your own files: verify them. Open the [photo checker](/#tool), pick the Etsy preset and drop in your listing photos. Each file is verified for size (2000 px on the longest side), ratio and first-photo shape, format (JPEG, GIF or PNG) and per-file size (under 1 MB), with the checked date beside every verdict. No sign-in and no upload: the check runs in your browser. [Check your Etsy photos now](/#tool)."
+      "body": "The table describes the file Etsy accepts; what buyers judge is the crop they see first. Before you list, look at your first photo as a square with the edges cut off: if the item still reads clearly, the grid crop is safe, and the 4:5 listing thumbnail will show slightly more of it."
     },
     {
       "id": "order-ten",

@@ -223,6 +223,12 @@ export default function ComparisonPage({
         <div className="wrap">
           <article className="legal legaldoc">
             {content.heroText ? <p className="legal-lead">{renderCopy(content.heroText, "lede")}</p> : null}
+            {route.lastModified ? (
+              <p className="doc-updated">
+                Last updated{" "}
+                <time dateTime={route.lastModified}>{formatDate(route.lastModified)}</time>
+              </p>
+            ) : null}
             {secondaryCtas.length ? (
               <p className="toolcta">
                 {secondaryCtas.map((c, i) => (
