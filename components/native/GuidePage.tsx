@@ -22,12 +22,6 @@ const headingIds: Record<string, Record<string, string>> = {
     "common-rejections": "platform-answers",
     "doc-faq": "faq",
   },
-  "/marketplace-photo-checker-vs-photoroom/": {
-    "the-short-answer": "verdict",
-    "what-this-site-does": "checker-stronger",
-    "what-photoroom-does": "photoroom-stronger",
-    "when-you-need-which": "compare",
-  },
   "/photo-requirements/facebook-marketplace/": {
     "direct-answer": "photo-size-targets",
     "thumbnail-crop": "aspect-ratio",

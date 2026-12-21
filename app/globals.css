@@ -262,7 +262,7 @@ a:hover { color: var(--secondary); }
   border: 1.5px solid var(--secondary);
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--secondary);
+  color: var(--text);
   font: inherit;
   font-size: 15px;
   font-weight: 600;
