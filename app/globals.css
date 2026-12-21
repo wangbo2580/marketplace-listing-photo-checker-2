@@ -692,7 +692,7 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
    35–40 characters a line (route-9/3 reading-rhythm). */
 .docitems { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
 .docitem h3 { font-size: 16px; margin: 0 0 6px; }
-.docitem p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+.docitem p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 66ch; }
 .toolcta { margin-top: 44px; }
 .toolcta a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; display: inline-block; }
 
