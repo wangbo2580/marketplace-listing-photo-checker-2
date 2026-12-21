@@ -686,13 +686,13 @@ textarea.field { height: auto; min-height: 150px; padding: 10px 12px; resize: ve
 [data-reading] { --ss-measure: 62ch; }
 .docsec { margin-top: 34px; }
 .docsec h2 { font-size: 22px; margin: 0 0 10px; }
-.docsec p { margin: 0; line-height: 1.6; }
+.docsec p { margin: 0; line-height: 1.6; max-width: 66ch; }
 .docsec p + p { margin-top: var(--space-xs-s, 12px); }
 /* One column: at .legal's 660px measure two columns gave a paragraph about
    35–40 characters a line (route-9/3 reading-rhythm). */
 .docitems { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
 .docitem h3 { font-size: 16px; margin: 0 0 6px; }
-.docitem p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 66ch; }
+.docitem p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 56ch; }
 .toolcta { margin-top: 44px; }
 .toolcta a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; display: inline-block; }
 
