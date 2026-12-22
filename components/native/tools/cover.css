@@ -12,6 +12,9 @@
 .cover-actions{display:flex;flex-wrap:wrap;gap:6px}
 .cover-actions button[aria-pressed=true]{background:#0e6b5b;color:white}
 .cover-review button:disabled{opacity:.55}
+.cover-review summary{cursor:pointer;color:#135b50;font-weight:600;padding:6px 0}
+.cover-review details{overflow-wrap:anywhere}
+.cover-review p a{text-decoration:underline;color:#135b50}
 .cover-review a.btn-primary{text-align:center}
 .toolcard .cell{min-width:0}
 .toolcard .filestate{overflow-wrap:anywhere}

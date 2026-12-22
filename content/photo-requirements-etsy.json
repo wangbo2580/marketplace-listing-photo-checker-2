@@ -152,23 +152,23 @@
     {
       "id": "thumbnail-crop",
       "title": "How the first photo crops in search and in the thumbnail",
-      "body": "Etsy shows your listing in two crops, and they disagree.",
+      "body": "Etsy may frame the same first photo differently in search, listing views and other placements. Try several shapes before choosing a cover.",
       "items": [
         {
-          "title": "The two crops",
-          "body": "Both crops are made from the same master: the square one is what a buyer sees first in search, and the 4:5 one is what they see once they click through to the listing."
+          "title": "Start with the original",
+          "body": "Leave room around the item. Compare a square view with a wider 4:3 frame and a taller 4:5 frame. These are simulations."
         },
         {
           "title": "What each shape does",
-          "body": "A square photo fills the grid edge to edge but leaves small bands on the listing page; a 4:5 photo does the reverse."
+          "body": "A square crop can cut the sides off a wide product. A taller crop can remove even more of a horizontal label."
         },
         {
           "title": "Is there a hard rule?",
-          "body": "No. 4:5 is simply the ratio Etsy's grids favour most."
+          "body": "The preview ratios are optional. See [Etsy’s image guidance](https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop) for first-photo recommendations."
         },
         {
           "title": "The practical resolution",
-          "body": "Shoot or crop the master photo square, keep the item centred so both crops keep the subject, and let the detail shots carry the 4:5 composition."
+          "body": "Move the dashed box over the product or its label. If the crop crosses the box, reposition the crop, use padding where allowed or keep the original."
         },
         {
           "title": "Whatever shape you choose, the first photo is the one every crop acts on",
@@ -333,7 +333,7 @@
     },
     {
       "question": "What size works best for Etsy's thumbnails?",
-      "answer": "Etsy crops the first photo two ways: the search results grid crops it close to a square, while the listing page's own thumbnails sit at 4:5. A square master with the item centred keeps the subject in both crops, so shoot or crop the first photo square and save 4:5 framing for the later detail shots."
+      "answer": "The visible area varies by placement. Start with a landscape or square master, leave space around important details and test several shapes. Confirm the thumbnail in Etsy before publishing."
     },
     {
       "question": "Do these rules apply to Etsy video listings too?",
@@ -373,7 +373,7 @@
             "name": "What size works best for Etsy's thumbnails?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Etsy crops the first photo two ways: the search results grid crops it close to a square, while the listing page's own thumbnails sit at 4:5. A square master with the item centred keeps the subject in both crops, so shoot or crop the first photo square and save 4:5 framing for the later detail shots."
+              "text": "The visible area varies by placement. Start with a landscape or square master, leave space around important details and test several shapes. Confirm the thumbnail in Etsy before publishing."
             }
           }
         ]

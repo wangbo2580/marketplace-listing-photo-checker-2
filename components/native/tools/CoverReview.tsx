@@ -11,7 +11,7 @@ type Props = {
   emit: (name: string, context: string) => void;
 };
 
-const aspects = { "3:4": [3,4], "1:1": [1,1], "4:3": [4,3], "5:4": [5,4] };
+const aspects = { "3:4": [3,4], "1:1": [1,1], "4:3": [4,3], "5:4": [5,4], "4:5": [4,5] };
 type Ratio = keyof typeof aspects;
 type Mode = "keep" | "pad" | "crop";
 
@@ -24,6 +24,7 @@ export default function CoverReview({source,meta,photos,emit}: Props) {
   const [mode,setMode] = useState<Mode>("keep");
   const [offset,setOffset] = useState(50);
   const [protect,setProtect] = useState(80);
+  const [position,setPosition] = useState({x:50,y:50});
   const [ack,setAck] = useState(false);
   const [download,setDownload] = useState("");
   const [verified,setVerified] = useState("");
@@ -41,8 +42,11 @@ export default function CoverReview({source,meta,photos,emit}: Props) {
   const cw=cropUnits*a,ch=cropUnits*b;
   const x=Math.round((w-cw)*offset/100), y=Math.round((h-ch)*offset/100);
   const cut = x>0 || y>0 || cw<w || ch<h;
-  const margin=(100-protect)/200;
-  const risk = x>w*margin || y>h*margin || x+cw<w*(1-margin) || y+ch<h*(1-margin);
+  // Position is relative to the remaining space, keeping the box inside the image.
+  const left = (100-protect)*position.x/100;
+  const top = (100-protect)*position.y/100;
+  const risk = x*100>w*left || y*100>h*top ||
+    (x+cw)*100<w*(left+protect) || (y+ch)*100<h*(top+protect);
   const width=mode==="pad"?padUnits*a:cw;
   const height=mode==="pad"?padUnits*b:ch;
 
@@ -122,21 +126,35 @@ export default function CoverReview({source,meta,photos,emit}: Props) {
             <li key={r.key}>{r.rule.label} · {r.verdict} · {r.counting}</li>)}</ul>
         </div>)}
       </details>}
+      {isPortrait && <p><a href="https://blog.poshmark.com/2026/03/25/your-guide-to-portrait-photos/" target="_blank" rel="noreferrer">Poshmark portrait guide</a> · Checked {RULEBOOK_VERSION.split(".")[0]}</p>}
+      {etsy && <p><a href="/photo-requirements/etsy/#aspect-ratio">Etsy framing guide</a> · Use these shapes to test your framing.</p>}
       <p>{isPortrait?"Compare the original with a 3:4 portrait display. Existing listings can keep their covers.":"Try common display shapes. Actual crops vary by placement."} Simulated preview only.</p>
       {!isPortrait && <label>Preview ratio <select value={ratio} onChange={e=>{invalidate();setRatio(e.target.value as Ratio)}}>
         {Object.keys(aspects).map(r=><option key={r}>{r}</option>)}</select></label>}
       <div className="cover-pair">
         <figure><div style={{width:Math.min(190,220*w/h)+"px",aspectRatio:w+"/"+h}} className="cover-base">
           <img alt="Original cover" src={meta.url}/>
-          <span className="protect-zone" style={{inset:margin*100+"%"}}/>
+          <span className="protect-zone" style={{left:left+"%",top:top+"%",width:protect+"%",height:protect+"%"}}/>
         </div><figcaption>Original · {w} × {h}</figcaption></figure>
         <figure><div style={{aspectRatio:a+"/"+b}} className="cover-base">
           <img alt="Preview on the target platform" src={meta.url} style={{objectFit:mode==="pad"?"contain":"cover",objectPosition:mode==="pad"?"center":offset+"% "+offset+"%"}}/>
         </div><figcaption>{mode==="pad"?"Padded copy":"Display simulation"} · {ratio}</figcaption></figure>
       </div>
-      <label>Protect the center (dashed box) · {protect}%
+      <label>Protected area (dashed box) · {protect}%
         <input type="range" min={20} max={100} value={protect} onChange={e=>{invalidate();setProtect(+e.target.value)}}/>
       </label>
+      <details>
+        <summary>Move the box over the product or label</summary>
+        {(["x","y"] as const).map(axis => (
+          <label key={axis}>{axis==="x"?"Horizontal":"Vertical"} position · {position[axis]}%
+            <input type="range" min={0} max={100} disabled={protect===100}
+              value={position[axis]} onChange={e=>{
+                invalidate();
+                setPosition({...position,[axis]:Number(e.target.value)});
+              }}/>
+          </label>
+        ))}
+      </details>
       {mode==="crop" && cut && <label>Crop position · {offset}%
         <input type="range" min={0} max={100} value={offset} onChange={e=>{invalidate();setOffset(+e.target.value)}}/>
       </label>}
