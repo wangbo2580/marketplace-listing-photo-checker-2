@@ -2,11 +2,11 @@
   "title": "Facebook Marketplace Photo Size (2026): Check Yours Free",
   "description": "Facebook Marketplace photo size, ratio and format rules with dated sources — and a free checker that tests your photos against them before you list.",
   "h1": "Facebook Marketplace photo size and requirements",
-  "heroText": "Facebook Marketplace publishes fewer hard rules than the selling-focused platforms: the only published must is the file format, and it does not name a minimum size, a file-size ceiling or a photo-count cap in its seller documentation. What it does expect is a clear photo of the item on an uncluttered background, with no watermarks, added branding or text over the picture. Every figure on this page was verified against Facebook's own seller documentation on 30 November 2026.",
+  "heroText": "For a personal listing, start with a sharp original. The checker treats square framing as a preview, not a required format. Ad specifications are separate.",
   "ctas": [
     {
-      "label": "Check my Facebook photos free",
-      "href": "/",
+      "label": "Check my Marketplace photos",
+      "href": "/?platform=facebook#checker",
       "primary": true
     },
     {
@@ -166,18 +166,18 @@
     {
       "id": "thumbnail-crop",
       "title": "How the thumbnail crops: the square card in the list and your first photo",
-      "body": "Marketplace names no required aspect ratio, but its feed shows each listing as a small card cropped close to a square. Square crops display without surprises; tall phone photos get their sides clipped in the card, and a wide item can lose its ends. Your first photo is the one that becomes that card, so compose it for the square: the item centred, filling most of the frame, with its edges inside the crop. Sellers who also list on Poshmark already know the shape — Poshmark's cover photo displays as a square too, so a square master photo serves both; the platform-by-platform details, including [Poshmark photo requirements](/photo-requirements/poshmark/), are on the [photo requirements hub](/photo-requirements/), alongside the [Vinted photo requirements](/photo-requirements/vinted/)."
+      "body": "Cards can crop differently across devices. Compare a square preview to your original. If the original looks sharp but the listing is blurry, inspect the upload and connection before compressing it again."
     },
     {
       "id": "worked-example",
       "title": "A real example: a 400 × 300 old phone photo, judged line by line",
-      "body": "Take an old phone shot of a lamp: 400 × 300 pixels, JPEG, 96 KB. Run through the checker's Facebook Marketplace preset, it is judged against every line of the table above — and because Marketplace publishes no ratio, file-size or count rules, the preset judges format and size only, and says so. The fix is one click: the checker offers to rebuild the photo on your device at the 800 px floor. For the full walkthrough with a real photo that first failed and then passed, read [how to check your listing photos](/how-to-check-your-listing-photos/).",
+      "body": "A 400 × 300 px JPEG of a lamp passes the file format check. The checker suggests a larger original for detail. The 800 px guidance is our recommendation for personal listings. See [how to check your listing photos](/how-to-check-your-listing-photos/).",
       "table": {
-        "caption": "Before and after: the same lamp photo against the Facebook Marketplace preset",
+        "caption": "Before and after: the two versions of the lamp photo against the Facebook Marketplace preset",
         "columns": [
           "Rule",
           "Before: 400 × 300 JPEG, 96 KB",
-          "After the one-click fix: 800 × 600 JPEG"
+          "Larger original: 800 × 600 JPEG"
         ],
         "rows": [
           {
@@ -190,7 +190,7 @@
           {
             "cells": [
               "Minimum resolution (not published)",
-              "Advice — 400 px longest side is below the 800 px working floor; the checker offers the fix",
+              "Advice — 400 px longest side is below the 800 px working floor. Choose a larger original",
               "Pass — 800 px longest side"
             ]
           },
@@ -205,8 +205,8 @@
       },
       "items": [
         {
-          "title": "What the fix saves",
-          "body": "One click resizes the photo on your device to 800 × 600 — the longest side at the working floor — and saves a copy named photo-800px.jpg in the same format, plus a PNG copy. The original file is left untouched, and nothing is uploaded anywhere."
+          "title": "How to compare the files",
+          "body": "Choose the larger file from your camera roll and compare it with the smaller version. Try the square preview to see whether the lamp base or shade might be cut off."
         }
       ]
     },
@@ -230,8 +230,8 @@
     },
     {
       "id": "checking",
-      "title": "Check your photos against this preset, and fix them in one click",
-      "body": "The free checker runs the Facebook Marketplace preset in your browser on your own device, with no sign-in: pick the preset, drop in your photos, and each file is checked line by line against the table above — format, size against the 800 px working floor — with the checked date beside each verdict. When a photo falls below the floor, the checker offers a one-click fix that rebuilds a compliant copy at the right size on your device. The should-rules — background, watermark and text overlays — are judged by a stronger cloud model on the paid plans, one review at a time with a suggested fix each time; the technical checks stay free."
+      "title": "Check the file and preview a thumbnail",
+      "body": "Select your photos and check them against the Facebook Marketplace preset. Preview the cover and save a separate copy if you want to adjust the framing."
     }
   ],
   "faq": [

@@ -1,8 +1,8 @@
 {
   "title": "Marketplace Listing Photo Checker – Free Check",
-  "description": "Check your listing photos against marketplace photo requirements before you upload. Pick a platform, get pass or fail per rule, and fix size or ratio in one click. Free.",
+  "description": "Check photo dimensions, file size and count before listing. Preview a cover, crop or pad it and download a free copy on your device.",
   "h1": "Marketplace Listing Photo Checker",
-  "heroText": "Upload your product photos, choose your marketplace, and see pass or fail against that platform's photo requirements: size, aspect ratio, format, count, background, watermark policy and text overlays. Your first photo check each day is free, no sign-up.",
+  "heroText": "Check size, format and photo count for one listing, free on your device. Compare an eBay cover with Poshmark, or preview an Etsy thumbnail before saving a copy.",
   "ctas": [
     {
       "label": "Check my listing photos",
@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "See what Review adds",
+      "label": "Free tools and plan availability",
       "href": "/pricing/",
       "primary": false
     }
@@ -19,21 +19,55 @@
     {
       "id": "what-checker-does",
       "title": "What a marketplace listing photo checker does (the direct answer)",
-      "body": "A marketplace photo checker reads the photo files you already have against a marketplace's published listing rules and answers one question per rule: does this photo meet it or not. Pick the marketplace, add your photos, and every rule — minimum size, aspect ratio, format, file size, photo count, background, watermark and text overlay — comes back as pass, fail or needs a human look, with the requirement written out and the date it was verified. When a photo misses a size limit, the checker hands you the fix, not just the verdict: a resized copy that meets the rule, prepared on your own device. That is the job — check listing photos before you upload them — and it is the difference between a listing that goes live and one that gets buried under a rule you could have met in one click."
+      "body": "Choose a marketplace and add photos from one listing. The report separates upload limits from recommendations and flags anything you need to verify. Check the file size, format, dimensions and photo count on your device. A cloud review is separate and optional."
     },
     {
       "id": "worked-example",
       "title": "Worked example: one real photo, pass and fail rows",
-      "body": "One real file, the kind every seller has in the camera roll: an old phone snapshot, 400×300 pixels, JPEG, 0.4 MB, photo 1 of 6, checked against the eBay preset. The failing row carries its own fix — the checker prepares a resized copy that clears the 500 px minimum, right beside the result.",
+      "body": "A 400 × 300 px JPEG from an old phone is too small for the eBay minimum. Look for the original file or retake the photo. Enlarging the thumbnail cannot restore missing detail.",
       "table": {
         "caption": "One 400×300 JPEG, checked against the eBay preset",
-        "columns": ["Rule", "What the file shows", "Verdict"],
+        "columns": [
+          "Rule",
+          "What the file shows",
+          "Verdict"
+        ],
         "rows": [
-          { "cells": ["Minimum size — at least 500 px on the longest side", "Longest side is 300 px", "Fail — resized copy offered"] },
-          { "cells": ["Zoom size — 1600 px or more, recommended", "Far below the zoom-friendly size", "Short of the recommendation"] },
-          { "cells": ["File format", "JPEG, an accepted format", "Pass"] },
-          { "cells": ["File size — up to 7 MB", "0.4 MB", "Pass"] },
-          { "cells": ["Photo count — up to 24 per listing", "Photo 1 of 6", "Pass"] }
+          {
+            "cells": [
+              "Minimum size — at least 500 px on the longest side",
+              "Longest side is 300 px",
+              "Fail — use a larger original"
+            ]
+          },
+          {
+            "cells": [
+              "Zoom size — 1600 px or more, recommended",
+              "Far below the zoom-friendly size",
+              "Short of the recommendation"
+            ]
+          },
+          {
+            "cells": [
+              "File format",
+              "JPEG, an accepted format",
+              "Pass"
+            ]
+          },
+          {
+            "cells": [
+              "File size — US uploader up to 12 MB, export guide 7 MB",
+              "0.4 MB",
+              "Pass"
+            ]
+          },
+          {
+            "cells": [
+              "Photo count — up to 24 per listing",
+              "Photo 1 of 6",
+              "Pass"
+            ]
+          }
         ]
       }
     },
@@ -42,11 +76,26 @@
       "title": "What the free technical check verifies today",
       "body": "Run the checks on the original file before you crop or re-export: the per-rule verdict tells you which edit, if any, is worth making. Each preset has a requirements guide behind it: the [ebay photo size requirements](/photo-requirements/ebay/) page and the [etsy listing photo size](/photo-requirements/etsy/) page collect those platforms' rules in a single place. Before you edit, it also helps to [check image size](/check-image-size/) on the file as it is.",
       "items": [
-        { "title": "Dimensions", "body": "Pixel width and height read from the file itself and measured against the preset's minimum and its zoom recommendation." },
-        { "title": "Aspect ratio", "body": "Read from the file and reported on the result, so you can compare it with what the marketplace's guide recommends before you crop." },
-        { "title": "File format", "body": "Read from the file's actual bytes, not the extension, and matched against the preset's accepted list." },
-        { "title": "File size and count", "body": "Each file's size and the whole set's count against the listing cap." },
-        { "title": "The fix", "body": "A photo that only misses a size limit comes back with a resized copy that meets the rule, prepared on your own device and offered as a download." }
+        {
+          "title": "Dimensions",
+          "body": "Pixel width and height read from the file itself and measured against the preset's minimum and its zoom recommendation."
+        },
+        {
+          "title": "Aspect ratio",
+          "body": "Read from the file and reported on the result, so you can compare it with what the marketplace's guide recommends before you crop."
+        },
+        {
+          "title": "File format",
+          "body": "The checker compares the reported file type and extension with the formats for your selected platform."
+        },
+        {
+          "title": "File size and count",
+          "body": "Each file's size and the whole set's count against the listing cap."
+        },
+        {
+          "title": "The fix",
+          "body": "Use a higher-resolution original if a photo is too small. For a tight crop, compare padding with trimming the edges before you download."
+        }
       ]
     },
     {
@@ -54,15 +103,24 @@
       "title": "What visual checks do not do yet",
       "body": "When the visual checks arrive they run on the same upload you already checked — no second upload, no re-picking of the preset. Here is what they will not do:",
       "items": [
-        { "title": "It does not edit", "body": "It checks and reports — no retouching, background replacement or AI-generated visuals. A checker that also edits would grade its own homework; for editing, sellers use photo tools." },
-        { "title": "It does not judge taste", "body": "Styling, staging and angles stay your call. The visual check looks for the rejection causes platforms publish, not whether the product looks pretty." },
-        { "title": "It keeps a human in the loop", "body": "Findings come back pass, fail or review, and the marketplace makes the final decision either way. Every finding is advisory and dated, like every technical rule." }
+        {
+          "title": "It does not edit",
+          "body": "It checks and reports — no retouching, background replacement or AI-generated visuals. A checker that also edits would grade its own homework; for editing, sellers use photo tools."
+        },
+        {
+          "title": "It does not judge taste",
+          "body": "Styling, staging and angles stay your call. The visual check looks for the rejection causes platforms publish, not whether the product looks pretty."
+        },
+        {
+          "title": "It keeps a human in the loop",
+          "body": "Findings come back pass, fail or review, and the marketplace makes the final decision either way. Every finding is advisory and dated, like every technical rule."
+        }
       ]
     },
     {
       "id": "check-photos-now",
       "title": "Check your photos now",
-      "body": "The free technical check runs on this page. Pick your marketplace, add the photos, and read pass or fail per rule — with a corrected, resized copy ready to download for any photo that misses a size rule. Nothing to install, no account needed for the technical checks."
+      "body": "Select a marketplace, add photos from one listing and check the report. The technical checks run in your browser without an account."
     },
     {
       "id": "how-it-works",
@@ -79,7 +137,7 @@
         },
         {
           "title": "Read your results",
-          "body": "Pass or fail on every rule, with the requirement and its source date. A photo that only misses a size limit comes back with a resized copy that meets it, ready to download."
+          "body": "Read the requirements and compare them with your files. Preview how your cover may be framed and save a separate copy on your device."
         }
       ]
     },
@@ -215,7 +273,7 @@
   "faq": [
     {
       "question": "What are Etsy's photo requirements?",
-      "answer": "Etsy photo requirements: list up to 10 photos per listing, use JPEG, GIF or PNG, and keep each file under Etsy's published size limit. Etsy also recommends at least 2000 pixels wide and a clean, evenly lit background for clothing. This checker reads your file's dimensions, aspect ratio, format and count against the current Etsy preset and shows pass or fail with the date each rule was verified."
+      "answer": "Etsy photo requirements: list up to 20 photos per listing, use JPEG, GIF or PNG, and keep each file under Etsy's published size limit. Etsy also recommends at least 2000 pixels wide and a clean, evenly lit background for clothing. This checker reads your file's dimensions, aspect ratio, format and count against the current Etsy preset and shows pass or fail with the date each rule was verified."
     },
     {
       "question": "What are Mercari's photo requirements?",
@@ -261,7 +319,7 @@
             "name": "What are Etsy's photo requirements?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Up to 10 photos per listing, JPEG, GIF or PNG, with published file size limits; Etsy recommends at least 2000 pixels wide. This checker applies the current Etsy preset and shows pass or fail per rule with the verification date."
+              "text": "Up to 20 photos per listing, JPEG, GIF or PNG, with published file size limits; Etsy recommends at least 2000 pixels wide. This checker applies the current Etsy preset and shows pass or fail per rule with the verification date."
             }
           },
           {

@@ -4,6 +4,13 @@ compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "marketplace-listing-checker-prod"
+database_id = "60439496-177d-4764-88bd-10a311bd9796"
+
 [assets]
 directory = "dist"
 binding = "ASSETS"
@@ -25,7 +32,7 @@ binding = "AI"
 binding = "CF_VERSION_METADATA"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-440e01ea-f02-marketplace-lis.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://marketplacelistingphotochecker.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_440e01ea-f02"
 WAFFO_STORE_ID = "STO_6cPyZRaaJhNK5U79b8sD5e"

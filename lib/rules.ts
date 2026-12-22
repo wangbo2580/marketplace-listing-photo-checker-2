@@ -57,6 +57,22 @@ export function presetFor(id: string): PlatformPreset {
   return PLATFORMS.find((p) => p.id === id) ?? PLATFORMS[0];
 }
 
+export type EbayUploader = "unknown" | "us" | "export";
+
+export function forUploader(preset: PlatformPreset, uploader: EbayUploader): PlatformPreset {
+  if (preset.id !== "ebay") return preset;
+  return { ...preset, tech: preset.tech.map((rule) => {
+    if (rule.id !== "max-file-size") return rule;
+    if (uploader === "export") return {
+      ...rule, requirement: "Export guide: up to 7 MB per photo",
+      source: "eBay export guide", sourceUrl: "https://export.ebay.com/en/first-steps/manage-listings/photo-tips/",
+      params: { ...rule.params, maxBytes: rule.params.exportBytes }
+    };
+    if (uploader === "us") return { ...rule, requirement: "US photo uploader: up to 12 MB per photo" };
+    return { ...rule, params: { ...rule.params, checkUploader: true } };
+  }) };
+}
+
 /* ---------- photo metadata ---------- */
 
 export type PhotoMeta = {
@@ -231,12 +247,16 @@ export function rulesFor(preset: PlatformPreset): RuleSpec[] {
 
 /** The pixel size a resized copy should reach for this preset: the
  * platform's own minimum when it publishes one (eBay 500), its
- * recommendation when it prefers one (Etsy 2000), otherwise the site's
+ * recommendation when it prefers one, otherwise the site's
  * guidance floor (800). */
-export function resizeTargetFor(preset: PlatformPreset): number {
+export function resizeTargetFor(preset: PlatformPreset, photo?: PhotoMeta): number {
   for (const id of ["recommend-pixels", "min-pixels", "advice-min-pixels"]) {
     const rule = preset.tech.find((r) => r.id === id) ?? GUIDANCE.find((r) => r.id === id);
     const value = rule?.params;
+    if (value?.recShortestSide && photo?.width && photo.height) {
+      const factor = Number(value.recShortestSide) / Math.min(photo.width, photo.height);
+      return Math.min(Math.max(photo.width, photo.height), Math.ceil(factor * Math.max(photo.width, photo.height)));
+    }
     const key = id === "recommend-pixels" ? "recLongestSide" : "minLongestSide";
     const n = typeof value === "object" && value !== null && key in value ? Number((value as Record<string, number>)[key]) : NaN;
     if (Number.isFinite(n) && n > 0) return n;
@@ -245,13 +265,14 @@ export function resizeTargetFor(preset: PlatformPreset): number {
 }
 
 /** The largest file this marketplace accepts, from its max-file-size rule
- * (eBay 7 MB, Etsy 1 MB). Null when the book publishes no cap, so the
+ * (hard limits only). Null when the book publishes no cap, so the
  * encoder then picks quality on image grounds alone. */
 export function resizeCapFor(preset: PlatformPreset): number | null {
   const rule = preset.tech.find((r) => r.id === "max-file-size");
+  if (rule?.severity !== "must") return null;
   const params = rule?.params;
   const n = params && "maxBytes" in params ? Number(params.maxBytes) : NaN;
-  return Number.isFinite(n) && n > 0 ? n : null;
+  return Number.isFinite(n) && n > 0 ? n - (params?.exclusive ? 1 : 0) : null;
 }
 
 export type ListingReport = { rows: RuleRow[]; resizeTargetIds: string[] };
@@ -275,21 +296,20 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
           const l = longest(m);
           if (l == null) rows.push(rowFor(rule, m, "review", dims(m)));
           else if (l < min) {
-            rows.push(rowFor(rule, m, "fail", `${dims(m)}`));
-            noteResize(m);
+            rows.push(rowFor(rule, m, "fail", `${dims(m)} — choose a larger original or retake the photo.`));
           } else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
         }
         break;
       }
       case "recommend-pixels": {
-        const rec = Number(p.recLongestSide);
+        const rec = Number(p.recShortestSide ?? p.recLongestSide);
         const square = p.square === true;
         for (const m of photos) {
           const l = longest(m);
           if (l == null) rows.push(rowFor(rule, m, "review", dims(m)));
-          else if (l < rec || (square && orientation(m) !== "square")) {
-            rows.push(rowFor(rule, m, "advice", `${dims(m)}${square && orientation(m) !== "square" ? " — not square" : ""}`));
-            noteResize(m);
+          else if ((p.recShortestSide ? Math.min(m.width!, m.height!) : l) < rec || (square && orientation(m) !== "square")) {
+            rows.push(rowFor(rule, m, "advice", `${dims(m)}${square && orientation(m) !== "square" ? " — not square" : ""} — use a larger original for more detail.`));
+            if (square && orientation(m) !== "square") noteResize(m);
           } else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
         }
         break;
@@ -300,8 +320,7 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
           const l = longest(m);
           if (l == null) continue;
           if (l < min) {
-            rows.push(rowFor(rule, m, "advice", `${dims(m)}`));
-            noteResize(m);
+            rows.push(rowFor(rule, m, "advice", `${dims(m)} — choose a larger original or retake the photo.`));
           } else rows.push(rowFor(rule, m, "pass", `${dims(m)}`));
         }
         break;
@@ -310,11 +329,13 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
         const maxSide = Number(p.maxLongestSide);
         const maxMp = Number(p.maxMegapixels);
         for (const m of photos) {
-          if (m.width == null || m.height == null) continue;
+          if (m.width == null || m.height == null) { rows.push(rowFor(rule, m, "review", "Cannot read dimensions")); continue; }
           const mp = (m.width * m.height) / 1e6;
-          // Shopify publishes "up to 4472 x 4472 px, or 25 megapixels": a photo is
-          // over only when it breaks both bounds.
-          const over = Math.max(m.width, m.height) > maxSide && mp > maxMp;
+          const over = mp > maxMp;
+          if (!over && Math.max(m.width, m.height) > maxSide) {
+            rows.push(rowFor(rule, m, "review", "Over 5000 px on one side. Confirm your upload path."));
+            continue;
+          }
           rows.push(rowFor(rule, m, over ? "fail" : "pass", `${dims(m)} — ${Math.round(mp * 10) / 10} MP`));
         }
         break;
@@ -322,6 +343,10 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
       case "formats": {
         const allowed = ((p.allowed as string[]) ?? []).map((s) => s.toLowerCase());
         for (const m of photos) {
+          if (!m.readable || m.format === "Unknown") {
+            rows.push(rowFor(rule, m, "review", "Unable to verify this file. Try a readable original."));
+            continue;
+          }
           const ok = allowed.includes(m.format.toLowerCase());
           rows.push(rowFor(rule, m, ok ? "pass" : "fail", `File format: ${m.format}`));
         }
@@ -330,7 +355,11 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
       case "max-file-size": {
         const max = Number(p.maxBytes);
         for (const m of photos) {
-          rows.push(rowFor(rule, m, m.bytes > max ? "fail" : "pass", `${mbOf(m.bytes)} of up to ${mbOf(max)}`));
+          const exceeded = p.exclusive ? m.bytes >= max : m.bytes > max;
+          const unknown = p.checkUploader && m.bytes > Number(p.exportBytes) && !exceeded;
+          const verdict = unknown ? "review" : exceeded ? (rule.severity === "must" ? "fail" : "advice") : "pass";
+          rows.push(rowFor(rule, m, verdict, mbOf(m.bytes) + (unknown ? " — select your eBay uploader" : "")));
+          if (verdict === "fail") noteResize(m);
         }
         break;
       }
@@ -349,8 +378,9 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
         const wanted = (p.orientations as string[]) ?? ["landscape", "square"];
         if (o === "unknown") rows.push(rowFor(rule, first, "review", `First photo is ${dims(first)}`));
         else {
-          const verdict: Verdict = wanted.includes(o) ? "pass" : "advice";
-          rows.push(rowFor(rule, first, verdict, `First photo is ${first.width} × ${first.height} (${o})`));
+          const small = Math.min(first.width!, first.height!) < Number(p.firstMin);
+          const verdict: Verdict = wanted.includes(o) && !small ? "pass" : "advice";
+          rows.push(rowFor(rule, first, verdict, `First photo is ${first.width} × ${first.height} (${o})` + (small ? " — below 635 px, which may affect search placement" : "")));
         }
         break;
       }
@@ -359,8 +389,10 @@ export function checkListing(preset: PlatformPreset, photos: PhotoMeta[]): Listi
         if (!first) break;
         const o = orientation(first);
         if (o === "unknown") rows.push(rowFor(rule, first, "review", `First photo is ${dims(first)}`));
-        else if (o === "square") rows.push(rowFor(rule, first, "pass", `First photo is ${first.width} × ${first.height} — already square`));
-        else rows.push(rowFor(rule, first, "advice", `First photo is ${first.width} × ${first.height} (${o}) — the cover crops to a square`));
+        else {
+          const fits = first.width! * Number(p.coverHeight) === first.height! * Number(p.coverWidth);
+          rows.push(rowFor(rule, first, fits ? "pass" : "advice", dims(first) + (fits ? " — matches 3:4" : " — edges may be cropped in portrait view")));
+        }
         break;
       }
       default:
@@ -391,7 +423,7 @@ async function renderResized(
 ): Promise<{ canvas: HTMLCanvasElement; w: number; h: number }> {
   if (meta.width == null || meta.height == null) throw new Error("unreadable");
   const l = Math.max(meta.width, meta.height);
-  const scale = target / l;
+  const scale = Math.min(1, target / l);
   const w = Math.max(1, Math.round((meta.width as number) * scale));
   const h = Math.max(1, Math.round((meta.height as number) * scale));
   const img = document.createElement("img");

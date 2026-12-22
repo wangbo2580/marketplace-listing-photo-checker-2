@@ -1,8 +1,8 @@
 {
-  "title": "Terms of Use – Marketplace Listing Photo Checker",
-  "description": "The terms that govern your use of Marketplace Listing Photo Checker: independence, acceptable use, no warranty and how to reach us.",
-  "h1": "Terms of Use",
-  "heroText": "By using Marketplace Listing Photo Checker you agree to these terms. If you do not agree, please do not use the site.",
+  "title": "Terms of Service – Marketplace Listing Photo Checker",
+  "description": "Terms of Service for Marketplace Listing Photo Checker, including user liability for breach of contract, account suspension, closure, cancellation and refunds.",
+  "h1": "Terms of Service",
+  "heroText": "By using Marketplace Listing Photo Checker you agree to these terms. If you do not agree, please do not use the site. Read about [user liability for breach of contract](#breach) and [account handling](#accounts).",
   "ctas": [],
   "sections": [
     {
@@ -17,9 +17,13 @@
     },
     {
       "id": "breach",
-      "title": "Breach and your liability",
-      "body": "If you breach these terms, you are responsible for the consequences. That includes submitting photos you have no right to use, misusing the cloud review (for example to review photos for resale, to resell the service or to get around your plan's allowance), or reverse-engineering or abusing the service. You agree to cover reasonable losses, claims or costs that your breach causes the site owner or third parties.",
+      "title": "User liability for breach of contract",
+      "body": "You may check photos for your own marketplace listings, including items you resell. You must have permission to use each photo. Uploading unauthorized content, reselling access to the service, bypassing usage limits, reverse engineering the service or interfering with other users’ access breaches these terms.",
       "items": [
+        {
+          "title": "Consequences of a breach",
+          "body": "You must stop the violation and correct it where possible. To the extent permitted by applicable law, you are responsible for reasonable losses, third-party claims and costs caused by your breach. We may restrict access, suspend a plan or terminate an account as described in [account handling](#accounts). These measures do not limit rights you have under applicable law."
+        },
         {
           "title": "Our liability to you",
           "body": "The site owner's total liability to you for any claim is limited to the amount you paid to the site in the 12 months before the claim, or, where no payment was made, to the extent the law allows. Nothing in these terms limits liability that cannot be limited by law."
@@ -28,9 +32,21 @@
     },
     {
       "id": "accounts",
-      "title": "Account handling",
-      "body": "The owner may restrict, suspend or close an account or a plan if it is used in breach of these terms, if payment fails, or in cases of fraud, abuse or risk to the service or its users. Where practical, we tell you first by the account's email address and say why. You can close your account and ask for your data to be deleted at any time through the [contact page](/contact/), as described on the [privacy policy page](/privacy/).",
+      "title": "Account handling, suspension and closure",
+      "body": "Keep your sign-in details secure and your account email current. If you suspect unauthorized use, [contact us](/contact/) promptly. Please do not send passwords or payment card numbers.",
       "items": [
+        {
+          "title": "Restrictions, suspension and termination",
+          "body": "We may limit access to affected features or suspend a plan for a breach of these terms or failed payment. Serious or repeated violations, fraud or risks to the service or other users may lead to account closure. Where practical we explain the reason by email before acting. We may act immediately to prevent harm. Suspension limits access to affected features. Closure ends access to the account."
+        },
+        {
+          "title": "How to challenge a decision",
+          "body": "Use the [contact form](/contact/) with your account email, the decision you are asking us to review and any relevant details. You can also ask how to correct the issue or restore access."
+        },
+        {
+          "title": "Cancellation, voluntary closure and data deletion",
+          "body": "To stop renewal, use Manage plan on the [pricing page](/pricing/). Cancellation keeps your account open and normally preserves access through the paid period. To close your account or request deletion, use the [contact form](/contact/) with your sign-in email. If you also want to cancel an active subscription, cancel it through Manage plan or mention it in your request. The [privacy policy](/privacy/) explains what is removed and which records must be kept by law."
+        },
         {
           "title": "Unused prepaid time",
           "body": "When a paid plan is suspended or closed, unused prepaid time is refunded where the law or the [refund policy](/refund/) requires it."
@@ -48,7 +64,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "headline": "Terms of Use",
+        "headline": "Terms of Service",
         "publisher": {
           "@type": "Organization",
           "name": "Marketplace Listing Photo Checker",

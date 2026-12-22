@@ -2,8 +2,13 @@
   "title": "eBay Photo Requirements (2026) – Check Yours Free",
   "description": "Check eBay photo size, aspect ratio, format and quality before you list. Every rule with its official source and verified date, then test your own photos free.",
   "h1": "eBay Photo Requirements: Size, Ratio, Format – Checked Free",
-  "heroText": "Every eBay photo rule a reseller needs is on this page, each with the official source and the date we verified it — and the checker at the top of the page is already preset to eBay, so you can test your own photos against these rules before you list. No account, no paywall on the technical check.",
+  "heroText": "For a standard eBay listing, check the 500 px longest-side minimum and up to 24 photos. Select the upload method to check file size. A 9 MB photo fits the US uploader but exceeds the export guide’s 7 MB threshold.",
   "ctas": [
+    {
+      "primary": true,
+      "href": "/?platform=ebay#checker",
+      "label": "Check eBay photos and compare a cover"
+    },
     {
       "label": "All platform photo requirements",
       "href": "/photo-requirements/"
@@ -33,7 +38,7 @@
         },
         {
           "title": "File size",
-          "body": "Up to 7 MB per photo."
+          "body": "The [US photo uploader](https://www.ebay.com/help/selling/listings/adding-pictures-listing?id=4148) allows up to 12 MB. The [export guide](https://export.ebay.com/en/first-steps/manage-listings/photo-tips/) lists 7 MB."
         },
         {
           "title": "Photos per listing",
@@ -118,7 +123,7 @@
     {
       "id": "check-yours",
       "title": "Check your photos before you upload",
-      "body": "The checker at the top of this page is preset to eBay — you do not configure anything. Upload the photo you were about to list and every rule above is tested against it in your browser: a pass or fail on each line, with a specific fix suggestion on every fail, and the rule's source and verified date on every line. The technical check is free, with no account and no paywall — run it as many times as you like.",
+      "body": "Choose your upload method in the [eBay checker](/?platform=ebay#checker). If you are unsure, a file between the two limits will prompt you to check the uploader.",
       "items": [
         {
           "title": "What a result looks like",
@@ -133,7 +138,7 @@
     {
       "id": "cross-posting",
       "title": "Selling on more than one platform? The rules do not carry over",
-      "body": "A photo that passes on eBay can fail somewhere else, because every marketplace writes its own rules — different sizes, different shape rules, different rules about what the first photo must show. Etsy, for example, wants the first photo to display landscape or square, so a cover photo shaped for eBay can need a re-check before it goes up there. The full rule sets for each platform live on their own pages, each rule sourced and dated the same way: see the [Etsy photo requirements](/photo-requirements/etsy/), the [Facebook Marketplace photo requirements](/photo-requirements/facebook-marketplace/) and the [Poshmark photo requirements](/photo-requirements/poshmark/), or the complete list of platform photo requirements](/photo-requirements/), the [Vinted photo requirements]](/photo-requirements/vinted/) if you sell across several. If you want the full before-you-list routine rather than just the numbers, the guide on [how to check your listing photos](/how-to-check-your-listing-photos/) walks it step by step. Whichever platform is next, the move is the same: switch the checker's preset, upload the same photo, read the new verdict. When you are done with the other platforms, come back to the eBay preset at the top of this page and check your photos one last time before you tap list."
+      "body": "After checking, choose Preview on Poshmark. Compare your first photo in a portrait frame and download just the cover if you need a different version. Keep the other photos in order."
     }
   ],
   "faq": [

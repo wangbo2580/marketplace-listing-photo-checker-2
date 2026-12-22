@@ -40,7 +40,7 @@
         },
         {
           "title": "File size (must)",
-          "body": "Up to 7 MB per photo. Verified 2026-11-30."
+          "body": "US photo uploader up to 12 MB. The export guide lists 7 MB. Select the applicable method in the checker."
         },
         {
           "title": "Photo count (must)",
@@ -79,7 +79,7 @@
         },
         {
           "title": "Photo count (must)",
-          "body": "Up to 10 photos per listing. Verified 2026-11-30."
+          "body": "Up to 20 photos per listing. Updated December 23, 2026."
         },
         {
           "title": "First photo aspect (should)",
@@ -156,7 +156,7 @@
     {
       "id": "poshmark",
       "title": "Poshmark listing photo requirements",
-      "body": "Poshmark's cover photo is the one that matters: it displays as a square, so keep the item centred, and the usual no-watermark, no-text rules apply to it. The [Vinted photo requirements page](/photo-requirements/vinted/) does the same for Vinted. nd the checker's Poshmark preset runs your photos against them, verified against [Poshmark's own seller FAQ](https://poshmark.com/faq).",
+      "body": "Poshmark displays covers in a 3:4 portrait frame. Keep an existing listing or compare the edges before making a new copy.",
       "items": [
         {
           "title": "Formats (must)",
@@ -168,7 +168,7 @@
         },
         {
           "title": "Cover aspect (should)",
-          "body": "Cover photo displays as a square — keep the item centred. Verified 2026-11-30."
+          "body": "Portrait display (3:4). Check sleeves, shoes and edges before cropping. Updated December 23, 2026."
         },
         {
           "title": "Background (should)",

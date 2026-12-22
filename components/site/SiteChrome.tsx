@@ -27,6 +27,7 @@ export function SiteHeader({
   t,
   currentPath,
   skipTo = "#main",
+  checkerHref = "/#checker",
   withCta = true,
   hideCheckerLinks = false,
 }: {
@@ -38,6 +39,7 @@ export function SiteHeader({
   /** The header's checker button. The page that hosts the checker passes
    *  false: there the header button would repeat the tool's own start action
    *  one screen above it. */
+  checkerHref?: string;
   withCta?: boolean;
   /** The page that hosts the checker also folds the header's checker link
    *  away, for the same reason: it links to the page the visitor is already
@@ -108,7 +110,7 @@ export function SiteHeader({
           ))}
         </nav>
         {withCta ? (
-          <a className="btn-primary navcta" href="/#checker">
+          <a className="btn-primary navcta" href={checkerHref}>
             <span className="cta-long">{t.checkNow}</span>
             <span className="cta-short">{t.checkNowShort}</span>
           </a>

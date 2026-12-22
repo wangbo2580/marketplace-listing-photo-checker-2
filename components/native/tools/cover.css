@@ -1,0 +1,17 @@
+.cover-review{margin:16px 0;padding:14px;border:1px solid #ceded8;border-radius:14px;background:#f4f8f6;color:#182b28;line-height:1.5;font-size:14px}
+.cover-review h3{color:#103c3a;margin:12px 0 4px;font-size:18px}
+.cover-review p,.cover-review label{display:block;margin:9px 0;color:#25493f;font-size:14px}
+.cover-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center}
+.cover-pair figure{margin:0;min-width:0;text-align:center}
+.cover-base{position:relative;max-width:100%;margin:auto;background:white;box-shadow:0 0 0 1px #ceded8}
+.cover-base img{width:100%;height:100%;display:block;position:absolute;inset:0}
+.cover-base .protect-zone{position:absolute;border:2px dashed white;box-shadow:0 0 0 1px #103c3a,inset 0 0 0 1px #103c3a}
+.cover-pair figcaption{margin:6px 0;font-size:12px;color:#38514b}
+.cover-review input[type=range]{width:100%;display:block;accent-color:#0e6b5b;min-height:28px}
+.cover-review select,.cover-actions button{border:1px solid #64807a;border-radius:9px;padding:8px 11px;min-height:42px;background:white;color:#103c3a}
+.cover-actions{display:flex;flex-wrap:wrap;gap:6px}
+.cover-actions button[aria-pressed=true]{background:#0e6b5b;color:white}
+.cover-review button:disabled{opacity:.55}
+.cover-review a.btn-primary{text-align:center}
+.toolcard .cell{min-width:0}
+.toolcard .filestate{overflow-wrap:anywhere}

@@ -625,6 +625,16 @@ async function payCheckout(request, env, url) {
     return json({ error: "payment_provider_error" }, 502);
   }
   await env.DB.prepare("UPDATE orders SET provider_session_id=?, updated_at=? WHERE id=?").bind(payload.sessionId ?? payload.id ?? null, nowIso(), orderId).run();
+  // Record a successful provider session only. Clicks and return URLs are not payments.
+  if (!waffoCreds(env).test && env.SHIPSITE_ENVIRONMENT === "production") {
+    try {
+      await env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id, name, visitor_key, props, occurred_at) VALUES (?, ?, NULL, ?, ?)")
+        .bind("evs_checkout_" + orderId, "checkout_started",
+          JSON.stringify({ moment: "checkout_session", offer_id: plan, tier: plan }), nowIso()).run();
+    } catch {
+      console.warn("checkout event unavailable");
+    }
+  }
   return new Response(null, { status: 302, headers: { Location: checkoutUrl } });
 }
 

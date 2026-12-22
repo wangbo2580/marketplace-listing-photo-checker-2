@@ -37,7 +37,7 @@
       "items": [
         {
           "title": "The failing result",
-          "body": "One line came back red, and it was about the set, not any single photo: Photo count: fail — Counting 26 photos in the set — up to 24 allowed. One more line asked for attention: on the 1,200 × 900 room shot, Zoom size came back with advice — 1,200 × 900 px against the 1,600 pixels eBay wants for zoom, where buyers pinch to enlarge. The 500-pixel minimum passed easily; so did File format (JPEG) and File size (1.4 MB of up to 7 MB). Every line carried its source and the date the rule was verified, so there was no question about where the requirement came from."
+          "body": "One line came back red, and it was about the set, not any single photo: Photo count: fail — Counting 26 photos in the set — up to 24 allowed. One more line asked for attention: on the 1,200 × 900 room shot, Zoom size came back with advice — 1,200 × 900 px against the 1,600 pixels eBay wants for zoom, where buyers pinch to enlarge. The 500-pixel minimum passed easily; so did File format (JPEG) and File size (1.4 MB of up to 12 MB in the US uploader). Every line carried its source and the date the rule was verified, so there was no question about where the requirement came from."
         },
         {
           "title": "The fix",
@@ -79,7 +79,7 @@
         },
         {
           "title": "Aspect ratio",
-          "body": "Some platforms want a particular shape: Etsy wants the first photo to display landscape or square, and Poshmark crops the cover photo to a square, so keep the item centred. The checker reads those shape rules with the platform's own wording, so you can crop to the expected shape on your phone before you upload."
+          "body": "Some platforms want a particular shape: Etsy wants the first photo to display landscape or square, and Poshmark displays covers in a 3:4 portrait frame, so keep the item centred. The checker reads those shape rules with the platform's own wording, so you can crop to the expected shape on your phone before you upload."
         },
         {
           "title": "Background",

@@ -42,7 +42,7 @@
       "copyContractRef": "copy:44be7bd2ea6e4cd21755ff076a061aed240ccb2df8ffb9c5b4ac834ed86f49dc",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/pricing/",
@@ -154,7 +154,7 @@
       "copyContractRef": "copy:3cab9d1c14900cdb4ae14e12a1c55170f1190ee1350d57ae54ef7eabafb30695",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/refund/",
@@ -220,7 +220,7 @@
       "description": "Check your marketplace listing photos before you publish: pick your platform, upload a photo, and get a pass/fail on every rule in seconds, free.",
       "index": true,
       "navLabel": "Check your listing photos",
-      "lastModified": "2026-12-05",
+      "lastModified": "2026-12-23",
       "canonical": "/how-to-check-your-listing-photos/"
     },
     {
@@ -231,7 +231,7 @@
       "description": "Etsy listing photo size, format and count rules, each with its verified date — checked against Etsy's own seller docs in 2026. Free photo checker inside.",
       "index": true,
       "navLabel": "Etsy photo size",
-      "lastModified": "2026-12-16",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/etsy/"
     },
     {
@@ -242,7 +242,7 @@
       "description": "Our free checker tests listing photos against each marketplace's own rules; Photoroom removes backgrounds and edits photos. Which a seller needs when.",
       "index": true,
       "navLabel": "Vs Photoroom",
-      "lastModified": "2026-12-14",
+      "lastModified": "2026-12-23",
       "canonical": "/marketplace-photo-checker-vs-photoroom/"
     },
     {
@@ -253,7 +253,7 @@
       "description": "The listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop in one place: size, format and photo-count rules with dated sources, plus a free checker for your own photos.",
       "index": true,
       "navLabel": "Photo requirements",
-      "lastModified": "2026-12-05",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/"
     },
     {
@@ -264,7 +264,7 @@
       "description": "Facebook Marketplace photo size, ratio and format rules with dated sources — and a free checker that tests your photos against them before you list.",
       "index": true,
       "navLabel": "Facebook Marketplace photo size",
-      "lastModified": "2026-12-18",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/facebook-marketplace/"
     },
     {
@@ -275,7 +275,7 @@
       "description": "Check eBay photo size, aspect ratio, format and quality before you list. Every rule with its official source and verified date, then test your own photos free.",
       "index": true,
       "navLabel": "eBay Photo Requirements",
-      "lastModified": "2026-12-11",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/ebay/"
     },
     {
@@ -286,7 +286,7 @@
       "description": "Every Poshmark photo requirement with a verified date: minimum and recommended size, ratio, formats, photo count and banned elements — then check yours free.",
       "index": true,
       "navLabel": "Poshmark photo requirements",
-      "lastModified": "2026-12-16",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/poshmark/"
     },
     {
@@ -297,7 +297,7 @@
       "description": "Vinted listing photo size, ratio, format and background rules, each with its verification date, real examples judged rule by rule, and a free check of your own photos.",
       "index": true,
       "navLabel": "Vinted",
-      "lastModified": "2026-12-19",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/vinted/"
     },
     {
@@ -308,7 +308,7 @@
       "description": "Check an image's pixel dimensions, aspect ratio, format and file size in your browser, see which marketplace rules it passes, and get a compliant resized copy.",
       "index": true,
       "navLabel": "Check image size",
-      "lastModified": "2026-12-20",
+      "lastModified": "2026-12-23",
       "canonical": "/check-image-size/"
     }
   ],
