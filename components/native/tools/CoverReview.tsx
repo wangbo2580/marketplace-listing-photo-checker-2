@@ -127,7 +127,7 @@ export default function CoverReview({source,meta,photos,emit}: Props) {
         </div>)}
       </details>}
       {isPortrait && <p><a href="https://blog.poshmark.com/2026/03/25/your-guide-to-portrait-photos/" target="_blank" rel="noreferrer">Poshmark portrait guide</a> · Checked {RULEBOOK_VERSION.split(".")[0]}</p>}
-      {etsy && <p><a href="/photo-requirements/etsy/#aspect-ratio">Etsy framing guide</a> · Use these shapes to test your framing.</p>}
+      {etsy && <p><a href="/photo-requirements/etsy/#thumbnail-crop" target="_blank" rel="noreferrer">Etsy framing guide</a> · Use these shapes to test your framing.</p>}
       <p>{isPortrait?"Compare the original with a 3:4 portrait display. Existing listings can keep their covers.":"Try common display shapes. Actual crops vary by placement."} Simulated preview only.</p>
       {!isPortrait && <label>Preview ratio <select value={ratio} onChange={e=>{invalidate();setRatio(e.target.value as Ratio)}}>
         {Object.keys(aspects).map(r=><option key={r}>{r}</option>)}</select></label>}
