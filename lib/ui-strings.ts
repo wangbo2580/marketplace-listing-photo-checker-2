@@ -98,7 +98,7 @@ const primary = {
   errQuota: "Your monthly visual checks are used up. Your limit resets on the first day of the next month at 00:00 UTC.",
   visualFindingsNote: "Findings are advisory. The platform makes the final call.",
 
-  // Contact form + billing portal + legal pages' way back
+  // Contact form + legal pages' way back
   contactNameLabel: "Your name",
   contactEmailLabel: "Email",
   contactMessageLabel: "Message",
@@ -107,7 +107,6 @@ const primary = {
   contactOk: "Your message is stored. Replies come by email.",
   contactErr: "The message was not stored — try again in a moment.",
   contactNet: "The message could not be sent. Check your connection and try again.",
-  managePlan: "Manage plan",
   backToChecker: "Back to the checker",
 
   // Examples

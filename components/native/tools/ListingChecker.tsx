@@ -641,7 +641,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
 
   const names = photos.map((p) => p.meta.name).join(", ");
 
-  // Always use the server's current allowance, including existing subscriptions.
+  // Always use the server's current free allowance.
   const usageKnown = meter;
   const usageText = usageKnown
     ? usageKnown.tier === "anonymous"

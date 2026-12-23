@@ -2,7 +2,7 @@
   "title": "Privacy Policy – Marketplace Listing Photo Checker",
   "description": "How our browser checker, optional cloud visual checks, accounts, analytics and support process your data, and how to request deletion.",
   "h1": "Privacy policy",
-  "heroText": "Marketplace Listing Photo Checker is operated by an individual based in China. Email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) for privacy requests. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed.",
+  "heroText": "Marketplace Listing Photo Checker is operated by an individual based in China. Email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) for privacy requests. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required.",
   "ctas": [],
   "sections": [
     {
@@ -18,12 +18,12 @@
     },
     {
       "id": "data-we-keep",
-      "title": "Account, payment and messages",
-      "body": "If you sign in with Google we use your account identifier, name and email to manage sign-in, access and allowances. We store account and usage records in Cloudflare D1. Batch Pass is in development and unavailable for purchase. If you have a legacy subscription, Waffo Pancake processes billing and we keep order references, amounts and subscription status. We do not collect full card numbers. We keep your contact details and messages to respond to support requests.",
+      "title": "Accounts and support messages",
+      "body": "If you sign in with Google, we use your account identifier, name and email to manage sign-in and free allowances. We store account and usage records in Cloudflare D1. Batch Pass is in development and unavailable for purchase. We do not take payments or collect card details. We keep your contact details and messages to answer support requests, including reports of unexpected charges.",
       "items": [
         {
           "title": "Service providers and retention",
-          "body": "Hosting, sign-in, billing, analytics and email providers process information to deliver these services and may process it outside your country. We retain records for as long as needed to provide the account, handle requests, prevent abuse and comply with legal obligations. See our [terms](/terms/)."
+          "body": "Hosting, sign-in, analytics and email providers process information to deliver these services and may process it outside your country. We retain records for as long as needed to provide the account, handle requests, prevent abuse and comply with legal obligations. See our [terms](/terms/)."
         }
       ]
     },
@@ -47,7 +47,7 @@
         },
         {
           "title": "What a deletion or account closure removes",
-          "body": "We remove account details, associated usage records and messages when no longer needed, except where retention is required by law, including required billing records."
+          "body": "We remove account details, associated usage records and messages when no longer needed, except where retention is required by law."
         },
         {
           "title": "Rights that depend on where you live",

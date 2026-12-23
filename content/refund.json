@@ -1,40 +1,24 @@
 {
   "title": "Refund Policy – Marketplace Listing Photo Checker",
-  "description": "How to cancel a plan on Marketplace Listing Photo Checker, what cancelling does, and how to raise a billing problem.",
+  "description": "The photo checker is free. Learn how to report an unexpected charge and request a refund.",
   "h1": "Refund Policy",
-  "heroText": "Browser checks are free. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. Free checks never trigger a charge. The following policy applies if you have an existing subscription or a charge to report.",
+  "heroText": "The checker is free. No payment is required. Guests get 1 free cloud visual check per day. A free account gets 30 per month. We do not collect card details or take payments.",
   "ctas": [],
   "sections": [
     {
       "id": "batch-pass",
-      "title": "One-time Batch Pass",
-      "body": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. No Batch Pass payment can be taken. If you see a charge you believe is incorrect, report it using the details below."
-    },
-    {
-      "id": "cancelling",
-      "title": "Cancelling a legacy subscription",
-      "body": "Legacy Pro and Studio are for existing subscribers only. New subscriptions are closed. Monthly and yearly subscriptions renew automatically until cancelled. Sign in and use Manage plan on the [pricing page](/pricing/) before renewal. If you cannot cancel, [contact support](/contact/) promptly. Cancellation stops the next renewal and keeps your allowance through the paid period."
+      "title": "Planned one-time Batch Pass",
+      "body": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. There is no checkout or recurring charge. See [pricing](/pricing/) and our [terms](/terms/)."
     },
     {
       "id": "refunds",
-      "title": "Refunds",
-      "body": "We refund an incorrect charge, a duplicate charge or a renewal charged after cancellation in full. Unused time or checks are non-refundable unless required by law. This policy does not limit your statutory rights."
-    },
-    {
-      "id": "what-ends-with-cancellation",
-      "title": "What ends with cancellation",
-      "body": "When the paid period ends, the account returns to the free monthly allowance. Technical checks stay free and unlimited. See the [terms of service](/terms/)."
+      "title": "Incorrect or duplicate charges",
+      "body": "If a charge appears in our name, please report it so we can investigate. We refund any confirmed incorrect or duplicate charge from us in full to the original payment method. This policy does not limit your statutory rights."
     },
     {
       "id": "billing-questions",
-      "title": "Billing questions",
-      "body": "Request a refund by emailing [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) or using the [contact form](/contact/). Include your account email, the charge date, amount and a description of the issue. Please omit payment card details."
-    }
-  ],
-  "faq": [
-    {
-      "question": "What happens to my allowance when I cancel?",
-      "answer": "Your plan keeps running until the end of the period you paid for, so you keep its allowance until then. After that you are back on the free allowance and nothing further is charged."
+      "title": "How to request a refund",
+      "body": "Email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) or use the [contact form](/contact/). Include your email, charge date, amount, currency and any reference number. Please omit passwords, card numbers and security codes. We will check the details and reply by email."
     }
   ],
   "schema": {

@@ -245,7 +245,7 @@
     },
     {
       "question": "Do my photos get uploaded when I check them?",
-      "answer": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our [privacy policy](/privacy/). Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed."
+      "answer": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our [privacy policy](/privacy/). Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required."
     },
     {
       "question": "Does Facebook Marketplace crop my photos to a square?",
@@ -293,7 +293,7 @@
             "name": "Do my photos get uploaded when I check them?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our privacy policy. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed."
+              "text": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our privacy policy. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required."
             }
           },
           {

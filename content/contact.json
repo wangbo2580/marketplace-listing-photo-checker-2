@@ -25,8 +25,8 @@
           "body": "If your marketplace is not in the list, tell us which one and we will look at adding its photo requirements."
         },
         {
-          "title": "Billing questions",
-          "body": "For a charge, a plan change or cancelling, say which plan and roughly when you subscribed."
+          "title": "Unexpected charges",
+          "body": "The checker is free and we do not accept payments. To report a charge, include the date, currency and amount. Do not send card details. Read our [refund policy](/refund/)."
         },
         {
           "title": "Privacy requests",
@@ -37,7 +37,7 @@
     {
       "id": "what-we-cannot-help-with",
       "title": "What we cannot help with",
-      "body": "We do not run the marketplaces, so we cannot look into your Etsy, eBay or Facebook account, reverse a rejected listing after upload, or advise on a dispute with a buyer. Those go to each platform's own support. Questions about the checker, its presets or your plan here are exactly what the form is for."
+      "body": "We do not run the marketplaces, so we cannot look into your Etsy, eBay or Facebook account, reverse a rejected listing after upload, or advise on a dispute with a buyer. Those go to each platform's own support. Questions about the checker, its presets or your free allowance are exactly what the form is for."
     }
   ],
   "schema": {

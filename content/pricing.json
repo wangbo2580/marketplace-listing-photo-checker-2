@@ -1,67 +1,34 @@
 {
   "title": "Listing photo checker pricing – Marketplace",
-  "description": "Free browser checks and optional cloud visual checks. Batch Pass is in development and unavailable for purchase. Legacy subscription support and refunds.",
+  "description": "Use the free photo checker and see cloud visual check limits. The planned $3.99 seven-day Batch Pass is in development and unavailable for purchase.",
   "h1": "Listing photo checker pricing",
-  "heroText": "Free is the only plan available to new users. Check photos in your browser and choose whether to send one photo for a cloud visual check.",
+  "heroText": "Check your listing photos for free. File measurements stay on your device. You choose whether to send a single photo for a cloud visual check.",
   "ctas": [],
   "sections": [
     {
       "id": "plans",
-      "title": "Free today and planned pricing",
-      "body": "New purchases are closed. All prices are in USD.",
-      "note": "Already subscribed? Use Manage plan to check your allowance or cancel renewal. See [legacy billing details](#comparison), [terms](/terms/) and [refunds](/refund/)."
-    },
-    {
-      "id": "comparison",
-      "title": "Legacy subscriptions for existing customers",
-      "body": "Legacy Pro and Studio are for existing subscribers only. New subscriptions are closed. Existing plans include the free tools and a higher monthly visual check limit. They renew automatically at the selected monthly or yearly rate until cancelled. Manage plan shows your current allowance and billing status.",
-      "table": {
-        "columns": [
-          "Legacy plan",
-          "Monthly billing",
-          "Yearly billing",
-          "Cloud visual checks per month"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Pro",
-              "$9 per month",
-              "$90 per year",
-              "150"
-            ]
-          },
-          {
-            "cells": [
-              "Studio",
-              "$19 per month",
-              "$190 per year",
-              "500"
-            ]
-          }
-        ],
-        "caption": "Existing subscriptions only, billed in USD"
-      }
+      "title": "What you can use today",
+      "body": "All available tools are free. Batch Pass is in development and unavailable for purchase.",
+      "note": "See how we handle [photos and data](/privacy/), read the [terms](/terms/) or [report a charge](/refund/)."
     },
     {
       "id": "how-this-compares",
       "title": "What a cloud visual check covers",
-      "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. You get advisory findings for that photo. AI may make mistakes. The marketplace decides whether to accept your listing. Large images, temporary service limits or an unreadable photo may prevent a result. One successful check counts once. Guest limits reset at midnight UTC and account limits on the first day of each month UTC, including on yearly plans."
+      "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. You get advisory findings for that photo. AI may make mistakes. The marketplace decides whether to accept your listing. Large images, temporary service limits or an unreadable photo may prevent a result. One successful check counts once. Guest limits reset at midnight UTC and account limits on the first day of each month UTC."
     },
     {
       "id": "faq",
-      "title": "Billing questions",
+      "title": "Free limits and Batch Pass",
       "body": ""
     },
     {
       "id": "trust-note",
       "title": "Questions about a charge?",
-      "body": "Email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) with the date and amount. Please omit card numbers. See our [privacy policy](/privacy/) for how we process your information."
+      "body": "We do not accept payments. If you see a charge in our name, email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) with the date and amount. Please omit card numbers. See our [refund policy](/refund/)."
     }
   ],
   "sectionsOrder": [
     "plans",
-    "comparison",
     "how-this-compares",
     "faq",
     "trust-note"
@@ -72,12 +39,12 @@
       "answer": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It would group multiple products by SKU and export only changed files. It would add no cloud visual checks."
     },
     {
-      "question": "Does using my free allowance start a subscription?",
-      "answer": "No. Guests get 1 free cloud visual check per day. A free account gets 30 per month. When the allowance runs out, you can still check files and download individual copies for free."
+      "question": "What happens when I reach my free limit?",
+      "answer": "Guests get 1 free cloud visual check per day. A free account gets 30 per month. You can still run technical checks and save individual copies for free. Your next cloud visual check becomes available when the limit resets."
     },
     {
-      "question": "How can I cancel or request a refund?",
-      "answer": "For an existing subscription, sign in and open Manage plan to cancel before renewal. Paid access lasts through the paid period. We refund incorrect, duplicate and post-cancellation renewal charges in full. Unused time is non-refundable unless required by law. See the [refund policy](/refund/) or [contact support](/contact/)."
+      "question": "Will I ever be charged automatically?",
+      "answer": "No. We do not collect payment details. The planned Batch Pass would be a one-time purchase and would expire after seven days."
     }
   ],
   "schema": {
@@ -86,7 +53,7 @@
       {
         "@type": "WebPage",
         "name": "Listing photo checker pricing",
-        "description": "Free browser checks and optional cloud visual checks. Batch Pass is in development and unavailable for purchase. Legacy subscription support and refunds."
+        "description": "Use the free photo checker and see cloud visual check limits. The planned $3.99 seven-day Batch Pass is in development and unavailable for purchase."
       },
       {
         "@type": "FAQPage",
@@ -101,18 +68,18 @@
           },
           {
             "@type": "Question",
-            "name": "Does using my free allowance start a subscription?",
+            "name": "What happens when I reach my free limit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Guests get 1 free cloud visual check per day. A free account gets 30 per month. When the allowance runs out, you can still check files and download individual copies for free."
+              "text": "Guests get 1 free cloud visual check per day. A free account gets 30 per month. You can still run technical checks and save individual copies for free. Your next cloud visual check becomes available when the limit resets."
             }
           },
           {
             "@type": "Question",
-            "name": "How can I cancel or request a refund?",
+            "name": "Will I ever be charged automatically?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For an existing subscription, sign in and open Manage plan to cancel before renewal. Paid access lasts through the paid period. We refund incorrect, duplicate and post-cancellation renewal charges in full. Unused time is non-refundable unless required by law. See the refund policy or contact support."
+              "text": "No. We do not collect payment details. The planned Batch Pass would be a one-time purchase and would expire after seven days."
             }
           }
         ]

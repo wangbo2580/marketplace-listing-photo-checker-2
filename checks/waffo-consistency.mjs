@@ -15,7 +15,7 @@ const read = async path => {
   assert.equal(response.headers.get("x-shipsite-worker-version"), version, path);
   return response.text();
 };
-const old = /coming soon|visual checks arrive|visual checks without an account.{0,4}0 a day|paid cloud review|review or studio|(?:60|200) cloud (?:photo|visual)|sold on the paid|upgrade to pro|start studio|batch-review report|\/api\/pay\/checkout\?|data-shipsite-checkout|\$9\.99/i;
+const old = /legacy subscription|on a paid review|cancel a plan|what-ends-with-cancellation|existing subscribers|manage plan|paid subscriptions|Pro highlighted|Pro and Studio|\$19 per month|\$9 per month|\/api\/pay\/portal|coming soon|visual checks arrive|visual checks without an account.{0,4}0 a day|paid cloud review|review or studio|(?:60|200) cloud (?:photo|visual)|sold on the paid|upgrade to pro|start studio|batch-review report|\/api\/pay\/checkout\?|data-shipsite-checkout|\$9\.99/i;
 function audit(raw, path) {
   const hit = raw.match(old);
   assert.ok(!hit, path + " stale content " + hit?.[0]);
@@ -36,22 +36,15 @@ for (const { path } of site.routes) {
   const plain = part => part.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
   const main = plain(html.split("<footer")[0]);
   contains(html, path, ['href="mailto:hello@marketplacelistingphotochecker.com"', ...["terms","privacy","refund","pricing","contact"].map(x => 'href="/' + x + '/"')]);
-  contains(plain(html), path, [guest, free, "New purchases are closed"]);
+  contains(plain(html), path, [guest, free, "No payment is required."]);
   if (["/", "/photo-requirements/ebay/", "/how-to-check-your-listing-photos/", "/privacy/", "/terms/", "/refund/"].includes(path)) {
-    contains(main, path, [guest, free, "New paid subscriptions are closed"]);
+    contains(main, path, [guest, free, "No payment is required."]);
     if (path !== "/refund/") contains(main, path, ["Run visual check"]);
   }
   if (["/pricing/", "/terms/", "/refund/"].includes(path)) {
-    contains(main, path, ["Batch Pass", "in development", "unavailable for purchase", "$3.99", "168 hours", "no automatic renewal", "existing subscribers only", "Manage plan"]);
+    contains(main, path, ["Batch Pass", "in development", "unavailable for purchase", "$3.99", "168 hours", "no automatic renewal"]);
   }
-  if (["/pricing/", "/terms/"].includes(path)) {
-    for (const tier of ["pro", "studio"]) {
-      const price = plans.usd[tier];
-      contains(main, path, ["$" + price.monthly + " per month", "$" + price.yearly + " per year", String(plans.monthly[tier])]);
-      assert.ok(/renews? automatically/.test(main), path);
-    }
-  }
-  if (path === "/pricing/") contains(html, path, ['href="/api/pay/portal"', 'data-plan="free"', 'data-plan="batch-pass"']);
+  if (path === "/pricing/") contains(html, path, ['data-plan="free"', 'data-plan="batch-pass"']);
   if (path === "/terms/") contains(main, path, ["User liability for breach of contract", "Account handling, suspension and closure", "How to challenge a decision"]);
 }
 for (const path of ["/llms.txt", "/llms-full.txt"]) audit(await read(path), path);
@@ -60,13 +53,10 @@ if (version) {
   assert.equal(plan.sales_open, false);
   assert.deepEqual(plan.batch_pass, plans.batchPass);
   assert.equal(plan.anonymous_daily_allowance, plans.guestDaily);
-  for (const row of plan.plans) {
-    const tier = row.tier.replace("-annual", "");
-    assert.equal(row.visual_checks_per_month, plans.monthly[tier]);
-    if (tier === "free") continue;
-    assert.equal(row.availability, "existing_subscribers_only");
-    assert.equal(row.monthly_usd, plans.usd[tier].monthly);
-    assert.equal(row.annual_usd, plans.usd[tier].yearly);
-  }
+  assert.deepEqual(plan.plans.map(row => row.tier), ["free"]);
+  assert.equal(plan.plans[0].visual_checks_per_month, plans.monthly.free);
+  const status = JSON.parse(await read("/api/pay/status"));
+  assert.equal(status.sales_open, false);
+  assert.deepEqual(status.products, {});
 }
-console.log(site.routes.length + " pages verified, including review pages, legal links, legacy terms and machine-readable copy.");
+console.log(site.routes.length + " pages verified, including review pages, legal links, free-only access and machine-readable copy.");

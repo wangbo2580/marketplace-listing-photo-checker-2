@@ -36,15 +36,9 @@ assert.equal(plan.sales_open, false);
 assert.equal(plan.batch_pass.available, false);
 assert.equal(plan.anonymous_daily_allowance, 1);
 assert.equal(plan.visual_checks.per_month, 30);
-assert.equal(plan.plans.length, 5);
-for (const p of plan.plans) {
-  const key = p.tier.replace("-annual", "");
-  assert.equal(p.visual_checks_per_month, plans.monthly[key]);
-  if (key === "free") continue;
-  assert.equal(p.availability, "existing_subscribers_only");
-  assert.equal(p.monthly_usd, plans.usd[key].monthly);
-  assert.equal(p.annual_usd, plans.usd[key].yearly);
-}
+assert.deepEqual(plan.plans.map(p => p.tier), ["free"]);
+assert.equal(plan.plans[0].visual_checks_per_month, plans.monthly.free);
+assert.deepEqual((await (await req("pay/status")).json()).products, {});
 db.prepare("INSERT INTO shipsite_sessions VALUES (?,?,?,?,?)")
   .run("local", createHash("sha256").update("offline").digest("hex"), "test", "test@example.test", "2099-01-01");
 db.exec("INSERT INTO accounts (google_sub,email,tier,created_at) VALUES ('test','test@example.test','free','2026-01-01')");
@@ -53,7 +47,7 @@ for (const id of ["pro", "studio", "pro-annual", "studio-annual", "batch-pass"])
     const res = await req("pay/checkout?plan=" + id, options);
     assert.equal(res.status, 409);
     assert.equal(res.headers.has("location"), false);
-    assert.match(await res.text(), /New purchases are closed/);
+    assert.match(await res.text(), /unavailable for purchase/);
   }
 }
 assert.equal(db.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
@@ -76,14 +70,20 @@ const limit = await check(headers);
 assert.equal(limit.status, 429);
 assert.match((await limit.json()).detail, /^Monthly/);
 assert.equal(calls, 2);
-for (const [tier, count, price] of [["pro",150,9],["pro-annual",150,90],["studio",500,19],["studio-annual",500,190]]) {
-  db.prepare("UPDATE accounts SET tier=?").run(tier.split("-")[0]);
-  db.exec("DELETE FROM orders");
-  db.prepare("INSERT INTO orders (id,account_email,tier,status,created_at) VALUES ('old','test@example.test',?,'completed','2026-01-01')").run(tier);
-  const portal = await (await req("pay/portal", { headers })).json();
-  assert.equal(portal.allowance.per_month, count);
-  assert.equal(portal.renewal.price_usd, price);
-  assert.equal(portal.renewal.period, tier.includes("annual") ? "yearly" : "monthly");
+// Stale rows from historical migrations cannot re-enable a plan or raise limits.
+db.exec("UPDATE accounts SET tier='studio'");
+db.exec("INSERT OR IGNORE INTO plans(tier,name,visual_checks_per_month) VALUES ('studio','Studio',500)");
+const signed = await (await req("pay/plan", { headers })).json();
+assert.deepEqual(signed.plans, plan.plans);
+assert.equal(signed.tier, "free");
+assert.equal(signed.visual_checks.remaining, 0);
+assert.equal((await check(headers)).status, 429);
+for (const path of ["pay/portal", "pay/return"]) {
+  const res = await req(path, { headers });
+  assert.equal(res.status, 303);
+  assert.equal(res.headers.get("location"), "/pricing/");
 }
+assert.equal((await req("pay/cancel", { method: "POST", headers })).status, 409);
+assert.equal((await req("alerts", { headers })).status, 404);
 db.close();
-console.log("Offline Worker checks passed: no new orders, guest and account limits, four legacy billing periods.");
+console.log("Offline Worker checks passed: no new orders, guest and account limits, retired plan links and stale database rows.");

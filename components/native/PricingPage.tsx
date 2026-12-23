@@ -6,61 +6,14 @@ import type { PageContent } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import { renderCopy } from "./copy";
 import PricingPlans from "./PricingPlans";
-import BillingPortal from "./BillingPortal";
 
 type Section = PageContent["sections"][number];
 
 
-type TableShape = {
-  columns: string[];
-  rows: { cells: string[] }[];
-  caption?: string;
-  lastCheckedAt?: string;
-};
-
 function renderBelow(s: Section, faq: PageContent["faq"]): ReactNode {
   switch (s.id) {
-    case "comparison": {
-      const tbl = s.table as TableShape | undefined;
-      return (
-        <ReadingSection id={s.id} key={s.id} title={s.title}>
-          {s.body ? <p>{renderCopy(s.body, `${s.id}-b`)}</p> : null}
-            <div className="ss-scroll">
-              {tbl ? (
-                <table className="ktable">
-                  {tbl.caption ? <caption className="visually-hidden-caption">{tbl.caption}</caption> : null}
-                  <thead>
-                    <tr>
-                      {tbl.columns.map((h, j) => (
-                        <th key={j} scope="col">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {tbl.rows.map((row, j) => (
-                      <tr key={j}>
-                        {row.cells.map((cell, k) =>
-                          k === 0 ? (
-                            <th key={k} scope="row">
-                              {cell}
-                            </th>
-                          ) : (
-                            <td key={k}>{cell}</td>
-                          ),
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : null}
-            </div>
-        </ReadingSection>
-      );
-    }
     case "plans":
-      return null; // the cards render above the legacy billing table
+      return null; // rendered in the header
     case "faq":
     default:
       return (
@@ -93,12 +46,6 @@ export default function PricingPage({
   const t = uiStringsFor(config.language ?? "en");
   const plansSection = content.sections.find((s) => s.id === "plans");
   const quietCta = (content.ctas ?? []).find((c) => !c.primary);
-  const plansBlocks = (
-    <>
-      <PricingPlans />
-      <BillingPortal manageLabel={t.managePlan} />
-    </>
-  );
   return (
     <>
       <main id="main">
@@ -123,13 +70,13 @@ export default function PricingPage({
                   <p>{renderCopy(plansSection.body, "plans-b")}</p>
                 ) : null}
               </div>
-              {plansBlocks}
+              <PricingPlans />
               {plansSection.note ? (
                 <p className="plans-note">{renderCopy(plansSection.note, "plans-note")}</p>
               ) : null}
             </div>
           ) : (
-            <div className="wrap">{plansBlocks}</div>
+            <div className="wrap"><PricingPlans /></div>
           )}
       </div>
       <div className="below">

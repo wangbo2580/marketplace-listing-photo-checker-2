@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service – Marketplace Listing Photo Checker",
-  "description": "Terms of Service for Marketplace Listing Photo Checker, including user liability for breach of contract, account suspension, closure, cancellation and refunds.",
+  "description": "Terms of Service for Marketplace Listing Photo Checker, including user liability for breach of contract, account suspension, closure and refunds.",
   "h1": "Terms of Service",
   "heroText": "By using Marketplace Listing Photo Checker you agree to these terms. If you do not agree, please do not use the site. Read about [user liability for breach of contract](#breach) and [account handling](#accounts).",
   "ctas": [],
@@ -13,18 +13,12 @@
     {
       "id": "use",
       "title": "Services available today",
-      "body": "Technical checks and resizing run free in your browser. Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. AI findings are advisory and may be wrong. You must have the right to use each photo. Read our [privacy policy](/privacy/)."
+      "body": "Technical checks and resizing run free in your browser. Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. One successful check counts once. Guest limits reset at midnight UTC and account limits reset on the first day of each month UTC. AI findings are advisory and may be wrong. You must have the right to use each photo. Read our [privacy policy](/privacy/)."
     },
     {
       "id": "billing",
-      "title": "Batch Pass and legacy subscriptions",
-      "body": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It would group multiple products by SKU and export only changed files. It would add no cloud visual checks. You cannot place a new order. See [pricing](/pricing/).",
-      "items": [
-        {
-          "title": "If you hold a subscription",
-          "body": "Legacy Pro and Studio are for existing subscribers only. New subscriptions are closed. Legacy Pro is $9 per month or $90 per year and allows 150 cloud visual checks per month. Legacy Studio is $19 per month or $190 per year and allows 500 per month. Prices are in USD. Each successful check covers one photo. Monthly limits reset on the first day of each month UTC. Billing is in advance and renews automatically each month or year at the selected price until cancelled. Use Manage plan on the pricing page before renewal. Access continues through the paid period. Incorrect, duplicate and post-cancellation renewal charges are refunded in full. Unused time is non-refundable unless required by law. See the [refund policy](/refund/) or email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com)."
-        }
-      ]
+      "title": "Planned one-time Batch Pass",
+      "body": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It would group multiple products by SKU and export only changed files. It would add no cloud visual checks. We do not currently take payments. See [pricing](/pricing/) and the [refund policy](/refund/). For help, email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com)."
     },
     {
       "id": "breach",
@@ -33,7 +27,7 @@
       "items": [
         {
           "title": "Consequences of a breach",
-          "body": "You must stop the violation and correct it where possible. To the extent permitted by applicable law, you are responsible for reasonable losses, third-party claims and costs caused by your breach. We may restrict access, suspend a plan or terminate an account as described in [account handling](#accounts). These measures do not limit rights you have under applicable law."
+          "body": "You must stop the violation and correct it where possible. To the extent permitted by applicable law, you are responsible for reasonable losses, third-party claims and costs caused by your breach. We may restrict access, suspend an account or close it as described in [account handling](#accounts). These measures do not limit rights you have under applicable law."
         },
         {
           "title": "Our liability to you",
@@ -48,19 +42,15 @@
       "items": [
         {
           "title": "Restrictions, suspension and termination",
-          "body": "We may limit access to affected features or suspend a plan for a breach of these terms or failed payment. Serious or repeated violations, fraud or risks to the service or other users may lead to account closure. Where practical we explain the reason by email before acting. We may act immediately to prevent harm. Suspension limits access to affected features. Closure ends access to the account."
+          "body": "We may limit access to affected features or suspend an account for a breach of these terms. Serious or repeated violations, fraud or risks to the service or other users may lead to account closure. Where practical we explain the reason by email before acting. We may act immediately to prevent harm. Suspension limits access to affected features. Closure ends access to the account."
         },
         {
           "title": "How to challenge a decision",
           "body": "Use the [contact form](/contact/) with your account email, the decision you are asking us to review and any relevant details. You can also ask how to correct the issue or restore access."
         },
         {
-          "title": "Cancellation, voluntary closure and data deletion",
-          "body": "To stop renewal, use Manage plan on the [pricing page](/pricing/). Cancellation keeps your account open and normally preserves access through the paid period. To close your account or request deletion, use the [contact form](/contact/) with your sign-in email. If you also want to cancel an active subscription, cancel it through Manage plan or mention it in your request. The [privacy policy](/privacy/) explains what is removed and which records must be kept by law."
-        },
-        {
-          "title": "Unused prepaid time",
-          "body": "When a paid plan is suspended or closed, unused prepaid time is refunded where the law or the [refund policy](/refund/) requires it."
+          "title": "Voluntary account closure and data deletion",
+          "body": "To close your account or request deletion, use the [contact form](/contact/) with your sign-in email. Closing the account ends signed-in access. Your downloaded photos stay on your device. The [privacy policy](/privacy/) explains deletion and retention."
         }
       ]
     },

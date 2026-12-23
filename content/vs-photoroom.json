@@ -72,7 +72,7 @@
           {
             "cells": [
               "Plans",
-              "Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed."
+              "Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required."
             ],
             "status": "working",
             "recordKey": "vs-plans",
@@ -108,12 +108,12 @@
     {
       "id": "checker-stronger",
       "title": "Where the checker is the better tool",
-      "body": "The checker fits the moment after the photos are taken, when the listing is ready and the only question left is whether the set survives the platform's requirements. It reports what Photoroom's editor never measures: the file's dimensions against the platform's minimum, its aspect ratio against the display shape, its format and size against the accepted lists, the set count against the cap, and — on a paid review — the background, watermark and text-overlay rules, each with a pass, a fail and the fix. The technical checks are free in your browser, with no sign-in, so there is nothing to subscribe to for a plain compliance pass. Sellers who use both use them in order: edit first if the photo needs it, check before you publish."
+      "body": "Measure pixels, file type and size in your browser. If you want to check for background issues, watermarks or text overlays, select Run visual check for one photo. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required."
     },
     {
       "id": "pricing-shape",
       "title": "What each one costs to try",
-      "body": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/). For the cost of editing in Photoroom, check [Photoroom pricing](https://www.photoroom.com/pricing)."
+      "body": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. [See plans and limits](/pricing/). For the cost of editing in Photoroom, check [Photoroom pricing](https://www.photoroom.com/pricing)."
     }
   ],
   "faq": [
@@ -127,7 +127,7 @@
     },
     {
       "question": "Which is cheaper for an occasional seller?",
-      "answer": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/). For the cost of editing in Photoroom, check [Photoroom pricing](https://www.photoroom.com/pricing)."
+      "answer": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. [See plans and limits](/pricing/). For the cost of editing in Photoroom, check [Photoroom pricing](https://www.photoroom.com/pricing)."
     },
     {
       "question": "Does the checker edit my photos too?",
@@ -171,7 +171,7 @@
             "name": "Which is cheaper for an occasional seller?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. See plans and limits. For the cost of editing in Photoroom, check Photoroom pricing."
+              "text": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. See plans and limits. For the cost of editing in Photoroom, check Photoroom pricing."
             }
           },
           {

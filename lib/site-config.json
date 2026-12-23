@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Listing photo checker pricing – Marketplace",
-      "description": "Free browser checks and optional cloud visual checks. Batch Pass is in development and unavailable for purchase. Legacy subscription support and refunds.",
+      "description": "Use the free photo checker and see cloud visual check limits. The planned $3.99 seven-day Batch Pass is in development and unavailable for purchase.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -133,7 +133,7 @@
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Service – Marketplace Listing Photo Checker",
-      "description": "The terms that apply when you use Marketplace Listing Photo Checker to check your listing photos.",
+      "description": "Terms of Service for Marketplace Listing Photo Checker, including user liability for breach of contract, account suspension, closure and refunds.",
       "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -161,7 +161,7 @@
       "path": "/refund/",
       "contentKey": "refund",
       "title": "Refund Policy – Marketplace Listing Photo Checker",
-      "description": "How to cancel a plan on Marketplace Listing Photo Checker, what cancelling does, and how to raise a billing problem.",
+      "description": "The photo checker is free. Learn how to report an unexpected charge and request a refund.",
       "index": false,
       "canonical": "/refund/",
       "navLabel": "Refunds",
@@ -189,7 +189,7 @@
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact – Marketplace Listing Photo Checker",
-      "description": "Write to Marketplace Listing Photo Checker about a check result, a marketplace rule that looks wrong, billing, or a privacy request.",
+      "description": "Write to the owner of Marketplace Listing Photo Checker: a result that looks wrong, a missing marketplace preset, a billing question or a privacy request.",
       "index": false,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -498,7 +498,7 @@
           },
           {
             "type": "hero",
-            "variant": "one-line headline with the billing toggle beside it",
+            "variant": "free checker and planned pricing",
             "source": "opening",
             "emphasis": "lead"
           },
@@ -507,16 +507,11 @@
             "children": [
               {
                 "type": "cards",
-                "variant": "three plan cards side by side, Free quieter, Pro highlighted",
+                "variant": "Free available now and Batch Pass in development",
                 "source": "plans",
                 "span": 12
               }
             ]
-          },
-          {
-            "type": "table",
-            "source": "comparison",
-            "mobilePresentation": "cards"
           },
           {
             "type": "faq",
@@ -908,12 +903,12 @@
           },
           {
             "type": "hero",
-            "source": "cancelling",
+            "source": "batch-pass",
             "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "cancelling"
+            "source": "batch-pass"
           },
           {
             "type": "prose",
@@ -921,7 +916,7 @@
           },
           {
             "type": "prose",
-            "source": "what-ends-with-cancellation"
+            "source": "billing-questions"
           },
           {
             "type": "footer"
@@ -1117,7 +1112,7 @@
       "Check uploaded listing photos against the selected marketplace preset and report per-file format, dimensions, aspect ratio and size, plus the set count and each verified rule outcome."
     ],
     "requiresAuth": true,
-    "requiresBilling": true
+    "requiresBilling": false
   },
   "publicSalesAllowed": false,
   "runtimePrivacy": {
@@ -2279,7 +2274,7 @@
       ]
     }
   ],
-  "footerNote": "Operated by an individual based in China. Independent of the marketplaces listed here. Browser checks are free. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New purchases are closed. [See plans and limits](/pricing/).",
+  "footerNote": "Operated by an individual based in China. Independent of the marketplaces listed here. Browser checks are free. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. [See plans and limits](/pricing/).",
   "analyticsTags": {
     "ga4": "G-LX61W8KM6J",
     "clarity": "zmkbvx2l2t",

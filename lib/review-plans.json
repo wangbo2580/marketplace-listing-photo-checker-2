@@ -1,19 +1,7 @@
 {
   "guestDaily": 1,
   "monthly": {
-    "free": 30,
-    "pro": 150,
-    "studio": 500
-  },
-  "usd": {
-    "pro": {
-      "monthly": 9,
-      "yearly": 90
-    },
-    "studio": {
-      "monthly": 19,
-      "yearly": 190
-    }
+    "free": 30
   },
   "salesOpen": false,
   "batchPass": {
