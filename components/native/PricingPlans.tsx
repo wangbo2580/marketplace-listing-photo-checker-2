@@ -32,7 +32,6 @@ export default function PricingPlans() {
             data-product="batch-pass"
             data-soon="true"
             aria-disabled="true"
-            onClick={event => event.preventDefault()}
           >
             Unavailable for purchase
           </a>
