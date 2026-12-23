@@ -130,8 +130,8 @@
           "body": "We ran a 1,200 × 1,000 JPEG through the eBay preset, exactly as you would. Minimum size: pass. File format: pass. File size: pass. Zoom size: advice — the photo clears the floor eBay enforces but sits under the zoom target, so the fix suggestion was to upload the full-size original instead of the cropped copy. That is the difference between a listing that scrapes by and one buyers can inspect."
         },
         {
-          "title": "After the technical check",
-          "body": "Dimensions, format and size are what the free check measures. The optional visual check reviews what a measuring tool cannot: background, watermark and text overlay — the lines that cover the rejection causes above. It is offered right on the result, with Review or Studio (Coming soon). Visual checks without an account: 0 a day."
+          "title": "Optional cloud visual check",
+          "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/)."
         }
       ]
     },

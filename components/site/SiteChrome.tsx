@@ -135,6 +135,9 @@ export function SiteFooter({ config, t, noteId }: { config: SiteConfig; t: UiStr
             {brand}
           </span>
           <p id={noteId} className="fnote">{renderCopy(config.footerNote, "fnote")}</p>
+          <p className="fnote">
+            Support <a href="mailto:hello@marketplacelistingphotochecker.com">hello@marketplacelistingphotochecker.com</a>
+          </p>
         </div>
         {groups.map((group) => (
           <div className="fgroup" key={group.title}>

@@ -2,7 +2,7 @@
   "title": "How to Check Your Marketplace Listing Photos (Free)",
   "description": "Check your marketplace listing photos before you publish: pick your platform, upload a photo, and get a pass/fail on every rule in seconds, free.",
   "h1": "How to Check Your Marketplace Listing Photos",
-  "heroText": "You don't need to read a word before running a real check: the checker lives at the top of this site. Pick your marketplace, upload a photo, and read a pass or fail on every rule. This page then walks through the three steps, a real photo that failed and passed, and the rejections sellers hit most.",
+  "heroText": "Choose a marketplace, add photos to the free browser checker and read the results. This guide walks through one example and shows how to run an optional cloud visual check.",
   "ctas": [
     {
       "label": "Check your photos free",
@@ -51,8 +51,8 @@
     },
     {
       "id": "after-a-result",
-      "title": "After a result: the visual check",
-      "body": "A technical pass tells you the photo will be accepted on dimensions and format. What it cannot tell you is what a reviewer's eye catches: a wrinkled bedsheet behind the product, a watermark from another marketplace, a price sticker burned into the corner. Once your free technical result is on screen, the tool offers a visual check — a review of the photo's background, watermark and text overlay. Visual checks without an account: 0 a day, and prices for bigger monthly batches sit on the [pricing page](/pricing/).",
+      "title": "Run an optional cloud visual check",
+      "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/). Each result is advisory. A technical pass cannot guarantee marketplace approval.",
       "items": [
         {
           "title": "Background review",
@@ -108,7 +108,7 @@
     },
     {
       "question": "Are my uploads stored?",
-      "answer": "For the visual check, the photo is sent to the site's server, which runs the vision check and removes the upload afterwards. Visual checks without an account: 0 a day. The Compliant resize the tool offers after a size or ratio fail is also made from the photo you already loaded, on your own device — a resized PNG copy is prepared and offered as a download, and nothing is sent anywhere for it."
+      "answer": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our [privacy policy](/privacy/)."
     },
     {
       "question": "Is this tool affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop?",
@@ -116,7 +116,7 @@
     },
     {
       "question": "Can the tool fix or edit my photo too?",
-      "answer": "Mostly no: it does not crop, clean backgrounds or remove watermarks — a failing line tells you exactly what to change, and you make the change in your camera app or editing app of choice, then re-check. The one fix it does make: a photo that fails only on size or ratio gets a Compliant resize, a resized PNG copy that meets the platform's pixel limits, ready to download."
+      "answer": "You can crop, pad or resize a copy on your device. For retouching, background removal or watermark removal, use a photo editor."
     },
     {
       "question": "What if a platform changes its rules?",

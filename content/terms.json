@@ -8,12 +8,23 @@
     {
       "id": "independence",
       "title": "Independent and unaffiliated",
-      "body": "Marketplace Listing Photo Checker is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by Etsy, eBay, Facebook, Mercari, Poshmark, Vinted or Depop. Marketplace names are used only to identify the requirements each platform publishes, and those platforms make the final decision on any listing. A pass from this tool is advisory, never a guarantee a listing will be accepted."
+      "body": "Marketplace Listing Photo Checker is an independent site operated by an individual based in China. It is not affiliated with, endorsed by or sponsored by Etsy, eBay, Facebook, Mercari, Poshmark, Vinted or Depop. Marketplace names are used only to identify the requirements each platform publishes, and those platforms make the final decision on any listing. A pass from this tool is advisory, never a guarantee a listing will be accepted."
     },
     {
       "id": "use",
-      "title": "Your use of the site",
-      "body": "The technical photo checks run in your own browser, and photos checked that way are never uploaded to us. The optional paid cloud review sends your photo to the site's server for review and is governed by the plan you bought; its prices, allowances and refund terms live on the pricing and refund pages. You can manage or cancel a plan at any time through the Manage plan link on the pricing page — it opens the billing portal, where you can update your payment method or cancel. You agree to submit only photos you have the right to use. Our data practices are set out in the [privacy policy](/privacy/)."
+      "title": "Services available today",
+      "body": "Technical checks and resizing run free in your browser. Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. AI findings are advisory and may be wrong. You must have the right to use each photo. Read our [privacy policy](/privacy/)."
+    },
+    {
+      "id": "billing",
+      "title": "Batch Pass and legacy subscriptions",
+      "body": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It would group multiple products by SKU and export only changed files. It would add no cloud visual checks. You cannot place a new order. See [pricing](/pricing/).",
+      "items": [
+        {
+          "title": "If you hold a subscription",
+          "body": "Legacy Pro and Studio are for existing subscribers only. New subscriptions are closed. Legacy Pro is $9 per month or $90 per year and allows 150 cloud visual checks per month. Legacy Studio is $19 per month or $190 per year and allows 500 per month. Prices are in USD. Each successful check covers one photo. Monthly limits reset on the first day of each month UTC. Billing is in advance and renews automatically each month or year at the selected price until cancelled. Use Manage plan on the pricing page before renewal. Access continues through the paid period. Incorrect, duplicate and post-cancellation renewal charges are refunded in full. Unused time is non-refundable unless required by law. See the [refund policy](/refund/) or email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com)."
+        }
+      ]
     },
     {
       "id": "breach",

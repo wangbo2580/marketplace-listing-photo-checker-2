@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Listing photo checker pricing – Marketplace",
-      "description": "Listing photo checker pricing: technical checks stay free in your browser, no account needed. Pro and Studio — 60 or 200 cloud photo reviews a month.",
+      "description": "Free browser checks and optional cloud visual checks. Batch Pass is in development and unavailable for purchase. Legacy subscription support and refunds.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -71,13 +71,13 @@
       "copyContractRef": "copy:e169f986c26e91edbe18e855df69311cbc887ef40d2f65458f21c52ae87e3706",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Marketplace Listing Photo Checker",
-      "description": "How Marketplace Listing Photo Checker handles the listing photos you upload, your account data, and your check results.",
+      "description": "How our browser checker, optional cloud visual checks, accounts, analytics and support process your data, and how to request deletion.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -99,13 +99,13 @@
       "copyContractRef": "copy:de58295e861ba52f558ee91ea1eeec310b70735e4fcf9e3dac073ea4437a65cf",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookie Policy – Marketplace Listing Photo Checker",
-      "description": "See what cookies do for your account and paid review, what stays on your device, and how to manage cookies in your browser.",
+      "description": "How cookies and similar technologies support sign-in, free check limits, analytics and site operation.",
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookies",
@@ -126,7 +126,8 @@
       ],
       "copyContractRef": "copy:d32772aee1569128602b556c4a6b0215f61f6a3ffef7638e20965fe6d26633de",
       "verdict": "not_applicable",
-      "publicExposure": true
+      "publicExposure": true,
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/terms/",
@@ -182,7 +183,7 @@
       "copyContractRef": "copy:b21e929d45135776ebda59a59014cff650e6c7e14c9c523ed1ca0c31a3a054da",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/contact/",
@@ -210,7 +211,7 @@
       "copyContractRef": "copy:c47171ab9e4d1fa25806212444abb2a2a939cf1e227a20c19494e26693ac326f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/how-to-check-your-listing-photos/",
@@ -1118,7 +1119,7 @@
     "requiresAuth": true,
     "requiresBilling": true
   },
-  "publicSalesAllowed": true,
+  "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2278,7 +2279,7 @@
       ]
     }
   ],
-  "footerNote": "Marketplace Listing Photo Checker is an independent tool, not affiliated with eBay, Etsy, Meta, Mercari, Poshmark, Vinted or Depop. Technical checks run in your browser; cloud photo reviews are sold on the paid plans.",
+  "footerNote": "Operated by an individual based in China. Independent of the marketplaces listed here. Browser checks are free. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New purchases are closed. [See plans and limits](/pricing/).",
   "analyticsTags": {
     "ga4": "G-LX61W8KM6J",
     "clarity": "zmkbvx2l2t",

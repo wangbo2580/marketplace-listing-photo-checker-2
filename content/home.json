@@ -19,7 +19,7 @@
     {
       "id": "what-checker-does",
       "title": "What a marketplace listing photo checker does (the direct answer)",
-      "body": "Choose a marketplace and add photos from one listing. The report separates upload limits from recommendations and flags anything you need to verify. Check the file size, format, dimensions and photo count on your device. A cloud review is separate and optional."
+      "body": "Choose a marketplace and add photos from one listing. The report separates upload limits from recommendations and flags anything you need to verify. Check the file size, format, dimensions and photo count on your device. You can also run an optional cloud visual check on one photo."
     },
     {
       "id": "worked-example",
@@ -99,21 +99,21 @@
       ]
     },
     {
-      "id": "visual-not-yet",
-      "title": "What visual checks do not do yet",
-      "body": "When the visual checks arrive they run on the same upload you already checked — no second upload, no re-picking of the preset. Here is what they will not do:",
+      "id": "visual-checks",
+      "title": "How the optional cloud visual check works",
+      "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/).",
       "items": [
         {
-          "title": "It does not edit",
-          "body": "It checks and reports — no retouching, background replacement or AI-generated visuals. A checker that also edits would grade its own homework; for editing, sellers use photo tools."
+          "title": "One photo at a time",
+          "body": "Check a cover shot for a busy background or a price label before posting it. The rest of your listing stays on your device."
         },
         {
-          "title": "It does not judge taste",
-          "body": "Styling, staging and angles stay your call. The visual check looks for the rejection causes platforms publish, not whether the product looks pretty."
+          "title": "Review the findings",
+          "body": "Look for pass, fail or review beside each finding. AI can make mistakes. The marketplace decides whether to accept your listing."
         },
         {
-          "title": "It keeps a human in the loop",
-          "body": "Findings come back pass, fail or review, and the marketplace makes the final decision either way. Every finding is advisory and dated, like every technical rule."
+          "title": "Save a separate copy",
+          "body": "You can crop, pad or resize a copy on your device. For retouching, background removal or watermark removal, use a photo editor."
         }
       ]
     },
@@ -144,19 +144,19 @@
     {
       "id": "what-gets-checked",
       "title": "What gets checked",
-      "body": "Two kinds of checks. One is free and stays on your device; the other looks at the picture itself. Facebook Marketplace sets no published pixel minimum of its own, so if that is where you sell, the [Facebook Marketplace photo size](/photo-requirements/facebook-marketplace/) guide shows what to aim for instead.",
+      "body": "Run as many technical checks as you need. For a closer look at one photo, use the optional cloud visual check. See the [Facebook Marketplace photo size guide](/photo-requirements/facebook-marketplace/) for framing advice.",
       "items": [
         {
           "title": "Technical checks: free",
           "body": "Resolution, aspect ratio, format, file size and photo count, checked in your browser at no cost, as often as you need."
         },
         {
-          "title": "Visual checks: Coming soon",
-          "body": "A vision model reviews background, watermark and text overlays against the preset's rules. Visual checks without an account: 0 a day."
+          "title": "Optional cloud visual checks",
+          "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/)."
         },
         {
-          "title": "What it does not do",
-          "body": "It checks, it does not edit. For retouching, background replacement or AI models, sellers use photo tools like [Photoroom](https://www.photoroom.com/pricing) (their plans, as of 30 Nov 2026). This tool tells you what your platform will reject before you pay for anything."
+          "title": "What you can change",
+          "body": "You can crop, pad or resize a copy on your device. For retouching, background removal or watermark removal, use a photo editor."
         }
       ]
     },
@@ -285,7 +285,7 @@
     },
     {
       "question": "Do my photos stay private?",
-      "answer": "Technical checks, size, aspect ratio, format, file size and count, run entirely in your browser. For the visual check, the photo is sent to the site's server, which runs the vision check and removes the upload afterwards. The privacy policy lists the details and your deletion rights."
+      "answer": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our [privacy policy](/privacy/)."
     },
     {
       "question": "Do watermarks always fail?",
@@ -319,7 +319,15 @@
             "name": "What are Etsy's photo requirements?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Up to 20 photos per listing, JPEG, GIF or PNG, with published file size limits; Etsy recommends at least 2000 pixels wide. This checker applies the current Etsy preset and shows pass or fail per rule with the verification date."
+              "text": "Etsy photo requirements: list up to 20 photos per listing, use JPEG, GIF or PNG, and keep each file under Etsy's published size limit. Etsy also recommends at least 2000 pixels wide and a clean, evenly lit background for clothing. This checker reads your file's dimensions, aspect ratio, format and count against the current Etsy preset and shows pass or fail with the date each rule was verified."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Mercari's photo requirements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mercari photo requirements: up to 12 photos per listing, JPEG or PNG, and no watermarks or logos that are not yours. The Mercari preset applies every one of these to your uploads. Count and format are reported as pass or fail, and a rule the tool cannot measure comes back as review rather than a guess — every failing photo names the exact requirement it breaks."
             }
           },
           {
@@ -327,7 +335,31 @@
             "name": "Does a pass guarantee my listing gets approved?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The check is advisory: it compares your photos to the rules on file, dated per rule. Platforms change rules without notice and make the final decision."
+              "text": "No. Platforms change rules without notice and make the final call themselves. Each rule shows the date it was last verified, so a pass on a freshly verified preset is a strong signal, but the check is advisory, not the platform's own review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my photos stay private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our privacy policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do watermarks always fail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not always. Most marketplaces reject photos with watermarks or added text made to look professional, but each preset's watermark policy decides, and some cases need a human eye. That is why the visual check reports watermark findings as pass, fail or review rather than a bare yes or no."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Something looks wrong. How do I report it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the form on the contact page. Include the marketplace you selected, the photo's dimensions, and the verdict you expected. Preset errors get checked and fixed fastest that way."
             }
           }
         ]

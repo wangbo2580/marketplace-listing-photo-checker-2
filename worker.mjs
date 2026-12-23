@@ -180,7 +180,8 @@ const MARKET_NAMES = {
 };
 const PAID_PLANS = ["pro", "pro-annual", "studio", "studio-annual"];
 const TIER_BY_PLAN = { pro: "pro", "pro-annual": "pro", studio: "studio", "studio-annual": "studio" };
-const TIER_MONTHLY_CHECKS = { free: 30, pro: 150, studio: 500 };
+import reviewPlans from "./lib/review-plans.json" with { type: "json" };
+const TIER_MONTHLY_CHECKS = reviewPlans.monthly;
 // Annual plans are the base tier's allowance at a discount (pricing contract),
 // so every allowance lookup goes through this, never TIER_MONTHLY_CHECKS[tier]
 // directly — an annual tier id would otherwise read as the free limit.
@@ -270,7 +271,7 @@ async function ensureVisitor(request, env) {
   // sets — their own daily allowance, exactly as the page promises — not a
   // bucket shared with every other cookieless client from the same address.
   const key = crypto.randomUUID();
-  return { key, setCookie: cookieHeader("shipsite_vid", key, 365 * DAY_MS) };
+  return { key, setCookie: cookieHeader("shipsite_vid", key, 365 * DAY_MS / 1000) };
 }
 
 async function first(env, sql, params) {
@@ -533,7 +534,7 @@ async function authCallback(request, env, url) {
   const nextCookie = getCookie(request, "shipsite_next") ?? "/";
   const next = nextCookie.startsWith("/") && !nextCookie.startsWith("//") ? nextCookie : "/";
   const headers = new Headers({ Location: next });
-  headers.append("Set-Cookie", cookieHeader(SESSION_COOKIE, token, 30 * DAY_MS));
+  headers.append("Set-Cookie", cookieHeader(SESSION_COOKIE, token, 30 * DAY_MS / 1000));
   headers.append("Set-Cookie", cookieHeader("shipsite_oauth_state", "", 0));
   headers.append("Set-Cookie", cookieHeader("shipsite_next", "", 0));
   return new Response(null, { status: 302, headers });
@@ -568,6 +569,12 @@ async function authLogout(request, env) {
 // ---------------------------------------------------------------------------
 
 async function payCheckout(request, env, url) {
+  if (!reviewPlans.salesOpen) {
+    const message = "New purchases are closed. No payment was taken.";
+    return wantsHtml(request)
+      ? pageHtml("Subscriptions", '<h1>New purchases closed</h1><p>' + message + '</p><a href="/pricing/">See free limits and plans</a>', 409)
+      : json({ error: "subscriptions_closed", message }, 409);
+  }
   const plan = url.searchParams.get("plan") ?? url.searchParams.get("tier") ?? "";
   if (!PAID_PLANS.includes(plan)) return json({ error: "invalid_plan", message: "Unknown plan." }, 400);
   const session = await sessionFor(request, env);
@@ -794,6 +801,7 @@ async function payPlan(request, env) {
   const ent = paidAlertsTier(tier);
   const plans = (planRows.results ?? []).map((p) => ({
     ...p,
+    availability: p.tier === "free" ? "available" : "existing_subscribers_only",
     // Answer with the same numbers the Worker enforces (TIER_MONTHLY_CHECKS),
     // never a stale plans-table value: a signed-out visitor on the free plan
     // gets their real allowance here.
@@ -813,7 +821,9 @@ async function payPlan(request, env) {
       visual_checks: isPublic
         ? { per_month: perMonth }
         : { per_month: perMonth, used_this_period: used, remaining: Math.max(0, perMonth - used) },
-      anonymous_daily_allowance: 1,
+      anonymous_daily_allowance: reviewPlans.guestDaily,
+      sales_open: reviewPlans.salesOpen,
+      batch_pass: reviewPlans.batchPass,
       alerts: { included: ent.paid, priority: ent.priority, selected_platforms: selected },
       plans,
     },
@@ -832,6 +842,7 @@ async function payStatus(request, env) {
     for (const row of rows.results ?? []) products[row.tier] = row.provider_product_id ?? null;
   }
   return json({
+    sales_open: reviewPlans.salesOpen,
     keysBound: paymentConfigured(env),
     mode: waffoCreds(env).test ? "test" : "live",
     provider: "waffo",
@@ -872,18 +883,22 @@ async function payPortal(request, env, url) {
             .all()
         ).results ?? []
       : [];
+  const billingPlan = active?.tier ?? tier;
+  const billingPeriod = billingPlan.endsWith("-annual") ? "yearly" : "monthly";
+  const renewalPrice = reviewPlans.usd[TIER_BY_PLAN[billingPlan]]?.[billingPeriod];
   const body = {
     subscription,
     cancel_requested: rows.some((o) => o.status === "cancel_requested"),
     orders: rows,
     allowance: { tier, per_month: perMonth, used_this_month: used, remaining: Math.max(0, perMonth - used) },
-    renewal: tier === "free" ? null : tier.includes("annual") ? { price_usd: tier === "pro" ? 90 : 190, period: "yearly" } : { price_usd: tier === "pro" ? 9 : 19, period: "monthly" },
+    renewal: tier === "free" || !renewalPrice || rows.some((o) => o.status === "cancel_requested")
+      ? null : { price_usd: renewalPrice, period: billingPeriod },
     alerts: { included: ent.paid, priority: ent.priority, selected_platforms: selectedPlatforms, items: portalAlerts },
   };
   if (!wantsHtml(request)) return json(body);
   const cancelled = url.searchParams.get("cancelled") === "1";
   const alertsSaved = url.searchParams.get("saved") === "1";
-  const renewText = body.renewal ? `It renews at $${body.renewal.price_usd} per ${body.renewal.period === "yearly" ? "year" : "month"} until you cancel.` : "You are on the free tier.";
+  const renewText = body.renewal ? `It renews at $${body.renewal.price_usd} per ${body.renewal.period === "yearly" ? "year" : "month"} until you cancel.` : body.cancel_requested ? "Cancellation requested." : "";
   const cancelForm =
     active && paymentConfigured(env) && !body.cancel_requested
       ? `<form method="post" action="/api/pay/cancel"><button type="submit">Cancel my plan</button></form><p class="small">Cancelling stops the next renewal; your allowance stays until the period you already paid for ends.</p>`
@@ -1294,12 +1309,16 @@ async function visualCheck(request, env) {
   const now = new Date();
   const dayPeriod = now.toISOString().slice(0, 10);
   const monthPeriod = now.toISOString().slice(0, 7);
-  const tierLimit = session ? monthlyChecksForTier(session.tier) : 1;
+  const tierLimit = session ? monthlyChecksForTier(session.tier) : reviewPlans.guestDaily;
   const period = session ? monthPeriod : dayPeriod;
   if (!(await burst(env, `visual:${meterKey}`, "visual:burst", 10, 60_000))) return json({ error: "rate_limited", message: "Too many checks in a minute — wait a moment." }, 429);
   const used = await countFor(env, meterKey, "visual:allowance", period);
   if (used >= tierLimit) {
-    return json({ error: "limit_reached", detail: session ? "Monthly visual-check limit reached — it resets on the 1st." : "Daily visual-check limit reached — it resets tomorrow." }, 429);
+    return json({
+      error: "limit_reached",
+      detail: session ? "Monthly visual-check limit reached. Resets on the 1st (UTC)." : "Daily visual-check limit reached. Resets tomorrow (UTC).",
+      usage: { remaining_today: 0, tier: session?.tier ?? "anonymous", per_month: tierLimit },
+    }, 429);
   }
   const siteUsed = await countFor(env, "site", "visual:site:day", dayPeriod);
   if (siteUsed >= 600) return json({ error: "site_rate_limited", message: "The checker is very busy right now — please try again in a little while." }, 429);
@@ -1337,7 +1356,7 @@ async function visualCheck(request, env) {
     occurredAt: now.toISOString(),
     tier: session ? session.tier : "anonymous",
     access: session && session.tier !== "free" ? "paid" : "free",
-    allowance: session ? monthlyChecksForTier(session.tier) : TIER_MONTHLY_CHECKS.free,
+    allowance: tierLimit,
     reachedLimit: used === tierLimit - 1,
     excluded: trialExcluded,
   };
@@ -1372,9 +1391,9 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
       // object when the model emitted valid JSON — accept both.
       const raw = result?.response;
       text = typeof raw === "string" ? raw : raw && typeof raw === "object" ? JSON.stringify(raw) : null;
-      if (!text) console.warn(`visual-ai-shape: ${JSON.stringify(result)?.slice(0, 400)}`);
-    } catch (err) {
-      console.warn(`visual-ai-error: ${err?.message ?? err}`);
+      if (!text) console.warn("visual-ai-shape: no response");
+    } catch {
+      console.warn("visual-ai-error");
       break;
     }
   }
@@ -1397,7 +1416,7 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
   // keeps their free check for a photo the model can judge.
   const unjudged = !findings || findings.every((f) => f.verdict === "review");
   if (unjudged) {
-    console.warn(`visual-ai-unjudged: ${text ? `len=${text.length} head=${text.slice(0, 240).replace(/\s+/g, " ")}` : "no text"}`);
+    console.warn("visual-ai-unjudged");
     await settleTrialTask(env, { ...trialJob, outcome: "error", reachedLimit: false, costMicros: costMicrosFromUsage(aiUsage) });
     return json(
       {

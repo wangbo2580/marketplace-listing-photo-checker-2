@@ -245,7 +245,7 @@
     },
     {
       "question": "Do my photos get uploaded when I check them?",
-      "answer": "The technical checks — format, dimensions, aspect ratio, file size and count — run in your browser on your own device, so the files never leave it. A paid cloud review does send the photo to the site's server, one photo per review, and each result comes back with what to fix."
+      "answer": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our [privacy policy](/privacy/). Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed."
     },
     {
       "question": "Does Facebook Marketplace crop my photos to a square?",
@@ -277,7 +277,7 @@
             "name": "What is the best image size for Facebook Marketplace?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No official minimum exists, so the honest answer is an aim, not a rule: 1200 × 1200 for a square shot or 1200 × 630 for landscape keeps a photo crisp at the card size the feed actually shows."
+              "text": "No official minimum exists, so the honest answer is an aim, not a rule: 1200 × 1200 for a square shot or 1200 × 630 for landscape keeps a photo crisp at the card size the feed actually shows. Anything much smaller looks soft on the listing page — keep the longest side at 800 px or more as a floor."
             }
           },
           {
@@ -285,7 +285,7 @@
             "name": "How many photos can a Facebook Marketplace listing have?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Marketplace publishes no photo-count cap in its seller documentation, unlike eBay's 24 or Etsy's 10."
+              "text": "Marketplace publishes no photo-count cap in its seller documentation, unlike eBay's 24 or Etsy's 10. In practice you rarely need more than 8–10: front, back, any label, flaws, and the item in use. Fewer, sharper photos beat a long set of near-duplicates in a feed that shows the first picture as a small card."
             }
           },
           {
@@ -293,7 +293,23 @@
             "name": "Do my photos get uploaded when I check them?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The technical checks run in your browser on your own device, so the files never leave it. A paid cloud review sends the photo to the site's server."
+              "text": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our privacy policy. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Facebook Marketplace crop my photos to a square?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The feed card crops close to a square, whatever the photo's own shape. A square photo fills the card exactly; a portrait photo loses its sides and a very wide one its ends. Marketplace publishes no required ratio, so the fix is composition, not conversion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do these rules come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Facebook's Marketplace listing flow and its seller help centre: between them they name the accepted file formats and leave size, count and file size to your judgment. To see how one of your own files fares against those lines, run it through the checker's Facebook Marketplace preset — the result names each rule beside its own check."
             }
           }
         ]

@@ -72,7 +72,7 @@
           {
             "cells": [
               "Plans",
-              "Pro $9/month for 60 cloud reviews; Studio $19/month for 200"
+              "Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed."
             ],
             "status": "working",
             "recordKey": "vs-plans",
@@ -113,7 +113,7 @@
     {
       "id": "pricing-shape",
       "title": "What each one costs to try",
-      "body": "The checker's technical checks cost nothing and ask nothing; the paid plans start at Pro, $9 a month for 60 cloud photo reviews. Photoroom gates everything behind its plans' free trial, with tiers billed yearly and priced by credits and export counts. Full figures for both live on the [pricing page](/pricing/) and on Photoroom's own page above — this page compares the shape of the offers, not every line of them."
+      "body": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/). For the cost of editing in Photoroom, check [Photoroom pricing](https://www.photoroom.com/pricing)."
     }
   ],
   "faq": [
@@ -127,11 +127,11 @@
     },
     {
       "question": "Which is cheaper for an occasional seller?",
-      "answer": "The checker's technical checks are free, with no stated cap, and run in the browser; the paid plans exist only for the cloud photo reviews. An occasional seller who just needs to know the photos pass can stay on the free tier, while Photoroom's value begins with a paid subscription and its yearly-billed tiers."
+      "answer": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/). For the cost of editing in Photoroom, check [Photoroom pricing](https://www.photoroom.com/pricing)."
     },
     {
       "question": "Does the checker edit my photos too?",
-      "answer": "No. It checks and reports — dimensions, aspect ratio, formats, count, and the visual rules on paid reviews — and tells you what to fix, but it does not retouch or generate images. That division of labor is deliberate: a checker that also edits would be grading its own homework."
+      "answer": "You can crop, pad or resize a copy on your device. For retouching, background removal or watermark removal, use a photo editor."
     }
   ],
   "schema": {
@@ -155,7 +155,31 @@
             "name": "Can I use Photoroom instead of a photo checker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not for compliance: Photoroom edits and generates visuals but does not report whether a photo meets a marketplace's published requirements."
+              "text": "Not for compliance. Photoroom edits and generates visuals but does not report whether a photo meets a marketplace's published requirements — resolution floors, format lists, photo caps or the background and watermark rules. A beautifully edited photo can still be rejected for size or format; the checker catches exactly those."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need both tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often, for different moments. Edit first when the photo itself needs work — a new backdrop, retouching, consistent styling. Then check before you list, because editing tools can export files that no longer meet the platform's size or format rules. Many sellers run the free checks as the last step before publishing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which is cheaper for an occasional seller?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. See plans and limits. For the cost of editing in Photoroom, check Photoroom pricing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the checker edit my photos too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can crop, pad or resize a copy on your device. For retouching, background removal or watermark removal, use a photo editor."
             }
           }
         ]

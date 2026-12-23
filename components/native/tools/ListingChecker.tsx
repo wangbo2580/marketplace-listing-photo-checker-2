@@ -49,7 +49,7 @@ function fireToolEvent(name: string, props: Record<string, unknown> = {}) {
 // imports lib/site-config or page content.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { LimitCard, OfferCard } from "@/components/Paywall";
+import limits from "@/lib/review-plans.json";
 import {
   PLATFORMS,
   presetFor,
@@ -83,23 +83,21 @@ type VisualFinding = {
 };
 type VisualResponse = {
   findings?: VisualFinding[];
-  usage?: { remaining_today?: number; tier?: string };
+  usage?: { remaining_today?: number; tier?: string; per_month?: number };
+  detail?: string;
   code?: string;
   error?: string;
 };
 type VisualState =
   | { status: "idle" }
   | { status: "busy"; late: boolean }
-  | { status: "done"; findings: VisualFinding[]; remaining: number; tier: string }
-  | { status: "error"; message: string; paywall?: "daily_limit" | "monthly_quota" };
+  | { status: "done"; findings: VisualFinding[] }
+  | { status: "error"; message: string };
 type ResizeState =
   | { status: "idle" }
   | { status: "busy" }
   | { status: "done"; result: ResizeResult; png: ResizeResult; fromW: number; fromH: number; target: number }
   | { status: "error"; message: string };
-
-const VISUAL_FREE_DAILY = 1;
-const TIER_MONTHLY: Record<string, number> = { free: 0, pro: 60, studio: 200 };
 
 /** Budget for the client-side downscale before the check sends the original
  * file instead: in a fresh/headless context the canvas preprocess can stall
@@ -189,7 +187,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   // check never consumes quota and the server reports what it kept in its
   // own response, so this is only ever set from a server answer — never
   // decremented locally.
-  const [meter, setMeter] = useState<{ remaining: number; tier: string } | null>(null);
+  const [meter, setMeter] = useState<{ remaining: number; tier: string; limit?: number } | null>(null);
   const [resize, setResize] = useState<ResizeState>({ status: "idle" });
 
   const [dragging, setDragging] = useState(false);
@@ -420,12 +418,10 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       const data = (await response.json().catch(() => ({}))) as VisualResponse;
       if (Array.isArray(data.findings) && data.findings.length) {
         await finishLate(waited > 1300 ? 0 : 1300 - waited);
-        setMeter({ remaining: data.usage?.remaining_today ?? 0, tier: data.usage?.tier ?? "anonymous" });
+        setMeter({ remaining: data.usage?.remaining_today ?? 0, tier: data.usage?.tier ?? "anonymous", limit: data.usage?.per_month });
         setVisual({
           status: "done",
           findings: data.findings,
-          remaining: data.usage?.remaining_today ?? 0,
-          tier: data.usage?.tier ?? "anonymous",
         });
         if (!attemptId) return;
         fireToolEvent("visual_check_done", {
@@ -459,14 +455,15 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     const withMessage = data as VisualResponse & { message?: string };
     const serverMessage = typeof withMessage.message === "string" ? withMessage.message : "";
     if (typeof data.usage?.remaining_today === "number") {
-      setMeter({ remaining: data.usage.remaining_today, tier: data.usage.tier ?? "anonymous" });
+      setMeter({ remaining: data.usage.remaining_today, tier: data.usage.tier ?? "anonymous", limit: data.usage.per_month });
     }
     let message = t.errNet;
     if (response.status === 503) message = serverMessage || t.errNotConnected;
-    else if (response.status === 429) message = code === "site_rate_limited" ? t.errSiteCap : t.errLimit;
+    else if (response.status === 429 && code === "limit_reached") {
+      message = data.detail?.startsWith("Monthly") ? t.errQuota : t.errLimit;
+    } else if (response.status === 429) message = serverMessage || t.errSiteCap;
     else if (response.status === 402) message = t.errQuota;
-    else if (response.status === 401) message = t.errLimit;
-    else if (response.status === 400) message = t.errBadPhoto;
+    else if (response.status === 400 || response.status === 413) message = serverMessage || t.errBadPhoto;
     const reason =
       response.status === 429
         ? "rate_limited"
@@ -490,19 +487,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       kbps: uploadBytes ? Math.round((uploadBytes * 8) / Math.max(1, waited)) : undefined,
     });
     await finishLate(waited > 1300 ? 0 : 1300 - waited);
-    // Free-allowance paywall: a 429 (the tier's daily or monthly visual
-    // limit — never the site-wide rate cap) or a 402 means the visitor has
-    // run out of their free allowance. CheckoutEvents observes visible offers.
-    const detail = typeof (data as { detail?: unknown }).detail === "string" ? ((data as { detail?: string }).detail ?? "") : "";
-    const paywall: "daily_limit" | "monthly_quota" | undefined =
-      response.status === 402
-        ? "monthly_quota"
-        : response.status === 429 && code !== "site_rate_limited"
-          ? detail.startsWith("Monthly")
-            ? "monthly_quota"
-            : "daily_limit"
-          : undefined;
-    setVisual({ status: "error", message, paywall });
+    setVisual({ status: "error", message });
   }, [work, visual.status, marketplace, t]);
 
   // ---- resize-export: canvas resize in this browser, then download ----
@@ -656,19 +641,14 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
 
   const names = photos.map((p) => p.meta.name).join(", ");
 
-  // The remaining-checks line is driven only by server responses: `visual`
-  // carries it after a completed check, `meter` after a failed one (the
-  // server reports the usage it kept). Nothing decrements locally.
-  const usageKnown =
-    visual.status === "done"
-      ? { remaining: visual.remaining, tier: visual.tier }
-      : meter;
+  // Always use the server's current allowance, including existing subscriptions.
+  const usageKnown = meter;
   const usageText = usageKnown
     ? usageKnown.tier === "anonymous"
-      ? formatMessage(t.usageLine, { left: usageKnown.remaining, limit: VISUAL_FREE_DAILY })
+      ? formatMessage(t.usageLine, { left: usageKnown.remaining, limit: limits.guestDaily })
       : formatMessage(t.usageSignedLine, {
           left: usageKnown.remaining,
-          limit: TIER_MONTHLY[usageKnown.tier] ?? TIER_MONTHLY.free ?? 30,
+          limit: usageKnown.limit ?? limits.monthly.free,
         })
     : "";
 
@@ -978,7 +958,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         data-operation="visual-check"
         data-state={visual.status === "done" ? "success" : visual.status === "error" ? "error" : visual.status === "busy" ? "working" : "idle"}
       >
-        <span className="vf-note">{t.visualLead}</span>
+        <span className="vf-note">{t.visualLead} <a href="/privacy/">Privacy</a> · <a href="/pricing/">{t.proLink}</a></span>
         <span className="visualrow">
           <label className="lbl" htmlFor="photo">
             {t.pickPhoto}
@@ -1061,27 +1041,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <button className="btn-secondary" type="button" data-retry="visual-check" onClick={() => void runVisual()}>
               {t.visualRetry}
             </button>
-            {visual.paywall === "daily_limit" ? (
-              <LimitCard
-                offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
-                variant="daily_limit"
-                title={t.upDailyTitle}
-                limit={{ free: 1, paid: 60, unit: "visual review" }}
-                freeLabel={t.paywallFreeLabel}
-                paidLabel={t.paywallPaidLabel}
-                formatValue={(value: number) => (value === 1 ? t.upFreeFigure : t.upPaidFigure)}
-                workaround={t.upWorkaround}
-              />
-            ) : null}
-            {visual.paywall === "monthly_quota" ? (
-              <OfferCard
-                moment="result"
-                offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
-                variant="monthly_quota"
-                title={t.upMonthlyTitle}
-                bullets={[t.offerProBullet1, t.offerProBullet2]}
-              />
-            ) : null}
             {usageText ? <span className="usage-note">{usageText}</span> : null}
           </>
         ) : null}
@@ -1104,13 +1063,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             })}
             <span className="usage-note">{usageText}</span>
             <span className="usage-note">{t.visualFindingsNote}</span>
-            <OfferCard
-              moment="result"
-              offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
-              title={t.offerResultTitle}
-              bullets={[t.offerProBullet1, t.offerProBullet2]}
-              workaround={t.offerResultFree}
-            />
           </span>
         ) : null}
       </div>

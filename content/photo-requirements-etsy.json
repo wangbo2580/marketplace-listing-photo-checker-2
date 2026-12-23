@@ -38,7 +38,7 @@
     {
       "id": "requirements",
       "title": "The sizes Etsy publishes, each with its checked date",
-      "body": "Every row below is a rule the checker applies from the Etsy preset. Technical rows are verified against Etsy's documentation; quality rules are judged only in the paid cloud review.",
+      "body": "Compare your files with the Etsy preset in your browser. The optional cloud visual check looks for issues such as a cluttered background or a watermark.",
       "table": {
         "caption": "Etsy listing photo requirements",
         "columns": [
@@ -135,7 +135,7 @@
             "cells": [
               "Background and watermark policy",
               "Etsy's listing best practices ask for a clean background and no watermark or promotional overlay",
-              "Judged per photo in the paid cloud review"
+              "Optional cloud visual check, one photo at a time"
             ],
             "status": "working",
             "recordKey": "etsy-quality",
@@ -301,8 +301,8 @@
     },
     {
       "id": "cloud-review",
-      "title": "Beyond the numbers: how each photo looks",
-      "body": "Passing the technical rules does not tell you whether a photo is dark, cluttered or badly cropped. For that, the site sells a cloud review on its [paid plans](/pricing/): each photo is reviewed against Etsy's quality expectations and you get a concrete fix for each one. The technical checks stay free and run on your device."
+      "title": "Check the background and text on an Etsy photo",
+      "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. New paid subscriptions are closed. [See plans and limits](/pricing/)."
     },
     {
       "id": "closing",
@@ -370,10 +370,50 @@
           },
           {
             "@type": "Question",
+            "name": "What size should Etsy listing photos be in inches or print terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pixels, not inches — Etsy displays on screens. 2000 px at a typical 300 DPI print setting is about 6.7 inches, but aim for at least 2000 px on each side. Files over 1 MB may upload more slowly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Has Etsy changed its photo requirements recently?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The current Etsy listing guide allows up to 20 photos. Older instructions may mention 10."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this page officially from Etsy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is an independent site run by its owner, not affiliated with or endorsed by Etsy. The rules quoted here are Etsy's own published requirements; the verification and the checker are ours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Etsy reject photos with watermarks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Etsy's listing best practices ask sellers not to use watermarked photos, and a watermark makes a listing look resold rather than handmade. Shoot clean images without any overlay; if you resell branded goods, photograph the item and its label, not a stock photo."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What size works best for Etsy's thumbnails?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The visible area varies by placement. Start with a landscape or square master, leave space around important details and test several shapes. Confirm the thumbnail in Etsy before publishing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these rules apply to Etsy video listings too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Etsy video is a separate feature with its own length and size limits, and this checker covers listing photos only."
             }
           }
         ]
