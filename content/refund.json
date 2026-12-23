@@ -1,40 +1,29 @@
 {
   "title": "Refund Policy – Marketplace Listing Photo Checker",
-  "description": "How to cancel a plan on Marketplace Listing Photo Checker, what cancelling does, and how to raise a billing problem.",
+  "description": "The photo checker is free. Learn how to report an unexpected charge and request a refund.",
   "h1": "Refund Policy",
-  "heroText": "",
+  "heroText": "The checker is free. No payment is required. Guests get 1 free cloud visual check per day. A free account gets 30 per month. We do not collect card details or take payments.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "You can cancel a paid plan at any time from the Manage plan link on the pricing page — it opens the billing portal, where you can cancel. Cancelling stops the next charge; your plan and its allowance stay active until the end of the period you already paid for. After that, your account returns to the free allowance. Unused time is not refunded unless required by law."
+      "id": "batch-pass",
+      "title": "Planned one-time Batch Pass",
+      "body": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. There is no checkout or recurring charge. See [pricing](/pricing/) and our [terms](/terms/)."
     },
     {
       "id": "refunds",
-      "title": "Refunds",
-      "body": "Pro is $9 a month for 60 cloud photo reviews, Pro yearly is $90 billed yearly, Studio is $19 a month for 200 cloud photo reviews, and Studio yearly is $190 billed yearly — all as shown on the pricing page. Technical checks stay free in your browser. A renewal charge that goes out after you have cancelled is refunded in full, and a wrong or duplicated charge is refunded in full too. If something went wrong with a charge, write to us through the contact page with your account email, the date and the amount charged, and we will work out a fair solution with you."
-    },
-    {
-      "id": "what-ends-with-cancellation",
-      "title": "What ends with cancellation",
-      "body": "Access to the cloud photo reviews runs to the end of the paid period; the free technical checks in your browser never end and never needed an account in the first place. Photos already reviewed stay reviewed, and their results remain yours to act on."
+      "title": "Incorrect or duplicate charges",
+      "body": "If a charge appears in our name, please report it so we can investigate. We refund any confirmed incorrect or duplicate charge from us in full to the original payment method. This policy does not limit your statutory rights."
     },
     {
       "id": "billing-questions",
-      "title": "Billing questions",
-      "body": "A charge you do not recognise, a plan you could not cancel, a discount that did not apply: write through the contact page and include your account email, the date and the amount charged."
-    }
-  ],
-  "faq": [
-    {
-      "question": "What happens to my allowance when I cancel?",
-      "answer": "Your plan keeps running until the end of the period you paid for, so you keep its allowance until then. After that you are back on the free allowance and nothing further is charged."
+      "title": "How to request a refund",
+      "body": "Email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) or use the [contact form](/contact/). Include your email, charge date, amount, currency and any reference number. Please omit passwords, card numbers and security codes. We will check the details and reply by email."
     }
   ],
   "schema": {
     "name": "Refund Policy",
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-23",
     "@context": "https://schema.org",
     "@type": "WebPage"
   }

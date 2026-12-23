@@ -1,36 +1,36 @@
 {
   "title": "Privacy Policy – Marketplace Listing Photo Checker",
-  "description": "How Marketplace Listing Photo Checker handles your photos and data: technical checks never leave your device, cloud photo reviews are processed server-side.",
+  "description": "How our browser checker, optional cloud visual checks, accounts, analytics and support process your data, and how to request deletion.",
   "h1": "Privacy policy",
-  "heroText": "Short version: the free technical checks happen on your own device and your photo file is never uploaded. Only the paid cloud photo reviews send a photo anywhere, and then only to be reviewed against the rules you picked.",
+  "heroText": "Marketplace Listing Photo Checker is operated by an individual based in China. Email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) for privacy requests. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required.",
   "ctas": [],
   "sections": [
     {
       "id": "photos-you-check",
       "title": "Photos you check",
-      "body": "The technical checks — format, dimensions, aspect ratio, file size, set count — read the file in your browser. That file is never uploaded, stored or transmitted. When you buy a plan and run a cloud photo review, that one photo is sent to the site's server, reviewed against your chosen marketplace's preset, and used to produce your result.",
+      "body": "File measurements, cover previews and resizing take place in your browser. Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Our server processes the image using Cloudflare Workers AI and returns findings to your browser. Only submit images you are allowed to share. Avoid images containing personal or sensitive details.",
       "items": [
         {
-          "title": "What the server keeps from a cloud review",
-          "body": "The photo you sent, the preset it was reviewed against and the result, so your plan's monthly count stays accurate. They are kept only as long as needed for that."
+          "title": "What we retain",
+          "body": "The checker does not save the photo or a gallery of findings in its database. We record usage counters and operational events such as the time, account or visitor identifier, selected marketplace and success or error status to enforce limits, monitor cost and diagnose failures."
         }
       ]
     },
     {
       "id": "data-we-keep",
-      "title": "Account, payment and messages",
-      "body": "If you buy a plan, we keep the account details needed to recognise your subscription and your review allowance, and our payment provider handles the payment itself; card details go to it, not to this site. Messages you send through the contact form are kept so they can be answered.",
+      "title": "Accounts and support messages",
+      "body": "If you sign in with Google, we use your account identifier, name and email to manage sign-in and free allowances. We store account and usage records in Cloudflare D1. Batch Pass is in development and unavailable for purchase. We do not take payments or collect card details. We keep your contact details and messages to answer support requests, including reports of unexpected charges.",
       "items": [
         {
-          "title": "Cookies",
-          "body": "The site keeps cookies to a minimum; what is set and why is on [the cookie policy page](/cookies/), and the terms of using the site are on [the terms page](/terms/)."
+          "title": "Service providers and retention",
+          "body": "Hosting, sign-in, analytics and email providers process information to deliver these services and may process it outside your country. We retain records for as long as needed to provide the account, handle requests, prevent abuse and comply with legal obligations. See our [terms](/terms/)."
         }
       ]
     },
     {
       "id": "your-files",
-      "title": "Your files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as a photo's dimensions, format and whether the check passed), never a file's content or name."
+      "title": "Site usage and cookies",
+      "body": "We use technical logs and usage events to understand visits, errors and tool performance. Google Analytics, Google Tag Manager, Cloudflare, Plausible and Microsoft Clarity may process page addresses, identifiers, browser information and interactions. Clarity can record interactions for session replay. See the [cookie policy](/cookies/) for details and controls."
     },
     {
       "id": "your-data-rights",
@@ -47,7 +47,7 @@
         },
         {
           "title": "What a deletion or account closure removes",
-          "body": "It removes your account details, the photos and results kept from your cloud reviews, and the messages you sent us, except for anything we must keep by law (such as payment records, which are kept for the legally required period)."
+          "body": "We remove account details, associated usage records and messages when no longer needed, except where retention is required by law."
         },
         {
           "title": "Rights that depend on where you live",

@@ -2,7 +2,7 @@
   "title": "Marketplace Photo Checker vs Photoroom: Which One a Listing Needs",
   "description": "Marketplace Photo Checker vs Photoroom: one checks your listing photos against marketplace rules, the other edits them. See which one your listing needs.",
   "h1": "Marketplace photo checker vs Photoroom",
-  "heroText": "Photoroom retouches a listing photo. This checker tells you whether a marketplace will accept it. Run one photo below and read every pass or fail next to the rule's published source.",
+  "heroText": "Photoroom retouches a listing photo. This checker compares the file with marketplace requirements. Check dimensions and file size here for free. Each finding is advisory.",
   "ctas": [
     {
       "label": "Check a photo with the rules below",
@@ -69,7 +69,7 @@
     {
       "id": "pricing-shape",
       "title": "What each one costs to try",
-      "body": "The checker's technical check on this page is free and runs in your browser: no sign-in, no upload and no daily cap. Photoroom's editing is a subscription product with a free trial level. "
+      "body": "Technical checks are free and unlimited in your browser. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. [See plans and limits](/pricing/). For the cost of editing in Photoroom, check [Photoroom pricing](https://www.photoroom.com/pricing)."
     }
   ],
   "faq": [

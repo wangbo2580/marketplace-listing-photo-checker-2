@@ -1,6 +1,6 @@
 {
   "title": "Cookie Policy – Marketplace Listing Photo Checker",
-  "description": "How Marketplace Listing Photo Checker uses cookies: a session cookie for signed-in accounts and your stored preferences. No advertising trackers.",
+  "description": "How cookies and similar technologies support sign-in, free check limits, analytics and site operation.",
   "h1": "Cookie policy",
   "heroText": "This policy explains the cookies marketplacelistingphotochecker.com sets, what each one does, and how to control them in your browser.",
   "ctas": [
@@ -15,22 +15,22 @@
     {
       "id": "cookies-we-set",
       "title": "Cookies this site sets",
-      "body": "The site sets the smallest set of cookies it can run on.",
+      "body": "Technical measurements work locally without sign-in. Optional cloud visual checks are available with free limits.",
       "items": [
         {
-          "title": "Session cookie",
-          "body": "Set when you sign in with Google. It keeps you signed in and carries your paid plan's cloud review allowance. Deleting it signs you out; it holds no photo data."
+          "title": "Sign-in",
+          "body": "The shipsite_session cookie keeps you signed in. The temporary shipsite_oauth_state and shipsite_next cookies validate sign-in and return you to the requested page."
         },
         {
-          "title": "Preferences",
-          "body": "Remembers small choices such as the last marketplace preset you used, so the checker opens where you left off. You can clear it any time without losing anything else."
+          "title": "Usage limits",
+          "body": "The shipsite_vid identifier helps enforce the guest allowance and prevent misuse. Signed-in limits are associated with your account. These cookies do not contain photos."
         }
       ]
     },
     {
-      "id": "what-we-do-not-set",
-      "title": "What this site does not set",
-      "body": "No advertising cookies, no cross-site trackers, no cookies that follow you to other websites. Your photos are not tagged with identifiers: technical checks run in your browser without any cookie at all."
+      "id": "analytics",
+      "title": "Analytics and session replay",
+      "body": "Google Tag Manager manages tags. Google Analytics, Plausible and Cloudflare help measure visits and performance. Microsoft Clarity can use cookies and record page interactions such as clicks and scrolling for session replay. These services may process page addresses, browser information and identifiers. See our [privacy policy](/privacy/)."
     },
     {
       "id": "controlling-cookies",

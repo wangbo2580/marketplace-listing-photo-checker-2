@@ -120,7 +120,7 @@
     },
     {
       "question": "Does the photo dimensions readout work on my phone?",
-      "answer": "Yes. The upload and the readout work on a small phone screen as well as on desktop, and the photo never leaves the device it's on."
+      "answer": "Yes. Measuring file size and dimensions works in your phone browser. Only the separate Run visual check action uploads the selected photo."
     },
     {
       "question": "Why does the checker read the format from the file instead of the extension?",

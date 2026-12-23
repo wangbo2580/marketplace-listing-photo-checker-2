@@ -2,8 +2,13 @@
   "title": "Vinted Photo Requirements (2026) – Check Yours Free",
   "description": "Vinted listing photo size, ratio, format and background rules, each with its verification date, real examples judged rule by rule, and a free check of your own photos.",
   "h1": "Vinted Photo Requirements: Size, Ratio, Format and Background",
-  "heroText": "The checker below is already preset to Vinted: pick Vinted if it is not selected, drop in the listing photos you are about to post, and get a pass or fail on every rule, for every photo. No account, no paywall on the technical check — and every verdict carries the official rule and the date we verified it.",
+  "heroText": "Check the file format, dimensions and photo count for your Vinted listing. Confirm regional rules in your upload screen.",
   "ctas": [
+    {
+      "primary": true,
+      "href": "/?platform=vinted#checker",
+      "label": "Check my Vinted photos"
+    },
     {
       "label": "All platform photo requirements",
       "href": "/photo-requirements/"
@@ -64,7 +69,7 @@
     {
       "id": "check-yours",
       "title": "Check your own Vinted photos now",
-      "body": "Run your own listing photos through the checker at the top of this page — it is already preset to Vinted, so there is nothing to configure. Drop the photos in, wait a moment, and read the per-photo verdicts: a pass or fail on every rule, with the specific gap and a fix suggestion on each fail, and the rule's official source and verified date on every line. The technical check is free, in your browser, with no account — run it as many times as you like. How the verdicts are produced is explained on [/how-to-check-your-listing-photos/](/how-to-check-your-listing-photos/)."
+      "body": "Open the [Vinted checker](/?platform=vinted#checker) and choose the original files. Review technical results separately from how Vinted displays your photos."
     },
     {
       "id": "common-rejections",

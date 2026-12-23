@@ -1,0 +1,13 @@
+{
+  "guestDaily": 1,
+  "monthly": {
+    "free": 30
+  },
+  "salesOpen": false,
+  "batchPass": {
+    "priceUsd": 3.99,
+    "hours": 168,
+    "available": false,
+    "autoRenews": false
+  }
+}

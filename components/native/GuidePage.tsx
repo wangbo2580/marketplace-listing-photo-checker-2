@@ -6,6 +6,7 @@
 // the tool at the top of the home page; it never embeds the tool here.
 
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { PLATFORMS } from "@/lib/rules";
 import { renderCopy } from "./copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
@@ -102,6 +103,7 @@ export default function GuidePage({
   const faq = content.faq ?? [];
   const ctas = content.ctas ?? [];
   const primaryCta = ctas.find((c) => c.primary) ?? ctas[0];
+  const checkerHref = primaryCta?.href.startsWith("/?platform=") ? primaryCta.href : "/#checker";
   const secondaryCtas = ctas.filter((c) => c !== primaryCta);
   const toc = TOC_ROUTES.has(route.path)
     ? content.sections.flatMap((s) => {
@@ -119,7 +121,7 @@ export default function GuidePage({
   return (
     <>
       <div className="field-hero field-slim">
-        <SiteHeader config={config} currentPath={route.path} t={t} />
+        <SiteHeader config={config} currentPath={route.path} t={t} checkerHref={checkerHref} />
       </div>
       <main id="main" className="below">
         <div className="wrap">
@@ -255,8 +257,16 @@ export default function GuidePage({
                 </p>
               </section>
             ) : null}
+            {route.path === "/photo-requirements/" && (
+              <nav aria-label="Check photos by marketplace" className="docsec">
+                <h2>Check a listing on your platform</h2>
+                <ul>{PLATFORMS.map(p => <li key={p.id}>
+                  <a href={"/?platform=" + p.id + "#checker"}>{p.name} photo checker</a>
+                </li>)}</ul>
+              </nav>
+            )}
             <p className="toolcta">
-              <a href="/">{t.backToChecker}</a>
+              <a href={checkerHref}>{t.backToChecker}</a>
             </p>
           </article>
         </div>
