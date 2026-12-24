@@ -2,7 +2,7 @@
   "title": "How to Check Your Marketplace Listing Photos (Free)",
   "description": "Check your marketplace listing photos before you publish: pick your platform, upload a photo, and get a pass/fail on every rule in seconds, free.",
   "h1": "How to Check Your Marketplace Listing Photos",
-  "heroText": "You don't need to read a word before running a real check: the checker lives at the top of this site. Pick your marketplace, upload a photo, and read a pass or fail on every rule. This page then walks through the three steps, a real photo that failed and passed, and the rejections sellers hit most.",
+  "heroText": "Choose a marketplace, add photos to the free browser checker and read the results. This guide walks through one example and shows how to run an optional cloud visual check.",
   "ctas": [
     {
       "label": "Check your photos free",
@@ -10,7 +10,14 @@
       "primary": true
     }
   ],
+  "lastUpdated": "2026-12-24",
   "sections": [
+    {
+      "id": "check-it-yourself",
+      "title": "Check it yourself in 30 seconds",
+      "body": "Open the [free listing photo checker](/), choose your marketplace, and drop in the photo you plan to list. You get one line per rule, each a pass, a fail or a piece of advice. For the example on this page — a 1,200 × 900 JPEG from a 26-photo set, checked with the eBay preset — you can expect exactly this: **Minimum size: pass**, **Zoom size: advice** (the photo is under eBay's 1,600 px zoom target), **File format: pass**, **File size: pass**, **Photo count: fail** (26 is over the 24-photo cap). Change the photo and the lines change; the rules do not.",
+      "note": "The whole check runs in your browser. No upload, no account, no watermarked output."
+    },
     {
       "id": "three-steps",
       "title": "Checking a photo takes three steps",
@@ -37,7 +44,7 @@
       "items": [
         {
           "title": "The failing result",
-          "body": "One line came back red, and it was about the set, not any single photo: Photo count: fail — Counting 26 photos in the set — up to 24 allowed. One more line asked for attention: on the 1,200 × 900 room shot, Zoom size came back with advice — 1,200 × 900 px against the 1,600 pixels eBay wants for zoom, where buyers pinch to enlarge. The 500-pixel minimum passed easily; so did File format (JPEG) and File size (1.4 MB of up to 7 MB). Every line carried its source and the date the rule was verified, so there was no question about where the requirement came from."
+          "body": "One line came back red, and it was about the set, not any single photo: Photo count: fail — Counting 26 photos in the set — up to 24 allowed. One more line asked for attention: on the 1,200 × 900 room shot, Zoom size came back with advice — 1,200 × 900 px against the 1,600 pixels eBay wants for zoom, where buyers pinch to enlarge. The 500-pixel minimum passed easily; so did File format (JPEG) and File size (1.4 MB of up to 12 MB in the US uploader). Every line carried its source and the date the rule was verified, so there was no question about where the requirement came from."
         },
         {
           "title": "The fix",
@@ -50,9 +57,27 @@
       ]
     },
     {
+      "id": "line-by-line",
+      "title": "What a real check returns, line by line",
+      "body": "Here is the full result the checker returns for the 1,200 × 900 JPEG above, run on its own with the eBay preset. Every measured value and every verdict in this table is what the checker's own rulebook produces for that file, so you can upload the same kind of photo and compare. Want to read the width, height and bytes of a file on its own first? The [image size checker](/check-image-size/) does that in one step.",
+      "table": {
+        "caption": "Example result: 1,200 × 900 JPEG, 1.4 MB, eBay preset",
+        "columns": ["Rule", "Measured value", "Verdict", "Why"],
+        "rows": [
+          { "cells": ["Minimum size", "1,200 × 900 px", "Pass", "The longest side is 1,200 px; eBay requires at least 500 px."] },
+          { "cells": ["Zoom size", "1,200 × 900 px", "Advice", "eBay wants 1,600 px or more on the longest side so buyers can zoom in. Use a larger original."] },
+          { "cells": ["File format", "JPEG", "Pass", "eBay accepts JPEG, PNG, GIF, WebP, BMP, HEIC, TIFF and AVIF."] },
+          { "cells": ["File size", "1.4 MB", "Pass", "Under the 12 MB limit of the US photo uploader."] },
+          { "cells": ["Photo count", "26 photos in the set", "Fail", "eBay allows up to 24 photos per listing. Remove at least two."] },
+          { "cells": ["Sharpness floor", "1,200 × 900 px", "Pass", "At least 800 px on the longest side, the size below which a photo looks soft in search results."] }
+        ]
+      },
+      "note": "Photo count is about the whole set, so one weak photo can leave a red line while every other rule is green. Fix it by removing photos, not by editing them."
+    },
+    {
       "id": "after-a-result",
-      "title": "After a result: the visual check",
-      "body": "A technical pass tells you the photo will be accepted on dimensions and format. What it cannot tell you is what a reviewer's eye catches: a wrinkled bedsheet behind the product, a watermark from another marketplace, a price sticker burned into the corner. Once your free technical result is on screen, the tool offers a visual check — a review of the photo's background, watermark and text overlay. Visual checks without an account: 0 a day, and prices for bigger monthly batches sit on the [pricing page](/pricing/).",
+      "title": "Run an optional cloud visual check",
+      "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. [See plans and limits](/pricing/). Each result is advisory. A technical pass cannot guarantee marketplace approval.",
       "items": [
         {
           "title": "Background review",
@@ -79,7 +104,7 @@
         },
         {
           "title": "Aspect ratio",
-          "body": "Some platforms want a particular shape: Etsy wants the first photo to display landscape or square, and Poshmark crops the cover photo to a square, so keep the item centred. The checker reads those shape rules with the platform's own wording, so you can crop to the expected shape on your phone before you upload."
+          "body": "Some platforms want a particular shape: Etsy wants the first photo to display landscape or square, and Poshmark displays covers in a 3:4 portrait frame, so keep the item centred. The checker reads those shape rules with the platform's own wording, so you can crop to the expected shape on your phone before you upload."
         },
         {
           "title": "Background",
@@ -96,6 +121,59 @@
       ]
     },
     {
+      "id": "what-differs-by-platform",
+      "title": "What differs from one marketplace to the next",
+      "body": "A photo that passes on one platform can fail on another, because each one writes its own numbers. The checker ships a preset per platform, so switching the preset switches every rule below. The figures come from each marketplace's own help pages; the [photo requirements index](/photo-requirements/) lists them with their sources."
+    },
+    {
+      "id": "ebay-etsy-and-the-large-marketplaces",
+      "title": "eBay and Etsy: pixel targets and photo caps",
+      "body": "eBay keeps its rules loose on shape and strict on size. There is no required aspect ratio; the photo must be at least 500 px on the longest side, and 1,600 px or more is recommended so buyers can zoom. The US uploader takes files up to 12 MB in JPEG, PNG, GIF, WebP, BMP, HEIC, TIFF or AVIF, and a listing holds up to 24 photos. The [eBay photo requirements page](/photo-requirements/ebay/) has each rule with its source.\n\nEtsy is the opposite case: no minimum pixel size, but a shape rule. The first photo should be landscape or square and at least 635 px on each side, and Etsy recommends 2,000 px on both sides for sharp zoom. It accepts JPEG, GIF or PNG, up to 20 photos per listing, and warns that files over 1 MB may upload slowly. Details are on the [Etsy listing photo size guide](/photo-requirements/etsy/).",
+      "table": {
+        "columns": ["Rule", "eBay", "Etsy"],
+        "rows": [
+          { "cells": ["Aspect ratio", "None required", "First photo landscape or square"] },
+          { "cells": ["Minimum pixels", "500 px longest side", "First photo 635 px each side; 2,000 px recommended"] },
+          { "cells": ["File size", "Up to 12 MB", "Over 1 MB may upload slowly"] },
+          { "cells": ["Photo count", "Up to 24", "Up to 20"] },
+          { "cells": ["Formats", "JPEG, PNG, GIF, WebP, BMP, HEIC, TIFF, AVIF", "JPEG, GIF, PNG"] }
+        ]
+      }
+    },
+    {
+      "id": "fashion-apps",
+      "title": "Poshmark, Vinted and Depop: shape and count",
+      "body": "The fashion apps publish format and photo-count rules but no minimum pixel size, so their presets in the checker concentrate on those. Poshmark takes JPEG, PNG or HEIC and up to 16 photos, and shows the cover in a 3:4 portrait frame, so keep the original or preview a new crop before you post. Vinted takes JPG, PNG or HEIC and up to 20 photos. Depop is the tightest of the three: JPG or PNG, up to 8 photos. Each one is spelled out on its own [photo requirements page](/photo-requirements/).",
+      "table": {
+        "columns": ["Rule", "Poshmark", "Vinted", "Depop"],
+        "rows": [
+          { "cells": ["Aspect ratio", "Cover shown in 3:4 portrait", "None required", "None required"] },
+          { "cells": ["Minimum pixels", "None published", "None published", "None published"] },
+          { "cells": ["Formats", "JPEG, PNG, HEIC", "JPG, PNG, HEIC", "JPG or PNG"] },
+          { "cells": ["Photo count", "Up to 16", "Up to 20", "Up to 8"] }
+        ]
+      }
+    },
+    {
+      "id": "facebook-marketplace-and-mercari",
+      "title": "Facebook Marketplace and Mercari: the loosest and the strictest",
+      "body": "Facebook Marketplace publishes no minimum pixel size and no required aspect ratio, so almost any clear phone photo is accepted; its preset checks that the file is a JPEG, PNG, GIF, BMP or WebP. The [Facebook Marketplace photo size guide](/photo-requirements/facebook-marketplace/) explains what to check instead of size. Mercari is stricter on the file: JPEG or PNG only, and up to 12 photos per listing.",
+      "table": {
+        "columns": ["Rule", "Facebook Marketplace", "Mercari"],
+        "rows": [
+          { "cells": ["Aspect ratio", "None required", "None required"] },
+          { "cells": ["Minimum pixels", "None published", "None published"] },
+          { "cells": ["Formats", "JPEG, PNG, GIF, BMP, WebP", "JPEG or PNG"] },
+          { "cells": ["Photo count", "None published", "Up to 12"] }
+        ]
+      }
+    },
+    {
+      "id": "photoroom-difference",
+      "title": "Checking a photo versus editing one",
+      "body": "A checker tells you whether the photo you have will be accepted; an editor changes the photo. You need the first before you spend time on the second. This site checks every technical rule for free, in your browser, with no sign-in, and cites the source and verification date for each rule. If you also want background removal and retouching, see [how this checker compares with Photoroom](/marketplace-photo-checker-vs-photoroom/) for where each one is stronger."
+    },
+    {
       "id": "run-it-again",
       "title": "Re-run the check before you publish",
       "body": "One check per photo is rarely the end of it. After you fix a failing photo, run it again to confirm the fix took. And if you sell the same item on more than one marketplace, switch the preset and re-check the same photos against the other platform's rules before you relist there — a photo that passes on one marketplace can fail on another. If you sell on Etsy, the [Etsy listing photo size guide](/photo-requirements/etsy/) has the 2025 requirements with their sources, and the checker's Etsy preset runs your photos against them; the [Facebook Marketplace photo size guide](/photo-requirements/facebook-marketplace/) does the same for that platform, and the [eBay photo requirements page](/photo-requirements/ebay/) collects eBay's rules with their source. The [Vinted photo requirements page](/photo-requirements/vinted/) does the same for Vinteds. The checker is ready at the top of the [home page](/): choose a marketplace, upload, read the result."
@@ -103,20 +181,28 @@
   ],
   "faq": [
     {
-      "question": "Does the check work in a phone browser?",
-      "answer": "Yes. Photograph the item on your phone, pick the shot straight from your camera roll, and read the pass or fail in the same sitting."
+      "question": "How do I check listing photo size before I list?",
+      "answer": "Open the free checker, choose your marketplace and add the photo. The Minimum size and Zoom size lines show the photo's pixel dimensions against the platform's numbers, and you can also read the width, height and file size of any image on the image size checker page."
     },
     {
-      "question": "Are my uploads stored?",
-      "answer": "For the visual check, the photo is sent to the site's server, which runs the vision check and removes the upload afterwards. Visual checks without an account: 0 a day. The Compliant resize the tool offers after a size or ratio fail is also made from the photo you already loaded, on your own device — a resized PNG copy is prepared and offered as a download, and nothing is sent anywhere for it."
+      "question": "What size do Etsy listing photos need to be?",
+      "answer": "Etsy asks for a landscape or square first photo with at least 635 px on each side, and recommends 2,000 px on both sides. Files should be JPEG, GIF or PNG, and a listing can hold up to 20 photos."
     },
     {
-      "question": "Is this tool affiliated with eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop?",
-      "answer": "No. This is a non-official, independent tool with no affiliation, partnership or endorsement from any marketplace. Every rule in a result cites the platform's own published requirement with the date we verified it, so you can always trace the verdict to its source."
+      "question": "Why was my listing photo rejected?",
+      "answer": "Usually one of five causes: the photo is under the platform's minimum size, it is the wrong shape, the file format or size is not accepted, the listing has too many photos, or the image carries a watermark or text overlay. A technical check catches the first four in seconds; the visual check reviews the last."
+    },
+    {
+      "question": "Is there a free eBay photo checker?",
+      "answer": "Yes. This checker runs eBay's photo rules in your browser for free: minimum size, zoom size, format, file size and the 24-photo cap, each with the eBay help page it comes from."
+    },
+    {
+      "question": "Do I need to upload my photos to a server?",
+      "answer": "No. The technical checks run in your browser and the photo never leaves your device. Only the optional visual check sends the one photo you select."
     },
     {
       "question": "Can the tool fix or edit my photo too?",
-      "answer": "Mostly no: it does not crop, clean backgrounds or remove watermarks — a failing line tells you exactly what to change, and you make the change in your camera app or editing app of choice, then re-check. The one fix it does make: a photo that fails only on size or ratio gets a Compliant resize, a resized PNG copy that meets the platform's pixel limits, ready to download."
+      "answer": "You can crop, pad or resize a copy on your device. For retouching, background removal or watermark removal, use a photo editor."
     },
     {
       "question": "What if a platform changes its rules?",

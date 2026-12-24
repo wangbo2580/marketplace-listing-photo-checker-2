@@ -294,6 +294,11 @@ export default function HomePage({
         </HeroTool>
       </div>
       <div className="below">
+        <div className="wrap" style={{ paddingBlock: "1.25rem" }}>
+          <strong>Preparing several products?</strong>{" "}
+          <a href="/batch/" style={{ textDecoration: "underline" }}>Group photos by SKU and download a ZIP</a>.
+          One SKU is free. Multiple SKUs cost $3.99 for 7 days, with no automatic renewal.
+        </div>
         {content.sections.map((s) => renderSection(s, content, t))}
       </div>
       </main>

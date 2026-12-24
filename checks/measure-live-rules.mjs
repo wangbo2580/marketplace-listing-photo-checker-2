@@ -27,9 +27,10 @@ async function liveText(route) {
 }
 
 for (const p of book.platforms) {
-  if (!["ebay", "etsy", "facebook-marketplace"].includes(p.id)) continue;
-  const { status, text } = await liveText(`/photo-requirements/${p.id}/`);
-  check(`${p.id} live page 200`, status === 200, status, `/photo-requirements/${p.id}/`);
+  if (!["ebay", "etsy", "poshmark", "facebook"].includes(p.id)) continue;
+  const slug = p.id === "facebook" ? "facebook-marketplace" : p.id;
+  const { status, text } = await liveText(`/photo-requirements/${slug}/`);
+  check(`${p.id} live page 200`, status === 200, status, `/photo-requirements/${slug}/`);
   if (status !== 200) continue;
   for (const rule of p.tech) {
     const v = rule.params ?? {};
@@ -38,8 +39,8 @@ for (const p of book.platforms) {
       check(`${p.id} live states min px`, text.includes(n) || text.includes(String(v.minLongestSide)), n, rule.label);
     }
     if (rule.id === "recommend-pixels") {
-      const n = fmtPx(Number(v.recLongestSide));
-      check(`${p.id} live states rec px`, text.includes(n) || text.includes(String(v.recLongestSide)), n, rule.label);
+      const n = fmtPx(Number(v.recShortestSide ?? v.recLongestSide));
+      check(`${p.id} live states rec px`, text.includes(n) || text.includes(String(v.recShortestSide ?? v.recLongestSide)), n, rule.label);
     }
     if (rule.id === "max-file-size") {
       const mb = (Number(v.maxBytes) / MB).toFixed(0);

@@ -42,13 +42,13 @@
       "copyContractRef": "copy:44be7bd2ea6e4cd21755ff076a061aed240ccb2df8ffb9c5b4ac834ed86f49dc",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Listing photo checker pricing – Marketplace",
-      "description": "Listing photo checker pricing: technical checks stay free in your browser, no account needed. Pro and Studio — 60 or 200 cloud photo reviews a month.",
+      "description": "Check photos free. Export one SKU free or buy a $3.99 seven-day Batch Pass for multi-SKU ZIP exports. No automatic renewal.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -71,13 +71,13 @@
       "copyContractRef": "copy:e169f986c26e91edbe18e855df69311cbc887ef40d2f65458f21c52ae87e3706",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Marketplace Listing Photo Checker",
-      "description": "How Marketplace Listing Photo Checker handles the listing photos you upload, your account data, and your check results.",
+      "description": "How our browser checker, optional cloud visual checks, accounts, analytics and support process your data, and how to request deletion.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -99,13 +99,13 @@
       "copyContractRef": "copy:de58295e861ba52f558ee91ea1eeec310b70735e4fcf9e3dac073ea4437a65cf",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookie Policy – Marketplace Listing Photo Checker",
-      "description": "See what cookies do for your account and paid review, what stays on your device, and how to manage cookies in your browser.",
+      "description": "How cookies and similar technologies support sign-in, free check limits, analytics and site operation.",
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookies",
@@ -126,13 +126,14 @@
       ],
       "copyContractRef": "copy:d32772aee1569128602b556c4a6b0215f61f6a3ffef7638e20965fe6d26633de",
       "verdict": "not_applicable",
-      "publicExposure": true
+      "publicExposure": true,
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Service – Marketplace Listing Photo Checker",
-      "description": "The terms that apply when you use Marketplace Listing Photo Checker to check your listing photos.",
+      "description": "Terms of Service for Marketplace Listing Photo Checker, including user liability for breach of contract, account suspension, closure and refunds.",
       "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -154,13 +155,13 @@
       "copyContractRef": "copy:3cab9d1c14900cdb4ae14e12a1c55170f1190ee1350d57ae54ef7eabafb30695",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/refund/",
       "contentKey": "refund",
       "title": "Refund Policy – Marketplace Listing Photo Checker",
-      "description": "How to cancel a plan on Marketplace Listing Photo Checker, what cancelling does, and how to raise a billing problem.",
+      "description": "Learn how to request help or a refund for a Batch Pass, including an incorrect charge or missing access.",
       "index": false,
       "canonical": "/refund/",
       "navLabel": "Refunds",
@@ -182,13 +183,13 @@
       "copyContractRef": "copy:b21e929d45135776ebda59a59014cff650e6c7e14c9c523ed1ca0c31a3a054da",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact – Marketplace Listing Photo Checker",
-      "description": "Write to Marketplace Listing Photo Checker about a check result, a marketplace rule that looks wrong, billing, or a privacy request.",
+      "description": "Write to the owner of Marketplace Listing Photo Checker: a result that looks wrong, a missing marketplace preset, a billing question or a privacy request.",
       "index": false,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -210,7 +211,7 @@
       "copyContractRef": "copy:c47171ab9e4d1fa25806212444abb2a2a939cf1e227a20c19494e26693ac326f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-30"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/how-to-check-your-listing-photos/",
@@ -220,7 +221,7 @@
       "description": "Check your marketplace listing photos before you publish: pick your platform, upload a photo, and get a pass/fail on every rule in seconds, free.",
       "index": true,
       "navLabel": "Check your listing photos",
-      "lastModified": "2026-12-05",
+      "lastModified": "2026-12-24",
       "canonical": "/how-to-check-your-listing-photos/"
     },
     {
@@ -231,7 +232,7 @@
       "description": "Etsy listing photo size, format and count rules, each with its verified date — checked against Etsy's own seller docs in 2026. Free photo checker inside.",
       "index": true,
       "navLabel": "Etsy photo size",
-      "lastModified": "2026-12-16",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/etsy/"
     },
     {
@@ -242,7 +243,7 @@
       "description": "Our free checker tests listing photos against each marketplace's own rules; Photoroom removes backgrounds and edits photos. Which a seller needs when.",
       "index": true,
       "navLabel": "Vs Photoroom",
-      "lastModified": "2026-12-14",
+      "lastModified": "2026-12-23",
       "canonical": "/marketplace-photo-checker-vs-photoroom/"
     },
     {
@@ -253,7 +254,7 @@
       "description": "The listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop in one place: size, format and photo-count rules with dated sources, plus a free checker for your own photos.",
       "index": true,
       "navLabel": "Photo requirements",
-      "lastModified": "2026-12-05",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/"
     },
     {
@@ -264,7 +265,7 @@
       "description": "Facebook Marketplace photo size, ratio and format rules with dated sources — and a free checker that tests your photos against them before you list.",
       "index": true,
       "navLabel": "Facebook Marketplace photo size",
-      "lastModified": "2026-12-18",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/facebook-marketplace/"
     },
     {
@@ -275,7 +276,7 @@
       "description": "Check eBay photo size, aspect ratio, format and quality before you list. Every rule with its official source and verified date, then test your own photos free.",
       "index": true,
       "navLabel": "eBay Photo Requirements",
-      "lastModified": "2026-12-11",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/ebay/"
     },
     {
@@ -286,7 +287,7 @@
       "description": "Every Poshmark photo requirement with a verified date: minimum and recommended size, ratio, formats, photo count and banned elements — then check yours free.",
       "index": true,
       "navLabel": "Poshmark photo requirements",
-      "lastModified": "2026-12-16",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/poshmark/"
     },
     {
@@ -297,7 +298,7 @@
       "description": "Vinted listing photo size, ratio, format and background rules, each with its verification date, real examples judged rule by rule, and a free check of your own photos.",
       "index": true,
       "navLabel": "Vinted",
-      "lastModified": "2026-12-19",
+      "lastModified": "2026-12-23",
       "canonical": "/photo-requirements/vinted/"
     },
     {
@@ -308,7 +309,7 @@
       "description": "Check an image's pixel dimensions, aspect ratio, format and file size in your browser, see which marketplace rules it passes, and get a compliant resized copy.",
       "index": true,
       "navLabel": "Check image size",
-      "lastModified": "2026-12-20",
+      "lastModified": "2026-12-23",
       "canonical": "/check-image-size/"
     }
   ],
@@ -497,7 +498,7 @@
           },
           {
             "type": "hero",
-            "variant": "one-line headline with the billing toggle beside it",
+            "variant": "free checker and one-time pricing",
             "source": "opening",
             "emphasis": "lead"
           },
@@ -506,16 +507,11 @@
             "children": [
               {
                 "type": "cards",
-                "variant": "three plan cards side by side, Free quieter, Pro highlighted",
+                "variant": "Free checker and paid Batch Pass",
                 "source": "plans",
                 "span": 12
               }
             ]
-          },
-          {
-            "type": "table",
-            "source": "comparison",
-            "mobilePresentation": "cards"
           },
           {
             "type": "faq",
@@ -907,12 +903,12 @@
           },
           {
             "type": "hero",
-            "source": "cancelling",
+            "source": "batch-pass",
             "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "cancelling"
+            "source": "batch-pass"
           },
           {
             "type": "prose",
@@ -920,7 +916,7 @@
           },
           {
             "type": "prose",
-            "source": "what-ends-with-cancellation"
+            "source": "billing-questions"
           },
           {
             "type": "footer"
@@ -2278,7 +2274,7 @@
       ]
     }
   ],
-  "footerNote": "Marketplace Listing Photo Checker is an independent tool, not affiliated with eBay, Etsy, Meta, Mercari, Poshmark, Vinted or Depop. Technical checks run in your browser; cloud photo reviews are sold on the paid plans.",
+  "footerNote": "Operated by an individual based in China. Independent of the marketplaces listed here. Browser checks are free. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. Multi-SKU ZIP exports require a $3.99 seven-day Batch Pass. [See plans and limits](/pricing/).",
   "analyticsTags": {
     "ga4": "G-LX61W8KM6J",
     "clarity": "zmkbvx2l2t",

@@ -20,7 +20,7 @@ const fmtPx = (n) => (n >= 1000 ? n.toLocaleString("en-US") : String(n));
 
 const CONTENT_SLUG = { "facebook": "facebook-marketplace" };
 for (const p of book.platforms) {
-  if (!["ebay", "etsy", "facebook-marketplace"].includes(p.id)) continue;
+  if (!["ebay", "etsy", "poshmark", "facebook"].includes(p.id)) continue;
   let file;
   try {
     file = readFileSync(`content/photo-requirements-${CONTENT_SLUG[p.id] ?? p.id}.json`, "utf8");
@@ -37,7 +37,7 @@ for (const p of book.platforms) {
       check(`${p.id} states min ${fmtPx(n)}px`, text.includes(fmtPx(n)) || text.includes(String(n)), fmtPx(n), rule.label);
     }
     if (rule.id === "recommend-pixels") {
-      const n = Number(v.recLongestSide);
+      const n = Number(v.recShortestSide ?? v.recLongestSide);
       check(`${p.id} states recommended ${fmtPx(n)}px`, text.includes(fmtPx(n)) || text.includes(String(n)), fmtPx(n), rule.label);
     }
     if (rule.id === "max-file-size") {
@@ -53,7 +53,7 @@ for (const p of book.platforms) {
       check(`${p.id} states ${first} format`, text.toUpperCase().includes(first), first, rule.label);
     }
     if (rule.id === "aspect-first" || rule.id === "aspect-cover") {
-      const wanted = (v.orientations ?? ["square"])[0];
+      const wanted = v.coverWidth ? [v.coverWidth, v.coverHeight].join(":") : v.orientations[0];
       check(`${p.id} states ${wanted} first photo`, text.toLowerCase().includes(wanted), wanted, rule.label);
     }
   }

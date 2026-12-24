@@ -1,0 +1,14 @@
+{
+  "guestDaily": 1,
+  "monthly": {
+    "free": 30
+  },
+  "salesOpen": true,
+  "batchPass": {
+    "priceUsd": 3.99,
+    "hours": 168,
+    "available": true,
+    "autoRenews": false,
+    "productId": "PROD_7TcH9QCbQl1k6s424rzGRj"
+  }
+}
