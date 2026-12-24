@@ -393,7 +393,7 @@ async function handleApi(request, env, url) {
     if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
     if (path === "/api/auth/google/start") return await authStart(request, env, url);
     if (path === "/api/auth/google/callback") return await authCallback(request, env, url);
-    if (path === "/api/pay/checkout" || path === "/api/pay/cancel") return purchasesUnavailable(request);
+    if (path === "/api/pay/checkout" || path === "/api/pay/cancel") return purchasesUnavailable(request, url.searchParams.get("plan"));
     if (path === "/api/pay/return" || path === "/api/pay/portal") {
       return new Response(null, { status: 303, headers: { Location: "/pricing/", "Cache-Control": "no-store" } });
     }
@@ -524,11 +524,18 @@ async function authLogout(request, env) {
 // ---------------------------------------------------------------------------
 
 // No checkout is active. Stale links cannot create an order or initiate sign-in.
-function purchasesUnavailable(request) {
+// A browser navigation goes back to the plans with a plain notice; the JSON 409 stays for fetch calls.
+function purchasesUnavailable(request, plan) {
   const message = "No payment is required. Batch Pass is in development and unavailable for purchase.";
-  return wantsHtml(request)
-    ? pageHtml("Free access", '<h1>Free access</h1><p>' + message + '</p><a href="/pricing/">See free limits and planned pricing</a>', 409)
-    : json({ error: "purchases_unavailable", message }, 409);
+  const isNavigation = (request.headers.get("Sec-Fetch-Mode") ?? "") === "navigate" || wantsHtml(request);
+  if (isNavigation) {
+    const safePlan = /^[a-z0-9-]{1,40}$/.test(plan ?? "") ? plan : "batch-pass";
+    return new Response(null, {
+      status: 303,
+      headers: { Location: "/pricing/?checkout=unavailable&plan=" + encodeURIComponent(safePlan), "Cache-Control": "no-store" },
+    });
+  }
+  return json({ error: "purchases_unavailable", message }, 409);
 }
 
 async function payWebhook(request, env) {

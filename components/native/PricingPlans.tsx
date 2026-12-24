@@ -1,15 +1,31 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import plans from "@/lib/review-plans.json";
+
+const UNAVAILABLE_NOTICE = "Batch Pass is in development and is not for sale yet. No payment is required.";
 
 export default function PricingPlans() {
   const { guestDaily, monthly, batchPass } = plans;
+  // The Worker sends a browser navigation to /pricing/?checkout=unavailable&plan=…
+  const [notice, setNotice] = useState(false);
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    setNotice(query.get("checkout") === "unavailable" && query.get("plan") === "batch-pass");
+  }, []);
   return (
     <section className="plans" id="plans-area" aria-label="Access and planned pricing">
+      {notice ? (
+        <p className="plans-note" role="status" data-checkout-notice>
+          {UNAVAILABLE_NOTICE}
+        </p>
+      ) : null}
       <div className="tiers">
         <article className="tier reco" data-plan="free">
           <h3>Free · Available now</h3>
           <p className="priceline"><span className="price">$0</span> No card required</p>
           <ul>
-            <li>Unlimited technical checks, cover previews and individual downloads</li>
+            <li>Technical checks, cover previews and individual downloads are free on your device</li>
             <li>{guestDaily} free cloud visual check per day as a guest</li>
             <li>{monthly.free} per month with a free account</li>
           </ul>

@@ -43,11 +43,17 @@ db.prepare("INSERT INTO shipsite_sessions VALUES (?,?,?,?,?)")
   .run("local", createHash("sha256").update("offline").digest("hex"), "test", "test@example.test", "2099-01-01");
 db.exec("INSERT INTO accounts (google_sub,email,tier,created_at) VALUES ('test','test@example.test','free','2026-01-01')");
 for (const id of ["pro", "studio", "pro-annual", "studio-annual", "batch-pass"]) {
-  for (const options of [{}, { headers }, { headers: { Accept: "text/html" } }]) {
+  for (const options of [{}, { headers }]) {
     const res = await req("pay/checkout?plan=" + id, options);
     assert.equal(res.status, 409);
     assert.equal(res.headers.has("location"), false);
     assert.match(await res.text(), /unavailable for purchase/);
+  }
+  // A browser navigation is sent back to the plans, where the page shows a plain notice.
+  for (const nav of [{ headers: { Accept: "text/html" } }, { headers: { "Sec-Fetch-Mode": "navigate" } }]) {
+    const res = await req("pay/checkout?plan=" + id, nav);
+    assert.equal(res.status, 303);
+    assert.equal(res.headers.get("location"), "/pricing/?checkout=unavailable&plan=" + id);
   }
 }
 assert.equal(db.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
