@@ -17,8 +17,8 @@
     },
     {
       "id": "billing",
-      "title": "Planned one-time Batch Pass",
-      "body": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It would group multiple products by SKU and export only changed files. It would add no cloud visual checks. We do not currently take payments. See [pricing](/pricing/) and the [refund policy](/refund/). For help, email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com)."
+      "title": "One-time Batch Pass",
+      "body": "Yes. Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It unlocks ZIP exports of changed images for multiple SKUs. It adds no cloud visual checks. Sign back in with the same Google account to restore access. We do not currently take payments. See [pricing](/pricing/) and the [refund policy](/refund/). For help, email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com)."
     },
     {
       "id": "breach",

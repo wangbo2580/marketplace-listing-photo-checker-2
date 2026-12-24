@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Listing photo checker pricing – Marketplace",
-      "description": "Use the free photo checker and see cloud visual check limits. The planned $3.99 seven-day Batch Pass is in development and unavailable for purchase.",
+      "description": "Check photos free. Export one SKU free or buy a $3.99 seven-day Batch Pass for multi-SKU ZIP exports. No automatic renewal.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -161,7 +161,7 @@
       "path": "/refund/",
       "contentKey": "refund",
       "title": "Refund Policy – Marketplace Listing Photo Checker",
-      "description": "The photo checker is free. Learn how to report an unexpected charge and request a refund.",
+      "description": "Learn how to request help or a refund for a Batch Pass, including an incorrect charge or missing access.",
       "index": false,
       "canonical": "/refund/",
       "navLabel": "Refunds",
@@ -498,7 +498,7 @@
           },
           {
             "type": "hero",
-            "variant": "free checker and planned pricing",
+            "variant": "free checker and one-time pricing",
             "source": "opening",
             "emphasis": "lead"
           },
@@ -507,7 +507,7 @@
             "children": [
               {
                 "type": "cards",
-                "variant": "Free available now and Batch Pass in development",
+                "variant": "Free checker and paid Batch Pass",
                 "source": "plans",
                 "span": 12
               }
@@ -1112,9 +1112,9 @@
       "Check uploaded listing photos against the selected marketplace preset and report per-file format, dimensions, aspect ratio and size, plus the set count and each verified rule outcome."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2274,7 +2274,7 @@
       ]
     }
   ],
-  "footerNote": "Operated by an individual based in China. Independent of the marketplaces listed here. Browser checks are free. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. [See plans and limits](/pricing/).",
+  "footerNote": "Operated by an individual based in China. Independent of the marketplaces listed here. Browser checks are free. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. Multi-SKU ZIP exports require a $3.99 seven-day Batch Pass. [See plans and limits](/pricing/).",
   "analyticsTags": {
     "ga4": "G-LX61W8KM6J",
     "clarity": "zmkbvx2l2t",

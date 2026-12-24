@@ -178,6 +178,7 @@ const MARKET_NAMES = {
   facebookmarketplace: "Facebook Marketplace",
   shopify: "Shopify",
 };
+import { batchSchema, offerReady, access, clientFor, startCheckout, batchWebhook } from "./backend/batch-pass.mjs";
 import reviewPlans from "./lib/review-plans.json" with { type: "json" };
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { ...JSONH, ...extra } });
@@ -274,6 +275,7 @@ async function first(env, sql, params) {
 // backend checker, a brand-new environment — get a working site instead of
 // 500s. Keep in sync with migrations/.
 const SCHEMA_STATEMENTS = [
+  ...batchSchema,
   "CREATE TABLE IF NOT EXISTS accounts ( id INTEGER PRIMARY KEY AUTOINCREMENT, google_sub TEXT UNIQUE, email TEXT NOT NULL, name TEXT, tier TEXT NOT NULL DEFAULT 'free', created_at TEXT NOT NULL, last_seen_at TEXT )",
   "CREATE TABLE IF NOT EXISTS sessions ( id TEXT PRIMARY KEY, account_id INTEGER NOT NULL, expires_at TEXT NOT NULL, created_at TEXT NOT NULL )",
   "CREATE INDEX IF NOT EXISTS idx_sessions_account ON sessions(account_id)",
@@ -393,9 +395,15 @@ async function handleApi(request, env, url) {
     if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
     if (path === "/api/auth/google/start") return await authStart(request, env, url);
     if (path === "/api/auth/google/callback") return await authCallback(request, env, url);
+    if (path === "/api/pay/checkout" && method === "POST") return await buyBatch(request,env,url);
+    if (path === "/api/batch/authorize" && method === "POST") {
+      if (!sameSite(request,env,url)) return json({error:"origin"},403);
+      const pass = await accountPass(env,await sessionFor(request,env));
+      return json(pass,pass.active ? 200 : 403);
+    }
     if (path === "/api/pay/checkout" || path === "/api/pay/cancel") return purchasesUnavailable(request);
     if (path === "/api/pay/return" || path === "/api/pay/portal") {
-      return new Response(null, { status: 303, headers: { Location: "/pricing/", "Cache-Control": "no-store" } });
+      return new Response(null, { status: 303, headers: { Location: path === "/api/pay/return" ? "/batch/#return" : "/pricing/", "Cache-Control": "no-store" } });
     }
     if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
     if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
@@ -403,6 +411,10 @@ async function handleApi(request, env, url) {
     if (path === "/api/alerts/reverify" && method === "POST") return await alertsReverify(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
+    if (path.startsWith("/api/pay/") || path.startsWith("/api/batch/")) {
+      console.error("Payment service request failed",method,path);
+      return path === "/api/pay/checkout" ? checkoutProblem(503) : json({error:"payment_service_unavailable"},503);
+    }
     console.error(`api-error ${method} ${path}: ${err?.message ?? err}`);
     return json({ error: "server_error", message: "Something went wrong on our side. Nothing was charged or counted." }, 500);
   }
@@ -523,117 +535,51 @@ async function authLogout(request, env) {
 // pay
 // ---------------------------------------------------------------------------
 
-// No checkout is active. Stale links cannot create an order or initiate sign-in.
+// GET links, including retired subscriptions, never create a checkout.
 function purchasesUnavailable(request) {
-  const message = "No payment is required. Batch Pass is in development and unavailable for purchase.";
-  return wantsHtml(request)
-    ? pageHtml("Free access", '<h1>Free access</h1><p>' + message + '</p><a href="/pricing/">See free limits and planned pricing</a>', 409)
+  const message = "This checkout link is inactive. Start a new Batch Pass checkout from the batch tool.";
+  return wantsHtml(request) ? pageHtml("Checkout", '<p>' + message + '</p><a href="/batch/">Open batch tool</a>', 409)
     : json({ error: "purchases_unavailable", message }, 409);
 }
 
-async function payWebhook(request, env) {
-  const raw = await request.text();
-  const signature = request.headers.get("X-Waffo-Signature") ?? "";
-  let event = null;
-  try {
-    const { WaffoPancake } = await import("@waffo/pancake-ts");
-    const { merchantId, privateKey } = waffoCreds(env);
-    const client = new WaffoPancake({ merchantId, privateKey });
-    event = client.webhooks.verify(raw, signature);
-  } catch (err) {
-    console.warn(`webhook-verify-failed: ${err?.message ?? err}`);
-    return json({ error: "invalid_signature" }, 401);
-  }
-  if (!env.DB) return json({ received: false, error: "server_error" }, 503);
-  const type = String(event?.type ?? "");
-  const d = event?.data ?? {};
-  const meta = d.orderMetadata ?? d.metadata ?? {};
-  const tier = meta.shipsite_tier_id ?? null;
-  const email = meta.account_email ?? d.customerEmail ?? d.email ?? null;
-  const providerOrderId = d.orderId ?? d.order?.id ?? d.id ?? null;
-  const providerSessionId = d.sessionId ?? d.session?.id ?? null;
-  const subscriptionId = d.subscriptionId ?? d.subscription?.id ?? null;
-  const now = nowIso();
-  const recordOrder = async (status) => {
-    if (providerOrderId && (await first(env, "SELECT id FROM orders WHERE provider_order_id=?", [providerOrderId]))) return false;
-    let updated = 0;
-    if (providerSessionId) {
-      const result = await env.DB
-        .prepare("UPDATE orders SET status=?, provider_order_id=COALESCE(?, provider_order_id), provider_subscription_id=COALESCE(?, provider_subscription_id), updated_at=? WHERE provider_session_id=? AND status='pending'")
-        .bind(status, providerOrderId, subscriptionId, now, providerSessionId)
-        .run();
-      updated = result.meta?.changes ?? 0;
-    }
-    if (!updated && email && tier) {
-      const result = await env.DB
-        .prepare("UPDATE orders SET status=?, provider_order_id=COALESCE(?, provider_order_id), provider_subscription_id=COALESCE(?, provider_subscription_id), updated_at=? WHERE account_email=? AND tier=? AND status='pending'")
-        .bind(status, providerOrderId, subscriptionId, now, email, tier)
-        .run();
-      updated = result.meta?.changes ?? 0;
-    }
-    if (!updated && providerOrderId) {
-      await env.DB
-        .prepare("INSERT OR IGNORE INTO orders (id, account_email, tier, provider, provider_order_id, provider_subscription_id, status, created_at, updated_at) VALUES (?, ?, ?, 'waffo', ?, ?, ?, ?, ?)")
-        .bind(crypto.randomUUID(), email ?? null, tier ?? "unknown", providerOrderId, subscriptionId ?? null, status, now, now)
-        .run();
-    }
-    return true;
-  };
-  switch (type) {
-    case "order.completed":
-    case "subscription.activated":
-    case "subscription.payment_succeeded": {
-      const recorded = await recordOrder("completed");
-      if (recorded) {
-        // The purchase funnel's last step: one checkout_completed event per
-        // order that just completed (recorded=false skips duplicate webhook
-        // deliveries of the same order). visitor_key stays null — a webhook
-        // has no visitor; the order's own tier and amount carry the detail.
-        const order = providerOrderId
-          ? await first(env, "SELECT tier, amount_usd FROM orders WHERE provider_order_id=?", [providerOrderId])
-          : null;
-        await env.DB
-          .prepare("INSERT INTO shipsite_events (id, name, visitor_key, props, occurred_at) VALUES (?, ?, NULL, ?, ?)")
-          .bind(
-            `evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`,
-            "checkout_completed",
-            null,
-            JSON.stringify({
-              moment: "pay_webhook",
-              offer_id: order?.tier ?? tier ?? "unknown",
-              tier: order?.tier ?? tier ?? null,
-              amount_usd: order?.amount_usd ?? null,
-              provider_order_id: providerOrderId ?? null,
-            }),
-            now,
-          )
-          .run();
-      }
-      // Preserve the verified order record without granting an obsolete subscription.
-      break;
-    }
-    case "subscription.renewed":
-      await recordOrder("completed");
-      break;
-    case "subscription.canceled":
-      await recordOrder("cancel_requested");
-      break;
-    case "subscription.past_due":
-      await recordOrder("past_due");
-      break;
-    case "refund.succeeded": {
-      await recordOrder("refunded");
-      break;
-    }
-    default:
-      break;
-  }
-  return json({ received: true });
+function sameSite(request,env,url) {
+  return url.origin === env.NEXT_PUBLIC_SITE_URL && request.headers.get("Origin") === url.origin;
+}
+
+async function batchOwner(session) {
+  return session?.sub ? sha256Hex("prj_440e01ea-f02:" + session.sub) : null;
+}
+
+async function accountPass(env,session) {
+  return access(env.DB,await batchOwner(session));
+}
+
+function checkoutProblem(status) {
+  return pageHtml("Check your access", '<h1>Checkout could not start</h1><p>Return to your original tab, sign in and refresh access. If you have already paid, do not pay again. Contact support with your receipt.</p><a href="/batch/">Check access</a> · <a href="/contact/">Support</a>',status);
+}
+
+async function buyBatch(request,env,url) {
+  if (!sameSite(request,env,url)) return json({error:"origin"},403);
+  if (!await offerReady(env)) return checkoutProblem(503);
+  if (url.search || !request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded") ||
+      Number(request.headers.get("content-length")) > 512 ||
+      (await request.text()) !== "plan=batch-pass") return purchasesUnavailable(request);
+  const owner = await batchOwner(await sessionFor(request,env));
+  if (!owner) return checkoutProblem(401);
+  if (!await burst(env,"batch:"+owner,"batch:checkout",5,60000)) return checkoutProblem(429);
+  const location = await startCheckout(env.DB,owner,reviewPlans.batchPass.productId,clientFor(env));
+  return new Response(null,{status:303,headers:{Location:location || "/batch/#return","Cache-Control":"no-store"}});
+}
+
+async function payWebhook(request,env) {
+  const status = await batchWebhook(request,env);
+  return json({received:status===200},status);
 }
 
 // The public catalog and the visual check use the same free limits. Historical
 // rows in D1 are records only and must not become offers or entitlements.
 async function payPlan(request, env) {
+  const available = await offerReady(env);
   if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
   const session = await sessionFor(request, env);
   const perMonth = reviewPlans.monthly.free;
@@ -648,8 +594,9 @@ async function payPlan(request, env) {
     signed_in: Boolean(session),
     visual_checks: visualChecks,
     anonymous_daily_allowance: reviewPlans.guestDaily,
-    sales_open: reviewPlans.salesOpen,
-    batch_pass: reviewPlans.batchPass,
+    sales_open: available,
+    batch_pass: { ...reviewPlans.batchPass, available },
+    access: await accountPass(env,session),
     plans: [{
       tier: "free", name: "Free", availability: "available",
       visual_checks_per_month: perMonth,
@@ -658,14 +605,15 @@ async function payPlan(request, env) {
   });
 }
 
-function payStatus(request, env) {
+async function payStatus(request, env) {
+  const available = await offerReady(env);
   return json({
-    sales_open: reviewPlans.salesOpen,
+    sales_open: available,
     keysBound: paymentConfigured(env),
     mode: waffoCreds(env).test ? "test" : "live",
     provider: "waffo",
     project: env.SHIPSITE_PROJECT_ID ?? null,
-    products: {},
+    products: available ? { "batch-pass": reviewPlans.batchPass.productId } : {},
   });
 }
 
@@ -1154,7 +1102,7 @@ function applyBaseHeaders(request, env, headers) {
   headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
   if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
   // Previews (any host that is not the production domain) stay out of search.
-  if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (preview || /^\/(api|batch)(\/|$)/.test(new URL(request.url).pathname)) headers.set("X-Robots-Tag", "noindex, nofollow");
 }
 
 export function publicHostRedirect(request, env) {
@@ -1216,6 +1164,8 @@ export default {
       const api = await handleApi(request, env, url);
       const apiHeaders = new Headers(api.headers);
       applyBaseHeaders(request, env, apiHeaders);
+      apiHeaders.set("Cache-Control", "private, no-store");
+      apiHeaders.set("Referrer-Policy", "no-referrer");
       return new Response(api.body, { status: api.status, statusText: api.statusText, headers: apiHeaders });
     }
     // Custom routes end here; only a static public page can answer from the

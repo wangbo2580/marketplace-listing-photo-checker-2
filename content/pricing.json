@@ -1,6 +1,6 @@
 {
   "title": "Listing photo checker pricing – Marketplace",
-  "description": "Use the free photo checker and see cloud visual check limits. The planned $3.99 seven-day Batch Pass is in development and unavailable for purchase.",
+  "description": "Check photos free. Export one SKU free or buy a $3.99 seven-day Batch Pass for multi-SKU ZIP exports. No automatic renewal.",
   "h1": "Listing photo checker pricing",
   "heroText": "Check your listing photos for free. File measurements stay on your device. You choose whether to send a single photo for a cloud visual check.",
   "ctas": [],
@@ -8,7 +8,7 @@
     {
       "id": "plans",
       "title": "What you can use today",
-      "body": "All available tools are free. Batch Pass is in development and unavailable for purchase.",
+      "body": "Try one SKU free. For multiple products, sign in with Google in the batch tool and pay once through Waffo. Up to 40 photos and 80 MB per batch. Applicable tax appears at checkout.",
       "note": "See how we handle [photos and data](/privacy/), read the [terms](/terms/) or [report a charge](/refund/)."
     },
     {
@@ -24,7 +24,7 @@
     {
       "id": "trust-note",
       "title": "Questions about a charge?",
-      "body": "We do not accept payments. If you see a charge in our name, email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com) with the date and amount. Please omit card numbers. See our [refund policy](/refund/)."
+      "body": "For missing access, duplicate charges or other payment issues, [contact support](/contact/) with your order reference. Please omit card numbers. See our [refund policy](/refund/)."
     }
   ],
   "sectionsOrder": [
@@ -36,7 +36,7 @@
   "faq": [
     {
       "question": "Can I buy a Batch Pass?",
-      "answer": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It would group multiple products by SKU and export only changed files. It would add no cloud visual checks."
+      "answer": "Yes. Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It unlocks ZIP exports of changed images for multiple SKUs. It adds no cloud visual checks. Sign back in with the same Google account to restore access."
     },
     {
       "question": "What happens when I reach my free limit?",
@@ -44,7 +44,7 @@
     },
     {
       "question": "Will I ever be charged automatically?",
-      "answer": "No. We do not collect payment details. The planned Batch Pass would be a one-time purchase and would expire after seven days."
+      "answer": "No. A Batch Pass expires after seven days. You decide whether to buy another pass."
     }
   ],
   "schema": {
@@ -53,7 +53,7 @@
       {
         "@type": "WebPage",
         "name": "Listing photo checker pricing",
-        "description": "Use the free photo checker and see cloud visual check limits. The planned $3.99 seven-day Batch Pass is in development and unavailable for purchase."
+        "description": "Check photos free. Export one SKU free or buy a $3.99 seven-day Batch Pass for multi-SKU ZIP exports. No automatic renewal."
       },
       {
         "@type": "FAQPage",
@@ -63,7 +63,7 @@
             "name": "Can I buy a Batch Pass?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It would group multiple products by SKU and export only changed files. It would add no cloud visual checks."
+              "text": "Yes. Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It unlocks ZIP exports of changed images for multiple SKUs. It adds no cloud visual checks. Sign back in with the same Google account to restore access."
             }
           },
           {
@@ -79,7 +79,7 @@
             "name": "Will I ever be charged automatically?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. We do not collect payment details. The planned Batch Pass would be a one-time purchase and would expire after seven days."
+              "text": "No. A Batch Pass expires after seven days. You decide whether to buy another pass."
             }
           }
         ]

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Batch export by SKU · Marketplace Listing Photo Checker</title>
+<link rel="stylesheet" href="/batch/workspace.css">
+<script defer src="/batch/zip.js"></script>
+<script defer src="/batch/workspace.js"></script>
+</head>
+<body>
+<header><nav><a href="/">← Marketplace Listing Photo Checker</a><a href="/pricing/">Pricing</a></nav></header>
+<main>
+  <div class="intro">
+    <div><small>LISTING PHOTO TOOLS &nbsp; / &nbsp; BATCH EXPORT</small>
+    <h1>Pack photos by SKU</h1>
+    <p>Prepare square JPEGs or resize large photos. Download only the changes in one ZIP, with a folder for each product and a CSV record of every file.</p></div>
+    <aside id="pass">
+      <strong>7-Day Batch Pass · $3.99 USD</strong>
+      <p>One payment for 168 hours from payment confirmation. No automatic renewal or extra cloud checks. Tax, if applicable, is shown at checkout.</p>
+      <div id="account" role="status">Checking access…</div>
+      <a id="signin" href="/api/auth/google/start?next=%2Fbatch%2F%23signed-in" rel="noopener" target="_blank" hidden>Sign in with Google for multiple SKUs ↗</a>
+      <form method="post" action="/api/pay/checkout" target="_blank" rel="noopener" id="buy" hidden>
+        <input type="hidden" name="plan" value="batch-pass">
+        <button>Continue to Waffo · $3.99 ↗</button>
+      </form>
+      <button class="link" id="refresh">Refresh access</button>
+      <p id="notice" hidden>Keep the original tab open. Return there and refresh access after sign-in or payment. If charged, do not pay again. <a href="/contact/">Get help</a>.</p>
+    </aside>
+  </div>
+  <section>
+    <h2>1. Choose files on this device</h2>
+    <p>One SKU is free. Try your files before paying. Up to 40 JPEG, PNG or WebP images per batch, 80 MB total, 40 megapixels each. Photos stay in this tab and are cleared when you leave.</p>
+    <input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-label="Choose listing photos">
+    <p id="error" role="alert"></p>
+  </section>
+  <section id="editor" hidden>
+    <h2>2. Review groups and edits</h2>
+    <p>We group names like bag-01.jpg and bag-02.jpg as “bag”. Edit each SKU below. Within each folder, the first image is the cover. Skip keeps an image out of the ZIP. Your originals stay intact.</p>
+    <label>Apply to all <select id="all"><option value="square">Square · white padding</option><option value="resize">Fit within 1600 px</option><option value="skip">Skip</option></select></label>
+    <p>Edits flatten transparency onto white, remove metadata and save a JPEG up to 1600 px without enlarging the photo. Images that already fit are skipped. Check your platform’s rules before listing.</p>
+    <div id="rows"></div>
+    <h2>3. Download changes</h2>
+    <strong id="summary" aria-live="polite"></strong>
+    <p id="gate"></p>
+    <button id="download" disabled>Download changed photos</button>
+    <p id="result" role="status"></p>
+  </section>
+</main>
+<footer><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a><a href="/contact/">Support</a><a href="mailto:hello@marketplacelistingphotochecker.com">hello@marketplacelistingphotochecker.com</a></footer>
+</body></html>

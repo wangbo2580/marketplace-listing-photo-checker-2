@@ -19,7 +19,7 @@
     {
       "id": "data-we-keep",
       "title": "Accounts and support messages",
-      "body": "If you sign in with Google, we use your account identifier, name and email to manage sign-in and free allowances. We store account and usage records in Cloudflare D1. Batch Pass is in development and unavailable for purchase. We do not take payments or collect card details. We keep your contact details and messages to answer support requests, including reports of unexpected charges.",
+      "body": "If you sign in with Google, we use your account identifier, name and email to manage sign-in and free allowances. We store account and usage records in Cloudflare D1. Batch files, filenames and SKUs stay in your browser. Waffo processes checkout and receives a pseudonymous account identifier, product and order reference. We use payment notifications to verify access and refunds. We store order and event identifiers, payment status and access dates in D1 for delivery, support, fraud prevention and accounting. We do not store your card number. We keep your contact details and messages to answer support requests, including reports of unexpected charges.",
       "items": [
         {
           "title": "Service providers and retention",

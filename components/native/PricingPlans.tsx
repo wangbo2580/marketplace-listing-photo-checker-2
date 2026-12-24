@@ -3,7 +3,7 @@ import plans from "@/lib/review-plans.json";
 export default function PricingPlans() {
   const { guestDaily, monthly, batchPass } = plans;
   return (
-    <section className="plans" id="plans-area" aria-label="Access and planned pricing">
+    <section className="plans" id="plans-area" aria-label="Free and paid tools">
       <div className="tiers">
         <article className="tier reco" data-plan="free">
           <h3>Free · Available now</h3>
@@ -16,14 +16,14 @@ export default function PricingPlans() {
           <a className="btn-primary" href="/#checker">Check photos free</a>
         </article>
         <article className="tier" data-plan="batch-pass">
-          <h3>Batch Pass · In development</h3>
+          <h3>Batch Pass · 7 days</h3>
           <p className="priceline"><span className="price">${batchPass.priceUsd}</span> USD one-time</p>
           <ul>
-            <li>Planned for 7 days ({batchPass.hours} hours) from payment confirmation. No automatic renewal.</li>
-            <li>Planned tools would group products by SKU and export only changed files</li>
+            <li>7 days ({batchPass.hours} hours) from payment confirmation. No automatic renewal.</li>
+            <li>Group by SKU and download changed files in one ZIP</li>
             <li>No extra cloud visual checks</li>
           </ul>
-          <strong>Unavailable for purchase</strong>
+          <a className="btn-primary" href="/batch/">Open batch export</a>
         </article>
       </div>
     </section>

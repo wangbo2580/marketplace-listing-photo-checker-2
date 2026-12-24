@@ -15,7 +15,7 @@ const read = async path => {
   assert.equal(response.headers.get("x-shipsite-worker-version"), version, path);
   return response.text();
 };
-const old = /legacy subscription|on a paid review|cancel a plan|what-ends-with-cancellation|existing subscribers|manage plan|paid subscriptions|Pro highlighted|Pro and Studio|\$19 per month|\$9 per month|\/api\/pay\/portal|coming soon|visual checks arrive|visual checks without an account.{0,4}0 a day|paid cloud review|review or studio|(?:60|200) cloud (?:photo|visual)|sold on the paid|upgrade to pro|start studio|batch-review report|\/api\/pay\/checkout\?|data-shipsite-checkout|\$9\.99/i;
+const old = /in development|unavailable for purchase|do not accept payments|do not take payments|legacy subscription|on a paid review|cancel a plan|what-ends-with-cancellation|existing subscribers|manage plan|paid subscriptions|Pro highlighted|Pro and Studio|\$19 per month|\$9 per month|\/api\/pay\/portal|coming soon|visual checks arrive|visual checks without an account.{0,4}0 a day|paid cloud review|review or studio|(?:60|200) cloud (?:photo|visual)|sold on the paid|upgrade to pro|start studio|batch-review report|\/api\/pay\/checkout\?|data-shipsite-checkout|\$9\.99/i;
 function audit(raw, path) {
   const hit = raw.match(old);
   assert.ok(!hit, path + " stale content " + hit?.[0]);
@@ -23,9 +23,9 @@ function audit(raw, path) {
 function contains(text, path, words) {
   for (const word of words) assert.ok(text.includes(word), path + " missing " + word);
 }
-assert.equal(site.publicSalesAllowed, false);
-assert.equal(plans.salesOpen, false);
-assert.deepEqual(plans.batchPass, { priceUsd: 3.99, hours: 168, available: false, autoRenews: false });
+assert.equal(site.publicSalesAllowed, true);
+assert.equal(plans.salesOpen, true);
+assert.deepEqual(plans.batchPass, { priceUsd: 3.99, hours: 168, available: true, autoRenews: false, productId: "PROD_7TcH9QCbQl1k6s424rzGRj" });
 const guest = "Guests get " + plans.guestDaily + " free cloud visual check per day";
 const free = "A free account gets " + plans.monthly.free + " per month";
 for (const { path } of site.routes) {
@@ -42,21 +42,24 @@ for (const { path } of site.routes) {
     if (path !== "/refund/") contains(main, path, ["Run visual check"]);
   }
   if (["/pricing/", "/terms/", "/refund/"].includes(path)) {
-    contains(main, path, ["Batch Pass", "in development", "unavailable for purchase", "$3.99", "168 hours", "no automatic renewal"]);
+    contains(main, path, ["Batch Pass", "$3.99", "168 hours", "no automatic renewal"]);
   }
   if (path === "/pricing/") contains(html, path, ['data-plan="free"', 'data-plan="batch-pass"']);
   if (path === "/terms/") contains(main, path, ["User liability for breach of contract", "Account handling, suspension and closure", "How to challenge a decision"]);
 }
 for (const path of ["/llms.txt", "/llms-full.txt"]) audit(await read(path), path);
+const workspace = await read("/batch/");
+audit(workspace,"/batch/");
+contains(workspace,"/batch/",["$3.99", "168 hours","No automatic renewal", 'action="/api/pay/checkout"', 'method="post"', 'name="plan" value="batch-pass"']);
 if (version) {
   const plan = JSON.parse(await read("/api/pay/plan"));
-  assert.equal(plan.sales_open, false);
+  assert.equal(plan.sales_open, true);
   assert.deepEqual(plan.batch_pass, plans.batchPass);
   assert.equal(plan.anonymous_daily_allowance, plans.guestDaily);
   assert.deepEqual(plan.plans.map(row => row.tier), ["free"]);
   assert.equal(plan.plans[0].visual_checks_per_month, plans.monthly.free);
   const status = JSON.parse(await read("/api/pay/status"));
-  assert.equal(status.sales_open, false);
-  assert.deepEqual(status.products, {});
+  assert.equal(status.sales_open, true);
+  assert.deepEqual(status.products, {"batch-pass":plans.batchPass.productId});
 }
-console.log(site.routes.length + " pages verified, including review pages, legal links, free-only access and machine-readable copy.");
+console.log(site.routes.length + " pages verified, including review pages, legal links, free checks and one-time batch access and machine-readable copy.");

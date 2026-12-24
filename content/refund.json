@@ -1,19 +1,19 @@
 {
   "title": "Refund Policy – Marketplace Listing Photo Checker",
-  "description": "The photo checker is free. Learn how to report an unexpected charge and request a refund.",
+  "description": "Learn how to request help or a refund for a Batch Pass, including an incorrect charge or missing access.",
   "h1": "Refund Policy",
-  "heroText": "The checker is free. No payment is required. Guests get 1 free cloud visual check per day. A free account gets 30 per month. We do not collect card details or take payments.",
+  "heroText": "The checker is free. No payment is required. Guests get 1 free cloud visual check per day. A free account gets 30 per month. Only the optional multi-SKU Batch Pass is paid.",
   "ctas": [],
   "sections": [
     {
       "id": "batch-pass",
-      "title": "Planned one-time Batch Pass",
-      "body": "Batch Pass is in development and unavailable for purchase. The planned price is $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. There is no checkout or recurring charge. See [pricing](/pricing/) and our [terms](/terms/)."
+      "title": "One-time Batch Pass",
+      "body": "Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It unlocks ZIP exports of changed images for multiple SKUs. It adds no cloud visual checks. Waffo handles checkout. See [pricing](/pricing/) and our [terms](/terms/)."
     },
     {
       "id": "refunds",
-      "title": "Incorrect or duplicate charges",
-      "body": "If a charge appears in our name, please report it so we can investigate. We refund any confirmed incorrect or duplicate charge from us in full to the original payment method. This policy does not limit your statutory rights."
+      "title": "Missing access, incorrect or duplicate charges",
+      "body": "If you paid and cannot export, sign in with the same Google account and refresh access. Do not pay a second time. Report missing access or an unexpected charge using the details below. We refund confirmed incorrect or duplicate charges in full to the original payment method. If we cannot deliver your pass, we will refund it. A successful refund ends access to that pass. Contact us for other refund requests. This policy does not limit your statutory rights."
     },
     {
       "id": "billing-questions",

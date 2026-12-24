@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{background:#f3f6f3;color:#143b38;margin:0;font:16px/1.5 system-ui,sans-serif}
+header{background:#0d3a40;color:white}
+nav,main,footer{max-width:1100px;padding:20px 4%;margin:auto}
+nav,footer{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+nav{justify-content:space-between}
+nav a{text-decoration:none}
+a{color:inherit;font-weight:650;text-underline-offset:3px;overflow-wrap:anywhere}
+.intro{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%;margin:16px 0 28px}
+small{font-weight:bold;color:#0a665f;letter-spacing:.09em}
+h1,h2,p{margin:0 0 .75rem}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.052em;margin-top:20px}
+h2{font-size:22px;letter-spacing:-.025em}
+p{color:#425c59}
+aside,section{background:#fff;border:1px solid #d6e1da;border-radius:16px;padding:clamp(16px,3vw,30px);margin-bottom:18px}
+aside{background:#d8f2e6;border-color:#acd5c5;font-size:14px;overflow-wrap:anywhere;margin:0}
+aside strong{font-size:18px}
+aside p{margin-top:6px}
+#account,#gate{font-weight:650;margin:10px 0}
+button,select,input{font:inherit;max-width:100%;border:1px solid #98b3ac;border-radius:8px;min-height:44px;padding:9px;color:inherit;background:white}
+button{font-weight:650;color:white;background:#075c53;border:none;cursor:pointer;padding:12px 18px}
+button:disabled{opacity:.55;cursor:default}
+button.link{background:none;text-decoration:underline;padding:5px 0 0;color:#14534b;display:block;min-height:34px}
+#files{padding:20px;width:100%;background:#f5faf8;border:2px dashed #7baca1}
+#files::file-selector-button{color:white;background:#0d3a40;border:none;border-radius:6px;padding:10px;cursor:pointer;margin-right:14px}
+.row{display:grid;grid-template-columns:68px minmax(0,1fr) minmax(110px,.85fr) minmax(165px,1.1fr);gap:12px;align-items:center;border-top:1px solid #d6e1da;padding:14px 0;font-size:14px;overflow-wrap:anywhere}
+.row label,.row input,.row select{display:block;width:100%;min-width:0}
+.row img{width:68px;height:68px;object-fit:contain;background:#f3f6f3;border-radius:6px}
+#rows{margin:22px 0}
+#error{color:#97271d}
+#result,#error{margin:10px 0 0}
+footer{font-size:14px;padding-bottom:60px}
+@media(max-width:760px){.intro{display:block}.row{grid-template-columns:70px minmax(0,1fr)}.row label{grid-column:1/-1}nav{font-size:14px;gap:8px}aside{margin-top:20px}}
