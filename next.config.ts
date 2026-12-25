@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
 
+// Only the production branch of Workers Builds may default to indexable output.
+if (process.env.WORKERS_CI === "1" && process.env.WORKERS_CI_BRANCH === "main") {
+  process.env.NEXT_PUBLIC_BUILD_ENV ??= "production";
+  process.env.NEXT_PUBLIC_SITE_URL ??= "https://marketplacelistingphotochecker.com";
+}
+
 const nextConfig: NextConfig = {
   output: "export",
   distDir: "dist",

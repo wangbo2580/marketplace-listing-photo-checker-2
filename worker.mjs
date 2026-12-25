@@ -178,16 +178,8 @@ const MARKET_NAMES = {
   facebookmarketplace: "Facebook Marketplace",
   shopify: "Shopify",
 };
-const PAID_PLANS = ["pro", "pro-annual", "studio", "studio-annual"];
-const TIER_BY_PLAN = { pro: "pro", "pro-annual": "pro", studio: "studio", "studio-annual": "studio" };
-const TIER_MONTHLY_CHECKS = { free: 30, pro: 150, studio: 500 };
-// Annual plans are the base tier's allowance at a discount (pricing contract),
-// so every allowance lookup goes through this, never TIER_MONTHLY_CHECKS[tier]
-// directly — an annual tier id would otherwise read as the free limit.
-function monthlyChecksForTier(tier) {
-  return TIER_MONTHLY_CHECKS[TIER_BY_PLAN[tier] ?? tier] ?? TIER_MONTHLY_CHECKS.free;
-}
-
+import { batchSchema, offerReady, access, clientFor, startCheckout, batchWebhook } from "./backend/batch-pass.mjs";
+import reviewPlans from "./lib/review-plans.json" with { type: "json" };
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { ...JSONH, ...extra } });
 }
@@ -270,7 +262,7 @@ async function ensureVisitor(request, env) {
   // sets — their own daily allowance, exactly as the page promises — not a
   // bucket shared with every other cookieless client from the same address.
   const key = crypto.randomUUID();
-  return { key, setCookie: cookieHeader("shipsite_vid", key, 365 * DAY_MS) };
+  return { key, setCookie: cookieHeader("shipsite_vid", key, 365 * DAY_MS / 1000) };
 }
 
 async function first(env, sql, params) {
@@ -283,6 +275,7 @@ async function first(env, sql, params) {
 // backend checker, a brand-new environment — get a working site instead of
 // 500s. Keep in sync with migrations/.
 const SCHEMA_STATEMENTS = [
+  ...batchSchema,
   "CREATE TABLE IF NOT EXISTS accounts ( id INTEGER PRIMARY KEY AUTOINCREMENT, google_sub TEXT UNIQUE, email TEXT NOT NULL, name TEXT, tier TEXT NOT NULL DEFAULT 'free', created_at TEXT NOT NULL, last_seen_at TEXT )",
   "CREATE TABLE IF NOT EXISTS sessions ( id TEXT PRIMARY KEY, account_id INTEGER NOT NULL, expires_at TEXT NOT NULL, created_at TEXT NOT NULL )",
   "CREATE INDEX IF NOT EXISTS idx_sessions_account ON sessions(account_id)",
@@ -293,7 +286,7 @@ const SCHEMA_STATEMENTS = [
   "CREATE INDEX IF NOT EXISTS idx_orders_session ON orders(provider_session_id)",
   "CREATE INDEX IF NOT EXISTS idx_orders_provider_order ON orders(provider_order_id)",
   "CREATE TABLE IF NOT EXISTS plans ( tier TEXT PRIMARY KEY, name TEXT NOT NULL, monthly_usd REAL, annual_usd REAL, visual_checks_per_month INTEGER NOT NULL, provider_product_id TEXT, provider_coupon_id TEXT, active INTEGER NOT NULL DEFAULT 1 )",
-  "INSERT OR IGNORE INTO plans (tier, name, monthly_usd, annual_usd, visual_checks_per_month) VALUES ('free', 'Free', NULL, NULL, 30), ('pro', 'Pro', 9, 90, 150), ('pro-annual', 'Pro yearly', 9, 90, 150), ('studio', 'Studio', 19, 190, 500), ('studio-annual', 'Studio yearly', 19, 190, 500)",
+  "INSERT OR IGNORE INTO plans (tier, name, monthly_usd, annual_usd, visual_checks_per_month) VALUES ('free', 'Free', NULL, NULL, 30)",
   "CREATE TABLE IF NOT EXISTS usage_counts ( visitor_key TEXT NOT NULL, scope TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_key, scope, period) )",
   "CREATE TABLE IF NOT EXISTS shipsite_contact_messages ( id TEXT PRIMARY KEY, path TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL )",
   "CREATE TABLE IF NOT EXISTS shipsite_events ( id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, visitor_key TEXT, props TEXT, sid TEXT, occurred_at TEXT NOT NULL )",
@@ -358,7 +351,7 @@ async function sessionFor(request, env) {
   let account = null;
   if (sub) account = await first(env, "SELECT * FROM accounts WHERE google_sub=?", [sub]);
   if (!account && email) account = await first(env, "SELECT * FROM accounts WHERE email=?", [email]);
-  return { email: account?.email ?? email, name: account?.name ?? "", tier: account?.tier ?? "free", sub };
+  return { email: account?.email ?? email, name: account?.name ?? "", tier: "free", sub };
 }
 
 function googleConfigured(env) {
@@ -376,38 +369,6 @@ function waffoCreds(env) {
     privateKey: (env.PAYMENT_PRIVATE_KEY ?? env.PAYMENT_TEST_PRIVATE_KEY ?? "").replace(/\\n/g, "\n"),
     test,
   };
-}
-
-function pemToDer(pem) {
-  const base64 = pem.replace(/-----BEGIN [^-]+-----/, "").replace(/-----END [^-]+-----/, "").replace(/\s+/g, "");
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return bytes;
-}
-
-// Waffo API-key auth: RSA-SHA256 over "METHOD\nPATH\nTIMESTAMP\nSHA256_BASE64(body)".
-async function waffoRequest(env, method, path, bodyObj) {
-  const { merchantId, privateKey } = waffoCreds(env);
-  const body = bodyObj ? JSON.stringify(bodyObj) : "";
-  const timestamp = Math.floor(Date.now() / 1000).toString();
-  const bodyHash = await sha256B64(body);
-  const toSign = `${method.toUpperCase()}\n${path}\n${timestamp}\n${bodyHash}`;
-  const key = await crypto.subtle.importKey("pkcs8", pemToDer(privateKey), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
-  const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(toSign));
-  const sigB64 = btoa(String.fromCharCode(...new Uint8Array(signature)));
-  const response = await fetch(`https://api.waffo.ai${path}`, {
-    method: method.toUpperCase(),
-    headers: {
-      "Content-Type": "application/json",
-      "X-Merchant-Id": merchantId,
-      "X-Timestamp": timestamp,
-      "X-Signature": sigB64,
-    },
-    body: body === "" ? undefined : body,
-  });
-  const data = await response.json().catch(() => null);
-  return { ok: response.ok, status: response.status, data };
 }
 
 // The rule library the alerts mechanism re-verifies — the same file the
@@ -434,19 +395,26 @@ async function handleApi(request, env, url) {
     if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
     if (path === "/api/auth/google/start") return await authStart(request, env, url);
     if (path === "/api/auth/google/callback") return await authCallback(request, env, url);
-    if (path === "/api/pay/checkout" && method === "GET") return await payCheckout(request, env, url);
-    if (path === "/api/pay/return" && method === "GET") return await payReturn(request, env, url);
+    if (path === "/api/pay/checkout" && method === "POST") return await buyBatch(request,env,url);
+    if (path === "/api/batch/authorize" && method === "POST") {
+      if (!sameSite(request,env,url)) return json({error:"origin"},403);
+      const pass = await accountPass(env,await sessionFor(request,env));
+      return json(pass,pass.active ? 200 : 403);
+    }
+    if (path === "/api/pay/checkout" || path === "/api/pay/cancel") return purchasesUnavailable(request);
+    if (path === "/api/pay/return" || path === "/api/pay/portal") {
+      return new Response(null, { status: 303, headers: { Location: path === "/api/pay/return" ? "/batch/#return" : "/pricing/", "Cache-Control": "no-store" } });
+    }
     if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
     if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
     if (path === "/api/pay/status" && method === "GET") return await payStatus(request, env);
-    if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env, url);
-    if (path === "/api/pay/cancel" && method === "POST") return await payCancel(request, env, url);
-    if (path === "/api/alerts" && method === "GET") return await alertsGet(request, env);
-    if (path === "/api/alerts/platforms" && method === "GET") return await alertPlatformsGet(request, env);
-    if (path === "/api/alerts/platforms" && (method === "POST" || method === "PUT")) return await alertPlatformsSet(request, env);
     if (path === "/api/alerts/reverify" && method === "POST") return await alertsReverify(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
+    if (path.startsWith("/api/pay/") || path.startsWith("/api/batch/")) {
+      console.error("Payment service request failed",method,path);
+      return path === "/api/pay/checkout" ? checkoutProblem(503) : json({error:"payment_service_unavailable"},503);
+    }
     console.error(`api-error ${method} ${path}: ${err?.message ?? err}`);
     return json({ error: "server_error", message: "Something went wrong on our side. Nothing was charged or counted." }, 500);
   }
@@ -533,7 +501,7 @@ async function authCallback(request, env, url) {
   const nextCookie = getCookie(request, "shipsite_next") ?? "/";
   const next = nextCookie.startsWith("/") && !nextCookie.startsWith("//") ? nextCookie : "/";
   const headers = new Headers({ Location: next });
-  headers.append("Set-Cookie", cookieHeader(SESSION_COOKIE, token, 30 * DAY_MS));
+  headers.append("Set-Cookie", cookieHeader(SESSION_COOKIE, token, 30 * DAY_MS / 1000));
   headers.append("Set-Cookie", cookieHeader("shipsite_oauth_state", "", 0));
   headers.append("Set-Cookie", cookieHeader("shipsite_next", "", 0));
   return new Response(null, { status: 302, headers });
@@ -546,7 +514,7 @@ async function authMe(request, env) {
   const { key, setCookie } = await ensureVisitor(request, env);
   const meterKey = `acc:${session.email}`;
   const used = await countFor(env, meterKey, "visual:allowance", new Date().toISOString().slice(0, 7));
-  const perMonth = monthlyChecksForTier(session.tier);
+  const perMonth = reviewPlans.monthly.free;
   const headers = setCookie ? { "Set-Cookie": setCookie } : {};
   return json({ account: { email: session.email, name: session.name, tier: session.tier, visual_checks: { per_month: perMonth, used_this_month: used, remaining: Math.max(0, perMonth - used) } } }, 200, headers);
 }
@@ -567,423 +535,86 @@ async function authLogout(request, env) {
 // pay
 // ---------------------------------------------------------------------------
 
-async function payCheckout(request, env, url) {
-  const plan = url.searchParams.get("plan") ?? url.searchParams.get("tier") ?? "";
-  if (!PAID_PLANS.includes(plan)) return json({ error: "invalid_plan", message: "Unknown plan." }, 400);
-  const session = await sessionFor(request, env);
-  if (!session) {
-    // The buy control is followed to sign-in, which carries the checkout on
-    // to the provider once the buyer returns.
-    const startUrl = `/api/auth/google/start?next=${encodeURIComponent(`${url.pathname}${url.search}`)}`;
-    return new Response(null, { status: 302, headers: { Location: startUrl } });
-  }
-  if (!paymentConfigured(env)) {
-    if (wantsHtml(request)) {
-      return pageHtml(
-        "Checkout",
-        `<h1>Checkout is not connected yet</h1>
-<p>Payments are being set up for this site, so no charge can happen right now. Everything else on the site — the technical checks, the daily free photo check and the resize export — works without an account.</p>`,
-        503,
-      );
-    }
-    return json({ error: "payment_not_connected" }, 503);
-  }
-  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
-  const planRow = await first(env, "SELECT * FROM plans WHERE tier=?", [plan]);
-  if (!planRow?.provider_product_id) {
-    if (wantsHtml(request)) return pageHtml("Checkout", `<h1>Checkout is not set up for this plan yet</h1><p>The ${plan} plan is not wired to a payment product yet. Nothing was charged.</p>`, 503);
-    return json({ error: "payment_not_connected" }, 503);
-  }
-  // The first-month $4 intro price is for a customer's first purchase only:
-  // the coupon is attached when this buyer has no completed order yet.
-  let couponId = null;
-  if (plan === "pro") {
-    const prior = await first(env, "SELECT COUNT(*) AS n FROM orders WHERE account_email=? AND status IN ('completed','paid','active')", [session.email]);
-    if ((prior?.n ?? 0) === 0) couponId = planRow.provider_coupon_id ?? null;
-  }
-  const orderId = crypto.randomUUID();
-  const amountUsd = plan.endsWith("-annual") ? planRow.annual_usd : planRow.monthly_usd;
-  await env.DB.prepare("INSERT INTO orders (id, account_email, tier, provider, provider_session_id, status, amount_usd, created_at) VALUES (?, ?, ?, 'waffo', NULL, 'pending', ?, ?)")
-    .bind(orderId, session.email, plan, couponId ? 4 : amountUsd, nowIso())
-    .run();
-  const created = await waffoRequest(env, "POST", "/v1/actions/checkout/create-session", {
-    storeId: env.WAFFO_STORE_ID,
-    productId: planRow.provider_product_id,
-    productType: "subscription",
-    currency: "USD",
-    metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: plan, account_email: session.email },
-    successUrl: `${url.origin}/api/pay/return?order=${orderId}`,
-    buyerEmail: session.email,
-    ...(couponId ? { couponId } : {}),
-  });
-  const payload = created.data?.data ?? created.data ?? {};
-  const checkoutUrl = payload.checkoutUrl ?? payload.url;
-  if (!created.ok || !checkoutUrl) {
-    console.warn(`waffo-checkout-failed: status=${created.status} body=${JSON.stringify(created.data)?.slice(0, 400)}`);
-    await env.DB.prepare("UPDATE orders SET status='failed', updated_at=? WHERE id=?").bind(nowIso(), orderId).run();
-    if (wantsHtml(request)) return pageHtml("Checkout", `<h1>Checkout could not start</h1><p>The payment provider did not return a checkout. Nothing was charged — please try again in a moment.</p>`, 502);
-    return json({ error: "payment_provider_error" }, 502);
-  }
-  await env.DB.prepare("UPDATE orders SET provider_session_id=?, updated_at=? WHERE id=?").bind(payload.sessionId ?? payload.id ?? null, nowIso(), orderId).run();
-  return new Response(null, { status: 302, headers: { Location: checkoutUrl } });
+// GET links, including retired subscriptions, never create a checkout.
+function purchasesUnavailable(request) {
+  const message = "This checkout link is inactive. Start a new Batch Pass checkout from the batch tool.";
+  return wantsHtml(request) ? pageHtml("Checkout", '<p>' + message + '</p><a href="/batch/">Open batch tool</a>', 409)
+    : json({ error: "purchases_unavailable", message }, 409);
 }
 
-async function payReturn(request, env, url) {
-  const orderId = url.searchParams.get("order") ?? "";
-  if (!env.DB) return pageHtml("Order", `<h1>Order store not configured</h1>`, 503);
-  const order = await first(env, "SELECT * FROM orders WHERE id=?", [orderId]);
-  if (!order) {
-    if (wantsHtml(request)) return pageHtml("Order", `<h1>We could not find that order</h1><p>If you just paid, give it a moment and check your email — or write to us from the contact page.</p>`, 404);
-    return json({ error: "order_not_found" }, 404);
-  }
-  if (wantsHtml(request) || true) {
-    const statusText = order.status === "completed" ? "is paid and active" : order.status === "failed" ? "did not go through" : "is still processing";
-    return pageHtml(
-      "Order",
-      `<h1>Your ${order.tier} plan ${statusText}</h1>
-<p>${order.status === "completed" ? "Your photo-check allowance is live right away. Manage or cancel any time from the pricing page — no support ticket needed." : "If you completed the payment, this page updates when the payment provider confirms it. You are not charged for an unfinished checkout."}</p>`,
-      200,
-    );
-  }
+function sameSite(request,env,url) {
+  return url.origin === env.NEXT_PUBLIC_SITE_URL && request.headers.get("Origin") === url.origin;
 }
 
-async function payWebhook(request, env) {
-  const raw = await request.text();
-  const signature = request.headers.get("X-Waffo-Signature") ?? "";
-  let event = null;
-  try {
-    const { WaffoPancake } = await import("@waffo/pancake-ts");
-    const { merchantId, privateKey } = waffoCreds(env);
-    const client = new WaffoPancake({ merchantId, privateKey });
-    event = client.webhooks.verify(raw, signature);
-  } catch (err) {
-    console.warn(`webhook-verify-failed: ${err?.message ?? err}`);
-    return json({ error: "invalid_signature" }, 401);
-  }
-  if (!env.DB) return json({ received: false, error: "server_error" }, 503);
-  const type = String(event?.type ?? "");
-  const d = event?.data ?? {};
-  const meta = d.orderMetadata ?? d.metadata ?? {};
-  const tier = meta.shipsite_tier_id ?? null;
-  const email = meta.account_email ?? d.customerEmail ?? d.email ?? null;
-  const providerOrderId = d.orderId ?? d.order?.id ?? d.id ?? null;
-  const providerSessionId = d.sessionId ?? d.session?.id ?? null;
-  const subscriptionId = d.subscriptionId ?? d.subscription?.id ?? null;
-  const now = nowIso();
-  const recordOrder = async (status) => {
-    if (providerOrderId && (await first(env, "SELECT id FROM orders WHERE provider_order_id=?", [providerOrderId]))) return false;
-    let updated = 0;
-    if (providerSessionId) {
-      const result = await env.DB
-        .prepare("UPDATE orders SET status=?, provider_order_id=COALESCE(?, provider_order_id), provider_subscription_id=COALESCE(?, provider_subscription_id), updated_at=? WHERE provider_session_id=? AND status='pending'")
-        .bind(status, providerOrderId, subscriptionId, now, providerSessionId)
-        .run();
-      updated = result.meta?.changes ?? 0;
-    }
-    if (!updated && email && tier) {
-      const result = await env.DB
-        .prepare("UPDATE orders SET status=?, provider_order_id=COALESCE(?, provider_order_id), provider_subscription_id=COALESCE(?, provider_subscription_id), updated_at=? WHERE account_email=? AND tier=? AND status='pending'")
-        .bind(status, providerOrderId, subscriptionId, now, email, tier)
-        .run();
-      updated = result.meta?.changes ?? 0;
-    }
-    if (!updated && providerOrderId) {
-      await env.DB
-        .prepare("INSERT OR IGNORE INTO orders (id, account_email, tier, provider, provider_order_id, provider_subscription_id, status, created_at, updated_at) VALUES (?, ?, ?, 'waffo', ?, ?, ?, ?, ?)")
-        .bind(crypto.randomUUID(), email ?? null, tier ?? "unknown", providerOrderId, subscriptionId ?? null, status, now, now)
-        .run();
-    }
-    return true;
-  };
-  switch (type) {
-    case "order.completed":
-    case "subscription.activated":
-    case "subscription.payment_succeeded": {
-      const recorded = await recordOrder("completed");
-      if (recorded) {
-        // The purchase funnel's last step: one checkout_completed event per
-        // order that just completed (recorded=false skips duplicate webhook
-        // deliveries of the same order). visitor_key stays null — a webhook
-        // has no visitor; the order's own tier and amount carry the detail.
-        const order = providerOrderId
-          ? await first(env, "SELECT tier, amount_usd FROM orders WHERE provider_order_id=?", [providerOrderId])
-          : null;
-        await env.DB
-          .prepare("INSERT INTO shipsite_events (id, name, visitor_key, props, occurred_at) VALUES (?, ?, NULL, ?, ?)")
-          .bind(
-            `evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`,
-            "checkout_completed",
-            null,
-            JSON.stringify({
-              moment: "pay_webhook",
-              offer_id: order?.tier ?? tier ?? "unknown",
-              tier: order?.tier ?? tier ?? null,
-              amount_usd: order?.amount_usd ?? null,
-              provider_order_id: providerOrderId ?? null,
-            }),
-            now,
-          )
-          .run();
-      }
-      if (email && tier && TIER_BY_PLAN[tier]) {
-        const account = await first(env, "SELECT id FROM accounts WHERE email=?", [email]);
-        if (account) await env.DB.prepare("UPDATE accounts SET tier=? WHERE id=?").bind(TIER_BY_PLAN[tier], account.id).run();
-        else await env.DB.prepare("INSERT INTO accounts (email, tier, created_at) VALUES (?, ?, ?)").bind(email, TIER_BY_PLAN[tier], now).run();
-      }
-      break;
-    }
-    case "subscription.renewed":
-      await recordOrder("completed");
-      break;
-    case "subscription.plan_changed":
-      if (email && tier && TIER_BY_PLAN[tier]) {
-        const account = await first(env, "SELECT id FROM accounts WHERE email=?", [email]);
-        if (account) await env.DB.prepare("UPDATE accounts SET tier=? WHERE id=?").bind(TIER_BY_PLAN[tier], account.id).run();
-      }
-      break;
-    case "subscription.canceled":
-      await recordOrder("cancel_requested");
-      break;
-    case "subscription.past_due":
-      await recordOrder("past_due");
-      break;
-    case "refund.succeeded": {
-      await recordOrder("refunded");
-      if (email) {
-        const account = await first(env, "SELECT id FROM accounts WHERE email=?", [email]);
-        if (account) await env.DB.prepare("UPDATE accounts SET tier='free' WHERE id=?").bind(account.id).run();
-      }
-      break;
-    }
-    default:
-      break;
-  }
-  return json({ received: true });
+async function batchOwner(session) {
+  return session?.sub ? sha256Hex("prj_440e01ea-f02:" + session.sub) : null;
 }
 
-// Reads only D1 + the worker's own constants, so it answers in every state
-// (the acceptance probe is unconditional): the caller's tier, its limits, and
-// every plan's entitlements.
+async function accountPass(env,session) {
+  return access(env.DB,await batchOwner(session));
+}
+
+function checkoutProblem(status) {
+  return pageHtml("Check your access", '<h1>Checkout could not start</h1><p>Return to your original tab, sign in and refresh access. If you have already paid, do not pay again. Contact support with your receipt.</p><a href="/batch/">Check access</a> · <a href="/contact/">Support</a>',status);
+}
+
+async function buyBatch(request,env,url) {
+  if (!sameSite(request,env,url)) return json({error:"origin"},403);
+  if (!await offerReady(env)) return checkoutProblem(503);
+  if (url.search || !request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded") ||
+      Number(request.headers.get("content-length")) > 512 ||
+      (await request.text()) !== "plan=batch-pass") return purchasesUnavailable(request);
+  const owner = await batchOwner(await sessionFor(request,env));
+  if (!owner) return checkoutProblem(401);
+  if (!await burst(env,"batch:"+owner,"batch:checkout",5,60000)) return checkoutProblem(429);
+  const location = await startCheckout(env.DB,owner,reviewPlans.batchPass.productId,clientFor(env));
+  return new Response(null,{status:303,headers:{Location:location || "/batch/#return","Cache-Control":"no-store"}});
+}
+
+async function payWebhook(request,env) {
+  const status = await batchWebhook(request,env);
+  return json({received:status===200},status);
+}
+
+// The public catalog and the visual check use the same free limits. Historical
+// rows in D1 are records only and must not become offers or entitlements.
 async function payPlan(request, env) {
+  const available = await offerReady(env);
   if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
   const session = await sessionFor(request, env);
-  // A cookie-free visitor gets the free plan and the public limits only: no
-  // visitor key is minted, no meter is read, and buyer identity (used counts,
-  // selected alert platforms) stays behind the verified session.
-  const isPublic = !session;
-  const { key, setCookie } = isPublic ? { key: null, setCookie: null } : await ensureVisitor(request, env);
-  const tier = session?.tier ?? "free";
-  const perMonth = monthlyChecksForTier(tier);
-  const period = session ? new Date().toISOString().slice(0, 7) : new Date().toISOString().slice(0, 10);
-  const meterKey = session ? `acc:${session.email}` : key;
-  const used = meterKey ? await countFor(env, meterKey, "visual:allowance", period) : 0;
-  const planRows = await env.DB
-    .prepare("SELECT tier, name, monthly_usd, annual_usd, visual_checks_per_month FROM plans WHERE active=1 ORDER BY CASE WHEN monthly_usd IS NULL THEN 0 ELSE monthly_usd END")
-    .all();
-  const headers = setCookie ? { "Set-Cookie": setCookie } : {};
-  const ent = paidAlertsTier(tier);
-  const plans = (planRows.results ?? []).map((p) => ({
-    ...p,
-    // Answer with the same numbers the Worker enforces (TIER_MONTHLY_CHECKS),
-    // never a stale plans-table value: a signed-out visitor on the free plan
-    // gets their real allowance here.
-    visual_checks_per_month:
-      TIER_MONTHLY_CHECKS[p.tier] ??
-      (p.tier === "pro-annual" ? TIER_MONTHLY_CHECKS.pro : p.tier === "studio-annual" ? TIER_MONTHLY_CHECKS.studio : p.visual_checks_per_month),
-    rule_change_alerts: paidAlertsTier(p.tier).paid,
-    priority_rule_change_alerts: paidAlertsTier(p.tier).priority,
-    technical_checks: "unlimited",
-    resized_downloads: "unlimited",
-  }));
-  const selected = session ? await alertPlatformsFor(env, session.email) : [];
-  return json(
-    {
-      tier,
-      signed_in: Boolean(session),
-      visual_checks: isPublic
-        ? { per_month: perMonth }
-        : { per_month: perMonth, used_this_period: used, remaining: Math.max(0, perMonth - used) },
-      anonymous_daily_allowance: 1,
-      alerts: { included: ent.paid, priority: ent.priority, selected_platforms: selected },
-      plans,
-    },
-    200,
-    headers,
-  );
-}
-
-// Shipsite's payments contract reads this on the live site: which keys the
-// checkout charges with (live or test), this project id, and the product id
-// each tier's checkout uses.
-async function payStatus(request, env) {
-  const products = {};
-  if (env.DB) {
-    const rows = await env.DB.prepare("SELECT tier, provider_product_id FROM plans WHERE active=1").all();
-    for (const row of rows.results ?? []) products[row.tier] = row.provider_product_id ?? null;
+  const perMonth = reviewPlans.monthly.free;
+  const visualChecks = { per_month: perMonth };
+  if (session) {
+    const used = await countFor(env, "acc:" + session.email, "visual:allowance", nowIso().slice(0, 7));
+    visualChecks.used_this_period = used;
+    visualChecks.remaining = Math.max(0, perMonth - used);
   }
   return json({
+    tier: "free",
+    signed_in: Boolean(session),
+    visual_checks: visualChecks,
+    anonymous_daily_allowance: reviewPlans.guestDaily,
+    sales_open: available,
+    batch_pass: { ...reviewPlans.batchPass, available },
+    access: await accountPass(env,session),
+    plans: [{
+      tier: "free", name: "Free", availability: "available",
+      visual_checks_per_month: perMonth,
+      technical_checks: "unlimited", resized_downloads: "unlimited",
+    }],
+  });
+}
+
+async function payStatus(request, env) {
+  const available = await offerReady(env);
+  return json({
+    sales_open: available,
     keysBound: paymentConfigured(env),
     mode: waffoCreds(env).test ? "test" : "live",
     provider: "waffo",
     project: env.SHIPSITE_PROJECT_ID ?? null,
-    products,
+    products: available ? { "batch-pass": reviewPlans.batchPass.productId } : {},
   });
-}
-
-async function payPortal(request, env, url) {
-  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
-  const session = await sessionFor(request, env);
-  if (!session) {
-    // A browser following the "Manage plan" link is sent to sign-in, which
-    // carries the portal on once the buyer returns; a page's fetch call gets
-    // the JSON error.
-    if (wantsHtml(request)) {
-      const startUrl = `/api/auth/google/start?next=${encodeURIComponent(`${url.pathname}${url.search}`)}`;
-      return new Response(null, { status: 302, headers: { Location: startUrl } });
-    }
-    return json({ error: "auth_required" }, 401);
-  }
-  const orders = await env.DB.prepare("SELECT id, tier, status, amount_usd, provider_subscription_id, created_at, updated_at FROM orders WHERE account_email=? ORDER BY created_at DESC LIMIT 20").bind(session.email).all();
-  const rows = orders.results ?? [];
-  const active = rows.find((o) => o.status === "completed" && (o.tier === "pro" || o.tier === "studio" || o.tier === "pro-annual" || o.tier === "studio-annual"));
-  const tier = session.tier;
-  const perMonth = monthlyChecksForTier(tier);
-  const used = await countFor(env, `acc:${session.email}`, "visual:allowance", new Date().toISOString().slice(0, 7));
-  const subscription = active
-    ? { status: active.status === "completed" ? "active" : active.status, tier: active.tier, since: active.created_at, subscription_id: active.provider_subscription_id ?? null, provider: "waffo" }
-    : { status: "none", tier, provider: null };
-  const ent = paidAlertsTier(tier);
-  const selectedPlatforms = await alertPlatformsFor(env, session.email);
-  const portalAlerts =
-    ent.paid && selectedPlatforms.length
-      ? (
-          await env.DB.prepare(`SELECT id, market, rule_label, change_kind, new_checked_on, detected_at FROM alerts WHERE market IN (${selectedPlatforms.map(() => "?").join(", ")}) ORDER BY detected_at DESC LIMIT 10`)
-            .bind(...selectedPlatforms)
-            .all()
-        ).results ?? []
-      : [];
-  const body = {
-    subscription,
-    cancel_requested: rows.some((o) => o.status === "cancel_requested"),
-    orders: rows,
-    allowance: { tier, per_month: perMonth, used_this_month: used, remaining: Math.max(0, perMonth - used) },
-    renewal: tier === "free" ? null : tier.includes("annual") ? { price_usd: tier === "pro" ? 90 : 190, period: "yearly" } : { price_usd: tier === "pro" ? 9 : 19, period: "monthly" },
-    alerts: { included: ent.paid, priority: ent.priority, selected_platforms: selectedPlatforms, items: portalAlerts },
-  };
-  if (!wantsHtml(request)) return json(body);
-  const cancelled = url.searchParams.get("cancelled") === "1";
-  const alertsSaved = url.searchParams.get("saved") === "1";
-  const renewText = body.renewal ? `It renews at $${body.renewal.price_usd} per ${body.renewal.period === "yearly" ? "year" : "month"} until you cancel.` : "You are on the free tier.";
-  const cancelForm =
-    active && paymentConfigured(env) && !body.cancel_requested
-      ? `<form method="post" action="/api/pay/cancel"><button type="submit">Cancel my plan</button></form><p class="small">Cancelling stops the next renewal; your allowance stays until the period you already paid for ends.</p>`
-      : body.cancel_requested
-        ? `<p>Cancellation requested — the plan stays active until the paid period ends, then it does not renew.</p>`
-        : "";
-  const alertsBlock = `<h2 style="font-size:18px">Rule-change alerts${ent.priority ? " — priority" : ""}</h2>
-${alertsSaved ? `<p><strong>Platforms saved.</strong> Alerts for the platforms you follow appear here.</p>` : ""}
-${
-  ent.paid
-    ? selectedPlatforms.length
-      ? `<p>You follow ${selectedPlatforms.map((m) => alertPlatformName(m)).join(", ")}${portalAlerts.length ? " — latest rule changes:" : " — no rule changes yet; the rule library is re-verified daily."}</p>${
-          portalAlerts.length
-            ? `<ul>${portalAlerts
-                .map(
-                  (a) =>
-                    `<li>${String(a.detected_at ?? "").slice(0, 10)} — ${alertPlatformName(a.market)}: ${a.rule_label} — ${alertChangeText(a.change_kind)}${a.new_checked_on ? ` (verified ${a.new_checked_on})` : ""}</li>`,
-                )
-                .join("")}</ul>`
-            : ""
-        }`
-      : `<p>No platforms followed yet — pick the ones you sell on:</p>`
-    : `<p>Rule-change alerts come with Pro or Studio. Your platform picks are saved below and alerts start the moment your plan is active.</p>`
-}
-<form method="post" action="/api/alerts/platforms">
-${ALERT_MARKETS.map((m) => `<label style="display:block;margin:4px 0"><input type="checkbox" name="platforms" value="${m}"${selectedPlatforms.includes(m) ? " checked" : ""}> ${alertPlatformName(m)}</label>`).join("")}
-<button type="submit">Save my platforms</button>
-</form>`;
-  return pageHtml(
-    "Manage plan",
-    `<h1>Your plan: ${tier === "free" ? "Free" : tier}</h1>
-${cancelled ? `<p><strong>Cancellation received.</strong> Nothing further is charged.</p>` : ""}
-<p>${tier === "free" ? "You are on the free tier: technical checks are unlimited, and signed-in photo checks are 30 a month." : `Photo checks: ${perMonth} a month (used ${used}).`} ${renewText}</p>
-${cancelForm}
-${alertsBlock}
-<h2 style="font-size:18px">Orders</h2>
-${rows.length ? `<ul>${rows.map((o) => `<li>${o.created_at?.slice(0, 10)} — ${o.tier} — ${o.status}${o.amount_usd ? ` — $${o.amount_usd}` : ""}</li>`).join("")}</ul>` : "<p>No orders yet.</p>"}`,
-    200,
-  );
-}
-
-async function payCancel(request, env, url) {
-  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
-  const session = await sessionFor(request, env);
-  const deny = (status, body) => (wantsHtml(request) ? pageHtml("Manage plan", body.html ?? `<h1>${body.message ?? "Cancel failed"}</h1>`, status) : json({ error: body.error ?? "cancel_failed", message: body.message }, status));
-  if (!session) return deny(401, { error: "auth_required", html: `<h1>Sign in to manage your plan</h1>` });
-  if (!paymentConfigured(env)) {
-    return deny(503, { error: "payment_not_connected", html: `<h1>Payments are not connected yet</h1><p>Self-serve cancellation activates with checkout. Until then write to us from the contact page and we will cancel and refund per the refund policy.</p>` });
-  }
-  const order = await first(env, "SELECT * FROM orders WHERE account_email=? AND provider_subscription_id IS NOT NULL AND status IN ('completed','active') ORDER BY created_at DESC", [session.email]);
-  if (!order) return deny(400, { error: "no_subscription", html: `<h1>There is no active subscription to cancel</h1>` });
-  try {
-    const { WaffoPancake } = await import("@waffo/pancake-ts");
-    const { merchantId, privateKey } = waffoCreds(env);
-    const client = new WaffoPancake({ merchantId, privateKey });
-    await client.orders.cancelSubscription(order.provider_subscription_id, { timing: "end_of_period" });
-  } catch (err) {
-    console.warn(`cancel-failed: ${err?.message ?? err}`);
-    return deny(502, { error: "cancel_failed", html: `<h1>Cancellation did not go through</h1><p>Please try again, or write to us and we will cancel it per the refund policy.</p>` });
-  }
-  await env.DB.prepare("UPDATE orders SET status='cancel_requested', updated_at=? WHERE id=?").bind(nowIso(), order.id).run();
-  if (wantsHtml(request)) return new Response(null, { status: 302, headers: { Location: "/api/pay/portal?cancelled=1" } });
-  return json({ ok: true, cancel_requested: true });
-}
-
-// ---------------------------------------------------------------------------
-// rule-change alerts — the pricing contract's Pro/Studio entitlement
-// (Pro D17: "Rule-change alerts for your selected platforms"; Studio D18 /
-// PRD sp4: "Priority rule-change alerts"). The rule library carries each
-// rule's verified date; re-verification diffs the shipped library against
-// stored fingerprints and records an alert for every rule whose verified
-// date or requirement changed. Delivery serves alerts for a subscriber's
-// selected platforms: Studio immediately (priority), Pro after the
-// priority window.
-// ---------------------------------------------------------------------------
-
-const ALERT_MARKETS = (RULE_LIBRARY.platforms ?? []).map((p) => p.id);
-const ALERT_PRO_DELAY_MS = 24 * DAY_MS;
-
-function normalizeAlertMarket(raw) {
-  const key = String(raw ?? "").toLowerCase().replace(/[^a-z]/g, "");
-  const market = key === "facebookmarketplace" ? "facebook" : key;
-  return ALERT_MARKETS.includes(market) ? market : null;
-}
-
-function paidAlertsTier(tier) {
-  if (tier === "studio" || tier === "studio-annual") return { paid: true, priority: true };
-  if (tier === "pro" || tier === "pro-annual") return { paid: true, priority: false };
-  return { paid: false, priority: false };
-}
-
-function alertPlatformName(market) {
-  const preset = (RULE_LIBRARY.platforms ?? []).find((p) => p.id === market);
-  return preset?.name ?? market;
-}
-
-function alertChangeText(kind) {
-  return kind === "requirement"
-    ? "requirement changed"
-    : kind === "verified_date"
-      ? "re-verified with a new date"
-      : kind === "removed"
-        ? "rule removed"
-        : kind;
-}
-
-async function alertPlatformsFor(env, email) {
-  if (!email) return [];
-  const rows = await env.DB.prepare("SELECT market FROM alert_platforms WHERE account_email=? ORDER BY market").bind(email).all();
-  return (rows.results ?? []).map((r) => r.market);
 }
 
 async function reverifyRules(env) {
@@ -1033,100 +664,6 @@ async function reverifyRules(env) {
     }
   }
   return { ok: true, created_count: created.length, created, scanned: seen.size };
-}
-
-async function alertPlatformsGet(request, env) {
-  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
-  const session = await sessionFor(request, env);
-  if (!session) return json({ error: "auth_required", message: "Sign in to choose the platforms you want alerts about." }, 401);
-  const selected = await alertPlatformsFor(env, session.email);
-  const ent = paidAlertsTier(session.tier);
-  return json({ selected_platforms: selected, alerts_included: ent.paid, priority: ent.priority });
-}
-
-async function alertPlatformsSet(request, env) {
-  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
-  const session = await sessionFor(request, env);
-  if (!session) return json({ error: "auth_required", message: "Sign in to choose the platforms you want alerts about." }, 401);
-  const contentType = request.headers.get("Content-Type") ?? "";
-  let raw = null;
-  if (contentType.includes("application/json")) {
-    const payload = await request.json().catch(() => null);
-    raw = Array.isArray(payload?.platforms) ? payload.platforms : Array.isArray(payload) ? payload : null;
-  } else {
-    const form = await request.formData().catch(() => null);
-    if (form) raw = form.getAll("platforms").map((v) => String(v));
-  }
-  if (!raw) {
-    return json({ error: "invalid_request", message: 'Send { "platforms": ["ebay", "etsy"] } or a form with platforms fields.' }, 400);
-  }
-  const selected = [];
-  const ignored = [];
-  for (const item of raw.slice(0, 24)) {
-    const market = normalizeAlertMarket(item);
-    if (market && !selected.includes(market)) selected.push(market);
-    else if (!market) ignored.push(String(item).slice(0, 40));
-  }
-  const now = nowIso();
-  await env.DB.prepare("DELETE FROM alert_platforms WHERE account_email=?").bind(session.email).run();
-  for (const market of selected) {
-    await env.DB
-      .prepare("INSERT OR IGNORE INTO alert_platforms (account_email, market, created_at) VALUES (?, ?, ?)")
-      .bind(session.email, market, now)
-      .run();
-  }
-  const ent = paidAlertsTier(session.tier);
-  if (wantsHtml(request)) return new Response(null, { status: 302, headers: { Location: "/api/pay/portal?saved=1" } });
-  return json({
-    ok: true,
-    selected_platforms: selected,
-    ignored,
-    alerts_included: ent.paid,
-    priority: ent.priority,
-    message: ent.paid ? "Alerts for your platforms are on." : "Platforms saved — rule-change alerts activate with Pro or Studio.",
-  });
-}
-
-async function alertsGet(request, env) {
-  if (!env.DB) return json({ error: "server_error", message: "Storage is not configured." }, 503);
-  const session = await sessionFor(request, env);
-  if (!session) {
-    if (wantsHtml(request)) return pageHtml("Rule-change alerts", `<h1>Sign in to read your alerts</h1><p>Your plan's rule-change alerts live behind your account.</p>`, 401);
-    return json({ error: "auth_required", message: "Sign in to read your rule-change alerts." }, 401);
-  }
-  const ent = paidAlertsTier(session.tier);
-  if (!ent.paid) {
-    if (wantsHtml(request)) return pageHtml("Rule-change alerts", `<h1>Rule-change alerts come with Pro or Studio</h1><p>Pick your platforms on the <a href="/pricing/#plans">pricing page</a>, start a plan, and their rule changes appear here.</p>`, 403);
-    return json({ error: "plan_required", message: "Rule-change alerts come with Pro or Studio — pick your platforms, start a plan, and they appear here." }, 403);
-  }
-  const selected = await alertPlatformsFor(env, session.email);
-  if (!selected.length) {
-    return json({
-      tier: session.tier,
-      priority: ent.priority,
-      selected_platforms: [],
-      alerts: [],
-      note: "Choose the platforms you sell on and their rule changes appear here.",
-    });
-  }
-  // Studio priority: alerts are readable the moment they are detected. Pro
-  // subscribers read them after the priority window has passed.
-  const cutoff = new Date(Date.now() - (ent.priority ? 0 : ALERT_PRO_DELAY_MS)).toISOString();
-  const placeholders = selected.map(() => "?").join(", ");
-  const rows = await env.DB
-    .prepare(
-      `SELECT id, market, rule_id, rule_kind, rule_label, change_kind, old_requirement, new_requirement, old_checked_on, new_checked_on, detected_at FROM alerts WHERE market IN (${placeholders}) AND detected_at <= ? ORDER BY detected_at DESC, market LIMIT 100`,
-    )
-    .bind(...selected, cutoff)
-    .all();
-  const alerts = rows.results ?? [];
-  for (const alert of alerts) {
-    await env.DB
-      .prepare("INSERT OR IGNORE INTO alert_deliveries (alert_id, account_email, delivered_at) VALUES (?, ?, ?)")
-      .bind(alert.id, session.email, nowIso())
-      .run();
-  }
-  return json({ tier: session.tier, priority: ent.priority, selected_platforms: selected, delivered_count: alerts.length, alerts });
 }
 
 async function alertsReverify(request, env) {
@@ -1284,12 +821,16 @@ async function visualCheck(request, env) {
   const now = new Date();
   const dayPeriod = now.toISOString().slice(0, 10);
   const monthPeriod = now.toISOString().slice(0, 7);
-  const tierLimit = session ? monthlyChecksForTier(session.tier) : 1;
+  const tierLimit = session ? reviewPlans.monthly.free : reviewPlans.guestDaily;
   const period = session ? monthPeriod : dayPeriod;
   if (!(await burst(env, `visual:${meterKey}`, "visual:burst", 10, 60_000))) return json({ error: "rate_limited", message: "Too many checks in a minute — wait a moment." }, 429);
   const used = await countFor(env, meterKey, "visual:allowance", period);
   if (used >= tierLimit) {
-    return json({ error: "limit_reached", detail: session ? "Monthly visual-check limit reached — it resets on the 1st." : "Daily visual-check limit reached — it resets tomorrow." }, 429);
+    return json({
+      error: "limit_reached",
+      detail: session ? "Monthly visual-check limit reached. Resets on the 1st (UTC)." : "Daily visual-check limit reached. Resets tomorrow (UTC).",
+      usage: { remaining_today: 0, tier: session?.tier ?? "anonymous", per_month: tierLimit },
+    }, 429);
   }
   const siteUsed = await countFor(env, "site", "visual:site:day", dayPeriod);
   if (siteUsed >= 600) return json({ error: "site_rate_limited", message: "The checker is very busy right now — please try again in a little while." }, 429);
@@ -1326,8 +867,8 @@ async function visualCheck(request, env) {
     path: "/api/check/visual",
     occurredAt: now.toISOString(),
     tier: session ? session.tier : "anonymous",
-    access: session && session.tier !== "free" ? "paid" : "free",
-    allowance: session ? monthlyChecksForTier(session.tier) : TIER_MONTHLY_CHECKS.free,
+    access: "free",
+    allowance: tierLimit,
     reachedLimit: used === tierLimit - 1,
     excluded: trialExcluded,
   };
@@ -1362,9 +903,9 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
       // object when the model emitted valid JSON — accept both.
       const raw = result?.response;
       text = typeof raw === "string" ? raw : raw && typeof raw === "object" ? JSON.stringify(raw) : null;
-      if (!text) console.warn(`visual-ai-shape: ${JSON.stringify(result)?.slice(0, 400)}`);
-    } catch (err) {
-      console.warn(`visual-ai-error: ${err?.message ?? err}`);
+      if (!text) console.warn("visual-ai-shape: no response");
+    } catch {
+      console.warn("visual-ai-error");
       break;
     }
   }
@@ -1387,7 +928,7 @@ Respond with ONLY minified JSON, no prose before or after, exactly in this shape
   // keeps their free check for a photo the model can judge.
   const unjudged = !findings || findings.every((f) => f.verdict === "review");
   if (unjudged) {
-    console.warn(`visual-ai-unjudged: ${text ? `len=${text.length} head=${text.slice(0, 240).replace(/\s+/g, " ")}` : "no text"}`);
+    console.warn("visual-ai-unjudged");
     await settleTrialTask(env, { ...trialJob, outcome: "error", reachedLimit: false, costMicros: costMicrosFromUsage(aiUsage) });
     return json(
       {
@@ -1561,7 +1102,7 @@ function applyBaseHeaders(request, env, headers) {
   headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
   if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
   // Previews (any host that is not the production domain) stay out of search.
-  if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (preview || /^\/(api|batch)(\/|$)/.test(new URL(request.url).pathname)) headers.set("X-Robots-Tag", "noindex, nofollow");
 }
 
 export function publicHostRedirect(request, env) {
@@ -1623,6 +1164,8 @@ export default {
       const api = await handleApi(request, env, url);
       const apiHeaders = new Headers(api.headers);
       applyBaseHeaders(request, env, apiHeaders);
+      apiHeaders.set("Cache-Control", "private, no-store");
+      apiHeaders.set("Referrer-Policy", "no-referrer");
       return new Response(api.body, { status: api.status, statusText: api.statusText, headers: apiHeaders });
     }
     // Custom routes end here; only a static public page can answer from the
@@ -1670,7 +1213,7 @@ export default {
   },
 
   // Daily re-verification of the rule library: a rule whose verified date or
-  // requirement changed creates an alert record for subscribers' delivery.
+  // requirement changed creates a record for review.
   async scheduled(controller, env, ctx) {
     // The events contract's retention: browser-written event rows (evt_) older
     // than 90 days are deleted; purchase-funnel rows (evs_) stay.

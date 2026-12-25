@@ -49,7 +49,7 @@ function fireToolEvent(name: string, props: Record<string, unknown> = {}) {
 // imports lib/site-config or page content.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { LimitCard, OfferCard } from "@/components/Paywall";
+import limits from "@/lib/review-plans.json";
 import {
   PLATFORMS,
   presetFor,
@@ -66,9 +66,12 @@ import {
 } from "@/lib/rules";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { startAttempt, completeTask, failTask, endToolJob } from "@/lib/tool-jobs";
+import { RULEBOOK_VERSION } from "@/lib/rules";
+import CoverReview from "./CoverReview";
+import { forUploader, type EbayUploader } from "@/lib/rules";
 import { trackEvent } from "@/lib/track";
 
-type PhotoEntry = { file: File; meta: PhotoMeta; example?: boolean };
+type PhotoEntry = { order?: number; file: File; meta: PhotoMeta; example?: boolean };
 type WorkPhoto = { file: File; meta: PhotoMeta | null; example?: boolean };
 
 type VisualFinding = {
@@ -80,23 +83,21 @@ type VisualFinding = {
 };
 type VisualResponse = {
   findings?: VisualFinding[];
-  usage?: { remaining_today?: number; tier?: string };
+  usage?: { remaining_today?: number; tier?: string; per_month?: number };
+  detail?: string;
   code?: string;
   error?: string;
 };
 type VisualState =
   | { status: "idle" }
   | { status: "busy"; late: boolean }
-  | { status: "done"; findings: VisualFinding[]; remaining: number; tier: string }
-  | { status: "error"; message: string; paywall?: "daily_limit" | "monthly_quota" };
+  | { status: "done"; findings: VisualFinding[] }
+  | { status: "error"; message: string };
 type ResizeState =
   | { status: "idle" }
   | { status: "busy" }
   | { status: "done"; result: ResizeResult; png: ResizeResult; fromW: number; fromH: number; target: number }
   | { status: "error"; message: string };
-
-const VISUAL_FREE_DAILY = 1;
-const TIER_MONTHLY: Record<string, number> = { free: 0, pro: 60, studio: 200 };
 
 /** Budget for the client-side downscale before the check sends the original
  * file instead: in a fresh/headless context the canvas preprocess can stall
@@ -156,7 +157,22 @@ function maxPhotosOf(preset: PlatformPreset): number {
 
 export default function ListingChecker({ t }: { t: UiStrings }) {
   const [marketplace, setMarketplace] = useState(PLATFORMS[0]?.id ?? "eBay");
-  const preset: PlatformPreset = useMemo(() => presetFor(marketplace), [marketplace]);
+  const [uploader, setUploader] = useState<EbayUploader>("unknown");
+  const preset: PlatformPreset = useMemo(() => forUploader(presetFor(marketplace), uploader), [marketplace, uploader]);
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("platform");
+    if (requested && PLATFORMS.some(p => p.id === requested)) setMarketplace(requested);
+  }, []);
+  const selection = useRef(0);
+  const attempt = useRef("");
+  const done = useRef(false);
+  const counts = useRef(new Set<string>());
+  const emit = useCallback((name: string, context: string) => {
+    const key = marketplace + ":" + name + ":" + context;
+    if (!attempt.current || counts.current.has(key)) return;
+    counts.current.add(key);
+    fireToolEvent(name, { tool: "cover-preview", preset: marketplace, variant: context, rules: RULEBOOK_VERSION });
+  }, [marketplace]);
 
   const [photos, setPhotos] = useState<PhotoEntry[]>([]);
   const [phase, setPhase] = useState<"arrival" | "ready" | "working" | "checked">("arrival");
@@ -171,7 +187,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   // check never consumes quota and the server reports what it kept in its
   // own response, so this is only ever set from a server answer — never
   // decremented locally.
-  const [meter, setMeter] = useState<{ remaining: number; tier: string } | null>(null);
+  const [meter, setMeter] = useState<{ remaining: number; tier: string; limit?: number } | null>(null);
   const [resize, setResize] = useState<ResizeState>({ status: "idle" });
 
   const [dragging, setDragging] = useState(false);
@@ -192,18 +208,39 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     timers.current = [];
   };
 
+  useEffect(() => {
+    const urls = photos.map(entry => entry.meta.url);
+    return () => { for (const url of urls) URL.revokeObjectURL(url); };
+  }, [photos.length ? photos.map(p => p.meta.id).sort().join("|") : ""]);
+
   const addFiles = useCallback(async (files: File[]) => {
     const list = files.filter((f) => f.size > 0);
     if (!list.length) return;
+    const revision = ++selection.current;
+    clearTimers();
+    setPhase("arrival");
+    attempt.current = "";
+    setReport(null);
+    setPhotos([]);
+    setWork(null);
+    setNote("Reading photos on this device…");
     const entries: PhotoEntry[] = [];
     for (const file of list) {
-      entries.push({ file, meta: await readPhoto(file) });
+      entries.push({ order: entries.length, file, meta: await readPhoto(file) });
+      if (revision !== selection.current) {
+        entries.forEach(e => URL.revokeObjectURL(e.meta.url));
+        return;
+      }
     }
     clearTimers();
+    done.current = false;
+    counts.current.clear();
+    attempt.current = entries.some(e=>e.meta.readable) ? startAttempt("technical-check", false) : "";
     setPhotos(entries);
+    setVisual({ status: "idle" });
     setReport(null);
     setResize({ status: "idle" });
-    setWork((w) => w ?? { file: entries[0].file, meta: entries[0].meta });
+    setWork(entries[0]);
     setNote("");
     setPhase("ready");
   }, []);
@@ -211,12 +248,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   /** The real check, on entries already in hand (the primary and the sample chips share it). */
   const runCheck = useCallback(
     (entries: PhotoEntry[]) => {
-      const attemptId = startAttempt("technical-check", phase === "checked");
-      const visitorCheck = entries.some(({ meta, example }) => !example && (meta.width ?? 0) > 0 && (meta.height ?? 0) > 0);
-      if (visitorCheck) {
-        trackEvent("tool_start", { tool: "technical-check", attempt_id: attemptId });
-        trackEvent("tool_used", { tool: "technical-check", attempt_id: attemptId });
-      }
+      const attemptId = attempt.current;
       const startedAt = Date.now();
       clearTimers();
       setNote("");
@@ -243,7 +275,9 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           setReport(rows);
           setPct(100);
           setPhase("checked");
-          completeTask("technical-check", attemptId, visitorCheck ? {} : { excluded: true });
+          if (!attemptId || done.current || attempt.current !== attemptId) return;
+          done.current = true;
+          completeTask("technical-check", attemptId, { preset: preset.id, count: entries.filter(p => p.meta.readable).length });
           endToolJob({
             tool: "technical-check",
             outcome: "success",
@@ -261,13 +295,13 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         }, 140 + stages.length * 200),
       );
     },
-    [preset, t, phase],
+    [preset, t],
   );
 
   const check = useCallback(() => {
     if (phase === "working") return;
     if (!photos.length) {
-      failTask("technical-check", startAttempt("technical-check", false), "no_photo");
+      fireToolEvent("photo_prompt");
       setNote(t.noPhotosYet);
       photosInput.current?.focus();
       return;
@@ -276,6 +310,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   }, [phase, photos, runCheck, t]);
 
   const onMarketplace = (next: string) => {
+    clearTimers();
     setMarketplace(next);
     if (photos.length) {
       setReport(null);
@@ -290,6 +325,10 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   };
 
   const clearPhotos = () => {
+    selection.current++;
+    attempt.current = "";
+    setNote("");
+    if (photosInput.current) photosInput.current.value = "";
     clearTimers();
     setPhotos([]);
     setReport(null);
@@ -325,13 +364,13 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       picked = await settleBy(pendingWork.current, PREPROCESS_BUDGET_MS, () => null);
     }
     if (!picked) {
-      failTask("visual-check", startAttempt("visual-check", visual.status === "error"), "no_photo");
+      fireToolEvent("photo_prompt");
       setVisual({ status: "error", message: t.errNoPhoto });
       visualInput.current?.focus();
       return;
     }
     if (visual.status === "busy") return;
-    const attemptId = startAttempt("visual-check", visual.status === "error");
+    const attemptId = picked.example ? "" : startAttempt("visual-check", visual.status === "error");
     clearTimers();
     setVisual({ status: "busy", late: false });
     timers.current.push(window.setTimeout(() => setVisual({ status: "busy", late: true }), 1300));
@@ -369,8 +408,8 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       new Promise<void>((resolve) => timers.current.push(window.setTimeout(resolve, Math.max(0, ms))));
     if (!response) {
       const reason = timedOut ? "timeout" : "network";
-      failTask("visual-check", attemptId, reason);
-      endToolJob({ tool: "visual-check", outcome: "fail", reason, lane: "cloud", ms: Date.now() - started });
+      if (attemptId) failTask("visual-check", attemptId, reason);
+      if (attemptId) endToolJob({ tool: "visual-check", outcome: "fail", reason, lane: "cloud", ms: Date.now() - started });
       await finishLate(waited > 1300 ? 0 : 1300 - waited);
       setVisual({ status: "error", message: timedOut ? t.errTimeout : t.errNet });
       return;
@@ -379,13 +418,12 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       const data = (await response.json().catch(() => ({}))) as VisualResponse;
       if (Array.isArray(data.findings) && data.findings.length) {
         await finishLate(waited > 1300 ? 0 : 1300 - waited);
-        setMeter({ remaining: data.usage?.remaining_today ?? 0, tier: data.usage?.tier ?? "anonymous" });
+        setMeter({ remaining: data.usage?.remaining_today ?? 0, tier: data.usage?.tier ?? "anonymous", limit: data.usage?.per_month });
         setVisual({
           status: "done",
           findings: data.findings,
-          remaining: data.usage?.remaining_today ?? 0,
-          tier: data.usage?.tier ?? "anonymous",
         });
+        if (!attemptId) return;
         fireToolEvent("visual_check_done", {
           marketplace,
           remaining: data.usage?.remaining_today ?? 0,
@@ -401,8 +439,8 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           kbps: uploadBytes ? Math.round((uploadBytes * 8) / Math.max(1, waited)) : undefined,
         });
       } else {
-        failTask("visual-check", attemptId, "unjudged");
-        endToolJob({ tool: "visual-check", outcome: "fail", reason: "unjudged", lane: "cloud", ms: Date.now() - started });
+        if (attemptId) failTask("visual-check", attemptId, "unjudged");
+        if (attemptId) endToolJob({ tool: "visual-check", outcome: "fail", reason: "unjudged", lane: "cloud", ms: Date.now() - started });
         setVisual({ status: "error", message: t.errBadPhoto });
       }
       return;
@@ -417,14 +455,15 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     const withMessage = data as VisualResponse & { message?: string };
     const serverMessage = typeof withMessage.message === "string" ? withMessage.message : "";
     if (typeof data.usage?.remaining_today === "number") {
-      setMeter({ remaining: data.usage.remaining_today, tier: data.usage.tier ?? "anonymous" });
+      setMeter({ remaining: data.usage.remaining_today, tier: data.usage.tier ?? "anonymous", limit: data.usage.per_month });
     }
     let message = t.errNet;
     if (response.status === 503) message = serverMessage || t.errNotConnected;
-    else if (response.status === 429) message = code === "site_rate_limited" ? t.errSiteCap : t.errLimit;
+    else if (response.status === 429 && code === "limit_reached") {
+      message = data.detail?.startsWith("Monthly") ? t.errQuota : t.errLimit;
+    } else if (response.status === 429) message = serverMessage || t.errSiteCap;
     else if (response.status === 402) message = t.errQuota;
-    else if (response.status === 401) message = t.errLimit;
-    else if (response.status === 400) message = t.errBadPhoto;
+    else if (response.status === 400 || response.status === 413) message = serverMessage || t.errBadPhoto;
     const reason =
       response.status === 429
         ? "rate_limited"
@@ -437,8 +476,8 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             : response.status === 400
               ? "bad_photo"
               : "provider_error";
-    failTask("visual-check", attemptId, reason);
-    endToolJob({
+    if (attemptId) failTask("visual-check", attemptId, reason);
+    if (attemptId) endToolJob({
       tool: "visual-check",
       outcome: "fail",
       reason,
@@ -448,25 +487,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       kbps: uploadBytes ? Math.round((uploadBytes * 8) / Math.max(1, waited)) : undefined,
     });
     await finishLate(waited > 1300 ? 0 : 1300 - waited);
-    // Free-allowance paywall: a 429 (the tier's daily or monthly visual
-    // limit — never the site-wide rate cap) or a 402 means the visitor has
-    // run out of their free allowance. Show the in-design upgrade prompt
-    // and record both funnel steps once, here at the moment it shows
-    // (never in render, which re-runs).
-    const detail = typeof (data as { detail?: unknown }).detail === "string" ? ((data as { detail?: string }).detail ?? "") : "";
-    const paywall: "daily_limit" | "monthly_quota" | undefined =
-      response.status === 402
-        ? "monthly_quota"
-        : response.status === 429 && code !== "site_rate_limited"
-          ? detail.startsWith("Monthly")
-            ? "monthly_quota"
-            : "daily_limit"
-          : undefined;
-    if (paywall) {
-      fireToolEvent("paywall_shown", { moment: "visual_check", offer_id: "pro", variant: paywall });
-      fireToolEvent("upgrade_prompt_shown", { moment: "visual_check", offer_id: "pro", variant: paywall });
-    }
-    setVisual({ status: "error", message, paywall });
+    setVisual({ status: "error", message });
   }, [work, visual.status, marketplace, t]);
 
   // ---- resize-export: canvas resize in this browser, then download ----
@@ -474,18 +495,18 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   const runResizeFor = useCallback(
     async (picked: WorkPhoto | null) => {
       if (!picked || !picked.meta) {
-        failTask("resize-export", startAttempt("resize-export", resize.status === "error"), "no_photo");
+        fireToolEvent("photo_prompt");
         setResize({ status: "error", message: t.errPickFirst });
         resizeInput.current?.focus();
         return;
       }
       if (resize.status === "busy") return;
-      const attemptId = startAttempt("resize-export", resize.status === "error");
+      const attemptId = picked.example ? "" : startAttempt("resize-export", resize.status === "error");
       const startedAt = Date.now();
       setResize({ status: "busy" });
       try {
-        const target = resizeTargetFor(preset);
-        // The preset's own file-size cap (Etsy 1 MB, eBay 7 MB): the JPEG
+        const target = resizeTargetFor(preset, picked.meta);
+        // The preset's hard file-size cap: the JPEG
         // copy steps its quality down until it fits, so the resize fixes the
         // whole size failure the check flagged, not just the pixel count.
         const cap = resizeCapFor(preset);
@@ -502,6 +523,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         // (the preset's target unless the cap forced a smaller fit), never a
         // resize that did not happen.
         setResize({ status: "done", result, png, fromW: w0, fromH: h0, target: Math.max(result.width, result.height) });
+        if (!attemptId) return;
         completeTask("resize-export", attemptId);
         const tookMs = Date.now() - startedAt;
         endToolJob({
@@ -519,8 +541,8 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         // (Chromium delivers it, WebKit refuses it) — the anchors are what
         // every engine and every driver can click and verify.
       } catch {
-        failTask("resize-export", attemptId, "resize_failed");
-        endToolJob({
+        if (attemptId) failTask("resize-export", attemptId, "resize_failed");
+        if (attemptId) endToolJob({
           tool: "resize-export",
           outcome: "fail",
           reason: "resize_failed",
@@ -548,6 +570,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   const runExample = useCallback(
     async (src: string, label: string) => {
       if (exampleBusy) return;
+      const revision = ++selection.current;
       setExampleBusy(label);
       try {
         const res = await fetch(src);
@@ -556,6 +579,11 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           type: blob.type || "image/jpeg",
         });
         const meta = await readPhoto(file);
+        if (revision !== selection.current) { URL.revokeObjectURL(meta.url); return; }
+        attempt.current = "";
+        fireToolEvent("example_checked", { preset: marketplace, excluded: true });
+        setReport(null);
+        setVisual({ status: "idle" });
         const entries = [{ file, meta, example: true }];
         setPhotos(entries);
         // Carry the example marker onto the work photo: a visual check run on
@@ -569,14 +597,14 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         setExampleBusy("");
       }
     },
-    [exampleBusy, runCheck],
+    [exampleBusy, runCheck, marketplace],
   );
 
   const offerResize = (entry: PhotoEntry) => {
     // Taking the offer IS the decision to resize: run it on the spot so the
     // visitor lands on a finished result with the download offers, not a
     // preloaded form they must press again.
-    setWork({ file: entry.file, meta: entry.meta });
+    setWork(entry);
     document.getElementById("resize-tool")?.scrollIntoView({ behavior: "smooth", block: "center" });
     void runResizeFor(entry);
   };
@@ -584,7 +612,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   // ---- derived report bits ----
 
   const rowsFor = (entry: PhotoEntry): RuleRow[] =>
-    (report?.rows ?? []).filter((r) => r.photoId === entry.meta.id || r.photoName === entry.meta.name);
+    (report?.rows ?? []).filter((r) => r.photoId === entry.meta.id);
 
   const photoClean = (rows: RuleRow[]) => rows.every((r) => r.verdict === "pass" || r.verdict === "advice");
 
@@ -613,19 +641,14 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
 
   const names = photos.map((p) => p.meta.name).join(", ");
 
-  // The remaining-checks line is driven only by server responses: `visual`
-  // carries it after a completed check, `meter` after a failed one (the
-  // server reports the usage it kept). Nothing decrements locally.
-  const usageKnown =
-    visual.status === "done"
-      ? { remaining: visual.remaining, tier: visual.tier }
-      : meter;
+  // Always use the server's current free allowance.
+  const usageKnown = meter;
   const usageText = usageKnown
     ? usageKnown.tier === "anonymous"
-      ? formatMessage(t.usageLine, { left: usageKnown.remaining, limit: VISUAL_FREE_DAILY })
+      ? formatMessage(t.usageLine, { left: usageKnown.remaining, limit: limits.guestDaily })
       : formatMessage(t.usageSignedLine, {
           left: usageKnown.remaining,
-          limit: TIER_MONTHLY[usageKnown.tier] ?? TIER_MONTHLY.free ?? 30,
+          limit: usageKnown.limit ?? limits.monthly.free,
         })
     : "";
 
@@ -637,6 +660,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     <section
       className="card toolcard"
       role="region"
+      data-clarity-mask="true"
       data-tool="technical-check"
       data-capability="technical-check"
       data-operation="technical-check"
@@ -667,7 +691,21 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             </select>
           </span>
         </div>
+        {marketplace === "ebay" && <div className="cell">
+          <label className="lbl" htmlFor="uploader">Region / upload method</label>
+          <select className="field" id="uploader" value={uploader} onChange={e=>{
+            setUploader(e.target.value as EbayUploader);
+            onMarketplace(marketplace);
+          }}>
+            <option value="unknown">Not sure</option>
+            <option value="us">US photo uploader · 12 MB</option>
+            <option value="export">Export guide · 7 MB</option>
+          </select>
+        </div>}
       </div>
+      {marketplace === "ebay" && <p className="hint">Compare your cover with Poshmark after checking.</p>}
+      {marketplace === "etsy" && <p className="hint">Check both sides and preview thumbnail crops.</p>}
+      {marketplace === "facebook" && <p className="hint">Personal listings only. A square preview is a guide, not an ad requirement.</p>}
 
       <label
         className={`dropzone${dragging ? " dragover" : ""}${photos.length ? " filled" : ""}`}
@@ -712,7 +750,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
           accept="image/*"
           multiple
           aria-label={t.photosLabel}
-          onChange={(e) => void addFiles(Array.from(e.target.files ?? []))}
+          onChange={(e) => {void addFiles(Array.from(e.target.files ?? []));e.target.value=""}}
         />
       </label>
 
@@ -725,6 +763,16 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </button>
       </p>
 
+      {photos.length>1 && <label className="lbl">Cover photo (first in this listing)
+        <select className="field" value={photos[0].meta.id} onChange={e=>{
+          const entry=photos.find(p=>p.meta.id===e.target.value);
+          if (!entry) return;
+          clearTimers(); setReport(null);setPhase("ready");
+          setPhotos([entry,...photos.filter(p=>p!==entry).sort((a,b)=>(a.order ?? 0) - (b.order ?? 0))]);
+          setWork(entry);setVisual({status:"idle"});setResize({status:"idle"});
+        }}>{photos.map((p,i)=><option key={p.meta.id} value={p.meta.id}>{i+1}. {p.meta.name}</option>)}</select>
+      </label>}
+      {photos.some(p=>!p.meta.readable) && <p role="alert">Some photos could not be decoded here. Check the originals or convert them locally. This does not mean the marketplace rejected them.</p>}
       <div className={photos.length ? undefined : "ss-action"}>
         <div>
           <button
@@ -776,10 +824,12 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </span>
       </div>
 
+      {report && photos[0] && <CoverReview key={marketplace+photos[0].meta.id}
+        meta={photos[0].meta} photos={photos.map(p=>p.meta)} source={marketplace} emit={emit}/>}
       {report ? (
         <div className="report" role="region" data-show="checked" data-tool-output="technical-check" aria-label={t.ariaReport}>
           <div className="report-head">
-            <span>{t.reportTitle}</span>
+            <span>{t.reportTitle} · {preset.name}</span>
             {techCheckedOn ? (
               <span className="r-date">{formatMessage(t.verifiedOn, { date: techCheckedOn })}</span>
             ) : null}
@@ -787,7 +837,9 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
               {photos.filter((p) => photoClean(rowsFor(p))).length} / {photos.length}
             </span>
           </div>
-          {photos.every((p) => photoClean(rowsFor(p))) ? (
+          {report.rows.some(row=>!row.photoId && row.verdict==="fail") ?
+            <p className="note-err">This listing exceeds the platform photo count. Remove extras and check again.</p>
+          : photos.every((p) => photoClean(rowsFor(p))) ? (
             <p className="allpass">{t.reportSummaryPass.replace("{n}", String(photos.length)).replace("{m}", String(photos.length))}</p>
           ) : (
             <p className="allpass">
@@ -902,10 +954,11 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         className="visualfoot"
         data-capability="visual-check"
         data-tool="visual-check"
+        data-example-output={work?.example || undefined}
         data-operation="visual-check"
         data-state={visual.status === "done" ? "success" : visual.status === "error" ? "error" : visual.status === "busy" ? "working" : "idle"}
       >
-        <span className="vf-note">{t.visualLead}</span>
+        <span className="vf-note">{t.visualLead} <a href="/privacy/">Privacy</a> · <a href="/pricing/">{t.proLink}</a></span>
         <span className="visualrow">
           <label className="lbl" htmlFor="photo">
             {t.pickPhoto}
@@ -988,27 +1041,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             <button className="btn-secondary" type="button" data-retry="visual-check" onClick={() => void runVisual()}>
               {t.visualRetry}
             </button>
-            {visual.paywall === "daily_limit" ? (
-              <LimitCard
-                offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
-                variant="daily_limit"
-                title={t.upDailyTitle}
-                limit={{ free: 1, paid: 60, unit: "visual review" }}
-                freeLabel={t.paywallFreeLabel}
-                paidLabel={t.paywallPaidLabel}
-                formatValue={(value: number) => (value === 1 ? t.upFreeFigure : t.upPaidFigure)}
-                workaround={t.upWorkaround}
-              />
-            ) : null}
-            {visual.paywall === "monthly_quota" ? (
-              <OfferCard
-                moment="result"
-                offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
-                variant="monthly_quota"
-                title={t.upMonthlyTitle}
-                bullets={[t.offerProBullet1, t.offerProBullet2]}
-              />
-            ) : null}
             {usageText ? <span className="usage-note">{usageText}</span> : null}
           </>
         ) : null}
@@ -1031,13 +1063,6 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
             })}
             <span className="usage-note">{usageText}</span>
             <span className="usage-note">{t.visualFindingsNote}</span>
-            <OfferCard
-              moment="result"
-              offer={{ id: "pro", tierId: "pro", button: t.offerProButton, terms: t.offerTermsLine, href: "/api/pay/checkout?plan=pro" }}
-              title={t.offerResultTitle}
-              bullets={[t.offerProBullet1, t.offerProBullet2]}
-              workaround={t.offerResultFree}
-            />
           </span>
         ) : null}
       </div>
@@ -1045,6 +1070,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       <div
         className="resize"
         id="resize-tool"
+        data-example-output={work?.example || undefined}
         data-capability="resize-export"
         data-operation="resize-export"
         data-tool="resize-export"

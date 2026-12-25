@@ -45,7 +45,7 @@ const claims = {
   beforeZoom: /Zoom size came back with advice/.test(text) ? "advice" : null,
   beforeMin: /500-pixel minimum passed/.test(text) ? "pass" : null,
   beforeFormat: /so did File format \(JPEG\) and File size/.test(text) ? "pass" : null,
-  beforeSize: /1\.4 MB of up to 7 MB/.test(text) ? "pass" : null,
+  beforeSize: /1\.4 MB of up to 12 MB/.test(text) ? "pass" : null,
   afterCount: /Photo count passed/.test(text) ? "pass" : null,
   afterZoom: /Zoom size line green at 4,000 × 3,000/.test(text) ? "pass" : null,
 };
@@ -61,7 +61,7 @@ const fmtPx = (n) => (n >= 1000 ? n.toLocaleString("en-US") : String(n));
 // The claimed facts must be stated with the rulebook's own numbers.
 check("guide states eBay min 500px", text.includes(String(MIN)), MIN, "rulebook min-pixels");
 check("guide states eBay zoom 1,600px", text.includes(fmtPx(REC)) || text.includes(String(REC)), REC, "rulebook recommend-pixels");
-check("guide states eBay cap 7MB", new RegExp(`7\\s?MB`).test(text), "7 MB", "rulebook max-file-size");
+check("guide states eBay cap 12MB", new RegExp(`12\\s?MB`).test(text), "12 MB", "rulebook max-file-size");
 check("guide states eBay 24-photo cap", text.includes(String(MAXN)), MAXN, "rulebook max-count");
 
 // The engine, on the claimed inputs, must return the claimed verdicts.
@@ -69,7 +69,7 @@ check("count 26 > 24 fails", verdict("max-count", before) === claims.beforeCount
 check("1200×900 zoom = advice", verdict("recommend-pixels", before) === claims.beforeZoom, `${verdict("recommend-pixels", before)} vs guide "${claims.beforeZoom}"`, `1200 < ${fmtPx(REC)}`);
 check("1200×900 min passes", verdict("min-pixels", before) === claims.beforeMin, `${verdict("min-pixels", before)} vs guide "${claims.beforeMin}"`, `1200 ≥ ${MIN}`);
 check("1200×900 JPEG passes", verdict("formats", before) === claims.beforeFormat, `${verdict("formats", before)} vs guide "${claims.beforeFormat}"`, FMTS.join("/"));
-check("1.4MB under 7MB passes", verdict("max-file-size", before) === claims.beforeSize, `${verdict("max-file-size", before)} vs guide "${claims.beforeSize}"`, `${(before.bytes / MB).toFixed(1)} MB of ${(MAXB / MB).toFixed(0)} MB`);
+check("1.4MB under 12MB passes", verdict("max-file-size", before) === claims.beforeSize, `${verdict("max-file-size", before)} vs guide "${claims.beforeSize}"`, `${(before.bytes / MB).toFixed(1)} MB of ${(MAXB / MB).toFixed(0)} MB`);
 check("count 24 passes", verdict("max-count", after) === claims.afterCount, `${verdict("max-count", after)} vs guide "${claims.afterCount}"`, `24 photos`);
 check("4000×3000 zoom passes", verdict("recommend-pixels", after) === claims.afterZoom, `${verdict("recommend-pixels", after)} vs guide "${claims.afterZoom}"`, `4000 ≥ ${fmtPx(REC)}`);
 

@@ -1,25 +1,34 @@
 {
-  "title": "Terms of Use – Marketplace Listing Photo Checker",
-  "description": "The terms that govern your use of Marketplace Listing Photo Checker: independence, acceptable use, no warranty and how to reach us.",
-  "h1": "Terms of Use",
-  "heroText": "By using Marketplace Listing Photo Checker you agree to these terms. If you do not agree, please do not use the site.",
+  "title": "Terms of Service – Marketplace Listing Photo Checker",
+  "description": "Terms of Service for Marketplace Listing Photo Checker, including user liability for breach of contract, account suspension, closure and refunds.",
+  "h1": "Terms of Service",
+  "heroText": "By using Marketplace Listing Photo Checker you agree to these terms. If you do not agree, please do not use the site. Read about [user liability for breach of contract](#breach) and [account handling](#accounts).",
   "ctas": [],
   "sections": [
     {
       "id": "independence",
       "title": "Independent and unaffiliated",
-      "body": "Marketplace Listing Photo Checker is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by Etsy, eBay, Facebook, Mercari, Poshmark, Vinted or Depop. Marketplace names are used only to identify the requirements each platform publishes, and those platforms make the final decision on any listing. A pass from this tool is advisory, never a guarantee a listing will be accepted."
+      "body": "Marketplace Listing Photo Checker is an independent site operated by an individual based in China. It is not affiliated with, endorsed by or sponsored by Etsy, eBay, Facebook, Mercari, Poshmark, Vinted or Depop. Marketplace names are used only to identify the requirements each platform publishes, and those platforms make the final decision on any listing. A pass from this tool is advisory, never a guarantee a listing will be accepted."
     },
     {
       "id": "use",
-      "title": "Your use of the site",
-      "body": "The technical photo checks run in your own browser, and photos checked that way are never uploaded to us. The optional paid cloud review sends your photo to the site's server for review and is governed by the plan you bought; its prices, allowances and refund terms live on the pricing and refund pages. You can manage or cancel a plan at any time through the Manage plan link on the pricing page — it opens the billing portal, where you can update your payment method or cancel. You agree to submit only photos you have the right to use. Our data practices are set out in the [privacy policy](/privacy/)."
+      "title": "Services available today",
+      "body": "Technical checks and resizing run free in your browser. Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. One successful check counts once. Guest limits reset at midnight UTC and account limits reset on the first day of each month UTC. AI findings are advisory and may be wrong. You must have the right to use each photo. Read our [privacy policy](/privacy/)."
+    },
+    {
+      "id": "billing",
+      "title": "One-time Batch Pass",
+      "body": "Yes. Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It unlocks ZIP exports of changed images for multiple SKUs. It adds no cloud visual checks. Sign back in with the same Google account to restore access. We do not currently take payments. See [pricing](/pricing/) and the [refund policy](/refund/). For help, email [hello@marketplacelistingphotochecker.com](mailto:hello@marketplacelistingphotochecker.com)."
     },
     {
       "id": "breach",
-      "title": "Breach and your liability",
-      "body": "If you breach these terms, you are responsible for the consequences. That includes submitting photos you have no right to use, misusing the cloud review (for example to review photos for resale, to resell the service or to get around your plan's allowance), or reverse-engineering or abusing the service. You agree to cover reasonable losses, claims or costs that your breach causes the site owner or third parties.",
+      "title": "User liability for breach of contract",
+      "body": "You may check photos for your own marketplace listings, including items you resell. You must have permission to use each photo. Uploading unauthorized content, reselling access to the service, bypassing usage limits, reverse engineering the service or interfering with other users’ access breaches these terms.",
       "items": [
+        {
+          "title": "Consequences of a breach",
+          "body": "You must stop the violation and correct it where possible. To the extent permitted by applicable law, you are responsible for reasonable losses, third-party claims and costs caused by your breach. We may restrict access, suspend an account or close it as described in [account handling](#accounts). These measures do not limit rights you have under applicable law."
+        },
         {
           "title": "Our liability to you",
           "body": "The site owner's total liability to you for any claim is limited to the amount you paid to the site in the 12 months before the claim, or, where no payment was made, to the extent the law allows. Nothing in these terms limits liability that cannot be limited by law."
@@ -28,12 +37,20 @@
     },
     {
       "id": "accounts",
-      "title": "Account handling",
-      "body": "The owner may restrict, suspend or close an account or a plan if it is used in breach of these terms, if payment fails, or in cases of fraud, abuse or risk to the service or its users. Where practical, we tell you first by the account's email address and say why. You can close your account and ask for your data to be deleted at any time through the [contact page](/contact/), as described on the [privacy policy page](/privacy/).",
+      "title": "Account handling, suspension and closure",
+      "body": "Keep your sign-in details secure and your account email current. If you suspect unauthorized use, [contact us](/contact/) promptly. Please do not send passwords or payment card numbers.",
       "items": [
         {
-          "title": "Unused prepaid time",
-          "body": "When a paid plan is suspended or closed, unused prepaid time is refunded where the law or the [refund policy](/refund/) requires it."
+          "title": "Restrictions, suspension and termination",
+          "body": "We may limit access to affected features or suspend an account for a breach of these terms. Serious or repeated violations, fraud or risks to the service or other users may lead to account closure. Where practical we explain the reason by email before acting. We may act immediately to prevent harm. Suspension limits access to affected features. Closure ends access to the account."
+        },
+        {
+          "title": "How to challenge a decision",
+          "body": "Use the [contact form](/contact/) with your account email, the decision you are asking us to review and any relevant details. You can also ask how to correct the issue or restore access."
+        },
+        {
+          "title": "Voluntary account closure and data deletion",
+          "body": "To close your account or request deletion, use the [contact form](/contact/) with your sign-in email. Closing the account ends signed-in access. Your downloaded photos stay on your device. The [privacy policy](/privacy/) explains deletion and retention."
         }
       ]
     },
@@ -48,7 +65,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "headline": "Terms of Use",
+        "headline": "Terms of Service",
         "publisher": {
           "@type": "Organization",
           "name": "Marketplace Listing Photo Checker",

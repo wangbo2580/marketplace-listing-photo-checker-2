@@ -69,7 +69,7 @@ function bind(): void {
       // act of saving the result is reported even when the pending job was
       // already flushed by an earlier action (a preset change, a new photo).
       const el = e.target instanceof Element ? e.target : null;
-      if (el?.closest("a[download], [data-shipsite-export]")) {
+      if (!el?.closest(".cover-review, [data-example-output]") && el?.closest("a[download], [data-shipsite-export]")) {
         trackEvent("export", { tool: pending?.tool ?? "resize-export", fmt: pending?.fmt ?? "file" });
       }
       if (!pending) return;
@@ -90,7 +90,7 @@ export function startAttempt(tool: ToolName, retry: boolean): string {
   return attemptId;
 }
 
-export function completeTask(tool: ToolName, attemptId: string, flags: { excluded?: boolean } = {}): void {
+export function completeTask(tool: ToolName, attemptId: string, flags: { excluded?: boolean; preset?: string; count?: number } = {}): void {
   trackEvent("task_complete", { tool, attempt_id: attemptId, ...flags });
 }
 
