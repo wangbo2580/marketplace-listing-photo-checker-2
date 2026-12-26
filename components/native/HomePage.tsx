@@ -194,9 +194,9 @@ function renderSection(
             {s.body ? (
               <p className="sec-body">{renderCopy(s.body, `${s.id}-b`)}</p>
             ) : null}
-            <details className="faq">
+            <details className="faq" style={{gridTemplateColumns:"minmax(0,1fr)",maxWidth:"min(72ch, 100%)"}}>
               <summary>Listing photo risks by rule</summary>
-            <div className="ss-scroll">
+            <div className="ss-scroll" tabIndex={0} role="region" aria-label="Listing photo risks" style={{minWidth:0}}>
               <table className="ktable" aria-label={s.title}>
                 <tbody>
                   {s.items?.map((item, j) => (

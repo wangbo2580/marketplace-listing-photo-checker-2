@@ -42,7 +42,7 @@
       "copyContractRef": "copy:44be7bd2ea6e4cd21755ff076a061aed240ccb2df8ffb9c5b4ac834ed86f49dc",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-27"
     },
     {
       "path": "/pricing/",
@@ -254,7 +254,7 @@
       "description": "The listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop in one place: size, format and photo-count rules with dated sources, plus a free checker for your own photos.",
       "index": true,
       "navLabel": "Photo requirements",
-      "lastModified": "2026-12-23",
+      "lastModified": "2026-12-27",
       "canonical": "/photo-requirements/"
     },
     {
@@ -287,7 +287,7 @@
       "description": "Every Poshmark photo requirement with a verified date: minimum and recommended size, ratio, formats, photo count and banned elements — then check yours free.",
       "index": true,
       "navLabel": "Poshmark photo requirements",
-      "lastModified": "2026-12-23",
+      "lastModified": "2026-12-27",
       "canonical": "/photo-requirements/poshmark/"
     },
     {
@@ -311,6 +311,28 @@
       "navLabel": "Check image size",
       "lastModified": "2026-12-23",
       "canonical": "/check-image-size/"
+    },
+    {
+      "path": "/poshmark-photo-resizer/",
+      "contentKey": "poshmark-photo-resizer",
+      "role": "tool_variant",
+      "title": "Poshmark Photo Resizer – Compare 3:4 Crop and Padding",
+      "description": "Compare a padded 3:4 cover with a movable crop and your original photo. Download a free JPEG in your browser and see exactly how many pixels each edge loses.",
+      "index": true,
+      "navLabel": "Poshmark photo resizer",
+      "lastModified": "2026-12-27",
+      "canonical": "/poshmark-photo-resizer/"
+    },
+    {
+      "path": "/ebay-image-pixel-test/",
+      "contentKey": "ebay-image-pixel-test",
+      "role": "tool_variant",
+      "title": "eBay Photo Pixel Test – Is the Longest Side 500 Pixels?",
+      "description": "Test the 500-pixel longest-side rule with a photo or typed dimensions. See how many pixels you need and why the short edge can still matter for an eBay listing.",
+      "index": true,
+      "navLabel": "eBay pixel test",
+      "lastModified": "2026-12-27",
+      "canonical": "/ebay-image-pixel-test/"
     }
   ],
   "nav": [

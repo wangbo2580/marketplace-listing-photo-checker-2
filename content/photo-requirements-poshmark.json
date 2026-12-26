@@ -8,6 +8,10 @@
       "label": "Preview my 3:4 cover",
       "href": "/?platform=poshmark#checker",
       "primary": true
+    },
+    {
+      "label": "Compare an original, padded and cropped cover",
+      "href": "/poshmark-photo-resizer/"
     }
   ],
   "sections": [
@@ -21,28 +25,59 @@
           "body": "A 1200 × 1600 px cover fits this shape. A mismatch is a framing tip, not an upload failure."
         },
         {
-          "title": "Supported formats — JPEG (JPG), PNG, HEIC",
-          "body": "Source: Poshmark Help Center. Last verified: 2026."
+          "title": "Formats recognized by this preset",
+          "body": "The preset checks JPEG, PNG and HEIC. Browser support for displaying HEIC varies. Verify the format in the listing editor if you are unsure."
         },
         {
           "title": "Photos per listing — up to 16",
-          "body": "Source: Poshmark Help Center. Last verified: 2026."
+          "body": "See [How to list on Poshmark](https://support.poshmark.com/s/article/894455911?language=en_US) for photo count and upload steps."
         },
         {
-          "title": "Minimum resolution — none published",
-          "body": "Poshmark's help docs state no minimum. Checked against the help docs: 2026."
+          "title": "Minimum resolution",
+          "body": "This preset does not enforce a minimum pixel count. Inspect the actual item at full size before you decide whether a small photograph is usable."
         },
         {
           "title": "Keep a high-resolution original",
           "body": "Use the best available source and leave some space around the item. A 3:4 frame is a shape, not a pixel minimum."
         },
         {
-          "title": "File size limit — none published",
-          "body": "No limit appears in Poshmark's help docs. This row stays pending verification until a limit is confirmed in an official source."
+          "title": "File size",
+          "body": "This preset has no fixed Poshmark byte threshold. Limits noted in a browser tool apply to that tool and may differ from the marketplace uploader."
         },
         {
-          "title": "Watermarks and overlaid text — not allowed",
-          "body": "Source: Poshmark listing policy. Last verified: 2026."
+          "title": "Watermarks and overlaid text",
+          "body": "Our review flags potential distractions. Check that no sticker, logo or added text conceals the condition of the item."
+        }
+      ]
+    },
+    {
+      "id": "square-covers",
+      "title": "Do older square Poshmark photos need replacing?",
+      "body": "You can keep a square photo that still shows the product clearly. Poshmark’s [March 2026 seller update](https://blog.poshmark.com/2026/03/25/your-guide-to-portrait-photos/) explains the difference between the portrait cover visible while browsing and the original image available inside a listing. That distinction makes a closet review much simpler. Look for the specific pictures that have lost useful information in the browsing view. Leave the rest alone.",
+      "items": [
+        {
+          "title": "Review the closet in the order a buyer sees it",
+          "body": "View a row of listings on your phone without opening the individual products. Can you distinguish the long coat from a short jacket, the single earring from a pair and the small wallet from a larger bag? Note which covers require a second look. Open those listings to see whether the full photograph already contains the missing detail. If it does, changing the framing may be enough. If it does not, a different original is likely to help more."
+        },
+        {
+          "title": "Test a square before you edit it",
+          "body": "For a 1200 pixel square, a centered 3:4 crop that uses the full height removes 150 pixels from each side. Imagine the toes of a pair of shoes extend into that strip. A centered crop could make one shoe look shorter than the other. Compare the three views in the [free Poshmark photo resizer](/poshmark-photo-resizer/). When one side has unused space, shift the crop toward the part you want to keep. If both shoes reach the edges, try adding space above and below."
+        },
+        {
+          "title": "Choose a different treatment for a long garment",
+          "body": "A long skirt in a tall frame has a different problem. The hem and waistband sit near opposite ends of the photograph. Cutting vertically to make the shape wider can hide one of them. Look at the full garment in a padded copy and compare it with the original framing in the app. If the extra border makes the item too small, try a new shot from a little farther back. Keep the seams straight so the new photograph still shows the true cut."
+        },
+        {
+          "title": "Decide whether the rest of the set needs work",
+          "body": "A close-up of a fabric label has a different purpose from the cover. Open it at full size and check that the size and material information are legible. For a bag, look at the interior, the hardware and any wear on the corners. A close-up may be more useful in its existing landscape orientation. Avoid applying the cover treatment automatically to every picture. Compare the sequence after changing the first image so the listing still tells a coherent story."
+        },
+        {
+          "title": "Check for a second crop in the editor",
+          "body": "If a new portrait file looks right on your device but tight in the listing, inspect the crop or zoom setting applied inside the marketplace. Start from the full frame, then adjust only if necessary. Preview the result at the size a buyer will see. A product that looks excellent when enlarged may be hard to recognize when reduced. Save the unedited version separately while you decide whether another change is worth making."
+        },
+        {
+          "title": "Keep a record of changed covers",
+          "body": "For several similar products, write down the product identifier, which photo became the cover and whether you kept the square, added space or used a crop. Verify each color against its matching listing before you move on. If you also sell the item on another site, keep the original in its own folder. A successful portrait cover does not automatically make a suitable replacement for a different marketplace’s first image."
         }
       ]
     },
@@ -53,11 +88,11 @@
       "items": [
         {
           "title": "Why small photos fail without failing",
-          "body": "Nothing on Poshmark's side stops an undersized upload. The cost is silent: the listing goes live, and the cover turns mushy at exactly the size buyers zoom to — inside stitching, tags and flaw shots, where the buying decision is made."
+          "body": "A small photograph can look sharp in a compact grid and lose clarity when a shopper opens it. Compare a close-up at normal size with the full garment shot. Retake any detail that can only be read by guessing."
         },
         {
-          "title": "The one figure that isn't Poshmark's",
-          "body": "The recommended size row is ours, not an official requirement, and it is labelled as such in the table. It exists because covers render at a fixed display size; upload above it and zoom stays sharp without any extra work on your part."
+          "title": "Use a realistic working size",
+          "body": "A 1200 × 1600 example demonstrates the cover shape. Many other sizes have the same proportion. Judge the source by how well it shows the product before making a larger canvas."
         }
       ]
     },
@@ -79,11 +114,11 @@
     {
       "id": "formats-and-file-size",
       "title": "Formats and image file size",
-      "body": "The formats Poshmark accepts are in the table, verified against its help docs — and the list is broader than many sellers expect: the iPhone's default format is in it. The trap is rarely the format you chose; it is the format a photo becomes. Images that detour through messaging apps arrive converted or re-compressed, and a screenshot masquerading as a photo is undersized long before format matters. There is no number to design around on file size yet — the table's pending row is the honest answer — so the practical guidance is simply not to inflate: export at standard quality rather than maximum, and let the checker read the actual file before upload day.",
+      "body": "A phone may store a photo in one format and send a converted copy when you share it. Compare the actual file selected in your listing draft with the original in your camera roll. If you see a different extension, verify the dimensions and check for compression around printed labels. A file can retain the same name after a transfer and still contain different image data.",
       "items": [
         {
           "title": "HEIC on iPhone",
-          "body": "Shoot, edit and upload in the iPhone's default format without converting anything. Only check what a photo arrived as if it has passed through another app on the way — conversions and re-compression are where format problems actually start."
+          "body": "If your browser cannot preview an HEIC photograph, keep the original and export a JPEG copy from a compatible viewer. Check orientation after conversion, especially for photographs taken with the phone rotated. Changing the name alone does not convert the underlying data."
         },
         {
           "title": "File size in practice",
@@ -109,26 +144,26 @@
     {
       "id": "background-watermark-text",
       "title": "Background, watermark and text rules",
-      "body": "Poshmark's listing policy disallows watermarks, and the checker carries a watermark policy rule that flags them — especially the ones carried over from another marketplace's listing, which is the most common way a watermark sneaks into a Poshmark set. Overlaid text and decorative borders sit outside what the policy allows: keep the frame to the item. A plain background, by contrast, is not a published rule on Poshmark — a clean surface is craft rather than compliance, and it shows in sell-through, not in any rulebook.",
+      "body": "Look for anything that competes with the item or hides its condition. Technical measurements cannot tell whether a printed date obscures a flaw or a shop logo looks like a brand on the garment. Inspect the image yourself even when an optional visual check returns no concerns.",
       "items": [
         {
-          "title": "Watermarks",
-          "body": "Usernames, stock-photo marks and other marketplaces' logos all count. If a photo is being reused from an old listing elsewhere, assume it carries a mark and shoot it fresh."
+          "title": "Marks from another store",
+          "body": "If you own the photograph, go back to the unmarked source rather than cropping through the product to hide a label from an earlier listing. If you do not have permission to use an image, take your own photograph of the actual item."
         },
         {
-          "title": "Text overlays",
-          "body": "Burned-in prices, promo banners and callout stickers are the usual offenders. Whatever you want to say about the item belongs in the listing's fields, not painted on the photo."
+          "title": "Details that belong in the description",
+          "body": "Prices and temporary discounts can go out of date while a photograph stays in the gallery. Put those details in the appropriate listing fields. Check that a shopper can distinguish the item’s own branding from a caption you added."
         },
         {
-          "title": "Background",
-          "body": "No published rule governs it, so nothing here fails a technical check — a wrinkled bedsheet or patterned carpet is a judgement call, caught by a careful look rather than a measurement."
+          "title": "Background contrast",
+          "body": "Place a white blouse against a surface that makes the outline clear. View the small cover to check the collar and cuffs. For dark denim, inspect the seams and pockets before deciding whether to adjust the lighting. Preserve the actual color and visible wear."
         }
       ]
     },
     {
       "id": "worked-examples",
       "title": "Two cover examples",
-      "body": "Both sets below were run through this site's checker with the Poshmark preset, exactly as you would run yours. The gaps are named the way the checker names them.",
+      "body": "Compare these two example situations before you choose a cover. The dimensions describe the file and the decision depends on where the product sits in the photograph.",
       "items": [
         {
           "title": "A portrait that already fits",
@@ -149,11 +184,11 @@
   "faq": [
     {
       "question": "Is this page affiliated with Poshmark?",
-      "answer": "No. This is an independent guide. Every rule here is traced to Poshmark's public help documentation with its source and the date it was last verified, and the same sources drive the checker's Poshmark preset."
+      "answer": "No. This independent guide explains the local preset and links to the marketplace’s own seller instructions. The listing editor and current marketplace guidance take precedence."
     },
     {
       "question": "A photo passed the check — can Poshmark still reject the listing?",
-      "answer": "The check covers the rules in the table: dimensions, shape, format, file size, count and the watermark policy line. What it cannot measure is a reviewer's judgement on content — photos of something other than the item, stock imagery — and rules do move. If a listing is rejected against a rule this page shows as passing, re-run the check; the verified dates tell you whether our copy of the rule is still current."
+      "answer": "Yes. File checks look at a limited set of measurable properties. They cannot establish that the item is permitted, that the photos belong to the seller or that the description is accurate. If a listing is declined, identify the exact issue in the notice before changing any file."
     }
   ]
 }

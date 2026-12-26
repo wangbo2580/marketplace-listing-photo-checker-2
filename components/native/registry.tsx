@@ -4,6 +4,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
+import PhotoToolPage from "./PhotoToolPage";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
@@ -24,6 +25,8 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/poshmark-photo-resizer/": PhotoToolPage,
+  "/ebay-image-pixel-test/": PhotoToolPage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
   "/privacy/": LegalPage,

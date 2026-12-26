@@ -2,7 +2,7 @@
   "title": "Product Photo Requirements by Platform (2026) – Checked Free",
   "description": "Listing photo requirements for eBay, Etsy, Facebook Marketplace, Mercari, Poshmark, Vinted and Depop: size, format and count rules with dated sources.",
   "h1": "Marketplace Photo Requirements by Platform",
-  "heroText": "Every marketplace sets its own rules for listing photos: minimum size, accepted file formats, how many photos a listing can carry, and what may not appear in the picture. Below, each platform's rules in one place, each figure taken from the same verified data the checker uses, with the date we verified it against the platform's own documentation.",
+  "heroText": "Pick your marketplace to check a photo now, or read the rules below. Selling on two sites? Compare the cover shape and upload limits separately before changing the original.",
   "ctas": [
     {
       "label": "Check your photos free",
@@ -17,9 +17,30 @@
   "sections": [
     {
       "id": "how-to-use",
-      "title": "How to use this page",
-      "body": "A marketplace photo requirements page is only useful if it names its sources, so each rule below records the date we checked it against the platform's own seller documentation. Find your platform below, read its rules, then photograph your item and run the [free checker](/) — it applies the same preset you just read, rule by rule, and shows a pass or fail on each one. Marketplaces do change their rules, so treat the verification dates as part of the fact: if a platform has updated its documentation since, its own seller help pages are the final word. Taken together, the pages below are the marketplace photo requirements sellers actually need, with each rule dated the day it was verified.",
-      "items": []
+      "title": "Which photo requirements should you use?",
+      "body": "Start with the destination and the part of the listing you want to change. A product gallery image, an account avatar and a shop banner may all be called a marketplace image, but the same dimensions cannot answer all three questions. This directory covers product listings. Use the platform’s account settings or shop design help for profile pictures and branding. For an ordinary listing, the platform buttons above open the checker with your destination selected.",
+      "items": [
+        {
+          "title": "One listing going to one marketplace",
+          "body": "Choose the preset before choosing a file. Check whether the platform gives different instructions for a mobile listing, a desktop upload or an inventory feed. If your error mentions a particular upload method, follow that method’s guidance first. For example, a message about the file being too large calls for a byte measurement. A message about the longest side calls for the image width and height. The [image size checker](/check-image-size/) shows these measurements together."
+        },
+        {
+          "title": "One photograph used on two sites",
+          "body": "Consider a seller who took a square photograph of a backpack for eBay. The original measures 1200 × 1200 pixels. The [eBay longest-side calculator](/ebay-image-pixel-test/) confirms that its longest edge clears the minimum. It says nothing about the way the handles will fit into a portrait card. The [Poshmark cover tool](/poshmark-photo-resizer/) shows exactly which strips a crop would remove. Check the handles and outer pockets before deciding whether to make a separate file."
+        },
+        {
+          "title": "When two sets of recommendations disagree",
+          "body": "A useful target for one site might be a poor choice for another. Keep the highest-quality original, write down the required minimum and mark display advice separately. Make a copy for the destination that needs one. If both sites accept the file and its important details are visible in both layouts, you may be finished. When a platform explicitly rejects the upload, save the wording of the message and compare it with the dated rule before trying another edit."
+        },
+        {
+          "title": "A practical way to review a group of pictures",
+          "body": "Suppose you have twelve photographs of a dining table. Count the main view, each angle and any close-ups separately. Then identify the smallest file and the largest file by bytes. These may be different pictures. Check the thumbnail of the first image for clipped legs. Open a second view to confirm a buyer can see the surface and any scratches. A complete set can be more useful than filling every available slot with nearly identical photographs."
+        },
+        {
+          "title": "If your exact case is missing",
+          "body": "Check the country and category shown in the marketplace’s own help center. Record the date and the screen where you encountered the issue. A regional seller app can differ from a bulk importer and rules can change between releases. Treat a missing rule as an open question. The safest next step is to keep the source and try a single compatible copy in your draft before applying changes to every listing."
+        }
+      ]
     },
     {
       "id": "ebay",
@@ -246,6 +267,25 @@
         {
           "title": "Read one photo yourself",
           "body": "To read one photo’s own width, height, ratio and file size, and see which platform rules it passes, use the [check image size](/check-image-size/)."
+        }
+      ]
+    },
+    {
+      "id": "compare-sets",
+      "title": "Build a checklist for two listings",
+      "body": "A useful comparison starts with what you can reuse. Suppose you sell a set of mugs on two marketplaces. Lay out the cover, one view of each design, a picture of the bases and a close-up of a chip. Assign each file a job. Mark any picture that must stay in the gallery for the condition to be clear. When the sites have different limits, these are the views to protect.",
+      "items": [
+        {
+          "title": "Separate shared files from destination copies",
+          "body": "Keep a folder for original photos and a folder for each destination. The picture of the chip may need no change anywhere. The cover may need two compositions. Use the title of each rule to decide what to compare. A file format issue can require a new export of several images, while a cover framing issue may involve only the first one. Avoid resizing every file to the same square merely because one preview uses that shape."
+        },
+        {
+          "title": "Look for gaps before dropping photographs",
+          "body": "If the set contains more images than one destination accepts, review the repeated angles first. Two pictures of the same side of a mug may communicate less than one clear picture of the handle. Preserve a view of any damage even if you must remove a decorative shot. Record the order of the remaining files for that destination. When you open the finished gallery, compare it with the list so that the main view, details and condition are all represented."
+        },
+        {
+          "title": "Resolve an apparent contradiction",
+          "body": "A help page can describe an ideal image for display while a separate policy explains which submissions are allowed. The [eBay picture policy](https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370) uses the longest edge for its minimum. The [upload instructions](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148) also discuss both dimensions. If your rectangular picture meets the first condition but is narrow on the other axis, check the actual upload path and keep a larger version available. Never assume that passing one measurement verifies every condition."
         }
       ]
     },

@@ -130,6 +130,11 @@ export default function GuidePage({
             {content.heroText ? (
               <p className="doc-lede">{renderCopy(content.heroText, "guide-lede")}</p>
             ) : null}
+            {route.path === "/photo-requirements/" && (
+              <nav aria-label="Choose a marketplace preset" style={{display:"flex",flexWrap:"wrap",gap:"8px",marginBlock:18}}>
+                {PLATFORMS.map(p => <a key={p.id} href={"/?platform="+p.id+"#checker"} style={{padding:"10px 14px",border:"1px solid var(--accent)",borderRadius:8,fontWeight:600}}>{p.name}</a>)}
+              </nav>
+            )}
             {route.lastModified ? (
               <p className="doc-updated">
                 Last updated{" "}

@@ -1,0 +1,147 @@
+{
+  "title": "Poshmark Photo Resizer – Compare 3:4 Crop and Padding",
+  "description": "Compare a padded 3:4 cover with a movable crop and your original photo. Download a free JPEG in your browser and see exactly how many pixels each edge loses.",
+  "h1": "Poshmark photo resizer",
+  "heroText": "Turn a square or landscape photo into a 3:4 cover. Compare the edges and download a free copy without changing the original.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "step-1",
+      "title": "Decide whether your cover needs a new file",
+      "body": "A portrait cover can show a long coat from collar to hem, yet cut the handles off a wide handbag. Start by finding the two points a shopper needs to see together. For a shoe, those might be the tip of the toe and the back of the heel. For a dress, they might be the neckline and the lower edge of the skirt. Compare those points across the three versions above before you choose a download.",
+      "items": [
+        {
+          "title": "",
+          "body": "The [Poshmark portrait photo update](https://blog.poshmark.com/2026/03/25/your-guide-to-portrait-photos/) describes a 3:4 cover in feeds and search. It also explains that shoppers can still open a listing to view its original photos. You can leave an existing square listing alone. If the item still reads clearly in the feed, there may be little to gain from replacing the file."
+        },
+        {
+          "title": "",
+          "body": "This Poshmark photo resizer lets you try a change on one image. The original download gives you the file you selected. The padded version adds a white canvas around the entire picture. The crop uses a smaller area from inside the original. Both edited downloads are JPEG files. The comparison happens on your device and has no effect on a live listing.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Read the preview before picking a size",
+      "body": "Choose a JPEG, PNG or WebP from your device. Select the largest clear version you have, preferably the photograph from your camera. A saved listing thumbnail may already have lost detail around the edges. The number under Original shows the decoded width followed by the height. Compare it with the values under Add padding and Crop. All three previews use the available screen space, so one preview looking bigger is not evidence of more detail.",
+      "items": [
+        {
+          "title": "",
+          "body": "Look first at the padded copy. The white area belongs to the new file. On a light background you may barely notice it. On a dark backdrop it can look like a border. The gray space outside the photo in this tool is just part of the preview. Open a downloaded copy in your photo viewer if you want to check where the image actually ends."
+        },
+        {
+          "title": "",
+          "body": "Now inspect the crop. The four values below it show how much of the source disappears at the left, right, top and bottom. If the numbers on the sides are large, look closely at sleeves, straps and anything printed near the edges. A crop that makes the product appear larger can also hide the very feature that distinguishes it from another item.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "What happens to a 1200 × 1200 square",
+      "body": "Suppose you start with a square photo that is 1200 pixels wide and 1200 pixels tall. To keep the entire width and fit a portrait frame, the height needs to be 1200 times four divided by three. That comes to 1600 pixels. Padding places the square in the middle, adding 200 pixels above it and 200 below it. None of the original picture needs to be trimmed.",
+      "items": [
+        {
+          "title": "",
+          "body": "To fill the portrait frame without adding a border, start from the height instead. At a height of 1200, a width of 900 gives the correct shape. The crop removes 300 pixels of width. The middle position takes 150 from either side. The new picture contains 1,080,000 pixels compared with 1,440,000 in the square. You lose a quarter of the original area even though the height stays the same."
+        },
+        {
+          "title": "",
+          "body": "These are two different solutions to the same display question. A 900 × 1200 copy and a 1200 × 1600 copy both have the correct proportions. The second has a larger canvas, but its additional white pixels do not reveal more texture in the product. Pick the version that shows the item most clearly at the size a buyer will see.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "Shift a crop toward the detail that matters",
+      "body": "Consider a square photograph of boots where the left boot sits close to the edge and the right side contains mostly empty floor. A centered crop may remove the heel. Move the crop position toward the left until the entire heel is visible. At zero percent the crop starts at the left edge. In the square example, the full 300 pixels now come from the right side. Check the other boot before saving.",
+      "items": [
+        {
+          "title": "",
+          "body": "For a tall photo the adjustment usually travels vertically. A picture measuring 900 × 1500 can keep the full width in a 900 × 1200 crop. At the midpoint you lose 150 pixels from the top and another 150 from the bottom. Sliding toward the top protects a hat or a collar. Moving down protects the hem. If both matter and neither position works, use padding or take another photograph with more breathing room."
+        },
+        {
+          "title": "",
+          "body": "A photo can be just a few pixels away from the target shape. This tool uses whole groups of three pixels across and four down to make an exact ratio. Rounding can therefore trim a few pixels on both axes. The slider moves the box along the available space on each axis. Read the trim counts after moving it to see exactly what changed.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "When a horizontal listing photo is worth keeping",
+      "body": "A horizontal photograph of a pair of shoes may be the clearest way to show that both pieces match. For a 1600 × 900 landscape image, a centered portrait crop would keep only 675 pixels of width. You would be asking a narrow slice of the photograph to show both shoes. Start with the padded version and check whether their shape is still recognizable when you view it from an arm’s length away.",
+      "items": [
+        {
+          "title": "",
+          "body": "If the shoes look tiny, consider a new portrait cover with one shoe slightly in front of the other. Keep the original wide shot as another view. That way shoppers can recognize the design immediately and still inspect the pair side by side. The same technique works for a matching set of dishes or a collection of small accessories. Keep the contents and quantity clear across all views."
+        },
+        {
+          "title": "",
+          "body": "For a wide handbag, try turning the handles upward before taking the cover shot. For a jacket, bring the sleeves slightly inward without hiding the cuffs. A careful arrangement can avoid a large border and preserve the silhouette without stretching the garment. Never change the proportions of the actual product to fill a rectangle.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "Choose an output for a transparent or patterned background",
+      "body": "The edited copies use a white background. A PNG showing a black bag on transparency may look quite natural against white. A pale lace garment can lose contrast along its outline. Check the edge where the material meets the background and look for fragments of the old backdrop. If the outline disappears, go back to the photograph taken on a contrasting surface.",
+      "items": [
+        {
+          "title": "",
+          "body": "When you select Crop, the tool also flattens transparent pixels onto white inside the retained area. Download Original if you need to keep transparency for another marketplace or an editing application. A JPEG cannot retain an editable transparency layer. Renaming the JPEG with a PNG extension will not bring that information back."
+        },
+        {
+          "title": "",
+          "body": "On a patterned fabric or fine knit, compare the saved JPEG with the source at full size. Zoom in on a seam, button or small printed label. JPEG encoding can soften fine lines. If you need another change, start from the original again instead of repeatedly opening and saving the edited copy.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "Check the saved cover on your phone",
+      "body": "After the preview finishes updating, download the version you want. Look for a file ending in padded.jpg or crop.jpg in the location your browser uses for downloads. Open it and check its orientation. Confirm the dimensions in the file information panel or use the [image size checker](/check-image-size/). If the dimensions match the original square, you may have selected the original download or opened the wrong copy.",
+      "items": [
+        {
+          "title": "",
+          "body": "Use the listing editor to inspect the actual first image. A phone viewer may zoom a photo to fill the screen. Pinch back to see the full file before deciding it was cropped incorrectly. Check the listing’s own framing controls too. An additional zoom applied there can remove part of a carefully padded border. Review the saved cover separately from any close-ups in the gallery."
+        },
+        {
+          "title": "",
+          "body": "Keep the source until you have checked the listing on the device you use most. For a closet with several similar items, work through one product at a time. Give each downloaded cover a descriptive local name so that a nearly identical color variant does not get the wrong photograph.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "title": "What to do if a preview is missing",
+      "body": "This tool reads one image at a time, with a maximum of 20 million bytes, 16 million pixels and 8192 pixels along either edge. These are processing limits for this browser tool. A small file on disk can still decode to a very large image. Multiply the width by the height if you want to check the pixel count. A 5000 × 4000 photo contains 20 million pixels, even if it fits in a short email.",
+      "items": [
+        {
+          "title": "",
+          "body": "A very wide image can fit the input limits but require an unusually tall canvas to preserve all of its width. If the padded version exceeds the canvas limits, try a smaller source or download the crop if the visible area works. At the other extreme, an image narrower than three pixels or shorter than four cannot supply a full group for a crop. Use the actual product photo rather than a tiny placeholder."
+        },
+        {
+          "title": "",
+          "body": "If an iPhone file is stored as HEIC, export a compatible JPEG using a photo editor first. A file that ends in JPG can still be incomplete after a failed transfer. Open it locally, confirm it loads fully, then choose it again. Use Clear and start over to remove the current previews when you are finished.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "title": "Reuse a cover across selling platforms",
+      "body": "For a single listing, the [Poshmark photo requirements guide](/photo-requirements/poshmark/) helps you review the rest of the set. If the source came from eBay, check the cropped file separately with the [eBay longest-side test](/ebay-image-pixel-test/). A change in framing can change which edge is longest. Keep an unedited master and save each marketplace version separately.",
+      "items": [
+        {
+          "title": "",
+          "body": "A seller with several different products can try the [batch workspace](/batch/) with one SKU for free. Its purpose is grouping and exporting changed files. Finish the portrait framing here first and check what edits you select in the batch workspace. Choosing a square output there would change the frame you just prepared."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Poshmark photo resizer",
+    "description": "Compare a padded 3:4 cover with a movable crop and your original photo. Download a free JPEG in your browser and see exactly how many pixels each edge loses.",
+    "url": "https://marketplacelistingphotochecker.com/poshmark-photo-resizer/"
+  }
+}

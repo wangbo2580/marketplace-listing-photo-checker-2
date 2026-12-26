@@ -1,0 +1,147 @@
+{
+  "title": "eBay Photo Pixel Test – Is the Longest Side 500 Pixels?",
+  "description": "Test the 500-pixel longest-side rule with a photo or typed dimensions. See how many pixels you need and why the short edge can still matter for an eBay listing.",
+  "h1": "eBay photo pixel test",
+  "heroText": "Is your photo at least 500 pixels on the longest side? Check the exact margin and see whether the short edge also reaches 500 px.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "step-1",
+      "title": "How to tell whether a picture is 500 pixels on the longest side",
+      "body": "Look at the two numbers in the image dimensions. The larger one is the longest side. A photo measuring 640 × 420 pixels has a longest side of 640. A portrait measuring 420 × 640 has the same result. For a square the two sides are equal, so either number gives you the answer. You never need the diagonal, the sum of the edges or the physical size of a print.",
+      "items": [
+        {
+          "title": "",
+          "body": "The [eBay US picture policy](https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370) states a minimum of 500 pixels on the longest side. This test measures exactly that condition. There is another useful reference when you are preparing a listing. The [US photo uploader guide](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148) suggests at least 500 × 500 pixels and recommends around 1600 × 1600. A rectangular file can satisfy the long-edge rule and still have a short edge below the uploader guidance."
+        },
+        {
+          "title": "",
+          "body": "That distinction matters when you see a positive result here but still have trouble with a listing. Look at both dimensions in the report. If a larger original is available, use it. A positive size result cannot establish that the file is readable by another service, small enough in bytes or acceptable under the rest of its listing rules.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Test the boundary with 499, 500 and 501 pixels",
+      "body": "Try entering 499 for width and 400 for height. The longer dimension falls one pixel short. The image could be beautifully lit and carefully composed, yet the number remains below the threshold. A change in JPEG quality alone cannot move the result above the line if the saved dimensions stay at 499 × 400.",
+      "items": [
+        {
+          "title": "",
+          "body": "Change the width to 500. The longer side now meets the minimum exactly. This is a useful example of why a seller might see both a positive verdict and a caution about the short edge. The height is still 400. Type 500 for the height as well to see the difference between a square at the boundary and a narrow rectangle."
+        },
+        {
+          "title": "",
+          "body": "Now change the height to 501. The longer side switches to the vertical edge, and the margin becomes one pixel. A one-pixel margin gives you almost no room for further trimming. If a second editor resizes that picture when you save it, measure the final export again. A measurement taken before an edit describes the old file.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Choose a file or use the calculator",
+      "body": "If you have the photo, choose it above. Your browser reads the decoded dimensions and displays the width, height and verdict. The selected image stays on your device. You can test the resulting numbers without a seller account. Use Clear and start over when you want to remove the result or return to the two number fields.",
+      "items": [
+        {
+          "title": "",
+          "body": "If you only have the dimensions, enter them in pixels. The width usually appears first in file details. You can reverse the numbers without changing this particular verdict, but keeping the order correct makes it easier to compare the report with a portrait or landscape preview. Enter positive whole numbers without commas, units or decimal points. The calculator accepts up to six digits per edge."
+        },
+        {
+          "title": "",
+          "body": "Manual entry answers a question about the numbers you supplied. It cannot detect whether a download was interrupted or a file has a misleading extension. If you are investigating a rejected upload, choose the actual copy that failed. Measuring a locally stored original can give you a reassuring answer about a different file.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "Find the dimensions of the copy you plan to upload",
+      "body": "On a computer, select the file in the folder that holds your listing images. Open its properties or information panel and look for width and height under image details. On a phone, open the photo’s information view. Some gallery apps display a rounded megapixel count prominently and put the exact dimensions farther down. Use the pair of numbers marked in pixels.",
+      "items": [
+        {
+          "title": "",
+          "body": "If a marketplace draft was made on another device, look for the exact attachment or exported file transferred to that device. An image shared through a messaging app may be a smaller copy. Compare the dimensions on both devices. A change from 3024 × 4032 to 360 × 480 immediately explains why the second file fails this test even though both pictures show the same object."
+        },
+        {
+          "title": "",
+          "body": "A thumbnail saved from a search result can look convincing on a small screen. Open the full original through a source you have permission to use. For your own inventory, a fresh photo is often a better choice than a screenshot containing the listing interface. A screenshot can pass a pixel test because the whole screen is large while the product itself occupies only a small corner.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "Understand the difference between pixels, bytes and print size",
+      "body": "Pixels describe the grid that makes up the image. Bytes measure the amount of storage used by the file. Two pictures taken with the same camera can have identical dimensions and very different file sizes. A plain background often compresses more efficiently than an image filled with detailed fabric, foliage or printed text.",
+      "items": [
+        {
+          "title": "",
+          "body": "Consider a JPEG measuring 1200 × 900 that takes up 300 KB. Its long edge is 1200 pixels. A second file might use more bytes while measuring only 450 × 450. The first clears the long-edge threshold and the second falls short. You cannot infer the outcome by comparing the numbers in the file size column. The [file size and aspect ratio tool](/check-image-size/) lets you inspect both types of measurement together."
+        },
+        {
+          "title": "",
+          "body": "Print resolution is another source of confusion. Changing a metadata value from 72 to 300 pixels per inch without resampling leaves the pixel dimensions intact. A 480 × 320 image would still have a longest side of 480. If an editor also changes the number of pixels, inspect the saved image and decide whether it retains enough genuine product detail.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "What a crop can do to an otherwise usable photo",
+      "body": "A landscape image measuring 800 × 450 passes the longest-side check. Cropping it to a square using the full height produces a 450 × 450 file. That square now misses the threshold by 50 pixels. You can spot this before saving by entering the proposed output dimensions in the calculator. If the new shape leaves too little resolution, return to a larger source or keep more of the scene.",
+      "items": [
+        {
+          "title": "",
+          "body": "For a second example, start with a 600 × 480 picture of a watch. A tight crop around the dial could reduce the visible area to 380 × 380. Rather than replacing the main image with this small crop, keep a clear view of the full watch and photograph the dial separately at closer range. Check each image you intend to include. One high-resolution cover does not improve a small detail shot."
+        },
+        {
+          "title": "",
+          "body": "If you also sell on Poshmark, the [portrait cover resizer](/poshmark-photo-resizer/) provides a separate copy for a different frame. Keep the marketplace versions in distinct folders. An image prepared for a 3:4 preview can have a different long edge from the original, and a padded canvas can make the number larger without adding any new information about the product.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "Recover a photo that falls below the minimum",
+      "body": "Start with the source that contains the most detail. Search your camera roll, editing project or original download folder for the uncropped photograph. Check whether a share setting such as small or medium created a reduced copy. Export the original again using its full dimensions and test the new file before sending it to another device.",
+      "items": [
+        {
+          "title": "",
+          "body": "If the only available picture is small, examine the product at full size. Can you read a model number, inspect a corner for damage or distinguish two similar finishes? Enlarging an image by interpolation can increase its pixel count, but it cannot recover lettering that the camera failed to capture. This test deliberately leaves your file unchanged so that you can decide whether a fresh photograph is warranted."
+        },
+        {
+          "title": "",
+          "body": "When taking a replacement photo, steady the device and move closer while keeping the entire item in focus. Leave enough margin for straightening and any later crop. Check the final picture for motion blur. A larger image of a blurred label may technically pass while still leaving the buyer unable to identify the item.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "title": "When eBay still rejects a picture",
+      "body": "If the report says the minimum is met, check what the uploader actually says. An error about file size may refer to bytes. A format error can indicate an incompatible encoding. A message about the number of pictures concerns the listing as a whole. Use the [eBay photo requirements guide](/photo-requirements/ebay/) to separate these checks and identify the upload method you are using.",
+      "items": [
+        {
+          "title": "",
+          "body": "Try opening the file in an ordinary viewer on the same device. If it fails there, recover a fresh copy before changing any marketplace settings. If it opens, save a standard JPEG copy from the original and compare the new file with the old one. Change one variable at a time so that you can tell what solved the problem. Keep notes of the wording of the error without sharing private order information."
+        },
+        {
+          "title": "",
+          "body": "This browser test accepts JPEG, PNG and WebP files up to 20 million bytes, 16 million pixels and 8192 pixels per edge. These limits protect the local preview process. They do not describe the full set of file types or limits for eBay. A file beyond the local limit can still be checked numerically by typing its dimensions. If you see a read error, verify the original and try another supported export.\n"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "title": "Review the whole listing before you finish",
+      "body": "Use the [full eBay checker](/?platform=ebay#checker) when you have several angles, a cover and close-ups to review together. Choose the relevant upload path, inspect any recommendations and compare the report with the actual listing editor. Keep the best source files until the photographs appear as intended.",
+      "items": [
+        {
+          "title": "",
+          "body": "A practical final check is to look at the item twice. At thumbnail size, verify that the buyer can recognize what is for sale. At full size, verify the details a buyer would otherwise have to ask about. The pixel result answers a narrow technical question. Those two views help you decide whether the photograph actually does its job."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "eBay photo pixel test",
+    "description": "Test the 500-pixel longest-side rule with a photo or typed dimensions. See how many pixels you need and why the short edge can still matter for an eBay listing.",
+    "url": "https://marketplacelistingphotochecker.com/ebay-image-pixel-test/"
+  }
+}

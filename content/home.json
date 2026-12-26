@@ -265,6 +265,45 @@
       ]
     },
     {
+      "id": "choose-the-next-step",
+      "title": "What to do with a mixed photo report",
+      "body": "Imagine you are listing a denim jacket. You have a front view, a back view, a close-up of the size tag and a picture of a frayed cuff. The front view looks great on your phone. The tag photo arrived in a message and the cuff was cropped from a much wider shot. Each file has a different job. Check the group together, then use the findings for each file to decide what to keep.",
+      "items": [
+        {
+          "title": "Locate the one file that needs attention",
+          "body": "Select the marketplace where you are actually listing the jacket. Compare the measurements for each photo with the file information on your device. If just the tag photo is too small, find the original attachment or photograph the label again. Keep the other three files. Shrinking an entire set to match its smallest member would throw away useful information about the product. A report that identifies a bad file has done its job, even when the verdict is a failure."
+        },
+        {
+          "title": "Check the size after the last edit",
+          "body": "A source file may meet a minimum before you cut out the background. A tight crop of the damaged cuff can fall below it. If you know the width and height you intend to save, use the [eBay 500 pixel test](/ebay-image-pixel-test/) to check the longer edge before exporting. Then choose the actual saved copy to verify what your editor produced. If the detail is still difficult to see, retake it closer to the camera."
+        },
+        {
+          "title": "Choose a cover without changing every photo",
+          "body": "When you reuse the jacket listing on a second marketplace, start with the first picture. Is the collar in view? Do both sleeves fit? A square cover can give a very different impression when displayed in a portrait card. Open the [Poshmark photo resizer](/poshmark-photo-resizer/) to compare the intact square, a padded version and a movable crop. You can choose a new cover without rewriting the other views in the set."
+        },
+        {
+          "title": "If the checker appears stuck",
+          "body": "Make sure you chose an actual file, then look for the file list before running a check. A file stored only as a cloud placeholder may need to be downloaded to the device first. Try one known JPEG on its own. When that works, reintroduce the other photos one at a time. If a file cannot be decoded, keep a separate copy and export a standard version from an editor. Changing the extension alone leaves the image data untouched."
+        },
+        {
+          "title": "Know what the free report cannot see",
+          "body": "A picture of the wrong jacket can satisfy every size rule. Compare the physical object with the color, fastenings, label and condition details in the gallery. For a pair of almost identical jackets, check the tag photo against the item you are about to ship. A technical check cannot match a file to your inventory. Keep a short product identifier in your own local folder if several listings share a similar cover."
+        },
+        {
+          "title": "Verify the copy you actually downloaded",
+          "body": "Open the new file from your downloads list. Check its dimensions and confirm the intended item is visible around all four edges. A preview alone does not tell you which file you selected in an upload dialog. If your browser appended a number to a repeated filename, compare the most recent two copies before you choose one. Keep the unedited source until the marketplace draft looks correct. You can always start a fresh check with another platform preset."
+        },
+        {
+          "title": "Separate a warning from a reason to stop",
+          "body": "An image can pass the upload minimum and still fall below a recommended size for close inspection. Look at the line that failed before deciding what to change. A rule about the count applies to the set. A dimension finding applies to a particular file. A framing suggestion applies to what a shopper can see. Fixing one of these cannot reliably resolve the other two. Keep track of the particular measurement you are trying to improve."
+        },
+        {
+          "title": "Check the same image after a transfer",
+          "body": "If an image works on your computer but the mobile copy fails, check both versions separately. Compare the width, height and byte count rather than the filename. A sharing app can produce two files with similar names and different dimensions. Send the original as a file if your transfer method offers that option, then repeat the local check on your phone. Take a fresh photo only if the largest available version is still inadequate."
+        }
+      ]
+    },
+    {
       "id": "faq-home",
       "title": "Questions sellers ask",
       "body": "The answers below cover the rules and limits this page does not spell out."
