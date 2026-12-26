@@ -2,29 +2,29 @@
   "title": "Listing photo checker pricing – Marketplace",
   "description": "Check photos free. Export one SKU free or buy a $3.99 seven-day Batch Pass for multi-SKU ZIP exports. No automatic renewal.",
   "h1": "Listing photo checker pricing",
-  "heroText": "Check your listing photos for free. File measurements stay on your device. You choose whether to send a single photo for a cloud visual check.",
+  "heroText": "Check photos for free. Pay once to export multiple products in a single ZIP.",
   "ctas": [],
   "sections": [
     {
       "id": "plans",
-      "title": "What you can use today",
-      "body": "Try one SKU free. Choose Buy 7-Day Pass to pay once through Waffo. If needed, sign in with Google to keep your pass across devices. Up to 40 photos and 80 MB per batch. Applicable tax appears at checkout.",
-      "note": "See how we handle [photos and data](/privacy/), read the [terms](/terms/) or [report a charge](/refund/)."
+      "title": "Compare photo tools",
+      "body": "",
+      "note": "[Terms](/terms/) · [Privacy](/privacy/) · [Refunds](/refund/)"
     },
     {
       "id": "how-this-compares",
-      "title": "What a cloud visual check covers",
-      "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. You get advisory findings for that photo. AI may make mistakes. The marketplace decides whether to accept your listing. Large images, temporary service limits or an unreadable photo may prevent a result. One successful check counts once. Guest limits reset at midnight UTC and account limits on the first day of each month UTC."
+      "title": "What does a cloud visual check cover?",
+      "body": "File checks run on your device. Choose one photo and select Run visual check to send it to our server for AI feedback on the background, watermarks and text overlays. AI can make mistakes. The marketplace decides whether to accept your listing."
     },
     {
       "id": "faq",
-      "title": "Free limits and Batch Pass",
+      "title": "Common questions",
       "body": ""
     },
     {
       "id": "trust-note",
       "title": "Questions about a charge?",
-      "body": "For missing access, duplicate charges or other payment issues, [contact support](/contact/) with your order reference. Please omit card numbers. See our [refund policy](/refund/)."
+      "body": "[Contact support](/contact/) with your order reference for missing access or a duplicate charge. Please leave out card details."
     }
   ],
   "sectionsOrder": [
@@ -35,16 +35,24 @@
   ],
   "faq": [
     {
-      "question": "Can I buy a Batch Pass?",
-      "answer": "Yes. Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It unlocks ZIP exports of changed images for multiple SKUs. It adds no cloud visual checks. Sign back in with the same Google account to restore access."
+      "question": "When do I need a Batch Pass?",
+      "answer": "Check photos, download individual files and export one SKU for free. A Batch Pass lets you export changed images for multiple products in one ZIP. It adds no cloud visual checks."
+    },
+    {
+      "question": "How does the seven-day pass work?",
+      "answer": "Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, with no automatic renewal. Waffo shows any applicable tax before you pay. Sign back in with the same Google account to restore access."
+    },
+    {
+      "question": "What does a cloud visual check cover?",
+      "answer": "File checks run on your device. Choose one photo and select Run visual check to send it to our server for AI feedback on the background, watermarks and text overlays. AI can make mistakes. The marketplace decides whether to accept your listing."
     },
     {
       "question": "What happens when I reach my free limit?",
-      "answer": "Guests get 1 free cloud visual check per day. A free account gets 30 per month. You can still run technical checks and save individual copies for free. Your next cloud visual check becomes available when the limit resets."
+      "answer": "Guests get 1 free cloud visual check per day. A free account gets 30 per month. Only successful checks count. Guest limits reset at midnight UTC and account limits on the first day of each month UTC. File checks and individual downloads remain free."
     },
     {
-      "question": "Will I ever be charged automatically?",
-      "answer": "No. A Batch Pass expires after seven days. You decide whether to buy another pass."
+      "question": "What files can I export?",
+      "answer": "Choose up to 40 JPEG, PNG or WebP images per batch, up to 80 MB in total and 40 megapixels each. Your browser creates a ZIP of edited JPEGs in folders by SKU, plus a CSV listing the changes."
     }
   ],
   "schema": {
@@ -60,10 +68,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I buy a Batch Pass?",
+            "name": "When do I need a Batch Pass?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, billed once with no automatic renewal. It unlocks ZIP exports of changed images for multiple SKUs. It adds no cloud visual checks. Sign back in with the same Google account to restore access."
+              "text": "Check photos, download individual files and export one SKU for free. A Batch Pass lets you export changed images for multiple products in one ZIP. It adds no cloud visual checks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the seven-day pass work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Batch Pass costs $3.99 USD for 7 days (168 hours) from payment confirmation, with no automatic renewal. Waffo shows any applicable tax before you pay. Sign back in with the same Google account to restore access."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a cloud visual check cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "File checks run on your device. Choose one photo and select Run visual check to send it to our server for AI feedback on the background, watermarks and text overlays. AI can make mistakes. The marketplace decides whether to accept your listing."
             }
           },
           {
@@ -71,15 +95,15 @@
             "name": "What happens when I reach my free limit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Guests get 1 free cloud visual check per day. A free account gets 30 per month. You can still run technical checks and save individual copies for free. Your next cloud visual check becomes available when the limit resets."
+              "text": "Guests get 1 free cloud visual check per day. A free account gets 30 per month. Only successful checks count. Guest limits reset at midnight UTC and account limits on the first day of each month UTC. File checks and individual downloads remain free."
             }
           },
           {
             "@type": "Question",
-            "name": "Will I ever be charged automatically?",
+            "name": "What files can I export?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A Batch Pass expires after seven days. You decide whether to buy another pass."
+              "text": "Choose up to 40 JPEG, PNG or WebP images per batch, up to 80 MB in total and 40 megapixels each. Your browser creates a ZIP of edited JPEGs in folders by SKU, plus a CSV listing the changes."
             }
           }
         ]

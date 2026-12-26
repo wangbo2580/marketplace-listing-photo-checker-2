@@ -1,38 +1,10 @@
-import { Section as ReadingSection } from "../Layout";
-import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
+import "./pricing.css";
 import { renderCopy } from "./copy";
 import PricingPlans from "./PricingPlans";
-
-type Section = PageContent["sections"][number];
-
-
-function renderBelow(s: Section, faq: PageContent["faq"]): ReactNode {
-  switch (s.id) {
-    case "plans":
-      return null; // rendered in the header
-    case "faq":
-    default:
-      return (
-        <ReadingSection id={s.id} key={s.id} title={s.title}>
-          {s.body ? <p>{renderCopy(s.body, `${s.id}-b`)}</p> : null}
-          {s.id === "faq" ? (
-            <div className="faq">
-              {(faq ?? []).map((f, j) => (
-                <details key={j}>
-                  <summary>{f.question}</summary>
-                  <p>{renderCopy(f.answer, `faq-${j}`)}</p>
-                </details>
-              ))}
-            </div>
-          ) : null}
-        </ReadingSection>
-      );
-  }
-}
 
 export default function PricingPage({
   route,
@@ -44,51 +16,49 @@ export default function PricingPage({
   config: SiteConfig;
 }) {
   const t = uiStringsFor(config.language ?? "en");
-  const plansSection = content.sections.find((s) => s.id === "plans");
-  const quietCta = (content.ctas ?? []).find((c) => !c.primary);
+  const section = (id: string) => content.sections.find(s => s.id === id);
   return (
     <>
-      <main id="main">
-      <div className="field-hero field-inner">
-        <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#plans" />
-          <div className="wrap pagehead ss-flow">
-            <h1 className="display-sm">{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lede-p">{renderCopy(content.heroText, "lede")}</p>
-            ) : null}
-            {quietCta ? (
-              <p className="quietcta">
-                <a href={quietCta.href}>{quietCta.label}</a>
-              </p>
-            ) : null}
+      <main id="main" className="price-page">
+        <div className="field-hero price-hero">
+          <SiteHeader config={config} currentPath={route.path} t={t} skipTo="#plans" withCta={false} />
+          <div className="price-intro">
+            <h1>{content.h1}</h1>
+            <p>{content.heroText}</p>
           </div>
-          {plansSection ? (
-            <div className="wrap" id={plansSection.id}>
-              <div className="planshead ss-flow">
-                <h2 className="sec-title">{plansSection.title}</h2>
-                {plansSection.body ? (
-                  <p>{renderCopy(plansSection.body, "plans-b")}</p>
-                ) : null}
-              </div>
-              <PricingPlans />
-              {plansSection.note ? (
-                <p className="plans-note">{renderCopy(plansSection.note, "plans-note")}</p>
-              ) : null}
+        </div>
+        <div className="price-content">
+          <PricingPlans />
+          <div className="price-policy">
+            <span className="price-waffo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+              </svg>
+              Secure checkout by Waffo
+            </span>
+            <span>{renderCopy(section("plans")?.note, "policy")}</span>
+          </div>
+          <section className="price-help" aria-labelledby="faq">
+            <div>
+              <h2 id="faq">{section("faq")?.title}</h2>
+              <p>New to the checker?</p>
+              <a id="related-guide" href="/how-to-check-your-listing-photos/">Read the photo guide <span aria-hidden="true">→</span></a>
             </div>
-          ) : (
-            <div className="wrap"><PricingPlans /></div>
-          )}
-      </div>
-      <div className="below">
-        {content.sections.map((s) => renderBelow(s, content.faq))}
-        <ReadingSection id="related-guide" title="Related guide">
-          <p>
-              New to listing-photo rules, or relisting a photo a marketplace rejected?{" "}
-              <a href="/how-to-check-your-listing-photos/">How to check your marketplace listing photos</a>{" "}
-              walks through the free check step by step.
-          </p>
-        </ReadingSection>
-      </div>
+            <div className="price-questions">
+              {(content.faq ?? []).map(({question,answer}, i) => (
+                <details className="price-question" key={question} id={question === section("how-this-compares")?.title ? "how-this-compares" : undefined}>
+                  <summary>{question}</summary>
+                  <p>{renderCopy(answer, "answer-" + i)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+          <section className="price-support" id="trust-note">
+            <h2>{section("trust-note")?.title}</h2>
+            <p>{renderCopy(section("trust-note")?.body, "support")}</p>
+          </section>
+        </div>
       </main>
       <SiteFooter config={config} t={t} />
     </>
