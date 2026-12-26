@@ -20,6 +20,9 @@ aside p{margin-top:6px}
 button,select,input{font:inherit;max-width:100%;border:1px solid #98b3ac;border-radius:8px;min-height:44px;padding:9px;color:inherit;background:white}
 button{font-weight:650;color:white;background:#075c53;border:none;cursor:pointer;padding:12px 18px}
 button:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+#signin:not([hidden]){display:block;margin-top:12px}
+#buy button{width:100%;font-size:16px}
 button.link{background:none;text-decoration:underline;padding:5px 0 0;color:#14534b;display:block;min-height:34px}
 #files{padding:20px;width:100%;background:#f5faf8;border:2px dashed #7baca1}
 #files::file-selector-button{color:white;background:#0d3a40;border:none;border-radius:6px;padding:10px;cursor:pointer;margin-right:14px}

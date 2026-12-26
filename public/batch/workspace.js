@@ -1,43 +1,59 @@
-"use strict";
+import { available, beginPurchase, readPlan } from "./purchase.js";
 const el = id => document.getElementById(id);
 let items = [], account = {}, open = false, busy = false, revision = 0;
-let poll, polls = 0;
+let poll, polls = 0, waiting = location.hash === "#return", failed = false;
 function message(id, text) { el(id).textContent = text; }
 const active = () => account.active && account.expires > Date.now();
 function showAccess() {
   const state = active() ? "Active until " + new Date(account.expires).toLocaleString() :
     account.pending ? "Waiting for Waffo confirmation. Do not pay twice." :
     account.signedIn ? ({refunded:"Pass refunded.",expired:"Previous pass or checkout expired."}[account.status] || "Signed in · Free access") :
-    open ? "Free access · Sign in to buy or restore a pass." : "Paid checkout unavailable. Single SKU export is free.";
+    open ? "Sign in with Google to continue automatically to Waffo." : "Paid checkout unavailable. Single SKU export is free.";
   message("account", state + (account.reference ? " Reference " + account.reference : ""));
   el("signin").hidden = !open || account.signedIn;
-  el("buy").hidden = !open || !account.signedIn || active();
-  el("buy").querySelector("button").textContent = account.pending ? "Resume checkout · $3.99 ↗" : "Continue to Waffo · $3.99 ↗";
-  el("notice").hidden = !location.hash && !account.pending;
+  el("buy").hidden = !open || active();
+  el("refresh").hidden = !failed;
+  const label = account.pending ? "Resume checkout · $3.99" : "Buy 7-Day Pass — $3.99";
+  el("buy").querySelector("button").textContent = el("unlock").textContent = label;
+  el("notice").hidden = active() || (!waiting && !account.pending && !location.hash);
   summarize();
 }
 async function refresh() {
   clearTimeout(poll);
   const id = ++revision;
   try {
-    const res = await fetch("/api/pay/plan",{cache:"no-store",signal:AbortSignal.timeout(10000)});
-    if (!res.ok) throw Error();
-    const plan = await res.json();
+    const plan = await readPlan();
     if (id !== revision) return;
-    open = plan.sales_open && plan.batch_pass.available && plan.batch_pass.priceUsd === 3.99 &&
-      plan.batch_pass.hours === 168 && plan.batch_pass.autoRenews === false;
+    failed = false;
+    open = available(plan);
     account = plan.access;
   } catch {
     if (id !== revision) return;
+    failed = true;
     open = false;
     account = {};
   }
   showAccess();
-  if (account.pending && polls++ < 24) poll = setTimeout(refresh,5000);
+  if (active() || account.status === "refunded") waiting = false;
+  if ((account.pending || waiting) && polls++ < 36) poll = setTimeout(refresh,polls < 6 ? 1500 : 5000);
 }
 el("refresh").onclick = () => { polls=0; refresh(); };
 window.addEventListener("focus",refresh);
-el("buy").onsubmit = () => { el("notice").hidden=false; polls=0; setTimeout(refresh,2000); };
+window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+el("buy").onsubmit = event => {
+  if (!open || active()) { event.preventDefault(); return; }
+  el("buy").target = items.length || el("files").disabled ? "_blank" : "_self";
+  if (!account.signedIn) {
+    event.preventDefault();
+    beginPurchase(el("buy"));
+  }
+  el("notice").hidden = false;
+  waiting = true;
+  polls = 0;
+  clearTimeout(poll);
+  poll = setTimeout(refresh,2000);
+};
 el("signin").onclick = () => { el("notice").hidden=false; };
 refresh();
 
@@ -141,8 +157,10 @@ function summarize() {
   message("summary",changed.size+" SKU(s) with changes · "+jobs.filter(j=>j.path).length+" of "+items.length+" photos to export");
   message("gate", invalid ? "Use consistent capitalization and only letters, digits, dashes or underscores in SKU names." :
     !changed.size ? "No changes yet. Choose a different edit or add other photos." :
-    paid && !active() ? "Multi-SKU export requires a Batch Pass. See access above or keep edits to one SKU for free." :
+    paid && !active() ? "Multi-SKU export requires a Batch Pass. Buy once below or keep edits to one SKU for free." :
     paid ? "Batch Pass · Multi-SKU export" : "One SKU · Free export");
+  el("unlock").hidden = !paid || active() || invalid || !open;
+  el("download").hidden = !el("unlock").hidden;
   el("download").disabled = busy || invalid || !changed.size || (paid && !active());
   return {jobs,paid};
 }
@@ -174,7 +192,7 @@ el("download").onclick = async () => {
       const response=await fetch("/api/batch/authorize",{method:"POST",cache:"no-store",signal:AbortSignal.timeout(10000)});
       if (!response.ok || !(await response.json()).active) {
         await refresh();
-        message("result","Could not verify an active pass. Check your account and refresh access.");
+        message("result","Could not verify an active pass. Check your account or try again.");
         return;
       }
     }

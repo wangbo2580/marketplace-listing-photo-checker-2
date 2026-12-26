@@ -44,12 +44,17 @@ for (const { path } of site.routes) {
   if (["/pricing/", "/terms/", "/refund/"].includes(path)) {
     contains(main, path, ["Batch Pass", "$3.99", "168 hours", "no automatic renewal"]);
   }
-  if (path === "/pricing/") contains(html, path, ['data-plan="free"', 'data-plan="batch-pass"']);
+  if (path === "/pricing/") contains(html, path, ['data-plan="free"', 'data-plan="batch-pass"', "Buy 7-Day Pass", "Try one SKU free", 'action="/api/pay/checkout"', 'name="plan" value="batch-pass"']);
   if (path === "/terms/") contains(main, path, ["User liability for breach of contract", "Account handling, suspension and closure", "How to challenge a decision"]);
 }
 for (const path of ["/llms.txt", "/llms-full.txt"]) audit(await read(path), path);
 const workspace = await read("/batch/");
 audit(workspace,"/batch/");
+for (const path of ["/batch/", "/batch/checkout/"]) {
+  const html = await read(path);
+  contains(html,path,['name="referrer" content="same-origin"', 'action="/api/pay/checkout"', 'method="post"']);
+  assert.doesNotMatch(html,/googletagmanager|clarity\.ms|no-referrer/i);
+}
 contains(workspace,"/batch/",["$3.99", "168 hours","No automatic renewal", 'action="/api/pay/checkout"', 'method="post"', 'name="plan" value="batch-pass"']);
 if (version) {
   const plan = JSON.parse(await read("/api/pay/plan"));

@@ -555,7 +555,7 @@ async function accountPass(env,session) {
 }
 
 function checkoutProblem(status) {
-  return pageHtml("Check your access", '<h1>Checkout could not start</h1><p>Return to your original tab, sign in and refresh access. If you have already paid, do not pay again. Contact support with your receipt.</p><a href="/batch/">Check access</a> · <a href="/contact/">Support</a>',status);
+  return pageHtml("Check your access", '<h1>Checkout could not start</h1><p>Please try again from <a href="/pricing/">Pricing</a> or check access using the same Google account. If you have already paid, do not pay again. Contact support with your receipt.</p><a href="/batch/">Check access</a> · <a href="/contact/">Support</a>',status);
 }
 
 async function buyBatch(request,env,url) {

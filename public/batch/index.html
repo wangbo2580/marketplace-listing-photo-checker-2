@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="same-origin">
 <title>Batch export by SKU · Marketplace Listing Photo Checker</title>
 <link rel="stylesheet" href="/batch/workspace.css">
 <script defer src="/batch/zip.js"></script>
-<script defer src="/batch/workspace.js"></script>
+<script type="module" src="/batch/workspace.js"></script>
 </head>
 <body>
 <header><nav><a href="/">← Marketplace Listing Photo Checker</a><a href="/pricing/">Pricing</a></nav></header>
@@ -21,13 +21,13 @@
       <strong>7-Day Batch Pass · $3.99 USD</strong>
       <p>One payment for 168 hours from payment confirmation. No automatic renewal or extra cloud checks. Tax, if applicable, is shown at checkout.</p>
       <div id="account" role="status">Checking access…</div>
-      <a id="signin" href="/api/auth/google/start?next=%2Fbatch%2F%23signed-in" rel="noopener" target="_blank" hidden>Sign in with Google for multiple SKUs ↗</a>
       <form method="post" action="/api/pay/checkout" target="_blank" rel="noopener" id="buy" hidden>
         <input type="hidden" name="plan" value="batch-pass">
-        <button>Continue to Waffo · $3.99 ↗</button>
+        <button>Buy 7-Day Pass — $3.99</button>
       </form>
-      <button class="link" id="refresh">Refresh access</button>
-      <p id="notice" hidden>Keep the original tab open. Return there and refresh access after sign-in or payment. If charged, do not pay again. <a href="/contact/">Get help</a>.</p>
+      <a id="signin" href="/api/auth/google/start?next=%2Fbatch%2F%23signed-in" rel="noopener" target="_blank" hidden>Already paid? Restore with Google ↗</a>
+      <button class="link" id="refresh" hidden>Retry access check</button>
+      <p id="notice" hidden>Access updates automatically. If you already paid, do not pay again. <a href="/contact/">Get help</a>.</p>
     </aside>
   </div>
   <section>
@@ -45,6 +45,7 @@
     <h2>3. Download changes</h2>
     <strong id="summary" aria-live="polite"></strong>
     <p id="gate"></p>
+    <button type="submit" id="unlock" form="buy" hidden>Buy 7-Day Pass — $3.99</button>
     <button id="download" disabled>Download changed photos</button>
     <p id="result" role="status"></p>
   </section>
