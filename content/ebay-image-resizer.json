@@ -1,0 +1,151 @@
+{
+  "title": "Free eBay Image Resizer – Resize and Compress a JPEG",
+  "description": "Make a smaller JPEG for an eBay listing. Choose a long edge and upload limit, preview the result and check the actual file size before downloading.",
+  "h1": "eBay image resizer",
+  "heroText": "Resize one product photo for free. Keep the full frame, compare file sizes and download a JPEG without sending your photo to a server.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "step-1",
+      "title": "Choose a size for the item you are selling",
+      "body": "Start with the largest clear photograph you have. Open the file from your camera roll or the original folder supplied by your photographer. A thumbnail copied from an older listing may have nearly the same name. Check the pixel dimensions in file information before deciding which one to use. Enlarging a thumbnail spreads the same detail across more pixels. It cannot restore the small numbers on a serial plate.",
+      "items": [
+        {
+          "title": "",
+          "body": "For a typical product shot try a maximum long edge of 1,600 pixels first. Inspect the preview and download the JPEG. Open the download at actual size and look at the part a buyer will use to judge condition. For a used camera this might be the lens mount. For a garment it might be a seam or the care label. A clear overall picture and a dedicated close-up often tell a buyer more than a single very large frame."
+        },
+        {
+          "title": "",
+          "body": "If the important detail looks soft, compare the same area in the original. When the original is sharp, try the 2,000 or 2,400 option from that source. When both are soft, move closer and take a fresh detail picture in good light. Changing the output setting cannot correct motion blur or a missed focus point."
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Which eBay file size limit applies?",
+      "body": "Check where you plan to attach the finished photo. The [US listing help page](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148) describes an uploader that accepts up to 12 MB per picture. The [eBay export photo guide](https://export.ebay.com/en/first-steps/manage-listings/photo-tips/) gives a 7 MB limit. Use the guidance that matches the listing interface you actually see. An integration or catalog feed may give you separate instructions.",
+      "items": [
+        {
+          "title": "",
+          "body": "Consider a source weighing 9,000,000 bytes. It fits the US figure but exceeds the export figure. A seller using the US editor might keep the original if the preview and dimensions look good. A seller with a 7 MB restriction can choose the export setting and generate a lighter file. The setting changes the check applied to the new JPEG. It never changes your account, location or publishing method."
+        },
+        {
+          "title": "",
+          "body": "The tool treats one megabyte as one million bytes and aims below the selected budget. The unsure option uses the smaller target while you confirm your editor. Some operating systems use a different unit and round the number on screen. Compare the byte count in the report with the exact byte count in file properties when a rounded display leaves you close to the limit."
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Calculate what the long edge setting will do",
+      "body": "The resizer takes the larger of the source width and height, divides the chosen edge by that number and limits the scale to one. Each dimension is multiplied by the same scale and rounded to a whole pixel. This keeps the frame intact without stretching a tall product or cutting the corners off a flat lay.",
+      "items": [
+        {
+          "title": "",
+          "body": "For example, a landscape source measuring 4,032 by 3,024 pixels has a four to three ratio. At a target of 1,600 pixels the output measures 1,600 by 1,200. A portrait photograph of the same scene produces 1,200 by 1,600. If you need a square image, first decide which background areas you can trim or whether blank margins are acceptable. This control preserves the original shape."
+        },
+        {
+          "title": "",
+          "body": "A 1,200 by 900 source at the same setting stays 1,200 by 900. The JPEG may still change in bytes because it has been encoded again. Compare the two files before deciding which to list. When the source already fits and looks better, there is no benefit to using the new copy simply because it was generated."
+        },
+        {
+          "title": "",
+          "body": "For an unusually wide item, calculate the short edge too. A 3,200 by 800 image becomes 1,600 by 400 at the default. You can select 2,000 to keep 500 pixels on the short side. Check the resulting measurements before leaving the page."
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "What happens during JPEG compression",
+      "body": "Pixels describe the surface of a photograph. Bytes describe how much space the encoded file occupies. Two photos with identical dimensions can have different file sizes. A smooth backdrop is often easier to compress than a close view of knitted fabric, dense foliage or a reflective surface full of tiny highlights. Use the measurement from your own photo when planning an upload.",
+      "items": [
+        {
+          "title": "",
+          "body": "The browser draws the source on a canvas at the calculated dimensions and requests a high quality JPEG. If necessary it tries progressively lower quality settings against the selected byte limit. Browser encoders can produce different byte counts. The report displays the actual result from this device. It also flags a copy that takes as much space as the original or more."
+        },
+        {
+          "title": "",
+          "body": "Look for halos around high contrast edges, block patterns on flat panels and smudging around small letters. These artifacts can matter more than a modest difference in file size. If they obscure a flaw or make the model number ambiguous, return to the original and choose a different target. Avoid compressing a previous download a second time. Each additional lossy save can remove useful information."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "Working with PNG, WebP and phone photos",
+      "body": "The picker accepts JPEG, PNG and WebP files that your browser can decode. The result is a single JPEG. With transparent source artwork the empty area becomes white. Review light colored products carefully against that background. A transparent glass rim or a white accessory can be hard to see once the background has been flattened.",
+      "items": [
+        {
+          "title": "",
+          "body": "If a phone captured a HEIC image, use the phone or computer photo editor to export a JPEG first. Renaming the extension leaves the original encoding in place. After conversion open the saved copy and check orientation, color and the entire frame. Select that file here. A screenshot of the phone display can include controls, lower resolution and unwanted borders."
+        },
+        {
+          "title": "",
+          "body": "Save a master separately if you need transparency, multiple frames, editing layers or embedded information for your workflow. Treat this download as a listing derivative. Open it in a normal image viewer before sharing. For sensitive images inspect the actual file and visible scene yourself. Do not rely on a resize operation as a privacy review."
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "When a source is too small or too large",
+      "body": "A picture below 500 pixels on its longest side receives a recommendation to replace the source. The tool withholds a resized copy in this case. Check for an original in cloud storage, the camera folder or the unedited product shoot. If all you have is a small crop, reopen the wider frame and crop less tightly or take the photograph again.",
+      "items": [
+        {
+          "title": "",
+          "body": "A long edge that reaches 500 pixels answers only one question. The [eBay picture policy](https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370) gives a longest side requirement. The US upload guidance also discusses 500 by 500 pixels. The result calls attention to a short edge below 500 so you can consider an alternative frame. The [pixel test](/ebay-image-pixel-test/) lets you check proposed dimensions before creating a file."
+        },
+        {
+          "title": "",
+          "body": "This browser tool has its own input limits of 25 MB, 24 million pixels and 8,192 pixels on either edge. These limits apply before resizing and differ from the marketplace upload targets. If your photo exceeds them, open the master locally and export an intermediate copy within all three limits. A 6,000 by 4,000 photograph sits at the pixel limit. A 6,000 by 4,100 photograph exceeds it even if its compressed file fits easily."
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "Save the right version and verify it independently",
+      "body": "Once the preview appears, read the dimensions and byte count directly below it. Press Download JPEG and locate the finished file in your downloads folder or mobile files app. Your browser may append a number when a previous copy has the same name. Give the new file a name that identifies the product and view before processing the next angle.",
+      "items": [
+        {
+          "title": "",
+          "body": "For a simple verification, select the download in [Check Image Size](/check-image-size/) or open the details panel of a local image viewer. Compare both pixel dimensions and bytes with the result you just recorded. If the numbers disagree, check the save time and filename. Cloud galleries sometimes show a preview while the full file is still downloading."
+        },
+        {
+          "title": "",
+          "body": "Keep a folder for originals and a separate folder for listing copies. A useful sequence for a pair of shoes might include front, side, sole, size label and wear. Open the finished set in order and confirm the photographs belong to the same pair. Consistency matters most when nearly identical items differ in size or condition."
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "title": "Troubleshoot a missing or unexpected result",
+      "body": "Changing a setting removes the previous output so you cannot accidentally save a stale version. Use Resize selected photo to run the same source again. If you choose a different image while one is being read, wait for the new result and compare the preview with the item you intended to select. Clear and start over releases the current result.",
+      "items": [
+        {
+          "title": "",
+          "body": "If a file cannot be read, confirm it opens outside the browser. Download the complete original from storage before selecting it. An interrupted transfer can leave an image with a recognizable filename and no usable contents. Try an ordinary JPEG as a control. When only one source fails, exporting a fresh copy from a working editor may solve the problem."
+        },
+        {
+          "title": "",
+          "body": "If the preview succeeds but the marketplace still refuses the download, keep the message shown by the editor. Work through the [eBay upload diagnosis](/ebay-photos-not-uploading/) to distinguish an individual file problem from a transfer or draft issue. A local result cannot check your seller permissions, listing category, remaining picture slots or service availability."
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "title": "Before publishing your listing",
+      "body": "Review the [eBay photo requirements](/photo-requirements/ebay/) for the whole set. Check the first image at thumbnail size to see whether the product is easy to recognize. Then examine the detailed views at full resolution. Make sure the color, quantity and included accessories agree with the written listing.",
+      "items": [
+        {
+          "title": "",
+          "body": "Choose the downloaded copy in the listing editor and wait for the thumbnail to finish loading. Check that all edges of the item are visible and the orientation is correct. Save the draft and reopen it before removing any redundant pictures from your working folder. The original stays on your device throughout this tool's workflow. It is worth keeping until you are satisfied with the saved draft and the published listing."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "eBay image resizer",
+    "description": "Make a smaller JPEG for an eBay listing. Choose a long edge and upload limit, preview the result and check the actual file size before downloading.",
+    "url": "https://marketplacelistingphotochecker.com/ebay-image-resizer/"
+  }
+}

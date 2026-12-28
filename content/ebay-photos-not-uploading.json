@@ -1,0 +1,155 @@
+{
+  "title": "eBay Photos Not Uploading? Diagnose Your Listing Problem",
+  "description": "Find the next step when one eBay image fails, every upload stalls or draft photos disappear. Check file size and dimensions locally or start without a file.",
+  "h1": "eBay photos not uploading?",
+  "heroText": "Choose the symptom to get a troubleshooting step. Check a photo here or follow the link to eBay for current service status.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "step-1",
+      "title": "Where did the photo stop?",
+      "body": "A missing thumbnail can mean several different things. Before changing any files, identify the last step that worked. Could you open the file picker? Did the item appear in the selection list? Did an upload indicator appear? Was the picture visible until you saved the draft? The answer determines which part of the workflow to test first.",
+      "items": [
+        {
+          "title": "",
+          "body": "Use the buttons above to choose the closest symptom. You can get a next step without selecting a photo. If you also want to examine the file, use the optional picker to read its dimensions and size on this device. Your draft stays on eBay. This page cannot view your listing, change a seller account or check the live progress of a transfer."
+        },
+        {
+          "title": "",
+          "body": "Keep a copy of the description, pricing notes and photographs before troubleshooting. Save the draft if the editor permits it. Record the exact message privately along with the time and the step that produced it. Changing browsers or signing in again can interrupt work in an open tab. Make sure you can return to the same draft before taking that step."
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Are eBay photos not uploading today for everyone?",
+      "body": "Open [eBay System Status](https://www.ebay.com/sts) to check what the platform is reporting now. Look for an incident relevant to listing or selling and compare the timing with your failed attempt. A report about a different service may have no bearing on photo uploads. The diagnosis above does not make a live outage claim.",
+      "items": [
+        {
+          "title": "",
+          "body": "If an incident fits your symptoms, preserve the draft and originals. After the reported issue has cleared, test one photo and reopen the saved draft before sending an entire set. A stale thumbnail can make it hard to tell whether an earlier attempt succeeded. Count the photos already present to avoid adding duplicates."
+        },
+        {
+          "title": "",
+          "body": "A normal status report leaves other possibilities open. Try a photo you have previously used successfully, provided it belongs in this draft and you have permission to use it. Use the same upload method and an available picture slot. If it also fails, investigate the editor or connection before you spend time converting a folder full of files."
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "One picture fails and the others work",
+      "body": "Open the failing picture in a local viewer at full size. Scroll through the entire frame. An image library may show a cached thumbnail even when the original is missing or only partly downloaded. If the viewer cannot open the photo, retrieve a fresh copy from the camera or original storage location. Keep the damaged file separate until you know the replacement works.",
+      "items": [
+        {
+          "title": "",
+          "body": "Compare the source with a working picture using the optional check above. Pay attention to the difference between pixels and bytes. A photo can contain enough pixels and still exceed the uploader's byte budget. Another can be extremely light because the original was replaced by a low resolution thumbnail. These two problems call for opposite actions."
+        },
+        {
+          "title": "",
+          "body": "When the file is too heavy, use the [eBay image resizer](/ebay-image-resizer/) to save a JPEG within the selected target. When there are too few pixels, return to a larger original or take the photo again. When the file passes both checks, try exporting a fresh JPEG in a trusted editor and uploading just that copy. Keep the angle, draft and device the same so you can interpret the result."
+        },
+        {
+          "title": "",
+          "body": "If the new copy works, compare it with the original for text clarity, rotation and color before keeping it. A successful replacement points toward something about the previous file or transfer. It does not identify the exact encoding problem on its own."
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "Every image fails or the upload stalls",
+      "body": "Start with a single ordinary photo saved directly on your device. Open the Photos and Video area of the draft and confirm that a slot is available. The [US listing instructions](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148) describe up to 24 pictures for a standard listing. Check the actual editor for the number available to you. An occupied slot can look like a failed addition when a previous transfer has already completed.",
+      "items": [
+        {
+          "title": "",
+          "body": "Watch whether the picker closes and the thumbnail begins loading. If the first image arrives but a group stalls, add the remaining photos in smaller groups. Verify the order after each group. If a specific group fails, try its files individually to isolate the problem. This lets you preserve the work already completed and identify a problematic file with fewer repeat transfers."
+        },
+        {
+          "title": "",
+          "body": "If even the control photo fails, save your work and try the same account and file in a second supported browser. If that works, compare browser permissions and extensions in the original environment. If both fail, test a reliable connection you trust. Avoid changing several variables in one attempt. A result obtained after switching files, browsers and networks together gives you little guidance for the next listing."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "The phone picker opens but my photo is missing",
+      "body": "Find the original in the phone's photo or files app. Open it and confirm that the full image is available locally. Cloud storage may need time to retrieve the file. If the item appears in the gallery but cannot be selected in the browser, check whether the browser or selling app has access to that specific picture. You can grant access only to the file you intend to use where your device supports that choice.",
+      "items": [
+        {
+          "title": "",
+          "body": "A phone may store the original as HEIC while a shared preview appears as JPEG. Check which version is being selected. The diagnostic picker here reads JPEG, PNG and WebP. For another format, save a JPEG using your device's photo editor. Changing the filename extension does not convert the picture. Verify the new file before returning to the draft."
+        },
+        {
+          "title": "",
+          "body": "If you started on a computer and used the mobile transfer option, check that the phone session belongs to the same listing. Allow the transfer to finish before closing the phone screen. As a comparison, copy one photo to the computer and select it directly in the editor. Success through the local route gives you a practical way to finish while you investigate the handoff."
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "Uploading from a web address fails",
+      "body": "A link to an album, cloud preview or product page may open a complete webpage around the picture. The listing editor may need access to the image itself. A link that opens only because you are signed in to a storage service may be unavailable to another service. Temporary sharing links may also expire before the transfer completes.",
+      "items": [
+        {
+          "title": "",
+          "body": "Use an image you own or have permission to use. When possible, save a local copy and test the computer upload option. If that succeeds, compare the type of link you supplied with the current instructions for the web upload field. Keep private galleries private. There is no need to publish an entire album or disclose access credentials to diagnose one failed transfer."
+        },
+        {
+          "title": "",
+          "body": "If the direct upload fails too, select that local copy above. Verify that it contains an actual image. A saved login page or an error response can acquire a misleading filename. A file that your normal viewer cannot display should be replaced at the source."
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "The image appears and then disappears",
+      "body": "A visible preview is useful evidence that the editor displayed something. The next check is whether the draft kept it. Confirm the relevant draft by its item title and a distinguishing detail such as the model or size. Save once, wait for confirmation, and reopen it through your drafts list. Check the picture count and every thumbnail before uploading another copy.",
+      "items": [
+        {
+          "title": "",
+          "body": "When managing similar items, compare the photos with an inventory record. Two tabs may contain similar titles and different drafts. If you see an old picture after a replacement, verify the order of the thumbnails. The main photo may still occupy the first position even though the new image was added at the end."
+        },
+        {
+          "title": "",
+          "body": "If the saved draft contains the picture but a smaller preview looks wrong, investigate framing and orientation. A thumbnail can trim the edges of a wide photograph. Open the full image and compare it with the original. Review the [listing photo requirements](/photo-requirements/ebay/) before you crop again. A display issue rarely benefits from uploading the same unchanged file repeatedly."
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "title": "Read a local diagnosis without overinterpreting it",
+      "body": "The optional file check reads the browser's decoded width and height and the file's exact number of bytes. It accepts sources up to 25 MB, 24 megapixels and 8,192 pixels on either edge. Those are local processing limits. An input rejected here can still be tested in a suitable photo editor. The local checker cannot determine the availability of a remote service.",
+      "items": [
+        {
+          "title": "",
+          "body": "Choose the guidance used by your selling workflow. A 9 MB file sits between the 7 MB figure in [eBay's export guide](https://export.ebay.com/en/first-steps/manage-listings/photo-tips/) and the 12 MB figure in US upload help. If the selected guide changes your result, check the instructions displayed by your uploader. A smaller copy is one way to test whether file weight matters."
+        },
+        {
+          "title": "",
+          "body": "Use the [longest side test](/ebay-image-pixel-test/) if you only know the dimensions. A 400 by 500 photo reaches the longest edge threshold but has a narrow side below 500. Choose a less aggressive crop where possible. A passing measurement does not resolve content restrictions or guarantee that the marketplace will save the listing."
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "title": "When it is time to ask for help",
+      "body": "Prepare a short record of the attempts. Include the time and time zone, whether you used the app or browser, the upload method, the step that failed, and whether a previously successful image also failed. Include the dimensions and file size of the example. These facts let support distinguish a problem affecting one file from a recurring failure across multiple drafts.",
+      "items": [
+        {
+          "title": "",
+          "body": "A useful example might read as follows. One JPEG opened locally and failed during transfer in a saved draft. A second photo uploaded to the same slot. Saving a new copy of the first photo resolved the issue. In that situation you can finish the listing and keep the original for comparison. If both files fail across devices, describe that different outcome and any relevant status notice."
+        },
+        {
+          "title": "",
+          "body": "Use the support option within your eBay account for seller or draft issues. Remove addresses, buyer names, private links and payment details from any screenshot you share. For a failure in this local checker, describe the browser and the message displayed here through [site support](/contact/). You can report the problem without sending your product photo."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "eBay photos not uploading?",
+    "description": "Find the next step when one eBay image fails, every upload stalls or draft photos disappear. Check file size and dimensions locally or start without a file.",
+    "url": "https://marketplacelistingphotochecker.com/ebay-photos-not-uploading/"
+  }
+}

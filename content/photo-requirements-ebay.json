@@ -1,13 +1,13 @@
 {
-  "title": "eBay Photo Requirements (2026) – Check Yours Free",
-  "description": "Check eBay photo size, aspect ratio, format and quality before you list. Every rule with its official source and verified date, then test your own photos free.",
-  "h1": "eBay Photo Requirements: Size, Ratio, Format – Checked Free",
-  "heroText": "For a standard eBay listing, check the 500 px longest-side minimum and up to 24 photos. Select the upload method to check file size. A 9 MB photo fits the US uploader but exceeds the export guide’s 7 MB threshold.",
+  "title": "eBay Photo Requirements – Image Size, File Limits and Checks",
+  "description": "Check eBay listing photo dimensions, the 500 px minimum, 1,600 px target, file limits and picture count. Test a photo, resize it or diagnose an upload.",
+  "h1": "Photo requirements for eBay listings",
+  "heroText": "Check the longest edge against 500 px. Aim for about 1,600 px of clear detail. The US listing uploader describes 12 MB per photo, while the export guide gives 7 MB.",
   "ctas": [
     {
       "primary": true,
       "href": "/?platform=ebay#checker",
-      "label": "Check eBay photos and compare a cover"
+      "label": "Check my eBay photos"
     },
     {
       "label": "All platform photo requirements",
@@ -18,51 +18,51 @@
     {
       "id": "quick-answers",
       "title": "The numbers a reseller needs before listing",
-      "body": "If you only read one block on this page, read this one. These are the eBay photo rules that decide whether your listing goes up clean — the checker tests every one of them against your photo.",
+      "body": "Use the [pixel test](/ebay-image-pixel-test/) if you know only the width and height. For a heavy file, [resize a listing photo](/ebay-image-resizer/). If an image already meets the measurements but the listing stalls, start with [upload troubleshooting](/ebay-photos-not-uploading/). These tools apply to product pictures. A profile avatar, store banner or advertising placement has a different purpose and may ask for an exact shape. Check the field label before preparing a copy.",
       "items": [
         {
           "title": "Minimum resolution",
-          "body": "500 px. Below that, eBay will not accept the photo — screenshots and forwarded images are the usual culprits."
+          "body": "The longest side needs at least 500 pixels under the picture policy. A file at 499 by 400 falls short. A file at 500 by 400 reaches the long edge threshold, while the narrow side still falls short of the 500 by 500 guidance in US listing help."
         },
         {
-          "title": "Zoom target",
-          "body": "1,600 px on the longest side. eBay is not checking your quality here; buyers are. This is the size that survives pinch-to-zoom on a phone."
+          "title": "Detail for buyers",
+          "body": "The US guide recommends about 1,600 by 1,600 pixels. A landscape frame need not be stretched into a square. Look at the small distinctions a buyer needs to see and keep a sharp version of each view."
         },
         {
           "title": "Aspect ratio",
-          "body": "Square displays best on eBay. The exact current rule wording is read from eBay's own help page and shown with every check."
+          "body": "A square cover can be convenient for comparing items in a grid. A long coat or a wide keyboard often needs a taller or wider frame. Leave enough room to show the ends and review how the actual thumbnail is displayed."
         },
         {
           "title": "File format",
-          "body": "JPEG. Photograph straight to JPEG on your phone and you are already compliant."
+          "body": "JPEG is a practical choice for a product photograph. Use a real image export if your source is in another format. Renaming a phone photo with a new extension leaves its contents unchanged."
         },
         {
           "title": "File size",
-          "body": "The [US photo uploader](https://www.ebay.com/help/selling/listings/adding-pictures-listing?id=4148) allows up to 12 MB. The [export guide](https://export.ebay.com/en/first-steps/manage-listings/photo-tips/) lists 7 MB."
+          "body": "The [US photo uploader](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148) allows up to 12 MB. The [export guide](https://export.ebay.com/en/first-steps/manage-listings/photo-tips/) lists 7 MB. Check the editor in front of you, especially when a third party listing manager handles your files."
         },
         {
           "title": "Photos per listing",
-          "body": "Up to 24."
+          "body": "Standard listings allow up to 24 photos. Count any images already saved in the draft. Leave room for the condition details buyers are likely to request. Check your specific format for exceptions."
         }
       ]
     },
     {
       "id": "official-source",
       "title": "Where each rule comes from",
-      "body": "Secondhand forum posts about eBay's picture rules age badly — the rules move, and a post from two years ago can cost you a listing. Every rule on this page and in the checker is taken from eBay's own picture requirements help pages, and each one carries the date we last verified it: the eBay rules here were verified against those pages for 2026. When a rule changes, the checker's verdict changes with it, and the date on each line shows you exactly which wording the verdict rests on — so you can re-run the same photo later and trust the answer both times. One thing to be clear about: this is an unofficial tool. We are not affiliated with eBay, and the checker simply holds your photos against the rules eBay publishes."
+      "body": "For US listings, compare the [picture policy](https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370) with the [instructions for adding photos](https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148). The first explains minimum requirements and content restrictions. The second describes using the uploader, ordering pictures and choosing a useful resolution. Sellers who use a cross-border workflow can also check the [export photography guide](https://export.ebay.com/en/first-steps/manage-listings/photo-tips/). We reviewed these sources on December 28, 2026. This independent checker cannot see your draft or guarantee acceptance."
     },
     {
       "id": "minimum-vs-recommended",
-      "title": "What eBay accepts vs. what actually looks good",
-      "body": "Two sizes matter, and they are not the same size. The minimum is the floor eBay enforces — meet it and your photo is accepted. The zoom target is where buyers can actually see your item.",
+      "title": "How much resolution does your item need?",
+      "body": "Start by looking at the product as a buyer would. The first photo should make the type of item obvious at a glance. The other views should settle questions about size, compatibility and wear. These are separate photographic tasks, even when the files have identical dimensions.",
       "items": [
         {
-          "title": "The minimum gets you accepted",
-          "body": "A photo at the minimum resolution passes the technical check and lists without complaint. On a phone screen at listing size, it can still look fine."
+          "title": "A working example",
+          "body": "Take a 2,400 by 1,800 photograph of a used lens. A proportional reduction to 1,600 pixels on the long edge leaves 1,200 pixels on the short edge. The whole frame survives. Now imagine cropping a small patch containing the model code down to 470 by 320 pixels. That second file falls below the minimum even though it came from a large photograph."
         },
         {
-          "title": "The zoom target gets you buyers",
-          "body": "Anyone seriously considering a used item zooms in — on stitching, wear, labels, flaws. At the minimum, zooming turns your photo into mush. At the zoom target, the details stay sharp, and for resale buyers the details are the sale."
+          "title": "Choose a second angle",
+          "body": "Take a new close view of the code instead of enlarging the patch. Place the camera parallel to the lettering and let it focus before taking the shot. Compare the result at actual size. When the lettering is legible, the extra angle gives a buyer evidence of compatibility without forcing them to interpret a blurry enlargement."
         },
         {
           "title": "When a technically-passing photo still looks bad",
@@ -76,8 +76,8 @@
       "body": "The format and size cap are the easiest rules to satisfy — and the easiest to break without noticing, because other apps break them for you.",
       "items": [
         {
-          "title": "The rules themselves",
-          "body": "The format and size values in the quick answers above are all the checker needs from you: if your photo came straight off your phone's camera as a JPEG under the cap, you pass both lines without thinking about them."
+          "title": "Read the saved file",
+          "body": "Open file properties or select the saved copy in [Check Image Size](/check-image-size/). A high quality camera file may exceed the byte limit even when its shape and dimensions are useful. A compressed thumbnail can pass a byte test while missing the pixel requirement. Read both measurements before deciding what to change."
         },
         {
           "title": "How photos quietly degrade",
@@ -91,32 +91,20 @@
     },
     {
       "id": "common-rejections",
-      "title": "Why eBay photos get rejected, downgraded or buried",
-      "body": "Rejections and lost visibility on eBay come down to the same handful of causes. None of them are hard to avoid once you know they are being checked.",
+      "title": "Review what the picture actually shows",
+      "body": "File checks cannot establish whether an image accurately represents an item or whether you have permission to use it. Review the whole frame yourself before publishing. Retain original photographs so you can correct a listing without editing a screenshot.",
       "items": [
         {
-          "title": "Undersized images",
-          "body": "Below the minimum resolution — almost always screenshots or compressed forwards rather than originals."
+          "title": "Condition and scale",
+          "body": "Include a sharp view of damage and show where it lies on the item. A close photograph of a scratch can be ambiguous without a wider view. For clothing, show the measurement points with the tape flat and include a separate label photo when the printed size needs context."
         },
         {
-          "title": "Wrong aspect ratio",
-          "body": "A photo shaped in a way eBay's listing layout handles poorly, so the item gets cropped or letterboxed in search results."
+          "title": "Watermarks and added text",
+          "body": "Check the edges for a stamp from another marketplace and the center for promotional lettering. Start again from the clean original. Put your price and delivery terms in the listing fields. A genuine marking printed on the item can be useful identification, so avoid confusing that with text added in an editor."
         },
         {
-          "title": "Borders",
-          "body": "Frames drawn around the photo, often added by listing apps. eBay treats them as clutter, not presentation."
-        },
-        {
-          "title": "Watermarks",
-          "body": "Usernames, store logos, or marks carried over from another marketplace's listing. Cross-posted watermarks are one of the most common ways a reused photo gets flagged."
-        },
-        {
-          "title": "Text overlays",
-          "body": "Prices, promotions or callouts burned into the image. eBay wants the photo to show the item, not advertise it."
-        },
-        {
-          "title": "Placeholder-style first photos",
-          "body": "A graphic, a logo or a generic cover image as photo one. The first photo is what search displays, and eBay suppresses listings whose cover is not a real picture of the item."
+          "title": "Main picture and accessories",
+          "body": "Choose a clear view of the actual item as the first picture. Set aside packaging or unrelated objects that could be mistaken for part of the sale. For a bundle, include one view showing exactly how many pieces the buyer will receive, followed by separate close views of the contents."
         }
       ]
     },
@@ -126,19 +114,33 @@
       "body": "Choose your upload method in the [eBay checker](/?platform=ebay#checker). If you are unsure, a file between the two limits will prompt you to check the uploader.",
       "items": [
         {
-          "title": "What a result looks like",
-          "body": "We ran a 1,200 × 1,000 JPEG through the eBay preset, exactly as you would. Minimum size: pass. File format: pass. File size: pass. Zoom size: advice — the photo clears the floor eBay enforces but sits under the zoom target, so the fix suggestion was to upload the full-size original instead of the cropped copy. That is the difference between a listing that scrapes by and one buyers can inspect."
+          "title": "Read a result",
+          "body": "Consider a 1,200 by 1,000 JPEG weighing 900,000 bytes. It clears the pixel minimum and both file budgets. The checker can still suggest a larger original for detail. If the only larger file is blurred, compare it against this version at full size before replacing a clear shot."
         },
         {
           "title": "Optional cloud visual check",
           "body": "Choose one photo and select **Run visual check** to send it to our server for an AI review of the background, watermarks and text overlays. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required. [See plans and limits](/pricing/)."
+        },
+        {
+          "title": "Verify the saved listing",
+          "body": "Start with one known good image. Wait until the thumbnail finishes loading and check the item title before adding the rest. Reorder the main photo if necessary. Save the draft, reopen it and compare each view with the local folder. When a transfer fails, record the step and the exact message before switching devices. A photo that vanishes after saving needs a different investigation from one that never appears in the picker."
         }
       ]
     },
     {
       "id": "cross-posting",
       "title": "Selling on more than one platform? The rules do not carry over",
-      "body": "After checking, choose Preview on Poshmark. Compare your first photo in a portrait frame and download just the cover if you need a different version. Keep the other photos in order."
+      "body": "After checking, choose Preview on Poshmark. Compare your first photo in a portrait frame and download just the cover if you need a different version. Keep the other photos in order.",
+      "items": [
+        {
+          "title": "Keep a separate master",
+          "body": "Keep the full frame as your master and name each derivative by product and destination. On a narrow phone screen the same pair of boots may sit neatly in an eBay landscape view but lose a heel in a portrait crop. Try [Poshmark portrait copies](/poshmark-photo-resizer/) to see how padding and cropping change the visible edges. Check that important wear marks and included parts remain visible."
+        },
+        {
+          "title": "Check the set in order",
+          "body": "For a used bag, an effective sequence might be the full exterior, reverse, interior, hardware, label, dimensions and a close view of any wear. Move through the photos on a phone without reading the description. Note which questions remain unanswered. Add another view only when it communicates something useful. Then reconcile the images with the condition notes and the exact contents of the sale."
+        }
+      ]
     }
   ],
   "faq": [
@@ -148,11 +150,15 @@
     },
     {
       "question": "My photo passed a check before but fails now — why?",
-      "answer": "Platform rules get rewritten, and a verdict only holds against the wording it was checked on. Every rule line in the checker carries its verified date, so when eBay's published requirements move, the verdict moves with them. Re-running the photo against the current rules takes seconds and tells you which line changed."
+      "answer": "First compare the saved files themselves. A messaging app may have substituted a preview. A new crop may have reduced the long edge. Confirm that the marketplace preset and upload method match your earlier check, then compare the current editor message with the published guidance."
     },
     {
       "question": "Can I reuse one photo set across eBay and other marketplaces?",
       "answer": "Usually, yes — but never on faith. Shape rules, cover-photo rules and size targets differ per platform, so the same set needs a fresh check under each platform's preset before you relist there."
+    },
+    {
+      "question": "How do I choose between two similar cover shots?",
+      "answer": "Look at both pictures at the same thumbnail size. Can you tell how many pieces are included? Does the item stand out against the background? Is a key feature hidden behind a prop? Choose the picture that communicates the contents of the sale quickly. Reserve a closer alternative angle for the next slot. If neither view shows the correct color in daylight, take another shot under consistent lighting before trying to compensate with saturation or contrast."
     }
   ]
 }

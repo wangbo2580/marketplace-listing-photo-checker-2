@@ -272,11 +272,11 @@
       "path": "/photo-requirements/ebay/",
       "contentKey": "photo-requirements-ebay",
       "role": "tool_variant",
-      "title": "eBay Photo Requirements (2026) – Check Yours Free",
-      "description": "Check eBay photo size, aspect ratio, format and quality before you list. Every rule with its official source and verified date, then test your own photos free.",
+      "title": "eBay Photo Requirements – Image Size, File Limits and Checks",
+      "description": "Check eBay listing photo dimensions, the 500 px minimum, 1,600 px target, file limits and picture count. Test a photo, resize it or diagnose an upload.",
       "index": true,
       "navLabel": "eBay Photo Requirements",
-      "lastModified": "2026-12-23",
+      "lastModified": "2026-12-28",
       "canonical": "/photo-requirements/ebay/"
     },
     {
@@ -333,6 +333,28 @@
       "navLabel": "eBay pixel test",
       "lastModified": "2026-12-27",
       "canonical": "/ebay-image-pixel-test/"
+    },
+    {
+      "path": "/ebay-image-resizer/",
+      "contentKey": "ebay-image-resizer",
+      "role": "tool_variant",
+      "title": "Free eBay Image Resizer – Resize and Compress a JPEG",
+      "description": "Make a smaller JPEG for an eBay listing. Choose a long edge and upload limit, preview the result and check the actual file size before downloading.",
+      "index": true,
+      "navLabel": "eBay image resizer",
+      "lastModified": "2026-12-28",
+      "canonical": "/ebay-image-resizer/"
+    },
+    {
+      "path": "/ebay-photos-not-uploading/",
+      "contentKey": "ebay-photos-not-uploading",
+      "role": "tool_variant",
+      "title": "eBay Photos Not Uploading? Diagnose Your Listing Problem",
+      "description": "Find the next step when one eBay image fails, every upload stalls or draft photos disappear. Check file size and dimensions locally or start without a file.",
+      "index": true,
+      "navLabel": "eBay upload help",
+      "lastModified": "2026-12-28",
+      "canonical": "/ebay-photos-not-uploading/"
     }
   ],
   "nav": [

@@ -27,6 +27,8 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/poshmark-photo-resizer/": PhotoToolPage,
   "/ebay-image-pixel-test/": PhotoToolPage,
+  "/ebay-image-resizer/": PhotoToolPage,
+  "/ebay-photos-not-uploading/": PhotoToolPage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
   "/privacy/": LegalPage,
