@@ -232,7 +232,7 @@
       "description": "Etsy listing photo size, format and count rules, each with its verified date — checked against Etsy's own seller docs in 2026. Free photo checker inside.",
       "index": true,
       "navLabel": "Etsy photo size",
-      "lastModified": "2026-12-23",
+      "lastModified": "2026-12-29",
       "canonical": "/photo-requirements/etsy/"
     },
     {
@@ -355,6 +355,28 @@
       "navLabel": "eBay upload help",
       "lastModified": "2026-12-28",
       "canonical": "/ebay-photos-not-uploading/"
+    },
+    {
+      "path": "/etsy-thumbnail-preview/",
+      "contentKey": "etsy-thumbnail-preview",
+      "role": "tool_variant",
+      "title": "Etsy Thumbnail Preview – Compare Covers and Save a Proof",
+      "description": "Compare up to four listing photos across three simulated Etsy crops. Move the focal point, check shared margins and download a marked JPEG proof for each cover.",
+      "index": true,
+      "navLabel": "Etsy thumbnail preview",
+      "lastModified": "2026-12-29",
+      "canonical": "/etsy-thumbnail-preview/"
+    },
+    {
+      "path": "/etsy-thumbnail-troubleshooting/",
+      "contentKey": "etsy-thumbnail-troubleshooting",
+      "role": "tool_variant",
+      "title": "Etsy Adjust Thumbnail Not Working? Check What Changed",
+      "description": "Troubleshoot an Etsy thumbnail that reverts, crops differently or shows an old image. Get a three-step checklist for your symptom and save your progress.",
+      "index": true,
+      "navLabel": "Etsy thumbnail help",
+      "lastModified": "2026-12-29",
+      "canonical": "/etsy-thumbnail-troubleshooting/"
     }
   ],
   "nav": [

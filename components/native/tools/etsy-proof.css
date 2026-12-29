@@ -1,0 +1,13 @@
+.etsy-proof button,.ep-download{background:var(--surface);color:var(--ink);border:1px solid #729c94;font:inherit;font-weight:600;padding:12px 18px;border-radius:10px;cursor:pointer;min-height:46px;margin:5px}
+.etsy-proof button[aria-pressed=true],.etsy-proof .ep-download{color:white;background:var(--accent);border-color:var(--accent);text-decoration:none;display:inline-block}
+.etsy-proof button:hover{border-color:#143e3a;box-shadow:0 0 0 2px #97cbb9}
+.ep-picks,.ep-ranges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:700px;margin:18px auto;gap:5px}
+.ep-picks button:only-child{grid-column:1/-1}
+.ep-ranges input{display:block;width:90%;margin:6px auto;min-height:30px;accent-color:var(--accent)}
+.ep-steps{margin:20px auto;text-align:left;max-width:680px;padding:22px;background:#eff7f4;border-radius:12px}
+.ep-steps label{display:flex;align-items:flex-start;gap:12px;margin:16px 0;cursor:pointer}
+.ep-steps input{flex:0 0 21px;height:21px;margin:2px 0;accent-color:var(--accent)}
+.ep-proof{width:100%;aspect-ratio:1440/680;margin:12px auto}
+.ep-proof img{display:block;width:100%;height:auto;border-radius:12px}
+.etsy-proof [role=alert]{color:#953714}
+@media(max-width:560px){.ep-picks{grid-template-columns:1fr}.ep-picks button{margin:2px}.ep-steps{padding:14px}.etsy-proof button,.etsy-proof .ep-download{padding:12px;margin:3px;font-size:15px}}

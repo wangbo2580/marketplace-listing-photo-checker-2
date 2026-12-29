@@ -23,15 +23,23 @@
       "items": [
         {
           "title": "Etsy photo size: 2000 px, every photo",
-          "body": "Etsy's published recommendation is at least 2000 px wide and tall. Photos below it are not rejected, but zoom degrades — and the checker flags them as advice. Use a higher-resolution original to recover fine detail."
+          "body": "Etsy recommends at least 2000 px in each direction. A smaller photograph receives advice in this checker. Inspect the version buyers can enlarge, especially the smallest identifying feature. Return to a higher resolution original if a crop has removed too much detail."
         },
         {
           "title": "First photo: square or landscape",
-          "body": "Etsy's search grid displays the first photo as landscape or square. A portrait shot gets letterboxed or cropped in the grid; square 1:1 is the safest master shape."
+          "body": "Etsy recommends a landscape or square first image. The exact crop can change with the display. Compare a wider shot with a square alternative before deciding which belongs first. Leave space around the subject so a narrow preview can retain it."
         },
         {
           "title": "20 photos per listing",
           "body": "Add up to 20 photos. The 1 MB upload warning is guidance for slow connections, not a rejection threshold."
+        },
+        {
+          "title": "Profile picture or listing image?",
+          "body": "The [shop image guide](https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop) recommends 400 × 400 px for a personal profile picture and 500 × 500 px for a shop logo. Those small identifiers serve different purposes from a product photo. A profile portrait can look clear beside a name and still be far too small for inspecting a handmade ring. Start from the original product photograph for the item listing."
+        },
+        {
+          "title": "What the listing check covers",
+          "body": "Photo requirements are one part of preparing a listing. Use the checker below for the images. For details about categories, inventory, delivery and the rest of the form, follow [Etsy’s listing instructions](https://help.etsy.com/hc/en-us/articles/115015628707-How-to-Create-a-Listing). A successful photo check cannot confirm that all of your listing fields are complete."
         }
       ]
     },
@@ -173,6 +181,18 @@
         {
           "title": "Whatever shape you choose, the first photo is the one every crop acts on",
           "body": "A wide landscape of a long table reads well, a tall portrait gets the worst of both crops — save portrait framing for shot five, not shot one."
+        },
+        {
+          "title": "Which letters can disappear?",
+          "body": "Try a square design measuring 2400 by 2400 pixels. A centered landscape crop at four units across and three down retains 1800 pixels of height. A line of text 150 pixels below the top falls outside that view. A centered portrait crop at four across and five down retains 1920 pixels of width. A small mark 100 pixels from the left disappears there. Keep the full title well inside both boundaries and verify the result in your editor."
+        },
+        {
+          "title": "Compare more than one candidate",
+          "body": "Select a few options together in the [Etsy thumbnail preview](/etsy-thumbnail-preview/). Set the position for each cover and inspect the dashed area. Download the proof to remember the choice. The marked sheet is for review. Use the clean product photograph when adding the image to your listing."
+        },
+        {
+          "title": "When the editor looks different",
+          "body": "If a newly selected first photo reverts after saving, compare the same item in the saved editor before moving the image again. A change of image order needs a different fix from a change of frame shape. The [thumbnail troubleshooting checklist](/etsy-thumbnail-troubleshooting/) separates the two and includes a check for old previews."
         }
       ]
     },
@@ -263,12 +283,35 @@
       }
     },
     {
+      "id": "crop-math",
+      "title": "How much of the original can you trim?",
+      "body": "Start with the pixel dimensions of the file on your device. A phone can show a small copy and the camera original at the same size on screen. Open the photo information for each version before you spend time editing the smaller one.",
+      "items": [
+        {
+          "title": "Leave enough room for a square",
+          "body": "Suppose a photo of a leather satchel measures 3200 × 2400 px. A square using its full height gives you 2400 × 2400 px. A centered cut removes 400 pixels from the left and another 400 from the right. If the shoulder strap ends 250 pixels from the left edge, that cut will lose 150 pixels of the strap. Slide the square left until it includes the strap, then check how much of the buckle remains on the opposite side."
+        },
+        {
+          "title": "Decide when to take another picture",
+          "body": "If the bag and strap together span 2700 pixels, no 2400 pixel square can hold both at that scale. Moving the frame simply changes which part disappears. Try the landscape original as a secondary view. For the cover, arrange the strap above the bag or take a wider shot. Check that a buyer can still recognize the fastening when the picture is small."
+        },
+        {
+          "title": "Verify the copy that will reach the listing",
+          "body": "An export preset can shrink a carefully prepared square. A setting that limits the longest edge to 1600 px reduces the 2400 pixel square to 1600 × 1600 px. Open the saved copy in the checker and compare its measured dimensions with your editing notes. If the short side is smaller than intended, return to the original project and change the export setting. Keep the original, the upload copy and the thumbnail proof in separate folders to avoid selecting the wrong file in the listing editor."
+        }
+      ]
+    },
+    {
       "id": "fix-in-one-click",
       "title": "Preview the first photo before exporting",
       "items": [
         {
           "title": "What the fix saves",
           "body": "Check the original. Switch between square, 4:3 and 5:4 simulations and protect the center. Padding keeps all edges. A crop removes pixels. Save a separate JPEG and inspect the thumbnail in Etsy before publishing."
+        },
+        {
+          "title": "Plan a preview for digital items",
+          "body": "For a downloadable seating chart, prepare a flattened example with fictional names and a readable detail of the layout. Keep the full customer file and editable template outside the listing image folder. Test the first photo at a small size to see whether a buyer can identify the design. Use the next image for the detail view. Open every preview and inspect its corners for real names, private links or order information before uploading."
         }
       ]
     },

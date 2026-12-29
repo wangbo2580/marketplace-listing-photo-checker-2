@@ -1,0 +1,159 @@
+{
+  "title": "Etsy Adjust Thumbnail Not Working? Check What Changed",
+  "description": "Troubleshoot an Etsy thumbnail that reverts, crops differently or shows an old image. Get a three-step checklist for your symptom and save your progress.",
+  "h1": "Etsy thumbnail not updating?",
+  "heroText": "Start with what changed in your listing. Get a checklist for the photo order, saved adjustment or view that needs attention.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "step-1",
+      "title": "Pin down which image changed",
+      "body": "Open one listing where you can reproduce the issue. Identify the item by a specific detail such as the color of a clasp, a printed pattern or a particular set of accessories. Similar products can share almost identical titles. A comparison between two different listings can make an adjustment look unreliable even when both were saved correctly.",
+      "items": [
+        {
+          "title": "",
+          "body": "Look at the first photo in the saved editor, the preview inside the adjustment control and the image shown to a shopper. Record which two disagree. If the actual first photo is different, start with the ordering check. If the same picture appears with a different amount of background, start with the crop check. If the editor itself forgets your change after reopening, focus on the save sequence."
+        },
+        {
+          "title": "",
+          "body": "Choose the matching symptom above to generate a checklist. Tick each step only after you have checked it. You can download the current list, including incomplete steps, before leaving this page. Choosing another symptom resets the check marks. The checklist works without a seller login and cannot inspect or alter your Etsy account."
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "The wrong picture appears as the thumbnail",
+      "body": "Etsy identifies the primary listing image by its position in the photo sequence. Reordering the photos can therefore change which picture supplies the thumbnail. Before trying to zoom, open the listing and compare the first slot with the photograph you meant to use. Look for a visible difference between alternate shots of the same item.",
+      "items": [
+        {
+          "title": "",
+          "body": "On Etsy.com open Shop Manager, choose Listings and open the item you intend to edit. Move your chosen photograph to the first position using the ordering controls. Check the second and third positions as well. It is easy to move an adjacent detail photo accidentally, particularly on a small screen. Use the appropriate save action for the listing you are working on."
+        },
+        {
+          "title": "",
+          "body": "Leave the editor and return through the listing list. Check the first slot again before changing the framing. If the correct photo is now first but its edges look different, the ordering issue is resolved. Continue with thumbnail placement. If a different photograph has returned to the first slot, collect the steps for that ordering problem before attempting another crop."
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "The adjustment looks right until I reopen the editor",
+      "body": "First preserve the original file somewhere outside the editor. Make a note of a recognizable landmark, such as the corner of a package or the space between a handle and the frame. This gives you a concrete way to tell whether your adjustment persisted. Tiny movements on a uniform background can be difficult to recognize later.",
+      "items": [
+        {
+          "title": "",
+          "body": "Follow the [official Etsy photo editing steps](https://help.etsy.com/hc/en-us/articles/360016260113-How-to-Edit-Your-Listing-Photos). On Etsy.com, open the listing from Shop Manager and choose Adjust Thumbnail. Use the zoom control, position the picture and review the three views. Choose Apply. Look for any remaining save prompt in the listing editor and confirm the intended state of your listing before leaving."
+        },
+        {
+          "title": "",
+          "body": "Applying the preview and completing the listing workflow are separate checkpoints. A draft should remain a draft if you only intended to prepare it. Avoid publishing an item or renewing a listing just to test a picture. If another required field prevents the editor from saving, read the message and record the unresolved field. Repeating the thumbnail adjustment will not complete a missing listing field."
+        },
+        {
+          "title": "",
+          "body": "Reopen the same listing in one tab. If the landmark has returned to its old position, repeat the test once with a clearer but reversible change. Keep the device, account and first image constant. Note whether Apply was available, whether the editor reported an error and whether the selected image changed. These observations are useful if the problem requires support."
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "The preview differs between search and my shop",
+      "body": "A listing can use the same original in several differently shaped spaces. A horizontal frame may keep both ends of a bracelet while a narrow frame cuts one off. A vertical composition can lose space above a pendant in a wider slot. This is a framing problem when the photo identity stays the same and the missing area follows the shape of the display.",
+      "items": [
+        {
+          "title": "",
+          "body": "Compare the same landmark in each available editor view. Move the product closer to the center and reduce the zoom if possible. Check the opposite edge after every adjustment. Bringing a label into view at the left may remove a useful scale reference on the right. Make one adjustment at a time so the direction of the change stays clear."
+        },
+        {
+          "title": "",
+          "body": "When no position works across all views, check how much background the original contains. A photograph cropped exactly to the outer edge of a product has little room for reframing. Return to a wider original or take another shot. Compare the candidates in the [thumbnail preview tool](/etsy-thumbnail-preview/) and save a proof of the compromise you prefer."
+        },
+        {
+          "title": "",
+          "body": "Review the actual image in Etsy again before finishing. The independent preview uses illustrative frames. A difference of a few pixels between a browser simulation and a live search card does not establish a save failure. Use the editor and the saved listing as the authoritative checks."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "An old thumbnail remains visible",
+      "body": "Start with the saved editor. Verify the photo order and check that the file you expect is still first. Next open the same listing in a fresh browser window, where the listing is already public and appropriate to view. Compare the same section of the same listing. Avoid using another device that shows a different layout as your only comparison.",
+      "items": [
+        {
+          "title": "",
+          "body": "If the fresh window shows the intended photograph while your original window shows the previous one, refresh the original view. A cached display is one possible explanation. A different listing, a different placement or a tab left open before the edit can produce a similar symptom. There is no fixed waiting period that this tool can verify for your shop."
+        },
+        {
+          "title": "",
+          "body": "If all shopper views show an older image but the saved editor contains the new one, record when you checked each surface. Leave the saved version stable while you investigate. Uploading the same image repeatedly changes the evidence and can create redundant copies in your listing. Avoid clearing all browser data or deleting a live listing as a first response."
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "The crop control cannot show more of the photo",
+      "body": "The available image ends at the boundary of the saved source. Zooming out can only reveal content that is still present. Open the original photo outside the marketplace and look for the missing edge. If it is absent there as well, an earlier edit may have removed it. Locate the unedited file or another photograph from the same session.",
+      "items": [
+        {
+          "title": "",
+          "body": "A crop applied to the listing image itself has a different effect from a thumbnail adjustment. Etsy explains that recovering a saved crop may require uploading the original again. Preserve your originals before making changes. If the original contains the entire subject, compare it with the current listing picture and decide which version should be primary."
+        },
+        {
+          "title": "",
+          "body": "For example, a seller might crop a poster tightly to remove a wall in the background. Moving the thumbnail later cannot recover the removed wall or give the poster a wider margin. Choose the uncropped image and check the resulting frame before replacing any other pictures. A small amount of background can make the difference between a complete title and a clipped first letter."
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "Distinguish a missing control from an upload problem",
+      "body": "When you cannot find Adjust Thumbnail, first establish whether the intended photo has completed its upload and appears first. A local file selected on your phone may still be transferring. If no preview appears, try opening the source in your device's image viewer. Make sure a cloud photo is fully available and the file you are choosing contains the intended image.",
+      "items": [
+        {
+          "title": "",
+          "body": "Check [Etsy listing photo requirements](/photo-requirements/etsy/) to compare the file with the published size and format guidance. If the picture is present but looks soft, compare the source at full size before changing the crop. Excessive zoom can make detail harder to read. A problem with sharpness needs a clearer original or a less aggressive adjustment."
+        },
+        {
+          "title": "",
+          "body": "The web editor and mobile app can present editing commands differently. If instructions for the web do not match your screen, note which application you are using. After saving any unfinished work, compare the same listing through Etsy.com. A control that appears there gives you a way to complete the adjustment and a specific difference to report."
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "title": "Check a repeatable case without risking a live listing",
+      "body": "Suppose you have two images of a blue scarf. The first is a wide view with a tag near the right edge. The second is a close view of the weave. In the saved editor the wide view remains first, and the tag is visible when the listing photo is opened. In the narrowest preview the tag disappears. The next useful test is to reduce zoom or choose a version with more space beside the tag.",
+      "items": [
+        {
+          "title": "",
+          "body": "Now suppose the close view appears first when you reopen the editor, even though you previously moved the wide view to the front. That observation changes the next step. Verify the ordering and save process before adjusting any crop. If the wide view is first everywhere except in an old tab, compare a fresh view of that same page before replacing either image."
+        },
+        {
+          "title": "",
+          "body": "You can run these comparisons using drafts and originals you already control. Keep any private customer details out of the sample. A product code and an ordinary landmark usually provide enough information to compare images without including personal data."
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "title": "Keep useful evidence for support",
+      "body": "Save the checklist and add your observations in a separate private note. Include the approximate time and time zone, the editor used, whether the listing was a draft or already live and the exact point where the unexpected change occurred. Record which version appeared before applying the adjustment, immediately afterward and after reopening.",
+      "items": [
+        {
+          "title": "",
+          "body": "If the error is reproducible, use the support channel in your Etsy account for listing changes. Remove unrelated tabs, buyer names, addresses and financial information from any screenshots. A concise description of one reproducible case is easier to investigate than a series of changes affecting different listings. Never send passwords or sign-in codes to demonstrate a thumbnail problem."
+        },
+        {
+          "title": "",
+          "body": "For an issue with the checklist itself, use [this site's support page](/contact/). Mention which symptom you selected and whether the download opened as a text file. No product photograph is needed. Keep the downloaded copy until the issue is resolved, then compare your final saved listing with the original landmark one last time."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Etsy thumbnail not updating?",
+    "description": "Troubleshoot an Etsy thumbnail that reverts, crops differently or shows an old image. Get a three-step checklist for your symptom and save your progress.",
+    "url": "https://marketplacelistingphotochecker.com/etsy-thumbnail-troubleshooting/"
+  }
+}

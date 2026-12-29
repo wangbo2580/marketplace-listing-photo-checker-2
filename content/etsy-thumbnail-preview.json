@@ -1,0 +1,155 @@
+{
+  "title": "Etsy Thumbnail Preview – Compare Covers and Save a Proof",
+  "description": "Compare up to four listing photos across three simulated Etsy crops. Move the focal point, check shared margins and download a marked JPEG proof for each cover.",
+  "h1": "Etsy thumbnail preview",
+  "heroText": "Try square, landscape and portrait crops. Find a cover that keeps the important details in view and save a comparison sheet.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "step-1",
+      "title": "Choose the cover that still makes sense after a crop",
+      "body": "Start with two photographs of the same item. Pick one that shows the entire product and a second that brings the most important detail closer. Select both in a single trip to the file picker. Each receives a numbered button with its original dimensions. Switch between them to see which photograph communicates the offer in a smaller space. You can compare up to four candidates before deciding what goes first.",
+      "items": [
+        {
+          "title": "",
+          "body": "A useful first question for a handmade mug is whether the buyer can still see the shape of the handle. For a downloadable invitation it might be whether the sample still shows enough of the design to distinguish one version from another. Identify that detail before repositioning anything. If you start by trying to fill every corner, you may lose exactly what makes the item recognizable."
+        },
+        {
+          "title": "",
+          "body": "The preview creates a contact sheet containing three crops of the selected picture. You can change the point of interest for each candidate independently. Download a separate proof for every option you want to keep. Replacing the selection starts a fresh comparison, so finish reviewing this group before picking another set."
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Read the dashed outline",
+      "body": "The square, landscape and portrait panels use ratios of 1:1, 4:3 and 4:5. These are practical test shapes. Etsy describes several thumbnail views in its [listing photo guidance](https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop). The exact crop a shopper encounters can vary. Treat the panels as a rehearsal and check the final arrangement in the marketplace editor.",
+      "items": [
+        {
+          "title": "",
+          "body": "The dashed outline represents the intersection of all three simulated windows in the original picture. Imagine placing the three cutouts over the same print. A mark inside their common opening is visible through every cutout. A mark outside that opening might survive in one panel and disappear in the next. Look at the outline in each panel to see which part of your product is protected by the current framing."
+        },
+        {
+          "title": "",
+          "body": "The outline can coincide with one or more edges of a panel. This happens when that shape is already the most restrictive in that direction. It is possible for the entire object to appear in the square and still lose a corner in the portrait. The line describes geometry alone. You still need to decide whether a visible detail is large enough to read."
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Move the focal point without changing the original",
+      "body": "Across controls the horizontal position as a percentage measured from the left of the original. Down controls the vertical position from the top. Both start halfway across the image. Move one control at a time and compare the three views. Each frame follows the chosen point until it reaches the edge of the source. It then stays within the available picture.",
+      "items": [
+        {
+          "title": "",
+          "body": "A frame that already spans the full width cannot move horizontally. For example, a tall portrait source may have plenty of room above and below the item while having no extra space on either side. Moving Across can leave that panel unchanged. Try Down instead and watch which area of the picture enters at the opposite edge."
+        },
+        {
+          "title": "",
+          "body": "Try this exercise with a horizontal photograph of a necklace. First center the pendant, then move toward the clasp. If the clasp comes into view as the pendant disappears, a single adjustment cannot show both ends at the desired scale. Compare a wider photograph that includes more background. Alternatively, show the overall necklace first and use a second picture for the fastening."
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "Work through a square design with lettering near an edge",
+      "body": "Imagine a square canvas measuring 2,000 pixels on each side. With a centered crop the square keeps the whole canvas. The landscape frame uses a strip 2,000 pixels wide and 1,500 pixels high. This leaves 250 pixels above and below the visible strip. In the portrait simulation the frame takes 1,600 pixels across the full height, dropping 200 pixels on each side.",
+      "items": [
+        {
+          "title": "",
+          "body": "For this example the shared rectangle runs from roughly 200 to 1,800 pixels across and 250 to 1,750 pixels down. A word beginning 100 pixels from the left can lose its opening letter in the tall preview. A ribbon printed near the top can disappear in the wide preview. The two problems occur on different axes, which is why centering only the lettering may leave the ribbon exposed."
+        },
+        {
+          "title": "",
+          "body": "Move the focal point left to recover the opening letter. Look immediately at the opposite edge to see what was traded away. For an editable design, moving the lettering inward in the source file may give you a better result than repositioning the whole image. Export a new sample and compare both versions here before choosing a cover."
+        },
+        {
+          "title": "",
+          "body": "These numbers describe source coordinates for the example. The proof uses smaller working copies for display and may round an edge by a pixel. Avoid placing a critical stroke exactly on a boundary. Leave a little room for rounding and differences between display surfaces."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "Compare a wide photograph against a tighter alternative",
+      "body": "Take a landscape image measuring 3,000 by 2,000 pixels. The square can show 2,000 pixels of width. A centered portrait crop at four units across for five down can show only 1,600 pixels of width. A long product covering 2,200 pixels from end to end cannot fit inside that portrait window at any horizontal position.",
+      "items": [
+        {
+          "title": "",
+          "body": "Use the second candidate to test a photograph taken from a little farther back. Even if the product occupies fewer pixels, the whole silhouette may now read more clearly. Compare both proofs at the approximate size of a search card. Can you still tell whether a set includes two earrings or one? Is it clear which accessory belongs to the main item?"
+        },
+        {
+          "title": "",
+          "body": "A tighter image may still be the better choice when a buyer needs to recognize a texture or motif. The point of the comparison is to identify the cost of that choice. Record what is missing and show it clearly in another listing photo. If the crop changes the apparent quantity for sale, choose a different primary photograph."
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "Check digital product mockups safely",
+      "body": "For a printable invitation or digital pattern, select a flattened sample you are comfortable showing in a public listing. Keep editable files, private client information and full resolution deliverables in a separate folder. Use fictional sample details when demonstrating personalization. The image on a listing has a different job from the file a customer receives after purchase.",
+      "items": [
+        {
+          "title": "",
+          "body": "Pay attention to the smallest useful feature in the mockup. A framed print on a wall can look convincing when opened full screen but become an unrecognizable rectangle in a small thumbnail. Compare a room view with a closer view of the artwork. In each crop check that any visible props do not misrepresent what the order includes."
+        },
+        {
+          "title": "",
+          "body": "The exported sheet contains three copies of the visible artwork. Review it before sharing with a collaborator. Avoid real names, addresses, private order numbers or unlicensed material. You can conduct the entire comparison on your device and keep the proof in your own project folder."
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "What the downloaded proof contains",
+      "body": "The download is a 1,440 by 680 pixel JPEG with the cover number, source dimensions, focal position, three labeled views and dashed guides. The working preview uses a copy no larger than 1,400 pixels along its longest side. This keeps several candidate images manageable in a browser. The file serves as a review record and is unsuitable as the actual primary listing photo.",
+      "items": [
+        {
+          "title": "",
+          "body": "If you download two positions from the same candidate, the browser may add a number to the filename. Rename each proof with the product code and the decision you are considering, such as centered or label left. Open the saved files side by side. Check that the header on each proof matches the setting you intended to compare."
+        },
+        {
+          "title": "",
+          "body": "Once you have a preferred frame, return to the original source for any edits. Keep the proof as a reference when using the Etsy editor. You cannot import the sliders as account settings. For a check of actual upload dimensions and file types, use the [Etsy listing photo requirements](/photo-requirements/etsy/) and follow the link to the free checker."
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "title": "Resolve missing images and unexpected results",
+      "body": "The picker accepts JPEG, PNG and WebP sources up to 15 million bytes per file. Each source must fit within 20 million pixels, an 8,192 pixel edge and a longest to shortest side ratio of eight or less. These limits belong to this comparison tool. A file outside them may still work elsewhere. Make a smaller review copy if necessary.",
+      "items": [
+        {
+          "title": "",
+          "body": "If one candidate is skipped, compare the dimensions shown on the remaining buttons with the files you selected. Numbering follows the readable files in selection order. A damaged photo or a cloud placeholder can leave a gap in your expected sequence. Open it locally, confirm the full image is available and select the group again. If the original is in another format, use an image editor to export a compatible copy."
+        },
+        {
+          "title": "",
+          "body": "Transparent areas appear against white in the proof. A pale object with a transparent outline can become difficult to see. Look at a flattened version on the background you intend to publish before deciding the crop is responsible. Changing position alone cannot improve contrast at an invisible edge."
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "title": "Transfer the decision to your listing",
+      "body": "In the listing editor, confirm that your chosen source appears first. If you intend to crop the actual listing picture, make that decision before adjusting the thumbnail. Use the marketplace controls to position the subject and compare all available views. The [Etsy photo editing instructions](https://help.etsy.com/hc/en-us/articles/360016260113-How-to-Edit-Your-Listing-Photos) explain the current steps.",
+      "items": [
+        {
+          "title": "",
+          "body": "Reopen the saved listing and compare the same product detail with the one on your proof. A different frame shape can produce a legitimate difference. A different first photo deserves a separate check. Follow the [thumbnail troubleshooting checklist](/etsy-thumbnail-troubleshooting/) if your chosen adjustment disappears or an older image keeps appearing."
+        },
+        {
+          "title": "",
+          "body": "Before moving to the next listing, save any proofs you need and choose Clear. This clears the current comparison in the tab. Your original files and any downloads already saved to your device remain available. Keep one unedited source per angle so that a future thumbnail change does not force you to rebuild the image from a previous crop."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Etsy thumbnail preview",
+    "description": "Compare up to four listing photos across three simulated Etsy crops. Move the focal point, check shared margins and download a marked JPEG proof for each cover.",
+    "url": "https://marketplacelistingphotochecker.com/etsy-thumbnail-preview/"
+  }
+}
