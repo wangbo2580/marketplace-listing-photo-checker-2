@@ -27,7 +27,7 @@ export default function CheckImageSizePage({
           <h1 className="doc-title">{content.h1}</h1>
           {content.heroText ? <p className="lede">{renderCopy(content.heroText, "lede")}</p> : null}
           <div id="checker" role="region" aria-label={t.ariaChecker}>
-            <ListingChecker t={t} />
+            <ListingChecker t={t} measureFirst />
           </div>
         </div>
       </div>

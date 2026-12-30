@@ -265,7 +265,7 @@
       "description": "Facebook Marketplace photo size, ratio and format rules with dated sources — and a free checker that tests your photos against them before you list.",
       "index": true,
       "navLabel": "Facebook Marketplace photo size",
-      "lastModified": "2026-12-23",
+      "lastModified": "2026-12-30",
       "canonical": "/photo-requirements/facebook-marketplace/"
     },
     {
@@ -309,7 +309,7 @@
       "description": "Check an image's pixel dimensions, aspect ratio, format and file size in your browser, see which marketplace rules it passes, and get a compliant resized copy.",
       "index": true,
       "navLabel": "Check image size",
-      "lastModified": "2026-12-23",
+      "lastModified": "2026-12-30",
       "canonical": "/check-image-size/"
     },
     {

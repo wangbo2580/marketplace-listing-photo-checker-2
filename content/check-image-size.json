@@ -2,7 +2,7 @@
   "title": "Check Image Size: Pixels, Ratio & File Size Online",
   "description": "Check an image's pixel dimensions, aspect ratio, format and file size in your browser, see which marketplace rules it passes, and get a compliant resized copy.",
   "h1": "Check image size, ratio and file size — and which platform rules it passes",
-  "heroText": "Pick your target platform in the preset control, drop a photo onto the checker, and read its pixel dimensions, aspect ratio, format and file size — with a pass or fail against that platform's rules on every line. Everything runs in your browser: your photos never leave your device.",
+  "heroText": "Choose a photo to see its dimensions, aspect ratio and file size in KB and MB. Measurements stay on this device. Check a marketplace only if you need its rules.",
   "ctas": [
     {
       "label": "All platform photo requirements",
@@ -12,36 +12,36 @@
   "sections": [
     {
       "id": "tool-first",
-      "title": "The checker, preset for your platform",
-      "body": "The platform control at the top of the tool loads that marketplace's current photo rules — the same audited rules, each with its official source and last-verified date, that power every check on this site. Upload a photo and the readout appears directly below: the numbers the file actually contains, and next to them the verdict each platform rule gives. No account, no upload to a server; the reading happens on your own device."
+      "title": "Measure your image first, then choose a marketplace",
+      "body": "Select a file or drag it into the box. Each readable picture gets a width, height and simplified ratio beside its file name. Check the exact bytes if your upload is close to a limit. You can stop here. To test a listing, choose the destination and run the check. Changing the marketplace clears the previous verdict while keeping the measurements available. A separate visual check sends one selected photo to the server only when you request it."
     },
     {
       "id": "reading-the-result",
       "title": "How to read the result",
-      "body": "Four numbers tell you everything the checker measured, and each verdict line names the rule it rests on, where that rule is published, and when we last verified it.",
+      "body": "Read across one file at a time. The largest photo by pixel count may be one of the smallest files on disk.",
       "items": [
         {
           "title": "Pixel dimensions",
-          "body": "Width × height in pixels, read from the image itself. Each platform's minimum sits next to it, with the official help page it comes from and the date we verified it."
+          "body": "Width comes first. A 1200 × 1600 image is taller than it is wide. The phone screen can show a much smaller preview without changing those measurements. Check the file you will actually attach, especially after sharing or saving a copy."
         },
         {
           "title": "Aspect ratio",
-          "body": "The shape of the frame, reduced to its simplest form (a 400 × 300 photo is 4:3). The verdict cites the platform's current ratio rule and its verified date."
+          "body": "The checker divides both sides by their greatest common factor. For 1200 × 1600 that factor is 400, giving 3:4. A 600 × 800 copy has exactly the same shape and only one quarter as many pixels."
         },
         {
           "title": "Format",
-          "body": "JPEG, PNG and so on — read from the file's bytes, not from its extension, because a renamed file lies about what it is. The rule's source and verification date sit on the same line."
+          "body": "The format hint uses the file extension or the type supplied by the browser. A successful decode confirms that this browser could read an image. It cannot certify that a renamed file has the encoding its label suggests."
         },
         {
           "title": "File size",
-          "body": "How many megabytes the file takes, held against the platform's per-photo cap. Again: the cap's official source and the date it was last checked."
+          "body": "The byte count describes the selected file, including any embedded metadata. A small transparent graphic may have a very different weight from a photograph at the same width and height. Compare bytes before deciding whether to reduce dimensions."
         }
       ]
     },
     {
       "id": "real-example",
-      "title": "A real result: the 400 × 300 phone snapshot",
-      "body": "This is the sample from the homepage demo — a 400 × 300 JPEG weighing 0.4 MB — run through the eBay preset, exactly as the tool produced it:",
+      "title": "Worked example: a 400 × 300 snapshot",
+      "body": "Suppose you have a 400 × 300 JPEG weighing 0.4 MB. Check the shape and weight first. Then select the eBay preset and compare these distinct questions.",
       "items": [
         {
           "title": "Pixel dimensions: fail",
@@ -49,19 +49,19 @@
         },
         {
           "title": "Aspect ratio: 4:3",
-          "body": "The readout shows the frame's shape reduced to its simplest form, next to eBay's current ratio rule and its source."
+          "body": "Divide both sides by 100 to get 4:3. Changing the framing to a square would leave a 300 × 300 crop, so that change alone cannot solve the long-edge problem."
         },
         {
           "title": "Format: pass",
-          "body": "The bytes identify a genuine JPEG, which is what eBay asks for."
+          "body": "In this example the source was exported as JPEG. When the displayed hint and the editor disagree, reopen the original and save a fresh JPEG before relying on the format check."
         },
         {
           "title": "File size: pass",
           "body": "0.4 MB is well inside eBay's per-photo cap."
         },
         {
-          "title": "Zoom target: fail",
-          "body": "The longest side sits far under the size that survives pinch-to-zoom, flagged separately from the enforced minimum so you know which line is a rejection risk and which is a buyer-experience one."
+          "title": "Zoom and detail",
+          "body": "A photo can clear a minimum and still leave little room to inspect a seam or serial label. Keep a larger original for detail. See the [eBay pixel test](/ebay-image-pixel-test/) for a separate long-edge check."
         }
       ]
     },
@@ -72,7 +72,7 @@
       "items": [
         {
           "title": "Misses a size limit only",
-          "body": "If the photo is fine but simply over a dimension or file-size cap, the tool prepares a resized copy for you — on your own device, so the photo still goes nowhere — ready to download and upload to your listing."
+          "body": "If the error identifies a file-size limit, save a lighter copy. When a resize is available, download the result and select that downloaded file here. Verify both dimensions and bytes before replacing your original."
         },
         {
           "title": "Too small to fix",
@@ -104,9 +104,81 @@
       ]
     },
     {
+      "id": "check-mb",
+      "title": "How to check the size of an image in MB",
+      "body": "For a quick answer, read the MB figure below the dimensions. For a close call, compare the exact bytes against the limit in the tool that rejected the photo. Two apps can display different values for the very same file.",
+      "items": [
+        {
+          "title": "Why 1 MB can mean two different numbers",
+          "body": "This checker groups 1,024 bytes into a KB and 1,024 KB into a displayed MB. The precise binary unit names are KiB and MiB. Some file managers use 1,000 bytes per KB and 1,000,000 bytes per MB. A file of 1,048,576 bytes therefore reads 1.000 MB here and about 1.05 MB in a decimal display. No pixels were added or removed."
+        },
+        {
+          "title": "Check the boundary without rounding",
+          "body": "Imagine a form that allows exactly 2,000,000 bytes. A file of 2,000,100 bytes is 100 bytes over that limit even though both files can round to the same number of megabytes. If the form only says 2 MB and does not explain the units, save a smaller copy with some room to spare. Check the copy again instead of trusting the editor's size estimate."
+        },
+        {
+          "title": "Check a batch one file at a time",
+          "body": "A form may object to one photo or to the entire selection. For example, four files of 800,000 bytes each meet a hypothetical one-million-byte limit per file but exceed a three-million-byte total. Read the wording of the error before reducing every picture. To isolate the problem, try one file in the draft, then add the others one at a time."
+        }
+      ]
+    },
+    {
+      "id": "crop-math",
+      "title": "Will the photo still be large enough after cropping?",
+      "body": "A crop keeps a smaller rectangle of the original pixels. A resize changes how many pixels describe that rectangle. Plan the crop first so you can judge the file you will actually deliver.",
+      "items": [
+        {
+          "title": "Find the largest square",
+          "body": "Take the shorter of the two measurements. A 1600 × 1200 photo can supply a 1200 × 1200 square without enlarging it. A centered crop removes 200 pixels from each side. If the product touches the left edge, try moving the crop toward it before committing. A square preview can expose a clipped handle that is easy to miss in the full picture."
+        },
+        {
+          "title": "Fit a portrait into a landscape slot",
+          "body": "To make a 4:3 landscape crop from a 1200 × 1600 portrait, keep the full width and divide it by four, then multiply by three. The result is 1200 × 900. That removes 700 vertical pixels. If the top and base of the product both matter, try a different source photo or add space at the sides instead of cutting through the item."
+        },
+        {
+          "title": "Test a one-pixel difference",
+          "body": "For a destination that requires a longest side of at least 500 pixels, a 499 × 400 image misses by one. A 500 × 400 image meets that particular condition. Both can look identical in a small preview. Use the measured width and height to settle the question, then consider quality and framing separately."
+        }
+      ]
+    },
+    {
+      "id": "different-readings",
+      "title": "Why the picture size checker and your phone might disagree",
+      "body": "Start with the original in the camera roll and the exact file you chose. They may already be different versions before this page reads anything.",
+      "items": [
+        {
+          "title": "The width and height are reversed",
+          "body": "Some camera files store a rotation instruction. The checker asks the browser to read the image with its orientation applied. If another app reports the stored pixel grid instead, compare the long and short sides and look at the actual picture. Rotate a copy only if the displayed subject is sideways. Recheck the exported orientation before replacing a correct original."
+        },
+        {
+          "title": "The file shrank after messaging",
+          "body": "A received image can be a compressed rendition. Compare its dimensions and byte count with the camera original. If only the byte count dropped, inspect fine lettering before deciding whether the copy is usable. If both sides got smaller, request the original as a file or retrieve it from the camera roll. A screenshot of the message measures the screen capture."
+        },
+        {
+          "title": "The dimensions are unavailable",
+          "body": "If you see zero bytes, the selected file contains no image data. Download the original again. For a nonempty file, open it locally and check whether it displays fully. If it opens in an editor but fails here, export a separate JPEG or PNG from that editor. Changing a suffix alone will not convert the picture. Select the new file to replace the failed selection."
+        }
+      ]
+    },
+    {
+      "id": "choose-next",
+      "title": "Which version should you keep for a listing?",
+      "body": "Use the unedited version as your source. Make a copy for each genuinely different shape or upload constraint. Before deleting anything, compare the copies at the size a buyer will see and again at full resolution.",
+      "items": [
+        {
+          "title": "Selling on more than one marketplace",
+          "body": "Keep the same selection in the tool and change the preset. Run a fresh check for each destination. A wide image might suit a detail view yet lose part of the product in a small square. Use the [Facebook Marketplace crop calculator](/photo-requirements/facebook-marketplace/) to check the margins or [compare Etsy thumbnail crops](/etsy-thumbnail-preview/) when the first photo matters."
+        },
+        {
+          "title": "Recognize a finished file",
+          "body": "After saving, reopen the actual download. Confirm the subject is upright, the corners are intact and any lettering remains legible. Check the byte count against the correct limit. A small file that hides a defect is a poor choice even when every technical check passes. Keep the detail shot and choose a clearer cover if one image cannot do both jobs."
+        }
+      ]
+    },
+    {
       "id": "check-your-own",
       "title": "Check your own photo now",
-      "body": "Drop the photo you were about to list onto the checker above — it's still set to your platform, and the verdicts appear in seconds. If you're not sure which rules apply to a marketplace you're new to, the photo requirements pages hold every platform's current rules with their sources, and the how-to guide walks through checking a whole batch of listing photos. Then check your photo with the tool above."
+      "body": "Select the file from the folder you will use for your listing. If several copies share a name, compare the exact bytes and dimensions before you pick one. Keep the full-resolution original and give the upload copy a distinct name so you can find it again."
     }
   ],
   "faq": [
@@ -116,15 +188,15 @@
     },
     {
       "question": "How do I find the dimensions of an image without opening an editor?",
-      "answer": "Upload it here. The checker reads the width and height from the image file itself in your browser and shows them in the readout, next to the platform's minimum."
+      "answer": "Choose the picture above. Width and height appear in pixels next to the file name as soon as this browser decodes it. Choose multiple files to compare their dimensions without opening a separate editor."
     },
     {
       "question": "Does the photo dimensions readout work on my phone?",
       "answer": "Yes. Measuring file size and dimensions works in your phone browser. Only the separate Run visual check action uploads the selected photo."
     },
     {
-      "question": "Why does the checker read the format from the file instead of the extension?",
-      "answer": "Extensions can be renamed; the bytes can't lie. Reading the actual file contents means a file called .jpg that isn't a real JPEG gets flagged instead of passing."
+      "question": "Can the checker tell whether a renamed file is a real JPEG?",
+      "answer": "The format hint cannot authenticate a file. A PNG renamed with a .jpg extension can still open successfully. Use an editor to export a genuine JPEG when the destination needs one. See [how browsers report file types](https://developer.mozilla.org/en-US/docs/Web/API/Blob/type)."
     }
   ]
 }

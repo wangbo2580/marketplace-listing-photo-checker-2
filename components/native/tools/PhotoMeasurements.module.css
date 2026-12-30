@@ -1,0 +1,15 @@
+.results {
+  margin: 14px 0;
+  padding: 16px;
+  color: #103c37;
+  background: #eef9f5;
+  border: 1px solid #94cbba;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.results ol { margin: 6px 0; padding: 0; max-height: 22rem; overflow-y: auto; }
+.results li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid #baded2; }
+.results b { font-size: 1.15rem; }
+.results small { font-size: .875rem; color: #365953; }

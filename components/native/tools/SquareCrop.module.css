@@ -1,0 +1,9 @@
+.box { color: #143c38; padding: 18px; margin: 20px 0; border-radius: 14px; border: 1px solid #a1ccbf; background: #f2faf7; }
+.box strong { font-size: 1.2rem; }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.fields label { font-size: .91rem; font-weight: 650; }
+.fields input { box-sizing:border-box; display:block; width:100%; min-height:44px; padding:8px; font:inherit; font-size:1rem; border:1px solid #668a80; background:white; color:inherit; border-radius:6px; }
+.diagram { display:flex; align-items:center; gap:16px; margin:18px 0; }
+.diagram svg { flex:none; }
+.diagram output { line-height:1.5; overflow-wrap:anywhere; }
+@media(max-width:400px) { .diagram svg {width:72px;height:86px;} }

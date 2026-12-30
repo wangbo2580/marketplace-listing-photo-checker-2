@@ -69,6 +69,7 @@ import { startAttempt, completeTask, failTask, endToolJob } from "@/lib/tool-job
 import { RULEBOOK_VERSION } from "@/lib/rules";
 import CoverReview from "./CoverReview";
 import { forUploader, type EbayUploader } from "@/lib/rules";
+import PhotoMeasurements from "./PhotoMeasurements";
 import { trackEvent } from "@/lib/track";
 
 type PhotoEntry = { order?: number; file: File; meta: PhotoMeta; example?: boolean };
@@ -155,7 +156,7 @@ function maxPhotosOf(preset: PlatformPreset): number {
   return typeof v === "number" ? v : 5;
 }
 
-export default function ListingChecker({ t }: { t: UiStrings }) {
+export default function ListingChecker({ t, measureFirst = false }: { t: UiStrings; measureFirst?: boolean }) {
   const [marketplace, setMarketplace] = useState(PLATFORMS[0]?.id ?? "eBay");
   const [uploader, setUploader] = useState<EbayUploader>("unknown");
   const preset: PlatformPreset = useMemo(() => forUploader(presetFor(marketplace), uploader), [marketplace, uploader]);
@@ -214,7 +215,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   }, [photos.length ? photos.map(p => p.meta.id).sort().join("|") : ""]);
 
   const addFiles = useCallback(async (files: File[]) => {
-    const list = files.filter((f) => f.size > 0);
+    const list = measureFirst ? files : files.filter((f) => f.size > 0);
     if (!list.length) return;
     const revision = ++selection.current;
     clearTimers();
@@ -236,6 +237,12 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     done.current = false;
     counts.current.clear();
     attempt.current = entries.some(e=>e.meta.readable) ? startAttempt("technical-check", false) : "";
+    if (measureFirst) {
+      const read = entries.filter(e => e.meta.readable).length;
+      fireToolEvent(read ? "image_size_read" : "image_size_unreadable", {
+        tool: "image-size", count: read, failed: entries.length - read,
+      });
+    }
     setPhotos(entries);
     setVisual({ status: "idle" });
     setReport(null);
@@ -243,7 +250,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
     setWork(entries[0]);
     setNote("");
     setPhase("ready");
-  }, []);
+  }, [measureFirst]);
 
   /** The real check, on entries already in hand (the primary and the sample chips share it). */
   const runCheck = useCallback(
@@ -655,18 +662,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
   const resizedFormat = (result: ResizeResult): string =>
     result.mime === "image/png" ? "PNG" : "JPEG";
 
-  return (
-    <>
-    <section
-      className="card toolcard"
-      role="region"
-      data-clarity-mask="true"
-      data-tool="technical-check"
-      data-capability="technical-check"
-      data-operation="technical-check"
-      data-state={phase === "checked" ? "success" : phase}
-      aria-label={t.ariaChecker}
-    >
+  const platformFields = (<>
       <div className="row2">
         <div className="cell">
           <label className="lbl" htmlFor="marketplace">
@@ -707,6 +703,20 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
       {marketplace === "etsy" && <p className="hint">Check both sides and preview thumbnail crops.</p>}
       {marketplace === "facebook" && <p className="hint">Personal listings only. A square preview is a guide, not an ad requirement.</p>}
 
+  </>);
+  return (
+    <>
+    <section
+      className="card toolcard"
+      role="region"
+      data-clarity-mask="true"
+      data-tool="technical-check"
+      data-capability="technical-check"
+      data-operation="technical-check"
+      data-state={phase === "checked" ? "success" : phase}
+      aria-label={t.ariaChecker}
+    >
+      {!measureFirst && platformFields}
       <label
         className={`dropzone${dragging ? " dragover" : ""}${photos.length ? " filled" : ""}`}
         data-dropzone
@@ -733,7 +743,7 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         </svg>
         <span className="dz-line">{t.dropTitle}</span>
         <span className="dz-sub">
-          {formatMessage(t.dropSub, { formats: fmtNames(preset), count: String(maxPhotosOf(preset)) })}
+          {measureFirst ? "See pixels, ratio, KB and MB here. No upload needed." : formatMessage(t.dropSub, { formats: fmtNames(preset), count: String(maxPhotosOf(preset)) })}
         </span>
         <button className="btn-secondary dz-btn" type="button" onClick={(e) => {
           e.stopPropagation();
@@ -754,6 +764,9 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         />
       </label>
 
+      {measureFirst && photos.length > 0 && !photos[0].example && (
+        <PhotoMeasurements photos={photos.map(p => p.meta)} />
+      )}
       <p className="filestate" data-show="ready">
         <span>
           {t.photosAdded} {names} <em>({photoCount})</em>
@@ -773,6 +786,10 @@ export default function ListingChecker({ t }: { t: UiStrings }) {
         }}>{photos.map((p,i)=><option key={p.meta.id} value={p.meta.id}>{i+1}. {p.meta.name}</option>)}</select>
       </label>}
       {photos.some(p=>!p.meta.readable) && <p role="alert">Some photos could not be decoded here. Check the originals or convert them locally. This does not mean the marketplace rejected them.</p>}
+      {measureFirst && <>
+        <p className="lbl">Optional · Check marketplace rules</p>
+        {platformFields}
+      </>}
       <div className={photos.length ? undefined : "ss-action"}>
         <div>
           <button

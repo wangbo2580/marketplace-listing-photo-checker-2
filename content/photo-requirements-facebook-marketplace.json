@@ -2,7 +2,7 @@
   "title": "Facebook Marketplace Photo Size (2026): Check Yours Free",
   "description": "Facebook Marketplace photo size, ratio and format rules with dated sources — and a free checker that tests your photos against them before you list.",
   "h1": "Facebook Marketplace photo size and requirements",
-  "heroText": "For a personal listing, start with a sharp original. The checker treats square framing as a preview, not a required format. Ad specifications are separate.",
+  "heroText": "Try 1200 × 1200 px for a square cover on a personal listing. Test your photo’s edges below. This is a framing suggestion, not a required size. Ad specifications are separate.",
   "ctas": [
     {
       "label": "Check my Marketplace photos",
@@ -19,26 +19,26 @@
     {
       "id": "direct-answer",
       "title": "The best image size and the minimum side",
-      "body": "The best image size for Facebook Marketplace is 1200 × 1200 for a square shot, or 1200 × 630 for a wide item — big enough to stay crisp at the small card size the feed shows, without the bands a mismatched ratio leaves. There is no published minimum side: Marketplace names no minimum resolution in its seller documentation at all. What works in practice is a working floor of 800 px on the longest side — the floor this site's checker applies as advice — because anything smaller looks soft both on the listing page and in the feed card.",
+      "body": "For a personal listing, try 1200 × 1200 px for a square cover or 1200 × 630 px for a wide detail shot. These are starting points for framing. Our preset uses 800 pixels on the longest side as a quality reminder. For an enforced limit, check the message in your own listing editor. Paid ad placements have separate specifications.",
       "items": [
         {
           "title": "Best size: 1200 × 1200",
-          "body": "A square shot at this size keeps the item crisp at card size, and the 1:1 aspect ratio fills the feed frame without bands above or below."
+          "body": "Start with this shape if the entire item fits comfortably. Keep a small border around handles, feet and other protruding parts. An exact square can still make a poor cover if the product was already clipped when you took the picture."
         },
         {
           "title": "Landscape: 1200 × 630",
-          "body": "For wide items such as furniture or bikes, this landscape size reads clearly in the feed and previews."
+          "body": "A wide shot can show the proportions of a sofa or bicycle. Check its center in the calculator. If an armrest or wheel disappears, keep the wide shot as a supporting photo and use a more distant view for the cover."
         },
         {
-          "title": "Minimum side: none published, 800 px in practice",
-          "body": "Marketplace publishes no minimum. The checker's working floor is 800 px on the longest side, applied as advice rather than as a Facebook rule; below it, photos visibly lose detail at card size."
+          "title": "Detail check: 800 px on the long edge",
+          "body": "The checker flags a short original for review. Reaching the suggested long edge does not guarantee that text is legible. Read one important label or inspect a surface scratch at full size before choosing the file."
         }
       ]
     },
     {
       "id": "rules",
-      "title": "The verified rules: size, ratio, format, per-file size and count, each with its checked date",
-      "body": "Each line below is what Marketplace's own documentation states or declines to state, with the date it was verified.",
+      "title": "How the personal listing preset handles photo requirements",
+      "body": "These are the checks and advice used on this site. A missing number means the preset does not enforce one. Your current editor can still show a specific limit or reject a particular file.",
       "table": {
         "caption": "Facebook Marketplace photo requirements, rule by rule",
         "columns": [
@@ -50,8 +50,8 @@
           {
             "cells": [
               "Formats",
-              "Standard web image formats only — HEIC is not accepted, so convert newer iPhone shots before you upload",
-              "Must"
+              "Use a standard web image for this preset. Export a JPEG copy if the picker cannot read your HEIC file.",
+              "Preset check"
             ],
             "status": "working",
             "recordKey": "fbm-format",
@@ -64,7 +64,7 @@
           {
             "cells": [
               "Background",
-              "Clear photo of the item on an uncluttered background",
+              "Check that the subject is easy to distinguish from the background.",
               "Should"
             ],
             "status": "working",
@@ -78,7 +78,7 @@
           {
             "cells": [
               "Watermark policy",
-              "No watermarks or added branding over the photo",
+              "Keep added branding away from product details.",
               "Should"
             ],
             "status": "working",
@@ -92,7 +92,7 @@
           {
             "cells": [
               "Text overlays",
-              "No added text over the photo",
+              "Put measurements and selling points in the description when text would hide part of the item.",
               "Should"
             ],
             "status": "working",
@@ -106,7 +106,7 @@
           {
             "cells": [
               "Minimum resolution",
-              "None published — Marketplace names no minimum size in its seller documentation",
+              "No enforced minimum in this preset. Review detail below an 800 px long edge.",
               "Not specified"
             ],
             "status": "working",
@@ -120,7 +120,7 @@
           {
             "cells": [
               "Aspect ratio",
-              "No required ratio published — the feed card crops close to a square, so 1:1 displays without clipping",
+              "Use the square as a framing test. Other views may retain more of the original.",
               "Not specified"
             ],
             "status": "working",
@@ -134,7 +134,7 @@
           {
             "cells": [
               "Image file size",
-              "No published ceiling per photo",
+              "No byte cap applied by this preset. Check any limit in your current upload dialog.",
               "Not specified"
             ],
             "status": "working",
@@ -148,7 +148,7 @@
           {
             "cells": [
               "Photo count",
-              "No published cap per listing",
+              "No count limit applied here. Follow the available slots in your draft.",
               "Not specified"
             ],
             "status": "working",
@@ -169,9 +169,70 @@
       "body": "Cards can crop differently across devices. Compare a square preview to your original. If the original looks sharp but the listing is blurry, inspect the upload and connection before compressing it again."
     },
     {
+      "id": "center-square",
+      "title": "How much of a Facebook Marketplace photo could be cut off?",
+      "body": "The calculator models one possible thumbnail. It keeps the biggest square that fits inside the file, centered on the original. A listing can appear in different shapes, so check your saved draft as well. Start with the [image size checker](/check-image-size/) if you do not know your original dimensions.",
+      "items": [
+        {
+          "title": "A tall item with very little headroom",
+          "body": "Enter 1200 for width and 1600 for height. The square keeps 1200 pixels in each direction. There are 400 vertical pixels left over, so 200 come off the top and 200 off the bottom. If the top of a floor lamp begins only 100 pixels below the edge, the square cuts through the shade. Stepping back to include more background helps both ends fit."
+        },
+        {
+          "title": "A wide item with important edges",
+          "body": "Reverse the measurements to 1600 × 1200. The preview now removes 200 pixels from the left and 200 from the right. A bicycle can lose both tires even when the frame looks perfectly centered. Check wheel rims, pedals and handlebars separately. If the whole bike cannot fit, keep the wide original for a second view and photograph the cover from farther away."
+        },
+        {
+          "title": "A phone portrait that looks fine when opened",
+          "body": "For a 1080 × 1920 portrait the center square keeps 1080 rows. That leaves 420 rows outside the square at each end. Nearly half the original height disappears. A higher-resolution export with the same framing will lose the same proportion. Move the camera back or change the arrangement before spending time on compression."
+        },
+        {
+          "title": "An odd number of pixels",
+          "body": "Try 1201 × 800. There are 401 spare columns, so the calculator removes 200 on the left and 201 on the right. An editor may put the extra pixel on the other side. A single pixel seldom matters to a buyer, but a product outline touching the boundary is a reason to leave more room."
+        }
+      ]
+    },
+    {
+      "id": "cover-vs-detail",
+      "title": "Choose the first photo by what the buyer needs to recognize",
+      "body": "Look at the image at roughly the width of a small search card. Cover the title for a moment. If someone can confuse the product with a prop, change the composition before adding another photo. Give each following image a different job.",
+      "items": [
+        {
+          "title": "Furniture and room photos",
+          "body": "A chair photographed beside a desk can look like a listing for both. Make the chair the largest object in the square and move unrelated pieces outside it. Use a wider supporting view for scale. If the seat has damage, include a separate close view in good light and explain where it is. A crop that hides the worn corner is a poor substitute for a clear condition photo."
+        },
+        {
+          "title": "Pairs, sets and accessories",
+          "body": "For a pair of speakers, arrange both fronts at a similar distance from the lens. Check that the outer edges survive the square. Add a second photo with the cables and remote laid out so the buyer can see exactly what comes with them. When only one speaker is included, showing a second unit in the cover can give the wrong impression even if the description is accurate."
+        },
+        {
+          "title": "Clothing, shoes and small details",
+          "body": "Leave room above the shoulders and below the hem. For shoes, check both the heel and toe before you choose the first shot. Use a separate picture for the size tag, tread or stitching. If the original includes a readable address or other personal detail in the background, retake it or remove that detail from a copy before uploading."
+        }
+      ]
+    },
+    {
+      "id": "blurry-after-upload",
+      "title": "If your Marketplace picture looks blurry after upload",
+      "body": "Compare the same area in three places. Look at the local file, the small card and the opened picture in your draft. Choose a high-contrast edge such as a zipper or printed model number. This gives you a consistent reference while changing one thing at a time.",
+      "items": [
+        {
+          "title": "The original already looks soft",
+          "body": "Check a second photo from the same session. If the background is sharp but the product is soft, focus on the product and try again with steadier support or more light. Increasing the pixel count of an out-of-focus photograph will not recover lettering the camera never captured."
+        },
+        {
+          "title": "Only the small card is unclear",
+          "body": "If the opened image is sharp, make the product easier to recognize at small scale. Try a simpler background or turn the item so that its outline contrasts with the surface behind it. Compare the new square with the old one. Avoid tightening the crop so much that a buyer can no longer tell which parts are included."
+        },
+        {
+          "title": "The draft and original look different",
+          "body": "Check that the file you selected is the original rather than a copy from a messaging app. Compare pixel dimensions and byte counts. Try a single fresh export from the original and wait for the preview to finish loading. Keep any error message and the stage where it appeared. Those details help distinguish a file that failed to attach from a thumbnail that simply looks different."
+        }
+      ]
+    },
+    {
       "id": "worked-example",
-      "title": "A real example: a 400 × 300 old phone photo, judged line by line",
-      "body": "A 400 × 300 px JPEG of a lamp passes the file format check. The checker suggests a larger original for detail. The 800 px guidance is our recommendation for personal listings. See [how to check your listing photos](/how-to-check-your-listing-photos/).",
+      "title": "Worked example: comparing two photos of a lamp",
+      "body": "A 400 × 300 px JPEG of a lamp passes the file format check. The checker suggests a larger original for detail. Our 800 px suggestion for personal listings concerns the longest side. See [how to check your listing photos](/how-to-check-your-listing-photos/).",
       "table": {
         "caption": "Before and after: the two versions of the lamp photo against the Facebook Marketplace preset",
         "columns": [
@@ -189,7 +250,7 @@
           },
           {
             "cells": [
-              "Minimum resolution (not published)",
+              "Long-edge recommendation",
               "Advice — 400 px longest side is below the 800 px working floor. Choose a larger original",
               "Pass — 800 px longest side"
             ]
@@ -197,8 +258,8 @@
           {
             "cells": [
               "Aspect ratio, per-file size, count",
-              "Not judged — Marketplace publishes no rule, so the preset reports no verdict",
-              "Not judged — unchanged by the fix"
+              "No numeric limit tested by this preset",
+              "No numeric limit tested for either photo"
             ]
           }
         ]
@@ -216,15 +277,15 @@
       "items": [
         {
           "title": "Portrait ratio clipped in the square card",
-          "body": "A tall 9:16 phone photo is not rejected — Marketplace has no ratio rule — but the square feed card crops its sides, and on a full-height shot of a dress the hem or the label can fall outside the crop. Compose the first photo square or shoot a second, square pass for the card."
+          "body": "For a 9:16 portrait, a centered square removes the top and bottom. On a full-length dress that can hide the neckline and hem. A landscape photo loses material on the left and right. Before retaking the picture, test whether the important features already fit inside the middle square."
         },
         {
-          "title": "HEIC format rejected at the picker",
-          "body": "Newer iPhones save photos as HEIC by default, and Marketplace accepts standard web image formats only — an HEIC upload is rejected at the picker. Switch your camera to 'Most Compatible' in settings, or convert before uploading. The contrast matters per platform: eBay and Vinted both take HEIC natively, so the same photo can pass on [eBay](/photo-requirements/ebay/) and fail here — one more reason to check per platform before you list."
+          "title": "A phone photo will not open in the picker",
+          "body": "If a HEIC file opens on your phone but fails in a particular picker, export a JPEG copy. Keep the HEIC original and verify the JPEG opens before attaching it. If you also sell on [eBay](/photo-requirements/ebay/), check that destination separately. A successful local preview does not prove that every listing editor can read the same format."
         },
         {
           "title": "Watermarked screenshots",
-          "body": "A screenshot of another listing, or a photo with your shop name stamped over it, breaks two should-rules at once: no watermarks or added branding, and no text over the photo. Marketplace may still accept the upload, but the card reads as resold stock rather than your own item — photograph the real object instead."
+          "body": "Screenshots often include interface labels, prices or branding that distract from the actual item. Use a picture of the object you have for sale. If a watermark covers a defect or a model number, go back to the original photo and show that detail clearly."
         }
       ]
     },
@@ -237,11 +298,11 @@
   "faq": [
     {
       "question": "What is the best image size for Facebook Marketplace?",
-      "answer": "No official minimum exists, so the honest answer is an aim, not a rule: 1200 × 1200 for a square shot or 1200 × 630 for landscape keeps a photo crisp at the card size the feed actually shows. Anything much smaller looks soft on the listing page — keep the longest side at 800 px or more as a floor."
+      "answer": "Try 1200 × 1200 for a square cover and 1200 × 630 for a wide supporting photo. Use the larger original if you have one. These are suggested working sizes for a personal listing. Check the square preview before committing to a crop."
     },
     {
       "question": "How many photos can a Facebook Marketplace listing have?",
-      "answer": "Marketplace publishes no photo-count cap in its seller documentation, unlike eBay's 24 or Etsy's 10. In practice you rarely need more than 8–10: front, back, any label, flaws, and the item in use. Fewer, sharper photos beat a long set of near-duplicates in a feed that shows the first picture as a small card."
+      "answer": "Use the photo slots available in your own listing editor. This checker does not enforce a universal maximum. Start with the complete item, then show another angle, identifying details, wear and included accessories. Remove near-duplicates first if you run out of space."
     },
     {
       "question": "Do my photos get uploaded when I check them?",
@@ -249,11 +310,11 @@
     },
     {
       "question": "Does Facebook Marketplace crop my photos to a square?",
-      "answer": "The feed card crops close to a square, whatever the photo's own shape. A square photo fills the card exactly; a portrait photo loses its sides and a very wide one its ends. Marketplace publishes no required ratio, so the fix is composition, not conversion."
+      "answer": "A square preview is one way to test the cover. A centered square takes material from the top and bottom of a portrait or the sides of a landscape. Check the actual draft because different placements can frame the picture differently."
     },
     {
       "question": "Where do these rules come from?",
-      "answer": "Facebook's Marketplace listing flow and its seller help centre: between them they name the accepted file formats and leave size, count and file size to your judgment. To see how one of your own files fares against those lines, run it through the checker's Facebook Marketplace preset — the result names each rule beside its own check."
+      "answer": "The [marketplace photo requirements](/photo-requirements/) explain the presets used by this checker. The crop examples here are calculations based on your image dimensions. For the final upload decision, use the current message shown by Facebook in your personal listing editor."
     }
   ],
   "schema": {
@@ -277,7 +338,7 @@
             "name": "What is the best image size for Facebook Marketplace?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No official minimum exists, so the honest answer is an aim, not a rule: 1200 × 1200 for a square shot or 1200 × 630 for landscape keeps a photo crisp at the card size the feed actually shows. Anything much smaller looks soft on the listing page — keep the longest side at 800 px or more as a floor."
+              "text": "Try 1200 × 1200 for a square cover and 1200 × 630 for a wide supporting photo. Use the larger original if you have one. These are suggested working sizes for a personal listing. Check the square preview before committing to a crop."
             }
           },
           {
@@ -285,7 +346,7 @@
             "name": "How many photos can a Facebook Marketplace listing have?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Marketplace publishes no photo-count cap in its seller documentation, unlike eBay's 24 or Etsy's 10. In practice you rarely need more than 8–10: front, back, any label, flaws, and the item in use. Fewer, sharper photos beat a long set of near-duplicates in a feed that shows the first picture as a small card."
+              "text": "Use the photo slots available in your own listing editor. This checker does not enforce a universal maximum. Start with the complete item, then show another angle, identifying details, wear and included accessories. Remove near-duplicates first if you run out of space."
             }
           },
           {
@@ -293,7 +354,7 @@
             "name": "Do my photos get uploaded when I check them?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Technical checks, cover previews and resizing run in your browser. Only **Run visual check** sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our privacy policy. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required."
+              "text": "Technical checks, cover previews and resizing run in your browser. Only Run visual check sends the selected photo to our server. The checker records usage counts and does not save the photo in its database. See our privacy policy. Guests get 1 free cloud visual check per day. A free account gets 30 per month. No payment is required."
             }
           },
           {
@@ -301,7 +362,7 @@
             "name": "Does Facebook Marketplace crop my photos to a square?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The feed card crops close to a square, whatever the photo's own shape. A square photo fills the card exactly; a portrait photo loses its sides and a very wide one its ends. Marketplace publishes no required ratio, so the fix is composition, not conversion."
+              "text": "A square preview is one way to test the cover. A centered square takes material from the top and bottom of a portrait or the sides of a landscape. Check the actual draft because different placements can frame the picture differently."
             }
           },
           {
@@ -309,7 +370,7 @@
             "name": "Where do these rules come from?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Facebook's Marketplace listing flow and its seller help centre: between them they name the accepted file formats and leave size, count and file size to your judgment. To see how one of your own files fares against those lines, run it through the checker's Facebook Marketplace preset — the result names each rule beside its own check."
+              "text": "The marketplace photo requirements explain the presets used by this checker. The crop examples here are calculations based on your image dimensions. For the final upload decision, use the current message shown by Facebook in your personal listing editor."
             }
           }
         ]

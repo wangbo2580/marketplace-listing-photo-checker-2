@@ -1,3 +1,4 @@
+import SquareCrop from "./tools/SquareCrop";
 // The seller's guide: "How to Check Your Marketplace Listing Photos".
 // Same reader as the legal documents — the slim petrol field opens the
 // page, the guide itself reads in the centred document column, and its
@@ -153,6 +154,7 @@ export default function GuidePage({
                 {c.label}
               </a>
             ))}
+            {route.path === "/photo-requirements/facebook-marketplace/" && <SquareCrop />}
             {toc.length > 1 ? (
               <nav className="doc-toc" aria-label="On this page">
                 <p className="doc-toc-label">On this page</p>
