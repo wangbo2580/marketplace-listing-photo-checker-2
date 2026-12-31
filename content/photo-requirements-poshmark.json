@@ -1,8 +1,8 @@
 {
   "title": "Poshmark Photo Requirements: Size, Ratio, Formats (2026)",
-  "description": "Every Poshmark photo requirement with a verified date: minimum and recommended size, ratio, formats, photo count and banned elements — then check yours free.",
+  "description": "Check Poshmark photo sizes, formats and limits. Preview a 3:4 listing cover, check stock photo rules or crop a 2:1 closet header on your device.",
   "h1": "Poshmark Photo Requirements — Sizes, Formats and Rules",
-  "heroText": "Poshmark now displays covers in portrait (3:4). Existing square photos can stay. Preview the side edges before deciding whether to crop or add padding.",
+  "heroText": "Use 3:4 for a portrait listing cover. Existing square photos can stay. Preview the side edges before you crop or add padding. For the wide banner at the top of your closet, choose the 2:1 header tool below.",
   "ctas": [
     {
       "label": "Preview my 3:4 cover",
@@ -47,6 +47,59 @@
         {
           "title": "Watermarks and overlaid text",
           "body": "Our review flags potential distractions. Check that no sticker, logo or added text conceals the condition of the item."
+        }
+      ]
+    },
+    {
+      "id": "stock-photos",
+      "title": "Can you use stock photos on Poshmark?",
+      "body": "Use photographs you took of the actual item. The [Poshmark Terms of Service](https://www.poshmark.com/terms) require you to take the images yourself, have the rights to use them and obtain permission from other people shown. Apply that check to every image in the gallery, including the last slide. A retailer’s product page may help identify a style, but downloading its picture does not make it your photograph.",
+      "items": [
+        {
+          "title": "A brand sent me a press kit",
+          "body": "Separate what the brand allows from what the marketplace asks you to upload. Even if a kit includes a reuse license, you did not take the studio photographs. Use the kit to find details to check against the garment in your hands. Locate the matching style code on its tag, check the lining and photograph those features yourself. If you believe a special arrangement applies, ask Poshmark to confirm it before including any third-party material."
+        },
+        {
+          "title": "I bought this item from another closet",
+          "body": "You may recognize the old cover instantly. Put the item on a plain surface and recreate the useful angle yourself. For a handbag, capture both bottom corners, the inside pocket and the handle attachments. If a corner has worn through since the last sale, add a close view with a wider photograph beside it. Reusing an earlier image could hide that change from the next owner."
+        },
+        {
+          "title": "My picture came from a shared folder",
+          "body": "Look for the original camera file and adjacent shots from the same session. Ask who actually pressed the shutter. A filename, an order number or your shop watermark alone cannot establish who took the picture. When you cannot verify the source, leave that frame out and take a replacement. If you photographed a friend modeling the item, confirm permission before sharing the picture or use a flat lay instead."
+        }
+      ]
+    },
+    {
+      "id": "closet-header",
+      "title": "Poshmark closet header size and crop",
+      "body": "The [profile settings guide](https://support.poshmark.com/s/article/415628633?language=en_US) recommends 2160 × 1080 pixels for a closet header on the web and gives a minimum of 320 × 160. That wide area sits above your closet. The smaller profile picture has its own recommended square size of 1000 × 1000. Neither number sets the minimum resolution for an individual product photo.",
+      "items": [
+        {
+          "title": "How much of my picture fits?",
+          "body": "Open the header tool above and choose a picture. The first number pair describes the original, the second gives the area left after cropping and the last describes the saved JPEG. A vertical 1200 × 1600 picture has room for a strip just 600 pixels tall at its full width. Move the slider toward the top to keep the hangers or toward the bottom to keep the shoes. If both matter, take a wider shot from farther away."
+        },
+        {
+          "title": "What happens to a wide panorama?",
+          "body": "A 3000 × 1200 image has 600 pixels of spare width. At the center position, the preview leaves out 300 pixels on each side. Slide horizontally until important details fit. The tool reduces the remaining 2400 × 1200 area to 2160 × 1080 for download. A small file that already fits the shape keeps its own dimensions. Enlarging a tiny banner cannot recover detail in embroidered lettering."
+        },
+        {
+          "title": "Check the saved copy on your profile",
+          "body": "Transparent areas become white when you download the JPEG. Check light lettering against that background before using the file. Open your closet’s profile editor, choose the header image and select the saved copy. Inspect the result on both a narrow screen and a desktop. If part of the design disappears under a profile element, give the subject more space and save a fresh copy from the original. This preview shows the crop only. The marketplace controls the final layout."
+        }
+      ]
+    },
+    {
+      "id": "image-search",
+      "title": "How to search Poshmark by image",
+      "body": "To find a similar item, open the Poshmark app and look for the [Posh Lens camera icon](https://blog.poshmark.com/2023/07/19/introducing-posh-lens/) on Feed or Shop, where available. Take a picture or select one there. The local cover checker on this page cannot search the Poshmark catalog. A photo selected for the header preview stays here until you clear it or leave.",
+      "items": [
+        {
+          "title": "When the results show the wrong item",
+          "body": "If you photographed boots beside a bag, try a second frame showing just one boot against a simple background. Include the sole profile and shaft height. If the camera option is unavailable, combine visible features such as the brand, heel shape, material and closure in a text search. Check the size and condition in each listing before comparing prices."
+        },
+        {
+          "title": "When you find a close match",
+          "body": "Compare stitching, hardware and tag information with your item. Two similar-looking pieces can come from different seasons or use different materials. Treat the search result as a lead. It cannot establish authenticity or give you permission to copy the seller’s photo. Return to your own images when preparing the listing."
         }
       ]
     },
@@ -129,7 +182,7 @@
     {
       "id": "photo-count",
       "title": "How many photos per listing",
-      "body": "The cap on a Poshmark photo set is in the table. The more useful question is how many you should use: as many as the item takes to show completely, up to the cap. A complete set covers front, back, tag and size label, fabric close-up, and flaws photographed honestly — a flaw hidden is a return; a flaw shown is a question you answered before it was asked.",
+      "body": "You can add up to 16 photos per listing. Start with the front and back, then show the tag, size label, fabric texture and any flaws. When a detail is hard to locate, take a wider shot and a close-up so the buyer can see exactly where it is.",
       "items": [
         {
           "title": "The angles buyers ask about",

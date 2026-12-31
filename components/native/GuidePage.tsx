@@ -1,4 +1,5 @@
 import SquareCrop from "./tools/SquareCrop";
+import PoshHeader from "./tools/PoshHeader";
 // The seller's guide: "How to Check Your Marketplace Listing Photos".
 // Same reader as the legal documents — the slim petrol field opens the
 // page, the guide itself reads in the centred document column, and its
@@ -155,6 +156,7 @@ export default function GuidePage({
               </a>
             ))}
             {route.path === "/photo-requirements/facebook-marketplace/" && <SquareCrop />}
+            {route.path === "/photo-requirements/poshmark/" && <PoshHeader />}
             {toc.length > 1 ? (
               <nav className="doc-toc" aria-label="On this page">
                 <p className="doc-toc-label">On this page</p>

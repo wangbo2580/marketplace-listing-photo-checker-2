@@ -1,0 +1,31 @@
+.panel {
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-radius: 14px;
+  border: 1px solid #bcd6cc;
+  background: #f1faf6;
+  color: #113c39;
+}
+.panel label, .panel summary { display: block; font-weight: 700; }
+.panel summary { display: flex; gap: .6rem; align-items: center; justify-content: space-between; cursor: pointer; padding: .85rem 0 .15rem; }
+.panel details { border-top: 1px solid #bcd6cc; }
+.panel p { margin: .75rem 0; line-height: 1.55; }
+.panel input, .panel select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid #75988b;
+  background: white;
+  color: inherit;
+  padding: .55rem;
+  font: inherit;
+  margin: .5rem 0;
+  accent-color: #096b5b;
+}
+.panel canvas { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
+.panel button { background: none; color: inherit; border: 0; font: inherit; text-decoration: underline; padding: .8rem; cursor: pointer; }
+.panel a { text-underline-offset: 3px; }
+.panel a[download] { display: inline-flex; min-height: 46px; align-items: center; padding: .6rem 1rem; text-decoration: none; }
+.panel input[type="range"] { appearance: auto; background: transparent; border: 0; padding: 0; }
