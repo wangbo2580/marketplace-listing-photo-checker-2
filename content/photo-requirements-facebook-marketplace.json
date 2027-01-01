@@ -1,6 +1,6 @@
 {
-  "title": "Facebook Marketplace Photo Size (2026): Check Yours Free",
-  "description": "Facebook Marketplace photo size, ratio and format rules with dated sources — and a free checker that tests your photos against them before you list.",
+  "title": "Facebook Marketplace Photo Size: Check Yours Free",
+  "description": "Check Facebook Marketplace photo size, preview a square crop and count remaining photo slots. Find out how to handle a full draft or a failed upload.",
   "h1": "Facebook Marketplace photo size and requirements",
   "heroText": "Try 1200 × 1200 px for a square cover on a personal listing. Test your photo’s edges below. This is a framing suggestion, not a required size. Ad specifications are separate.",
   "ctas": [
@@ -162,6 +162,25 @@
         ],
         "lastCheckedAt": "2026-12-05"
       }
+    },
+    {
+      "id": "choosing-photos",
+      "title": "Which photos should I keep when the listing is full?",
+      "body": "Read the counter in your draft before editing another file. If it says 8 of 10, enter 10 total slots and 8 already in the draft in the [photo slot planner](#photo-slots). Four more pictures would put you two over. If the editor shows only the number of spaces left, add that number to the current photo count to get the total.",
+      "items": [
+        {
+          "title": "Choose between similar pictures",
+          "body": "Suppose you have twelve photos of a used desk and ten places in your draft. Three front views show the same closed drawers. Keep the clearest of those three. Now you have room for the open drawer with a worn runner and the side view showing the depth. Keep a close view of any damage and enough context for a buyer to locate it. Save your original files before replacing photos in a draft."
+        },
+        {
+          "title": "When the first ten fit but the next one fails",
+          "body": "If the photo counter is full, changing JPEG quality or shrinking the long edge will leave the slot count unchanged. If the editor still shows room, try a single image with a known working format. A successful test points you toward the particular file. Open the original locally, check its orientation and export a fresh copy. If several known working files fail in the same open slot, save your work and check the editor message and connection before repeating the upload."
+        },
+        {
+          "title": "When the counter is missing",
+          "body": "Leave the calculator blank until you can verify the available spaces. Compare the photos that actually appear in the draft with your selection. A thumbnail still showing a progress indicator may be waiting for a transfer. The calculator uses only the numbers you enter. It cannot inspect your Facebook account or change a listing limit."
+        }
+      ]
     },
     {
       "id": "thumbnail-crop",
