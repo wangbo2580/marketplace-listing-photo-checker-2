@@ -214,10 +214,12 @@ export default function ListingChecker({ t, measureFirst = false }: { t: UiStrin
     return () => { for (const url of urls) URL.revokeObjectURL(url); };
   }, [photos.length ? photos.map(p => p.meta.id).sort().join("|") : ""]);
 
-  const addFiles = useCallback(async (files: File[]) => {
+  const [pasted, setPasted] = useState(false);
+  const addFiles = useCallback(async (files: File[], fromPaste = false) => {
     const list = measureFirst ? files : files.filter((f) => f.size > 0);
     if (!list.length) return;
     const revision = ++selection.current;
+    setPasted(fromPaste);
     clearTimers();
     setPhase("arrival");
     attempt.current = "";
@@ -236,11 +238,11 @@ export default function ListingChecker({ t, measureFirst = false }: { t: UiStrin
     clearTimers();
     done.current = false;
     counts.current.clear();
-    attempt.current = entries.some(e=>e.meta.readable) ? startAttempt("technical-check", false) : "";
+    attempt.current = !measureFirst && entries.some(e=>e.meta.readable) ? startAttempt("technical-check", false) : "";
     if (measureFirst) {
       const read = entries.filter(e => e.meta.readable).length;
       fireToolEvent(read ? "image_size_read" : "image_size_unreadable", {
-        tool: "image-size", count: read, failed: entries.length - read,
+        tool: "image-size", count: read, failed: entries.length - read, source: fromPaste ? "paste" : "file",
       });
     }
     setPhotos(entries);
@@ -251,6 +253,24 @@ export default function ListingChecker({ t, measureFirst = false }: { t: UiStrin
     setNote("");
     setPhase("ready");
   }, [measureFirst]);
+
+  // Only handle an explicit image paste. Never read the clipboard on arrival
+  // or replace an existing selection when pasting elsewhere on the page.
+  useEffect(() => {
+    if (!measureFirst || photos.length || phase !== "arrival" || note === "Reading photos on this device…" || exampleBusy) return;
+    function onPaste(event: ClipboardEvent) {
+      if (event.defaultPrevented || !event.clipboardData) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable ||
+          target.closest("textarea, select, input:not([type=file]), [role=textbox], [role=dialog]"))) return;
+      const images = Array.from(event.clipboardData.files).filter(file => file.type.startsWith("image/"));
+      if (!images.length) return;
+      event.preventDefault();
+      void addFiles(images, true);
+    }
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, [measureFirst, photos.length, phase, note, exampleBusy, addFiles]);
 
   /** The real check, on entries already in hand (the primary and the sample chips share it). */
   const runCheck = useCallback(
@@ -313,8 +333,12 @@ export default function ListingChecker({ t, measureFirst = false }: { t: UiStrin
       photosInput.current?.focus();
       return;
     }
+    if (measureFirst && !photos[0].example && photos.some(p => p.meta.readable)) {
+      done.current = false;
+      attempt.current = startAttempt("technical-check", false);
+    }
     runCheck(photos);
-  }, [phase, photos, runCheck, t]);
+  }, [phase, photos, runCheck, t, measureFirst]);
 
   const onMarketplace = (next: string) => {
     clearTimers();
@@ -713,6 +737,7 @@ export default function ListingChecker({ t, measureFirst = false }: { t: UiStrin
       data-tool="technical-check"
       data-capability="technical-check"
       data-operation="technical-check"
+      data-shipsite-manual-tasks={measureFirst ? "true" : undefined}
       data-state={phase === "checked" ? "success" : phase}
       aria-label={t.ariaChecker}
     >
@@ -743,7 +768,7 @@ export default function ListingChecker({ t, measureFirst = false }: { t: UiStrin
         </svg>
         <span className="dz-line">{t.dropTitle}</span>
         <span className="dz-sub">
-          {measureFirst ? "See pixels, ratio, KB and MB here. No upload needed." : formatMessage(t.dropSub, { formats: fmtNames(preset), count: String(maxPhotosOf(preset)) })}
+          {measureFirst ? (photos.length ? "Clear this selection to paste a new image." : "Or paste an image with Ctrl+V or ⌘V. See pixels, ratio, KB and MB here.") : formatMessage(t.dropSub, { formats: fmtNames(preset), count: String(maxPhotosOf(preset)) })}
         </span>
         <button className="btn-secondary dz-btn" type="button" onClick={(e) => {
           e.stopPropagation();
@@ -765,7 +790,10 @@ export default function ListingChecker({ t, measureFirst = false }: { t: UiStrin
       </label>
 
       {measureFirst && photos.length > 0 && !photos[0].example && (
-        <PhotoMeasurements photos={photos.map(p => p.meta)} />
+        <>
+          {pasted && <p className="hint" role="status">Clipboard copy selected. Its format and byte count can differ from the original. Choose the saved file to check an upload limit.</p>}
+          <PhotoMeasurements photos={photos.map(p => p.meta)} />
+        </>
       )}
       <p className="filestate" data-show="ready">
         <span>

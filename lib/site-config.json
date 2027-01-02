@@ -309,7 +309,7 @@
       "description": "Check an image's pixel dimensions, aspect ratio, format and file size in your browser, see which marketplace rules it passes, and get a compliant resized copy.",
       "index": true,
       "navLabel": "Check image size",
-      "lastModified": "2026-12-30",
+      "lastModified": "2027-01-02",
       "canonical": "/check-image-size/"
     },
     {

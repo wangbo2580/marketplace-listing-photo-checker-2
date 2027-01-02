@@ -2,7 +2,7 @@
   "title": "Check Image Size: Pixels, Ratio & File Size Online",
   "description": "Check an image's pixel dimensions, aspect ratio, format and file size in your browser, see which marketplace rules it passes, and get a compliant resized copy.",
   "h1": "Check image size, ratio and file size — and which platform rules it passes",
-  "heroText": "Choose a photo to see its dimensions, aspect ratio and file size in KB and MB. Measurements stay on this device. Check a marketplace only if you need its rules.",
+  "heroText": "Choose, drop or paste a photo to see its dimensions, aspect ratio and file size in KB and MB. Measurements stay on this device. Check a marketplace only if you need its rules.",
   "ctas": [
     {
       "label": "All platform photo requirements",
@@ -14,6 +14,21 @@
       "id": "tool-first",
       "title": "Measure your image first, then choose a marketplace",
       "body": "Select a file or drag it into the box. Each readable picture gets a width, height and simplified ratio beside its file name. Check the exact bytes if your upload is close to a limit. You can stop here. To test a listing, choose the destination and run the check. Changing the marketplace clears the previous verdict while keeping the measurements available. A separate visual check sends one selected photo to the server only when you request it."
+    },
+    {
+      "id": "paste-image",
+      "title": "How to check image size from the clipboard",
+      "body": "Copy an image or take a screenshot to your clipboard. With the checker empty, press Ctrl+V on Windows or Command+V on a Mac. The measurement appears without a separate check. Clear the current selection before pasting another picture. If you only copied a web address, the checker leaves the field empty. Try copying the image itself or choose a saved file.",
+      "items": [
+        {
+          "title": "Which byte count should you trust?",
+          "body": "Use the copy you plan to send. For example, you might copy a JPEG from a browser and receive a PNG on the clipboard. Both copies can have identical pixel dimensions while taking up different amounts of space. To compare them, note the pasted result, then select the original from disk. If you are about to attach that original to a listing, use the second reading to decide whether it needs compression."
+        },
+        {
+          "title": "Screenshots measure the captured area",
+          "body": "A screenshot of a product preview includes whatever was visible in the capture, including borders and controls. Its dimensions tell you how large that capture is. To check whether the original will survive a marketplace crop, open the source file instead. On a phone without a paste shortcut, choose the saved image from your device."
+        }
+      ]
     },
     {
       "id": "reading-the-result",
